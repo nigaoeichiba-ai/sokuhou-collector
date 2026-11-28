@@ -132,6 +132,8 @@ NO_LINK = {
     "bandainamco": "2026-11-27にアクセストレードで社名を検索して該当なし。A8の提携一覧に載っていない。バリューコマースは未確認。公式の楽天市場店は確認できない",
     "kayanoya": "2026-11-27にアクセストレードで社名を検索して該当なし。A8の提携一覧に載っていない。バリューコマースは未確認。公式の楽天市場店は確認できない",
     "balmuda": "2026-11-27にアクセストレードで社名を検索して該当なし。A8の提携一覧に載っていない。バリューコマースは未確認。公式の楽天市場店は確認できない",
+    "disney": "リポジトリと A8_PROGRAMS.md にディズニーストアの提携の記録がない(2026-11-29。ASPの管理画面での検索はまだ)",
+    "jtb": "バリューコマースのJTBの提携は別のサイトでのみ(2026-11-20、A8_PROGRAMS.md の記録)。SALEカレンダーでの提携は確認できていない",
     "uniqlo": "3つのASPに案件がない。楽天市場にもYahoo!ショッピングにも出店がない(ストアのページが開かなかった)",
 }
 
@@ -179,6 +181,8 @@ def links_for(it: dict) -> list[dict]:
     mall, iid, page = it["mall"], it["id"].split("@")[0], it.get("href") or ""
     if mall == "rakuten":
         return [_link("rakuten", rakuten_href(RAKUTEN_EVENT.get(page, RAKUTEN_DEFAULT)), "楽天市場のページを見る")]
+    if mall == "rtravel":      # Rakuten Travel is a Rakuten service: the same affiliate redirect, to the travel sale page
+        return [_link("rakuten", rakuten_href("https://event.travel.rakuten.co.jp/special/supersale/"), "楽天トラベルのセールのページを見る")]
     if mall == "amazon":
         return [_link("amazon", amazon_href(AMAZON_PAGE.get(page, AMAZON_DEFAULT)), "Amazonのページを見る")]
     if mall == "yahoo":

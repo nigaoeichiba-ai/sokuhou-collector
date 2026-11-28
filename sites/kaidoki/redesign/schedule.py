@@ -41,7 +41,7 @@ ENT = {"rakuten": ("楽天市場", "楽", "mall"), "amazon": ("Amazon", "A", "ma
        "stardomain": ("スタードメイン", "ス", "web"), "nta": ("日本旅行", "日", "web"), "jalan": ("じゃらんnet", "ら", "web"), "dhc": ("DHC公式オンラインショップ", "D", "brand"), "lenovo": ("Lenovo公式オンラインストア", "ボ", "brand"), "orbis": ("オルビス", "オ", "brand"),
        "yogibo": ("Yogibo", "ぎ", "brand"), "gap": ("Gap", "ギ", "brand"), "zoff": ("Zoff", "ゾ", "brand"), "welcia": ("ウエルシアグループ", "ウ", "store"), "tsuruha": ("ツルハグループ", "ツ", "store"),
        "greenbeans": ("グリーンビーンズ", "緑", "ec"), "shiseido": ("資生堂オンラインストア", "資", "brand"), "kojima": ("コジマ", "こ", "ec"), "toysrus": ("トイザらス", "ト", "ec"),
-       "his": ("HIS", "H", "web"), "colorfulbox": ("ColorfulBox", "カ", "web"),
+       "his": ("HIS", "H", "web"), "jtb": ("JTB", "J", "web"), "rtravel": ("楽天トラベル", "ト", "web"), "disney": ("ディズニーストア", "デ", "ec"), "colorfulbox": ("ColorfulBox", "カ", "web"),
        "omsystem": ("OM SYSTEM", "O", "brand"), "jins": ("JINS", "J", "brand"), "owndays": ("OWNDAYS", "眼", "brand"), "mistore": ("三越伊勢丹オンラインストア", "三", "ec"), "takashimaya": ("高島屋オンラインストア", "高", "ec"), "akachan": ("アカチャンホンポ", "赤", "ec"),
        "mitsuioutlet": ("三井アウトレットパーク", "井", "store"), "lalaport": ("ららぽーと", "ら", "store"), "premiumoutlets": ("プレミアム・アウトレット", "プ", "store"), "muumuu": ("ムームードメイン", "ム", "web"),
        "dospara": ("ドスパラ", "ス", "ec"), "mouse": ("マウスコンピューター", "マ", "brand"), "hp": ("日本HP", "H", "brand"), "anker": ("Anker", "ア", "brand"), "ksdenki": ("ケーズデンキオンラインショップ", "ケ", "ec"),
@@ -360,6 +360,22 @@ EXTRA_CONFIRMED += [
       note="登記から1年以内の法人が対象で、利用料の一部がキャッシュバックされます。条件は、キャンペーンの表示にあります。"),
     C("c-muumuu-seats", "muumuu", "ムームードメイン Google Workspace 20シート以上の割引(終了日)", "2026-12-31", "2026-12-31", f"{jpd('2026-12-31')}まで(開始日は確認していません)", "", src=SRC_PAGE, checked="2026-11-28",
       note="20から300シートの新規の年間契約が対象です。条件は、キャンペーンの表示にあります。"),
+]
+
+# 2026-11-29 daily run.
+EXTRA_CONFIRMED += [
+    C("c-jtb-bf", "jtb", "JTB ブラックフライデー 2026", "2026-11-17", "2026-12-01", _span("2026-11-17", "2026-12-01"), "", src=SRC_PAGE, checked="2026-11-29",
+      note="予約の期間です。対象の出発日は企画ごとに違い、2027年3月31日(水)までのものがあります。"),
+    C("c-rtravel-ss", "rtravel", "楽天トラベル スーパーSALE(先行を含む)", "2026-12-01", "2026-12-28", _span("2026-12-01", "2026-12-28", "10:00", "09:59"), "", src=SRC_PAGE, checked="2026-11-29",
+      note="先行は12月1日(火)10時から12月4日(金)19時59分まで、本セールは12月4日(金)20時からです。宿泊などの予約の期間です。"),
+    C("c-sony-inzone", "sonystore", "ソニーストア INZONE タイムセール", "2026-11-27", "2026-12-09", _span("2026-11-27", "2026-12-09"), "", src=PRESS2, checked="2026-11-29",
+      note="ゲーミング向けのINZONEの製品が対象です。"),
+    C("c-sony-ps5", "sonystore", "ソニーストア PlayStation ブラックフライデーセール", "2026-11-16", "2026-12-02", _span("2026-11-16", "2026-12-02", "", "23:59"), "", src=PRESS2, checked="2026-11-29",
+      note="周辺機器やソフトが対象で、PS5の本体は対象外です。"),
+    C("c-disney-bf", "disney", "ディズニーストア ブラックフライデー(通販)", "2026-11-20", "2026-12-01", _span("2026-11-20", "2026-12-01", "10:00", "09:59"), "", src=PRESS2, checked="2026-11-29",
+      note="通販の期間です。店舗は11月30日(月)までです。"),
+    C("c-nitori-dec", "nitori", "ニトリ 12月の値引き企画", "2026-11-27", "2026-12-31", _span("2026-11-27", "2026-12-31"), "", src=SRC_PAGE, checked="2026-11-29",
+      note="対象の商品が値引きになります。下のリンクは楽天市場店で、この日程が当てはまるかは確認していません。"),
 ]
 
 EXPECTED = [

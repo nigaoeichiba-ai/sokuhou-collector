@@ -8,6 +8,7 @@ from __future__ import annotations
 import os
 import re
 import unittest
+from pathlib import Path
 
 os.environ.setdefault("KAIDOKI_TODAY", "2026-11-12")
 
@@ -16,7 +17,7 @@ from sites.kaidoki.redesign import schedule as S  # noqa: E402
 from tests.test_kaidoki_redesign import build  # noqa: E402
 
 SPONSORED = re.compile(r'<a href="[^"]+" target="_blank" rel="nofollow sponsored noopener">.*?</a>', re.S)
-LINKED = set(AFF.MALLS) | set(AFF.ASP) | set(AFF.STORES)
+LINKED = set(AFF.MALLS) | set(AFF.ASP) | set(AFF.STORES) | {"rtravel"}
 
 
 def uncovered(items, render=S.item_li) -> list[str]:
@@ -27,6 +28,22 @@ def uncovered(items, render=S.item_li) -> list[str]:
         if len(SPONSORED.findall(render(it))) < want:
             bad.append(it["id"])
     return bad
+
+
+WRONG_HOSTS = ("jibun-makura.com", "www.60percent.jp", "www.takaq.co.jp", "www.ny-online.jp", "wondertable.jp")      # guessed addresses found 2026-11-29: one was a trucking company, the others did not resolve
+
+
+def wrong_links(text: str) -> list[str]:
+    return [h for h in WRONG_HOSTS if f"//{h}/" in text]
+
+
+class ProductLinkTest(unittest.TestCase):
+    def test_no_product_row_links_to_an_address_known_to_be_wrong(self):
+        for f in sorted((Path(AFF.__file__).parent / "products").glob("*.json")):
+            self.assertEqual(wrong_links(f.read_text(encoding="utf-8")), [], f.name)
+
+    def test_negative_the_trucking_company_is_caught(self):
+        self.assertEqual(wrong_links('["タカキュー", "https://www.takaq.co.jp/"]'), ["www.takaq.co.jp"])
 
 
 class CoverageTest(unittest.TestCase):

@@ -14,7 +14,7 @@ GENRES: dict[str, dict] = {
     "beauty": {"path": "/beauty/", "brands": ("dhc", "orbis", "shiseido", "atcosme"), "amazon": "美容", "crumb": "美容・健康"},
     "home": {"path": "/home/", "brands": ("nitori", "yogibo", "lowya"), "amazon": "インテリア", "crumb": "家具・暮らし"},
     "hobby": {"path": "/hobby/", "brands": ("playstation", "toysrus", "squareenix", "capcom", "sega", "bandainamco"), "amazon": "スポーツ アウトドア", "crumb": "趣味・レジャー"},
-    "service": {"path": "/service/", "brands": ("xserver", "xdomain", "stardomain", "colorfulbox", "his", "muumuu"), "amazon": "", "crumb": "WEBサービス"},
+    "service": {"path": "/service/", "brands": ("xserver", "xdomain", "stardomain", "colorfulbox", "his", "jtb", "rtravel", "muumuu"), "amazon": "", "crumb": "WEBサービス"},
 }
 GENRE_PATH = {k: v["path"] for k, v in GENRES.items()}
 # genres whose product pages are shown to each other as related (a symmetric relation: the listing below is read both ways, so a page that lists another is listed by it)
