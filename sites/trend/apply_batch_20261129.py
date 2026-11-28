@@ -16,6 +16,7 @@ day27 = day28.day27
 day26 = day28.day26
 prev = day28.prev
 a8 = day28.a8
+vc = day26.vc
 TODAY = "2026-11-29"
 DATA_BASIS = "2026年11月29日現在"
 
@@ -23,6 +24,8 @@ DATA_BASIS = "2026年11月29日現在"
 PROGRAMS = {
     "漫画全巻ドットコム（PR）": a8("4BGVY1+AKG5QI+1892+631SY", "www14", "漫画全巻ドットコム"),
     "audiobook.jp（PR）": a8("4BGVY1+AM8GJU+3CJQ+5YJRM", "www12", "忙しいあなたも、耳は意外とヒマしてる - audiobook.jp"),
+    # the registered Nippon Travel material points at JR set plans; the Korea article goes to the overseas page of the same domain
+    "日本旅行（PR）": vc("892749522", "https%3A%2F%2Fwww.nta.co.jp%2Fkaigai%2F", "日本旅行の海外旅行ページを見る"),
     "知育玩具名品館（PR）": a8("4BGVY1+ANFBRE+5TXI+BX3J6", "www14", "【知育玩具名品館】"),
     "Amazonの読み放題の案内ページ（PR）": (
         '<p><a href="https://www.amazon.co.jp/kindle-dbs/hz/signup?tag=amazonmacs-22" rel="nofollow sponsored noopener" '

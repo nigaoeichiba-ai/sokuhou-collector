@@ -99,7 +99,7 @@
    "trend-komeda-fukubukuro-2027"
   ],
   "catfrom": "trend-komeda-fukubukuro-2027",
-  "alt": "",
+  "alt": "「かわいい福袋！予約開始！」の文字と、目覚まし時計の横でパソコンに身を乗り出す女性とリボンの紙袋のイラスト",
   "todo": [
    "2026-12-13",
    "予約は12月1日から",
@@ -123,6 +123,90 @@
    "メール便は25日までに",
    "年末の小さな荷物は25日までに",
    "佐川の飛脚メール便は12月26日から引き受けが止まります。12月30日から1月4日の配達指定には専用シールも必要です。"
+  ]
+ },
+ "trend-rakuten-supersale-2026-12": {
+  "name": "楽天スーパーSALE12月",
+  "crumb": "楽天スーパーSALE",
+  "kw": "楽天スーパーSALE",
+  "related": [
+   "trend-rakuten-blackfriday",
+   "trend-osechi-2027",
+   "trend-osouji-november"
+  ],
+  "catfrom": "trend-rakuten-blackfriday",
+  "alt": "「大型セール！夜8時開幕！」の文字と、こたつでタブレットと買い物メモを掲げて張り切る女性のイラスト",
+  "todo": [
+   "2026-12-11",
+   "4日夜8時から",
+   "楽天スーパーSALEは4日夜8時から",
+   "先にエントリーして、買う物を店ごとに書き出しましょう。終了は12月11日午前1時59分。買いまわりの上乗せ上限は7,000ポイントです。"
+  ]
+ },
+ "trend-mcdonalds-fukubukuro-2027": {
+  "name": "マック福袋2027",
+  "crumb": "マック福袋2027",
+  "kw": "マック福袋2027",
+  "related": [
+   "trend-mos-fukubukuro-2027",
+   "trend-tullys-fukubukuro-2027",
+   "trend-misdo-fukubukuro-2027"
+  ],
+  "catfrom": "trend-mos-fukubukuro-2027",
+  "alt": "「福袋は抽選！当たれ！」の文字と、手を組んでスマホの画面を見つめる制服の男女のイラスト",
+  "todo": [
+   "2026-12-09",
+   "抽選は9日まで",
+   "マック福袋の応募は12月9日まで",
+   "応募はスマホの公式アプリから1人1回。4,200円で、完了後の取り消しはできません。受け取れる店を考えてから送りましょう。"
+  ]
+ },
+ "trend-korea-keta-menjo-2027": {
+  "name": "韓国KETA免除延長",
+  "crumb": "韓国K-ETA免除",
+  "kw": "K-ETA免除",
+  "related": [
+   "trend-nenmatsu-9renkyu-2026",
+   "trend-mobile-battery-jiko",
+   "trend-nenmatsu-shinkansen-hatsubai-2026"
+  ],
+  "catfrom": "trend-nenmatsu-9renkyu-2026",
+  "alt": "「韓国の事前申請！免除が延長！」の文字と、手帳を掲げてスーツケースを引き空港を急ぐ女性2人のイラスト"
+ },
+ "trend-konomanga-2027": {
+  "name": "このマンガがすごい2027",
+  "crumb": "このマンガがすごい2027",
+  "kw": "このマンガがすごい!2027",
+  "related": [
+   "trend-konomys-2027",
+   "trend-kindle-shingata-4model",
+   "trend-nenmatsu-9renkyu-2026"
+  ],
+  "catfrom": "trend-konomys-2027",
+  "alt": "「今年の漫画！まとめ読み！」の文字と、毛布にくるまり積んだ本に囲まれて夢中で読む女性のイラスト",
+  "todo": [
+   "2026-12-11",
+   "11日発売",
+   "このマンガがすごい!2027が発売",
+   "12月11日発売です。予約か店頭かを決めて、冬休みに読める冊数も数えておきましょう。"
+  ]
+ },
+ "trend-toyotomi-saishukai-2026": {
+  "name": "豊臣兄弟最終回",
+  "crumb": "豊臣兄弟の最終回",
+  "kw": "豊臣兄弟の最終回",
+  "related": [
+   "trend-kohaku-2026",
+   "trend-nenmatsu-9renkyu-2026",
+   "trend-fns-kayosai-2026"
+  ],
+  "catfrom": "trend-kohaku-2026",
+  "alt": "「大河の最終回！拡大放送！」の文字と、夕焼けの映るテレビの前で涙ぐむ年配の女性と湯のみを持つ男性のイラスト",
+  "todo": [
+   "2026-12-13",
+   "最終回は13日",
+   "豊臣兄弟の最終回は15分拡大",
+   "12月13日は15分拡大版の予定です。番組表で時刻を確かめて、最終回の録画予約を入れ直しましょう。"
   ]
  }
 }
