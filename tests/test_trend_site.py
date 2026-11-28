@@ -50,6 +50,8 @@ class TrendSite(unittest.TestCase):
         text = re.sub(r"https://ck\.jp\.ap\.valuecommerce\.com/servlet/referral\?sid=3788020&amp;pid=892755274&amp;vc_url=https%3A%2F%2Fshopping\.yahoo\.co\.jp%2F(?=\\\")", "", text)
         # also allowed (2026-11-27): Amazon's fixed Prime Video sign-up page with the associate tag (a service page; no product data, no item URL)
         text = re.sub(r"https://www\.amazon\.co\.jp/gp/video/primesignup\?tag=amazonmacs-22(?=\\\")", "", text)
+        # also allowed (2026-11-29): Amazon's fixed Kindle subscription sign-up page with the associate tag (a service page listed in the associates' bounty table; no product data, no item URL)
+        text = re.sub(r"https://www\.amazon\.co\.jp/kindle-dbs/hz/signup\?tag=amazonmacs-22(?=\\\")", "", text)
         for bad in ("rakuten.co.jp", "item.rakuten", "hb.afl", "affiliate", "applicationId", "accessKey", "amazon.co.jp", "shopping.yahoo"):
             self.assertNotIn(bad, text)
 

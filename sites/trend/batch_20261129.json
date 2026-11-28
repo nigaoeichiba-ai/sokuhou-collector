@@ -1,0 +1,128 @@
+{
+ "trend-yodobashi-fukubukuro-chusen-2027": {
+  "name": "ヨドバシ福袋抽選",
+  "crumb": "ヨドバシ福袋抽選",
+  "kw": "ヨドバシ福袋2027",
+  "related": [
+   "trend-mos-fukubukuro-2027",
+   "trend-tullys-fukubukuro-2027",
+   "trend-komeda-fukubukuro-2027"
+  ],
+  "catfrom": "trend-komeda-fukubukuro-2027",
+  "alt": "「福袋の抽選！締切まぢか！」の文字と、時計を見上げて慌ててスマホを操作する男性のイラスト",
+  "todo": [
+   "2026-11-30",
+   "抽選は30日夜まで",
+   "ヨドバシ福袋の抽選は30日まで",
+   "会員ログインして応募。締切は11月30日午後11時59分。申込後の取り消しは不可で、当選は1箱。注文は12月5日までです。"
+  ]
+ },
+ "trend-kindle-yomihodai-campaign": {
+  "name": "Kindle読み放題キャンペーン",
+  "crumb": "Kindle読み放題",
+  "kw": "Kindle読み放題",
+  "related": [
+   "trend-kindle-shingata-4model",
+   "trend-amazon-blackfriday-nittei",
+   "trend-konomys-2027"
+  ],
+  "catfrom": "trend-kindle-shingata-4model",
+  "alt": "「読み放題がお得！冬の読書！」の文字と、電車の座席で電子書籍の端末を手に目を輝かせる男性のイラスト",
+  "todo": [
+   "2026-12-07",
+   "読み放題の申込締切",
+   "Kindle読み放題の特別プランは12/7まで",
+   "Kindle+の割安な特別プランは12月7日の23時59分まで。対象者限定なので、自分に出る条件と更新後の月額を先に確かめましょう。"
+  ]
+ },
+ "trend-pokemon-gosanke-nuigurumi": {
+  "name": "ポケモン御三家ぬいぐるみ",
+  "crumb": "ポケモンぬいぐるみ",
+  "kw": "ポケモン御三家ぬいぐるみ",
+  "related": [
+   "trend-christmas-toy-2026",
+   "trend-game-hatsubai-2026-12",
+   "trend-starbucks-capsule-toy"
+  ],
+  "catfrom": "trend-christmas-toy-2026",
+  "alt": "「新作ぬいぐるみ！朝10時開始！」の文字と、リボンの箱を抱えて喜ぶ男の子とスマホを見る母親のイラスト",
+  "todo": [
+   "2026-12-03",
+   "通販は3日10時から",
+   "ポケモン御三家ぬいぐるみは12/3の10時",
+   "新作の御三家ぬいぐるみは通販が12月3日10時、店頭は12月5日から。支払い方法と届け先は前日までに準備を。"
+  ]
+ },
+ "trend-naoki-kouho-2026": {
+  "name": "直木賞候補2026下半期",
+  "crumb": "直木賞の候補作",
+  "kw": "直木賞候補2026",
+  "related": [
+   "trend-konomys-2027",
+   "trend-kindle-shingata-4model",
+   "trend-nenmatsu-9renkyu-2026"
+  ],
+  "catfrom": "trend-konomys-2027",
+  "alt": "「直木賞候補！どれ読む？」の文字と、喫茶店で積み上げた本を前に身を乗り出す年配の男性のイラスト",
+  "todo": [
+   "2027-01-20",
+   "選考会は1月20日",
+   "直木賞の候補5作を先に読む",
+   "第176回直木賞の候補は5作。1月20日の選考会までに読み切る計画を立てて、気になる1冊から始めましょう。"
+  ]
+ },
+ "trend-kaldi-fukubukuro-2027": {
+  "name": "カルディ福袋2027",
+  "crumb": "カルディ福袋",
+  "kw": "カルディ福袋2027",
+  "related": [
+   "trend-komeda-fukubukuro-2027",
+   "trend-tullys-fukubukuro-2027",
+   "trend-starbucks-fukubukuro-2027"
+  ],
+  "catfrom": "trend-komeda-fukubukuro-2027",
+  "alt": "「食品福袋！抽選に急げ！」の文字と、食材の詰まった紙袋を前にカップを手に笑う男性のイラスト",
+  "todo": [
+   "2026-11-30",
+   "通販抽選は30日まで",
+   "カルディ福袋の通販抽選は30日まで",
+   "通販は11月30日23時59分、店で受け取る食品福袋のアプリ抽選は12月8日まで。受け取り方を決めて応募しましょう。"
+  ]
+ },
+ "trend-sanrio-fukubukuro-2027": {
+  "name": "サンリオ福袋2027",
+  "crumb": "サンリオ福袋",
+  "kw": "サンリオ福袋2027",
+  "related": [
+   "trend-tullys-fukubukuro-2027",
+   "trend-misdo-fukubukuro-2027",
+   "trend-komeda-fukubukuro-2027"
+  ],
+  "catfrom": "trend-komeda-fukubukuro-2027",
+  "alt": "",
+  "todo": [
+   "2026-12-13",
+   "予約は12月1日から",
+   "サンリオ福袋の予約は13日まで",
+   "通販は12月1日10時に開始。数量限定でなくなり次第終了なので、会員登録とカードの本人認証を前日までに確かめましょう。"
+  ]
+ },
+ "trend-nenmatsu-takuhai-shitei-2026": {
+  "name": "年末の宅配指定",
+  "crumb": "年末の宅配指定",
+  "kw": "年末の宅配指定",
+  "related": [
+   "trend-oseibo-hayawari",
+   "trend-nengajo-toukan-2027",
+   "trend-xmas-cake-hayawari"
+  ],
+  "catfrom": "trend-oseibo-hayawari",
+  "alt": "「年末の荷物！早めに発送！」の文字と、時計を見て焦りながら箱にひもをかける父親と箱を運ぶ娘のイラスト",
+  "todo": [
+   "2026-12-25",
+   "メール便は25日までに",
+   "年末の小さな荷物は25日までに",
+   "佐川の飛脚メール便は12月26日から引き受けが止まります。12月30日から1月4日の配達指定には専用シールも必要です。"
+  ]
+ }
+}
