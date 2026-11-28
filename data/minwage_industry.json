@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-11-16T06:16:55+09:00",
+ "fetched_at": "2026-11-29T06:17:20+09:00",
  "rows": [
   {
    "daily": null,
@@ -1259,11 +1259,11 @@
   },
   {
    "daily": null,
-   "effective_date": "2025-11-26",
-   "hourly": 1069,
+   "effective_date": "2026-11-29",
+   "hourly": 1105,
    "industry": "自動車(新車)小売業",
    "pref": "島根",
-   "regional_applies": true
+   "regional_applies": false
   },
   {
    "daily": null,
