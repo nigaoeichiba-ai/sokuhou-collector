@@ -64,5 +64,30 @@ class TravelTest(unittest.TestCase):
         self.assertEqual(len(re.findall(r"<h1>", t)), 1)
 
 
+class TravelBackLinkTest(unittest.TestCase):
+    """Every occasion and theme page that /travel/ lists links back to it; a page it does not list gets no link."""
+
+    def test_listed_pages_link_both_ways_and_others_do_not(self):
+        c = content.load(FIX)
+        items = json.loads((FIX / "items.json").read_text(encoding="utf-8"))
+        old = build.TRAVEL_OCCASIONS, build.TRAVEL_THEMES
+        occ = c["occasions"][0]["slug"]
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            build.render_site(c, items, CFG, out, release=True, today=TODAY)
+            themes = sorted(p.parent.name for p in out.glob("theme/*/index.html"))
+            self.assertTrue(themes)
+            build.TRAVEL_OCCASIONS, build.TRAVEL_THEMES = (occ,), (themes[0],)
+            try:
+                build.render_site(c, items, CFG, out, release=True, today=TODAY)
+            finally:
+                build.TRAVEL_OCCASIONS, build.TRAVEL_THEMES = old
+            travel = (out / "travel/index.html").read_text(encoding="utf-8")
+            for rel in (f"occasion/{occ}", f"theme/{themes[0]}"):
+                self.assertIn(f'href="/{rel}/"', travel)
+                self.assertIn("旅行・宿泊の贈り方を見る", (out / rel / "index.html").read_text(encoding="utf-8"))
+        self.assertEqual(build.travel_back_link((occ,), "no-such-page"), "")
+
+
 if __name__ == "__main__":
     unittest.main()

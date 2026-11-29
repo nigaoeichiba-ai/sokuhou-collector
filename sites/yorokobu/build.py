@@ -999,6 +999,14 @@ def theme_reads(c: dict, t: dict) -> str:
     return f'<section class="related" style="margin-top:40px"><h2><span class="scribble">この気持ちの読みもの</span></h2><ul class="plain">{items}</ul></section>'
 
 
+def travel_back_link(listed: tuple[str, ...], slug: str) -> str:
+    """The way back to /travel/ from every occasion and theme page that /travel/ lists, so the links run both ways."""
+    if slug not in listed:
+        return ""
+    return ('<section style="margin-top:44px"><h2><span class="scribble">旅行や宿泊を贈る</span></h2>'
+            '<p><a class="btn btn-sub" href="/travel/">旅行・宿泊の贈り方を見る</a></p></section>')
+
+
 def theme_page(d: dict, cfg: dict, preview: bool, t: dict) -> str:
     set_keep()
     c = d["c"]
@@ -1027,7 +1035,8 @@ def theme_page(d: dict, cfg: dict, preview: bool, t: dict) -> str:
 {avoid}
 <p style="margin-top:40px">{amazon}</p>
 {f'<section class="related" style="margin-top:40px"><h2><span class="scribble">ほかの{esc(group["name"])}テーマ</span></h2><ul class="plain cols2 chips">{other}</ul></section>' if other else ""}
-{theme_reads(c, t)}"""
+{theme_reads(c, t)}
+{travel_back_link(TRAVEL_THEMES, t["slug"])}"""
     return page(cfg, preview, path=f"/theme/{t['slug']}/", title=f"{t['title']} | {cfg['site_name']}", description=meta_cut(t["lead"]), body=body,
                 og_image=og_for(f"theme/{t['slug']}"))
 
@@ -1072,7 +1081,7 @@ def occasion_page(d: dict, cfg: dict, preview: bool, o: dict) -> str:
 <div><h2><span class="scribble">選ぶポイント</span></h2><ol class="panel-grid" style="grid-template-columns:1fr">{"".join(f"<li>{esc(x)}</li>" for x in o["tips"])}</ol></div></section>
 <section style="margin-top:50px"><h2><span class="scribble">相手を選んでおすすめを見る</span></h2><ul class="tiles">{cards}</ul></section>
 {shown}
-{msg_link(c, o["slug"])}{seasonal.hook(o["slug"])}{shogatsu.hook(o["slug"])}<section class="avoid" style="margin-top:48px"><h2><span class="scribble">避けたほうがよいこと</span></h2>{ul(o["avoid"], "warn")}</section>
+{msg_link(c, o["slug"])}{travel_back_link(TRAVEL_OCCASIONS, o["slug"])}{seasonal.hook(o["slug"])}{shogatsu.hook(o["slug"])}<section class="avoid" style="margin-top:48px"><h2><span class="scribble">避けたほうがよいこと</span></h2>{ul(o["avoid"], "warn")}</section>
 {guide_link(c, o["slug"])}
 {amazon_picks_section(cfg, c, o["slug"])}
 {amazon_more(cfg, o["name"] + " プレゼント", o["name"] + "のプレゼントをAmazonで探す")}"""
@@ -1832,6 +1841,17 @@ def month_reads(d: dict, m: int) -> tuple[list[dict], list[dict]]:
     return themes, arts
 
 
+def month_stay_section(c: dict, occasions: list[dict]) -> str:
+    """The link to /travel/ on a month page: only when an occasion of that month has stay messages (travel_messages.json), so the link text is true."""
+    hit = [o for o in occasions if o["slug"] in c.get("travel_messages", {})]
+    if not hit:
+        return ""
+    items = "".join(f'<li><a href="/travel/">旅行・宿泊の贈り方と{esc(o["name"])}の一言メッセージ例</a></li>' for o in hit)
+    names = "・".join(o["name"] for o in hit)
+    return ('<section style="margin-top:40px"><h2><span class="scribble">宿泊や旅行を贈る</span></h2>'
+            f'<p>{esc(names)}に宿泊を贈るなら、行く日を相手が選べる形にすると予定を合わせやすくなります。</p><ul class="link-list">{items}</ul></section>')
+
+
 def month_pages(c: dict, today: date) -> list[int]:
     return [m for m in range(1, 13) if (lambda x: x["days"] or x["starts"] or x["occ"])(month_content(c, m, today))]
 
@@ -1852,6 +1872,7 @@ def month_page(d: dict, cfg: dict, preview: bool, m: int, today: date, months: l
     sec = ""
     if tiles:
         sec += f'<section style="margin-top:40px"><h2><span class="scribble">{m}月に準備したいイベント</span></h2><ul class="tiles wide">{tiles}</ul></section>'
+    sec += month_stay_section(c, mc["occ"])
     if rows:
         sec += f'<section style="margin-top:40px"><h2><span class="scribble">{m}月にある、日にちの決まった贈りどき</span></h2><div class="tablewrap"><table class="gift-days">{head_row}<tbody>{rows}</tbody></table></div></section>'
     if srows:

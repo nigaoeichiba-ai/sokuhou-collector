@@ -72,6 +72,25 @@ class MonthTest(unittest.TestCase):
                 self.assertIn(int(m), months, (today, m))
 
 
+class MonthStayTest(unittest.TestCase):
+    C = {"travel_messages": {"respect-for-aged-day": {}, "wedding-anniversary": {}}}
+
+    def test_the_months_of_an_occasion_with_stay_messages_link_to_travel(self):
+        t = build.month_stay_section(self.C, [{"slug": "respect-for-aged-day", "name": "敬老の日"}, {"slug": "halloween", "name": "ハロウィン"}])
+        self.assertEqual(t.count('href="/travel/"'), 1)
+        self.assertIn("敬老の日の一言メッセージ例", t)
+        self.assertNotIn("ハロウィン", t)
+
+    def test_no_link_without_an_entry_or_without_the_file(self):
+        self.assertEqual(build.month_stay_section(self.C, [{"slug": "mothers-day", "name": "母の日"}]), "")
+        self.assertEqual(build.month_stay_section({}, [{"slug": "respect-for-aged-day", "name": "敬老の日"}]), "")
+
+    def test_the_real_content_puts_the_link_on_august_and_september_only(self):
+        c = content.load()
+        got = [m for m in range(1, 13) if build.month_stay_section(c, build.month_content(c, m, TODAY)["occ"])]
+        self.assertEqual(got, [8, 9])
+
+
 class MonthReadsTest(unittest.TestCase):
     D = {"live_themes": [{"slug": "rainy-season-care", "title": "梅雨のテーマ"}, {"slug": "typhoon-ready", "title": "台風のテーマ"}],
          "c": {"articles": [{"slug": "storm-readiness-gift", "title": "備えの記事"}, {"slug": "other", "title": "別の記事"}]}}
