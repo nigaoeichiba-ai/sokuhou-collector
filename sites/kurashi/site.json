@@ -1,7 +1,7 @@
 {
  "og_image": "/assets/og.jpg",
  "glyph": "暦",
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "home_label": "トップ",
  "nav": [
   [
@@ -234,6 +234,20 @@
    "table": "2026年12月からのiDeCoの制度改正(Webマガジン)",
    "url": "https://www.mhlw.go.jp/web_magazine/column/20261020.html",
    "basis": "2026年10月20日の掲載",
+   "fetched": "2026-11-03"
+  },
+  "etax_hours": {
+   "org": "国税庁 e-Tax",
+   "table": "e-Taxの利用可能時間(利用可能時間カレンダー)",
+   "url": "https://www.e-tax.nta.go.jp/info_center/index.html",
+   "basis": "2026年11月29日の掲載",
+   "fetched": "2026-11-03"
+  },
+  "nenkin_kojo": {
+   "org": "日本年金機構",
+   "table": "令和8年分社会保険料(国民年金保険料)控除証明書の送付予定",
+   "url": "https://www.nenkin.go.jp/oshirase/taisetu/kojin/2026/202609/0924.html",
+   "basis": "2026年10月9日更新",
    "fetched": "2026-11-03"
   },
   "nenkin_kanyu": {
