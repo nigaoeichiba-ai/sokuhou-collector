@@ -12702,6 +12702,37 @@
       "checkedAt": "2026-11-15"
     },
     {
+      "id": "koko-kochi-10",
+      "date": "2027-01-08",
+      "type": "deadline",
+      "label": "こうちフロンティア募集 志願者の登録・納付締切",
+      "note": "実施する学校が限られる早い時期の募集です。中学校などの承認は同じ日の17時までです。",
+      "time": "12:00",
+      "exam": "koko-kochi",
+      "sourceId": "catalog-koko-kochi-outline",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "id": "koko-kochi-11",
+      "date": "2027-01-14",
+      "type": "exam",
+      "label": "こうちフロンティア募集 検査期間の初日",
+      "note": "1月14日から19日のうち、学校が決める日に行います。",
+      "exam": "koko-kochi",
+      "sourceId": "catalog-koko-kochi-outline",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "id": "koko-kochi-12",
+      "date": "2027-01-25",
+      "type": "result",
+      "label": "こうちフロンティア募集 合格発表",
+      "time": "09:00",
+      "exam": "koko-kochi",
+      "sourceId": "catalog-koko-kochi-outline",
+      "checkedAt": "2026-11-29"
+    },
+    {
       "id": "koko-kochi-8",
       "date": "2027-02-03",
       "type": "deadline",
