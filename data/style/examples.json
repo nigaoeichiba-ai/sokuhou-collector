@@ -2,6 +2,15 @@
  "_note": "Owner corrections and rewrites the owner approved: the model examples for the judge (sokuhou/styleloop.py). Add one line per correction; keep STYLE_LEARNINGS.md (the human table) in step. No visitor messages, no personal data.",
  "examples": [
   {
+   "before": "祖父母や年長の家族へ",
+   "after": "祖父母(おじいちゃん・おばあちゃん)へ",
+   "kind": "heading",
+   "site": "yorokobu",
+   "by": "owner",
+   "date": "2026-10-17",
+   "why": "「年長の家族」は使われない複合語。実物で使われる言い方(祖父母・おじいちゃんおばあちゃん・年配の方)にする"
+  },
+  {
    "before": "詳しく読む",
    "after": "注目の商品",
    "kind": "heading",

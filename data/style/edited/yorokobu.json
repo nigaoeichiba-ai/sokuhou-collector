@@ -115,6 +115,121 @@
   "unchanged": 40,
   "units": 55
  },
+ "gift/birth-gift-baby/index.html": {
+  "accepted": [
+   {
+    "from": "おむつケーキは新生児期に使う消耗品をまとめて贈れ、見た目にもお祝いらしさがあります。写真にも残ります。",
+    "kind": "item",
+    "to": "おむつケーキは新生児期に使う消耗品をまとめて贈れます。見た目にお祝いらしく、写真にも残ります。",
+    "why": "一文一論点に整理"
+   },
+   {
+    "from": "ベビー服は季節に合うサイズを選べば、お出かけや記念写真の日に着せてもらえます。成長後に使えます。",
+    "kind": "item",
+    "to": "ベビー服は着る季節に合うサイズなら、成長後のお出かけや記念写真の日に使えます。",
+    "why": "重複をまとめる"
+   },
+   {
+    "from": "おむつはサイズと肌に合うかが分かれやすいため、メーカー希望を聞ける相手には確認する。",
+    "kind": "item",
+    "to": "おむつはサイズや肌との相性が分かれるため、希望するメーカーを聞ける相手には確認する。",
+    "why": "不自然な語を修正"
+   },
+   {
+    "from": "新生児期に使う消耗品をまとめて贈れ、見た目にも誕生のお祝いらしさがあります。",
+    "kind": "para",
+    "to": "新生児期に使う消耗品をまとめて贈れます。見た目にも出産祝いらしい品です。",
+    "why": "自然な言い方に修正"
+   },
+   {
+    "from": "よだれや食事で毎日使えて、名前入りなら赤ちゃんへの特別なお祝いとして残ります。",
+    "kind": "para",
+    "to": "よだれや食事で毎日使えます。名前入りなら、赤ちゃんへの特別な出産祝いとして残ります。",
+    "why": "文を短く分ける"
+   },
+   {
+    "from": "時期・金額・表書き・贈る品の例を百貨店の案内から1枚にまとめています。",
+    "kind": "para",
+    "to": "百貨店の案内をもとに、時期・金額・表書き・贈る品の例を1枚にまとめています。",
+    "why": "出典との関係を明確に"
+   }
+  ],
+  "date": "2026-11-29",
+  "deleted": [],
+  "diagnosis": [
+   "構成: 時期・金額・表書きの早見表がページ後半にあり、商品を見る前に知りたい情報へすぐ届きません。",
+   "構成: 理由3点・選び方3点・注意2点の枠が先に立ち、商品提案と説明が重複しています。",
+   "具体: 「実用的」「ぴったり」「安心」といった抽象語や、出典が分からない「ある調査」が残っています。",
+   "リズム: 箇条書きに「選ぶ」「見るようにする」「確認する」が混在し、一部の文が説明調になっています。"
+  ],
+  "failed": "",
+  "hash": "822f42708332",
+  "needs_check": [
+   {
+    "question": "「ある調査」の調査名・実施主体・調査時期・出典を確認できますか。",
+    "text": "ある調査では、贈った品ももらってうれしかった品も現金とベビー服が上位の傾向です。"
+   }
+  ],
+  "page": "gift/birth-gift-baby/index.html",
+  "rejected": [
+   {
+    "after": "赤ちゃんへの出産祝いは、かわいさに加えて、保護者が毎日扱いやすいかを見て選びます。おむつケーキは消耗品として役立ち、ベビー服は成長時期に合えば写真にも残ります。",
+    "problems": [
+     "words added that the original does not have (information must not grow): ['役立', '手入']",
+     "careful wording removed (1 -> 0)",
+     "condition removed (1 -> 0)"
+    ],
+    "text": "赤ちゃんへの出産祝いは、かわいさだけでなく、保護者が毎日無理なく扱えるかまで見ると実用的です。おむつケーキは消耗品として"
+   },
+   {
+    "after": "布おもちゃは対象年齢と洗濯方法、小さな部品の有無を商品ページで確認する。",
+    "problems": [
+     "words added that the original does not have (information must not grow): ['確認']"
+    ],
+    "text": "布おもちゃは対象年齢、洗濯方法、小さな部品の有無を商品ページで見るようにする。"
+   },
+   {
+    "after": "予算や種類を選ぶと下の商品から条件に合うものだけを表示します。",
+    "problems": [
+     "words added that the original does not have (information must not grow): ['条件']"
+    ],
+    "text": "予算や種類を選ぶと下の商品からぴったりのものだけを表示します。"
+   },
+   {
+    "problems": [
+     "a shop's address or image is the shop's data: never stored"
+    ],
+    "text": "価格・在庫は2026年11月29日 9:29時点の情報です。このサイトで掲載されている情報は、よろこぶプレゼントの作成者"
+   },
+   {
+    "problems": [
+     "this text is printed by a page template (tools.py): a page edit is not put in the dictionary (it would change every page of the template) - fix the template, or let a person add it"
+    ],
+    "text": "横は「食べて消える」から「ずっと残る」まで、縦は「定番・無難」から「個性的・意外」まで。番号をおすと提案に移動します。"
+   },
+   {
+    "problems": [
+     "this text is printed by a page template (build.py): a page edit is not put in the dictionary (it would change every page of the template) - fix the template, or let a person add it"
+    ],
+    "text": "その人について一言教えてください(好きなもの、趣味、年齢など)。近い商品を楽天市場で探します。"
+   },
+   {
+    "after": "おもちゃは小さな部品が外れやすいかを確認してから選びます",
+    "problems": [
+     "added claim: すべてのおもちゃを選ぶ前に確認するという一般化が足されている"
+    ],
+    "text": "小さな部品が外れやすいおもちゃを確認なしで贈らないようにします"
+   }
+  ],
+  "structure_suggestions": [
+   "「出産祝いの早見表…」〜「出産祝いの早見表(時期・金額…」の早見表を「赤ちゃんへの出産祝いは、かわ…」の直後へ移し、時期・金額・表書きを商品選びより先に示す。",
+   "「出産祝いにみんなはいくらで何…」〜「傾向と商品の価格を見る(デー…」を早見表の次へ移し、相場と贈られている品の傾向を続けて読めるようにする。",
+   "「気をつけたいこと…」〜「小さな部品が外れやすいおもち…」の注意点を商品選びの前へ移し、避ける条件を確認してから候補を比べる流れにする。",
+   "「喜ばれやすい理由…」〜「おむつはサイズと肌に合うかが…」は「赤ちゃんへの出産祝いのプレゼ…」〜「楽天市場で「名入れ スタイ …」の商品提案へ統合し、各商品の特徴と選ぶ条件を同じ場所にまとめる。"
+  ],
+  "unchanged": 63,
+  "units": 77
+ },
  "gift/birthday-boyfriend/index.html": {
   "accepted": [
    {
@@ -2687,6 +2802,163 @@
   ],
   "unchanged": 63,
   "units": 89
+ },
+ "gift/christmas-boyfriend/index.html": {
+  "accepted": [
+   {
+    "from": "あとでスマホから見返すときは、LINEの自分だけのトークか自分宛てのメールに送れます。",
+    "kind": "para",
+    "to": "あとでスマホから見返すなら、LINEの自分だけのトークか自分宛てのメールに送れます。",
+    "why": "案内を短くする"
+   },
+   {
+    "from": "彼氏へのクリスマスプレゼント、種類の違う4点",
+    "kind": "heading",
+    "to": "彼氏に贈るクリスマスプレゼント4点",
+    "why": "見出しを具体化する"
+   },
+   {
+    "from": "マフラーは彼のコートやバッグの色を思い出し、無地か細い柄など合わせやすいものにする。",
+    "kind": "item",
+    "to": "マフラーは彼氏のコートやバッグの色に合わせ、無地か細い柄など合わせやすいものを選びます。",
+    "why": "命令形を整える"
+   }
+  ],
+  "date": "2026-11-29",
+  "deleted": [
+   "喜ばれやすい理由",
+   "マフラーはイルミネーションを見に行く夜や通勤で使え、コートの色に合えば冬中手に取ってもらえます。",
+   "手袋は自転車通学や駅まで歩く朝に役立ち、スマートフォン対応なら外でも使いやすい小物です。冬の外出向きです。",
+   "ルームウェアは家で過ごす時間が多い彼氏に合い、クリスマスの夜に部屋でくつろぐ贈り物になります。"
+  ],
+  "diagnosis": [
+   "構成: 予算が後ろにあり、商品の利点も別の節で重複しているため、短時間で候補を決めにくい並びです。",
+   "具体: 冒頭は選ぶ基準が一文に詰め込まれ、外で渡す場合と家で渡す場合の違いが埋もれています。",
+   "リズム: 箇条書きに命令形が続き、商品説明にも同じ長さと文型が重なっています。",
+   "語: 「ぴったり」「自然に確認」「品になります」など、基準や動作が伝わりにくい表現があります。"
+  ],
+  "failed": "",
+  "hash": "1b9b5866f624",
+  "needs_check": [
+   {
+    "question": "恋人への平均予算と友人への予算の根拠となる調査名、調査年、出典を確認してください。",
+    "text": "ある調査では、恋人への予算は平均で1万円台、友人へは5,000円未満が中心の傾向です。"
+   }
+  ],
+  "page": "gift/christmas-boyfriend/index.html",
+  "rejected": [
+   {
+    "after": "彼氏へのクリスマスプレゼントは、マフラー、手袋、ルームウェアから、普段の服の色や休日の過ごし方に合うものを選びます。",
+    "problems": [
+     "names / quoted words lost: ['デート']"
+    ],
+    "text": "彼氏へのクリスマスプレゼントは、冬のデートや通勤で身につける姿が浮かぶものだと渡す場面を選びません。マフラー、手袋、ルー"
+   },
+   {
+    "after": "冬のデートや通勤で使う姿を思い浮かべるとマフラーや手袋を選びやすくなります。家で過ごすことが多い彼氏にはルームウェアも候補です。外で渡すならかさばらない包み、家",
+    "problems": [
+     "names / quoted words lost: ['クリスマスプレゼント']",
+     "words added that the original does not have (information must not grow): ['候補']"
+    ],
+    "text": "彼氏へのクリスマスプレゼントは、冬のデートや通勤で身につける姿が浮かぶものだと渡す場面を選びません。マフラー、手袋、ルー"
+   },
+   {
+    "after": "価格・在庫は2026年11月29日 9:29時点の情報です。掲載情報はよろこぶプレゼントの作成者が管理しています。価格と販売可能情報は変更される場合があります。",
+    "problems": [
+     "words added that the original does not have (information must not grow): ['管理']"
+    ],
+    "text": "価格・在庫は2026年11月29日 9:29時点の情報です。このサイトで掲載されている情報は、よろこぶプレゼントの作成者"
+   },
+   {
+    "after": "ルームウェアは付き合いの長さも考えて選びます。サイズに迷ったら、ゆったりめの上着が候補です。",
+    "problems": [
+     "words added that the original does not have (information must not grow): ['候補']"
+    ],
+    "text": "ルームウェアは付き合いの長さを考え、サイズに迷うならゆったりめの上着から選ぶ。"
+   },
+   {
+    "after": "予算や種類を選ぶと条件に合う商品だけを表示します。",
+    "problems": [
+     "words added that the original does not have (information must not grow): ['条件']"
+    ],
+    "text": "予算や種類を選ぶと下の商品からぴったりのものだけを表示します。"
+   },
+   {
+    "after": "家で過ごす時間が多い彼氏には、クリスマスの夜にくつろげるルームウェアが向いています。",
+    "problems": [
+     "words added that the original does not have (information must not grow): ['ルームウェア']"
+    ],
+    "text": "家で過ごす時間が多い彼氏に合い、クリスマスの夜をゆっくり過ごす品になります。"
+   },
+   {
+    "after": "贈り物4点のタイプ比較",
+    "problems": [
+     "numbers differ: [] -> ['4']"
+    ],
+    "text": "この提案はどんなタイプ？"
+   },
+   {
+    "after": "Amazonの売れ筋ランキングに掲載された商品から、この場面に合うものを選んでいます(確認日: 2026-10-09)。価格と在庫は変わります。",
+    "problems": [
+     "words added that the original does not have (information must not grow): ['掲載']"
+    ],
+    "text": "Amazonの売れ筋ランキングで見た商品から、この場面に合うものを選びました(確認日: 2026-10-09)。価格や在"
+   },
+   {
+    "after": "彼氏の好きなもの、趣味、年齢などを一言で入力してください。内容に合う商品を楽天市場で探します。",
+    "problems": [
+     "words added that the original does not have (information must not grow): ['彼氏', '入力', '内容']"
+    ],
+    "text": "その人について一言教えてください(好きなもの、趣味、年齢など)。近い商品を楽天市場で探します。"
+   },
+   {
+    "after": "大きな品や生ものは受け取る時間と保管場所を確かめてから選びます。",
+    "problems": [
+     "words added that the original does not have (information must not grow): ['時間']"
+    ],
+    "text": "相手の予定を縛る大きな品や生ものは受け取りや保管を確認します"
+   },
+   {
+    "after": "服や香水は好みが分かれるため、普段使っている色や香りが分からなければ候補から外します。",
+    "problems": [
+     "words added that the original does not have (information must not grow): ['普段使', '候補']"
+    ],
+    "text": "服や香水など好みが強い品を急に選ぶことは避けます"
+   },
+   {
+    "after": "手袋は手の大きさに加え、スマートフォンの操作のしやすさと裏地の暖かさを確かめます。",
+    "problems": [
+     "condition dropped: 手の大きさを「自然に」確認するという方法の条件が落ちています。"
+    ],
+    "text": "手袋は手の大きさを自然に確認し、スマートフォン操作のしやすさと裏地の暖かさを見る。"
+   },
+   {
+    "problems": [
+     "this text is printed by a page template (build.py): a page edit is not put in the dictionary (it would change every page of the template) - fix the template, or let a person add it"
+    ],
+    "text": "条件で絞って比べる"
+   },
+   {
+    "problems": [
+     "this text is printed by a page template (tools.py): a page edit is not put in the dictionary (it would change every page of the template) - fix the template, or let a person add it"
+    ],
+    "text": "横は「食べて消える」から「ずっと残る」まで、縦は「定番・無難」から「個性的・意外」まで。番号をおすと提案に移動します。"
+   },
+   {
+    "problems": [
+     "this text is printed by a page template (build.py): a page edit is not put in the dictionary (it would change every page of the template) - fix the template, or let a person add it"
+    ],
+    "text": "一言入れて探す"
+   }
+  ],
+  "structure_suggestions": [
+   "「クリスマスにみんなはいくらで…」〜「傾向と商品の価格を見る(デー…」を「彼氏へのクリスマスプレゼント…」の直後へ移し、最初に予算を確認できるようにする。",
+   "「気をつけたいこと…」〜「服や香水など好みが強い品を急…」を「クリスマスにみんなはいくらで…」〜「傾向と商品の価格を見る(デー…」の後へ移し、受け取りと好みを確認してから商品を選ぶ順にする。",
+   "「喜ばれやすい理由…」〜「ルームウェアは家で過ごす時間…」は「イルミネーションの夜や通勤で…」〜「家で過ごす時間が多い彼氏に合…」と内容が重なるため削り、選び方は「選び方のポイント…」〜「ルームウェアは付き合いの長さ…」にまとめる。",
+   "「迷ったときの次の一歩…」〜「セールの日に合わせて買う 楽…」は途中ではなくページ末尾へ移し、候補を保存する、相談する、贈る日を登録するという次の行動で結ぶ。"
+  ],
+  "unchanged": 64,
+  "units": 86
  },
  "gift/christmas-girlfriend/index.html": {
   "accepted": [
@@ -8238,6 +8510,203 @@
    "「喜ばれやすい理由…」〜「軽いストールは外出や通院の時…」の内容は「玄関や食卓に置きやすく、施設…」、「お茶の時間に少しずつ食べられ…」、「外出や通院の時に一枚羽織れて…」と重なるため、後半の商品案内にまとめる。"
   ],
   "unchanged": 62,
+  "units": 89
+ },
+ "gift/mothers-day-in-laws/index.html": {
+  "accepted": [
+   {
+    "from": "母の日にみんなはいくらで何を贈る？",
+    "kind": "heading",
+    "to": "母の日の予算はいくらが多い？",
+    "why": "節の問いを明確に"
+   },
+   {
+    "from": "季節の果物は冷蔵庫に入れやすい量なら扱いやすく、離れて住む義父母へ配送でも気持ちを届けられます。",
+    "kind": "item",
+    "to": "季節の果物は冷蔵庫に入る量を選べば扱いやすく、離れて暮らす義父母にも配送できます。",
+    "why": "条件と動作を明確に"
+   },
+   {
+    "from": "果物を送る場合は受け取りやすい曜日を家族経由で聞き、配送日を指定して手配する。",
+    "kind": "item",
+    "to": "果物を送る場合は、受け取りやすい曜日を家族経由で聞いて配送日を指定します。",
+    "why": "手順を簡潔に"
+   }
+  ],
+  "date": "2026-11-29",
+  "deleted": [],
+  "diagnosis": [
+   "構成: 選ぶ理由と選び方が3項目ずつ並ぶ一方、予算や避けたい品が離れており、読み手が判断する順序になっていません。",
+   "具体: 導入や商品説明に「丁寧さ」「印象がやわらぐ」「静かになじむ」といった抽象的な評価が残っています。",
+   "語: 「家の雰囲気を選びにくい」「この場面に合う」など、意味を取りにくい言い回しがあります。",
+   "見出し: 「喜ばれやすい理由」「この提案はどんなタイプ？」は、節の中身が見出しだけでは分かりません。"
+  ],
+  "failed": "",
+  "hash": "c145f7ccfa81",
+  "needs_check": [
+   {
+    "question": "「ある調査」の調査名、実施時期、出典を確認してください。",
+    "text": "ある調査では、母の日の予算は3,000〜4,999円を考える人が多い傾向です。"
+   }
+  ],
+  "page": "gift/mothers-day-in-laws/index.html",
+  "rejected": [
+   {
+    "after": "義父母への母の日には、家族で分けられる菓子折りや果物、好みを聞きにくくても選びやすいタオルセットが候補です。「家で気軽に受け取れる丁寧さ」を基準にし、訪問できな",
+    "problems": [
+     "words added that the original does not have (information must not grow): ['候補', '基準', '電話']",
+     "condition removed (1 -> 0)"
+    ],
+    "text": "義父母へ母の日の品を贈るときは、距離の近さよりも「家で気軽に受け取れる丁寧さ」が助けになります。菓子折りや果物は家族で分"
+   },
+   {
+    "after": "義父母への母の日には、家族で分けられる菓子折りや果物、好みを聞きにくくても選びやすいタオルセットが候補です。「家で気軽に受け取れる丁寧さ」を基準にすると選びやす",
+    "problems": [
+     "words added that the original does not have (information must not grow): ['候補', '基準', '言葉']",
+     "condition removed (1 -> 0)"
+    ],
+    "text": "義父母へ母の日の品を贈るときは、距離の近さよりも「家で気軽に受け取れる丁寧さ」が助けになります。菓子折りや果物は家族で分"
+   },
+   {
+    "after": "価格・在庫は2026年11月29日 9:29時点です。掲載情報はよろこぶプレゼントの作成者が管理しています。価格や在庫は変更される場合があります。販売価格は、購",
+    "problems": [
+     "words added that the original does not have (information must not grow): ['管理']"
+    ],
+    "text": "価格・在庫は2026年11月29日 9:29時点の情報です。このサイトで掲載されている情報は、よろこぶプレゼントの作成者"
+   },
+   {
+    "after": "菓子折りは賞味期限と個数を見て義父母ふたりで食べきれる量を選びます。",
+    "problems": [
+     "numbers differ: ['二'] -> []",
+     "words added that the original does not have (information must not grow): ['義父母']"
+    ],
+    "text": "菓子折りは賞味期限と個数を見て、夫婦二人でも食べきれる量か確認してから選ぶ。"
+   },
+   {
+    "after": "タオルは白や淡い色、無地に近い柄を選びます。箱の大きさも相手に確認します。",
+    "problems": [
+     "words added that the original does not have (information must not grow): ['確認']"
+    ],
+    "text": "タオルは白や淡い色、無地に近い柄を選び、箱の大きさが相手の負担にならないか考える。"
+   },
+   {
+    "after": "予算や種類を選ぶと下の商品から条件に合うものだけを表示します。",
+    "problems": [
+     "words added that the original does not have (information must not grow): ['条件']"
+    ],
+    "text": "予算や種類を選ぶと下の商品からぴったりのものだけを表示します。"
+   },
+   {
+    "after": "訪問時にも配送にも向き、個包装なら義父母ふたりで少しずつ食べられます。",
+    "problems": [
+     "words added that the original does not have (information must not grow): ['訪問時']"
+    ],
+    "text": "玄関先でも配送でも渡しやすく、個包装なら義父母ふたりで少しずつ楽しめます。"
+   },
+   {
+    "after": "日本茶は食後や来客時に出しやすく、義父母の家でも飲みやすい詰め合わせです。",
+    "problems": [
+     "words added that the original does not have (information must not grow): ['日本茶', '家']"
+    ],
+    "text": "食後や来客時に出しやすく、義父母の暮らしに静かになじむきちんとした贈り物です。"
+   },
+   {
+    "after": "4点の種類と定番度",
+    "problems": [
+     "numbers differ: [] -> ['4']",
+     "new claim: 定番"
+    ],
+    "text": "この提案はどんなタイプ？"
+   },
+   {
+    "after": "Amazonの売れ筋ランキングから、義父母への母の日に合う商品を選びました(確認日: 2026-10-09)。価格や在庫は変わります。",
+    "problems": [
+     "words added that the original does not have (information must not grow): ['義父母', '母']"
+    ],
+    "text": "Amazonの売れ筋ランキングで見た商品から、この場面に合うものを選びました(確認日: 2026-10-09)。価格や在"
+   },
+   {
+    "after": "薄く巻いた焼き菓子の詰め合わせです。個包装なので義父母ふたりで分けて食べられます。",
+    "problems": [
+     "words added that the original does not have (information must not grow): ['義父母']"
+    ],
+    "text": "薄く巻いた焼き菓子の詰め合わせです。個包装なので家族や職場で分けられます。"
+   },
+   {
+    "after": "フルーツ入りのバウムクーヘン8個の詰め合わせです。個包装でお茶の時間に分けやすい品です。",
+    "problems": [
+     "numbers differ: ['8', '1'] -> ['8']"
+    ],
+    "text": "フルーツ入りのバウムクーヘン8個の詰め合わせです。1つずつ個包装でお茶の時間に分けやすい品です。"
+   },
+   {
+    "after": "義父母の好きなものや趣味、年齢を入力すると条件に近い商品を楽天市場で探します。",
+    "problems": [
+     "words added that the original does not have (information must not grow): ['義父母', '入力', '条件']"
+    ],
+    "text": "その人について一言教えてください(好きなもの、趣味、年齢など)。近い商品を楽天市場で探します。"
+   },
+   {
+    "after": "家事用品だけを贈ると、家事を義母の役割として押しつけた印象になることがあります",
+    "problems": [
+     "words added that the original does not have (information must not grow): ['義母']"
+    ],
+    "text": "家事用品だけを贈ると、家事を妻の役割として押しつけた印象になることがあります"
+   },
+   {
+    "problems": [
+     "this text is printed by a page template (build.py): a page edit is not put in the dictionary (it would change every page of the template) - fix the template, or let a person add it"
+    ],
+    "text": "喜ばれやすい理由"
+   },
+   {
+    "after": "菓子折りは訪問時に手渡ししやすく、個包装なら義父母ふたりで少しずつ食べられます。",
+    "problems": [
+     "condition dropped: 渡す場面の「玄関先や食後」が落ちています"
+    ],
+    "text": "菓子折りは訪問時の玄関先や食後に渡しやすく、個包装なら義父母ふたりで少しずつ食べられます。"
+   },
+   {
+    "after": "タオルセットは洗面所や来客用に使えます。控えめな柄なら、家の雰囲気になじみやすい消耗品です。",
+    "problems": [
+     "added claim: 「雰囲気を選びにくい」が「なじみやすい」という積極的な断定に変わっています"
+    ],
+    "text": "タオルセットは洗面所や来客用に使え、柄が控えめなものなら家の雰囲気を選びにくい消耗品です。"
+   },
+   {
+    "after": "洗面所や来客用に使え、控えめな色柄なら家になじみやすい実用品です。",
+    "problems": [
+     "added claim: 「雰囲気を選びにくい」が「家になじみやすい」という積極的な断定に変わっています"
+    ],
+    "text": "洗面所や来客用に使え、控えめな色柄なら家の雰囲気を選びにくい実用品です。"
+   },
+   {
+    "problems": [
+     "this text is printed by a page template (tools.py): a page edit is not put in the dictionary (it would change every page of the template) - fix the template, or let a person add it"
+    ],
+    "text": "横は「食べて消える」から「ずっと残る」まで、縦は「定番・無難」から「個性的・意外」まで。番号をおすと提案に移動します。"
+   },
+   {
+    "problems": [
+     "this text is printed by a page template (build.py): a page edit is not put in the dictionary (it would change every page of the template) - fix the template, or let a person add it"
+    ],
+    "text": "一言入れて探す"
+   },
+   {
+    "after": "家のしつらえに関わるため、インテリア品は好みを聞いて選びます",
+    "problems": [
+     "added claim/condition dropped: 「好みを聞いて選ぶ」という元にない対処法が加わり、「踏み込みすぎる」という条件が落ちています"
+    ],
+    "text": "家のしつらえに踏み込みすぎるインテリア品"
+   }
+  ],
+  "structure_suggestions": [
+   "「母の日にみんなはいくらで何を…」〜「予算の目安と商品の価格を見る…」の予算情報を導入の直後へ移し、最初に金額の目安を示します。",
+   "「喜ばれやすい理由…」〜「タオルは白や淡い色、無地に近…」は、菓子折り・果物・タオルごとに特徴と選び方を続けて読める構成へ統合します。",
+   "「気をつけたいこと…」〜「家のしつらえに踏み込みすぎる…」の注意点を「条件で絞って比べる…」の絞り込みより前へ移し、避けたい品を確認してから商品を選ぶ順序にします。",
+   "「迷ったときの次の一歩…」〜「セールの日に合わせて買う 楽…」は「次の一歩」という役割に合わせ、商品紹介と検索案内が終わる「Amazonで探す…」の後へ移します。"
+  ],
+  "unchanged": 64,
   "units": 89
  },
  "gift/mothers-day-mother/index.html": {
