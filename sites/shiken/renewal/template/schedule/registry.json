@@ -1870,6 +1870,10 @@
     "catalog-koko-nagasaki": {
       "title": "令和9年度 長崎県公立高等学校入学者選抜実施要領",
       "url": "https://www.pref.nagasaki.jp/doc/53004.html"
+    },
+    "catalog-koko-kochi-outline": {
+      "title": "令和9年度 高知県公立高等学校入学志願者取扱要領",
+      "url": "https://drive.google.com/file/d/1B1X0NAOTm1MFY9JkjvYmHfDPAcLzajiy/view"
     }
   },
   "meta": {
@@ -6529,7 +6533,7 @@
       "short": "高知県高校入試",
       "field": "高校入試",
       "edition": "2027年度",
-      "checkedAt": "2026-11-16",
+      "checkedAt": "2026-11-29",
       "sourceUrl": "https://www.pref.kochi.lg.jp/doc/2026011400217/",
       "sourceTitle": "令和9年度 高知県公立高等学校入学者選抜について",
       "sourceStatus": "verified",
@@ -12698,14 +12702,26 @@
       "checkedAt": "2026-11-15"
     },
     {
+      "id": "koko-kochi-8",
+      "date": "2027-02-03",
+      "type": "deadline",
+      "label": "A日程 志願者の登録・納付締切",
+      "note": "志願先の登録と入学手数料の納付の期限です。中学校などの承認は同じ日の17時までです。",
+      "time": "12:00",
+      "exam": "koko-kochi",
+      "sourceId": "catalog-koko-kochi-outline",
+      "checkedAt": "2026-11-29"
+    },
+    {
       "id": "koko-kochi-1",
       "date": "2027-02-03",
       "type": "deadline",
-      "label": "A日程 出願 締切",
-      "note": "2月1日〜3日。調査書等の提出は2月10日〜15日で、郵送・持参の場合は土日祝を除きます。",
+      "label": "A日程 中学校等の承認 締切",
+      "note": "2月1日からの出願期間の最終日で、中学校などが承認する期限です。志願者本人の登録と入学手数料の納付は2月3日の正午までです。県内公立中学校などの調査書の提出は2月10日から15日です。",
       "exam": "koko-kochi",
-      "sourceId": "catalog-koko-kochi",
-      "checkedAt": "2026-11-16"
+      "sourceId": "catalog-koko-kochi-outline",
+      "checkedAt": "2026-11-29",
+      "time": "17:00"
     },
     {
       "id": "koko-kochi-2",
@@ -12713,8 +12729,8 @@
       "type": "exam",
       "label": "A日程 検査(1日目)",
       "exam": "koko-kochi",
-      "sourceId": "catalog-koko-kochi",
-      "checkedAt": "2026-11-16"
+      "sourceId": "catalog-koko-kochi-outline",
+      "checkedAt": "2026-11-29"
     },
     {
       "id": "koko-kochi-3",
@@ -12722,8 +12738,8 @@
       "type": "exam",
       "label": "A日程 検査(2日目)",
       "exam": "koko-kochi",
-      "sourceId": "catalog-koko-kochi",
-      "checkedAt": "2026-11-16"
+      "sourceId": "catalog-koko-kochi-outline",
+      "checkedAt": "2026-11-29"
     },
     {
       "id": "koko-kochi-4",
@@ -12731,18 +12747,30 @@
       "type": "result",
       "label": "A日程 合格発表",
       "exam": "koko-kochi",
-      "sourceId": "catalog-koko-kochi",
-      "checkedAt": "2026-11-16"
+      "sourceId": "catalog-koko-kochi-outline",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "id": "koko-kochi-9",
+      "date": "2027-03-16",
+      "type": "deadline",
+      "label": "B日程 志願者の登録・納付締切",
+      "note": "志願先の登録と入学手数料の納付の期限です。中学校などの承認は同じ日の17時までです。",
+      "time": "12:00",
+      "exam": "koko-kochi",
+      "sourceId": "catalog-koko-kochi-outline",
+      "checkedAt": "2026-11-29"
     },
     {
       "id": "koko-kochi-5",
       "date": "2027-03-16",
       "type": "deadline",
-      "label": "B日程 出願 締切",
-      "note": "3月15日〜16日。調査書等の提出は17日までとされています。",
+      "label": "B日程 中学校等の承認 締切",
+      "note": "3月15日からの出願期間の最終日で、中学校などが承認する期限です。志願者本人の登録と入学手数料の納付は3月16日の正午までです。調査書の提出は17日までです。",
       "exam": "koko-kochi",
-      "sourceId": "catalog-koko-kochi",
-      "checkedAt": "2026-11-16"
+      "sourceId": "catalog-koko-kochi-outline",
+      "checkedAt": "2026-11-29",
+      "time": "17:00"
     },
     {
       "id": "koko-kochi-6",
@@ -12750,8 +12778,8 @@
       "type": "exam",
       "label": "B日程 検査",
       "exam": "koko-kochi",
-      "sourceId": "catalog-koko-kochi",
-      "checkedAt": "2026-11-16"
+      "sourceId": "catalog-koko-kochi-outline",
+      "checkedAt": "2026-11-29"
     },
     {
       "id": "koko-kochi-7",
@@ -12759,8 +12787,8 @@
       "type": "result",
       "label": "B日程 合格発表",
       "exam": "koko-kochi",
-      "sourceId": "catalog-koko-kochi",
-      "checkedAt": "2026-11-16"
+      "sourceId": "catalog-koko-kochi-outline",
+      "checkedAt": "2026-11-29"
     },
     {
       "id": "koko-fukushima-8",
