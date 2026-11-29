@@ -276,6 +276,29 @@ class MonthlyPagesTest(unittest.TestCase):
             linked += bool(got)
         self.assertTrue(linked)                  # negative guard: the test must see at least one link, or it checks nothing
 
+    def test_every_month_page_links_back_to_all_of_its_week_pages(self):
+        import re
+        weeks = sorted(f.parent.name for f in self.out.glob("digest/*-W*/index.html"))
+        months = sorted(f.parent.name for f in self.out.glob("monthly/*-*/index.html"))
+        self.assertTrue(months)
+        for mk in months:
+            t = self.read(f"monthly/{mk}/index.html")
+            want = {k for k in weeks if mk in (digest.month_key(digest.week_start(k)), digest.month_key(digest.week_start(k) + timedelta(days=6)))}
+            got = set(re.findall(r'href="/digest/(\d{4}-W\d{2})/"', t))
+            self.assertTrue(want, mk)
+            self.assertEqual(got, want, mk)
+
+    def test_week_links_cover_both_sides_of_a_straddling_week_and_nothing_else(self):
+        from sites.kuma import build as kb
+        weeks = ["2026-W40", "2026-W36", "2026-W38"]                      # W36 = 8/31-9/6, W40 = 9/28-10/4
+        t = kb.month_week_links("2026-09", weeks)
+        self.assertLess(t.index("2026-W36"), t.index("2026-W38"))
+        self.assertLess(t.index("2026-W38"), t.index("2026-W40"))
+        self.assertIn("月をまたぐ週", t)
+        self.assertNotIn("2026-W38", kb.month_week_links("2026-08", weeks))
+        self.assertNotIn("月をまたぐ週", kb.month_week_links("2026-09", ["2026-W38"]))
+        self.assertEqual(kb.month_week_links("2026-07", weeks), "")
+
     def test_no_monthly_without_a_finished_month(self):
         from tests.test_kuma_build import CFG, raw_data
         raw = raw_data()

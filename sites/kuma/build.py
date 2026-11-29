@@ -1086,7 +1086,20 @@ def monthly_hub(dig: dict, cfg: dict, preview: bool) -> str:
                 description=f"自治体が公表したクマの目撃情報を月ごとに数え、前の月と比べています。最新は{month_label(dig['months'][0])}。", body=body)
 
 
-def monthly_page(dig: dict, key: str, cfg: dict, preview: bool) -> str:
+def month_week_links(key: str, weeks) -> str:
+    """The week pages that fall in this month (the other direction of the week page's link): oldest first; a week that straddles two months is listed on both."""
+    ks = sorted(k for k in weeks if key in (digest.month_key(digest.week_start(k)), digest.month_key(digest.week_start(k) + timedelta(days=6))))
+    if not ks:
+        return ""
+    items = "".join(f'<li><a href="/digest/{k}/">{week_range(k)}の週</a></li>' for k in ks)
+    straddle = any(digest.month_key(digest.week_start(k)) != digest.month_key(digest.week_start(k) + timedelta(days=6)) for k in ks)
+    note = '<p class="notice">月をまたぐ週は両方の月に載せています。その週の件数には隣の月の分も入ります。</p>' if straddle else ""
+    return f"""<h2>{month_label(key)}の週ごとのまとめ</h2>
+<ul>{items}</ul>
+{note}"""
+
+
+def monthly_page(dig: dict, key: str, cfg: dict, preview: bool, weeks=()) -> str:
     cur, prev = dig["by_month"][key], dig["by_month"].get(digest.prev_month_key(key), {})
     tot, ptot, both = digest.common_total_month(dig, key)
     rows, places = [], ""
@@ -1111,6 +1124,7 @@ def monthly_page(dig: dict, key: str, cfg: dict, preview: bool) -> str:
 {table(["自治体", "この月の件数", "前の月", "前の月との比較"], rows)}
 <h2>多かった市町村</h2>
 <ul>{places}</ul>
+{month_week_links(key, weeks)}
 <p>{" ・ ".join(links)} ・ <a href="/monthly/">月ごとのまとめの一覧</a> ・ <a href="/digest/">週ごとのまとめ</a></p>
 <p class="notice">{DIGEST_NOTE}</p>
 <p class="notice credit">出典: 各自治体が公開している目撃情報を加工して作成。各自治体が作成したものではありません。取得日: {jp_date(dig['fetched_date'])}。</p>"""
@@ -1215,7 +1229,7 @@ def render_site(raw: dict, cfg: dict, out: Path, release: bool = False, links: d
         mdig["fetched_date"] = d["fetched_date"]
         pages["monthly/index.html"] = monthly_hub(mdig, cfg, preview)
         for k in mdig["months"]:
-            pages[f"monthly/{k}/index.html"] = monthly_page(mdig, k, cfg, preview)
+            pages[f"monthly/{k}/index.html"] = monthly_page(mdig, k, cfg, preview, dig["weeks"])
             thin_pages.add(f"monthly/{k}/index.html")          # same shape as the week pages: noindex, the hub is the page that is indexed
     pages["feed.xml"] = feed_xml(d, cfg)
     lv_ = d.get("lv")
