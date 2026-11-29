@@ -914,7 +914,7 @@ def pair_page(d: dict, cfg: dict, preview: bool, p: dict) -> str:
     c = d["c"]
     occ, rec = c["occ"][p["occasion"]], c["rec"][p["recipient"]]
     key = ct.pair_key(p)
-    proposals, browse, own = listing(d, cfg, p, f'{rec["name"]}への{occ["name"]}、こんな贈り方はどうでしょう')
+    proposals, browse, own = listing(d, cfg, p, f'{p["title"].split(" ")[0]}の提案')
     own_note = ""
     if own:
         own_note = (f'<aside class="own-slim"><b>長く残る贈りものなら</b><span>手描きの似顔絵という選び方もあります。店主が制作しています(一覧のなかの「運営者のショップ」の商品です)。</span></aside>')
@@ -1004,7 +1004,7 @@ def theme_page(d: dict, cfg: dict, preview: bool, t: dict) -> str:
     c = d["c"]
     color, mascot, _ = group_style(t["group"])
     group = next(g for g in c["theme_groups"] if g["slug"] == t["group"])
-    proposals, browse, _ = listing(d, cfg, t, f'{t["name"]}、こんな贈り方はどうでしょう')
+    proposals, browse, _ = listing(d, cfg, t, f'「{t["name"]}」の贈り物の提案')
     same = theme_neighbours(d["live_themes"], t)
     other = "".join(f'<li><a href="/theme/{x["slug"]}/">{esc(x["name"])}</a></li>' for x in same)
     avoid = f'<section class="avoid" style="margin-top:48px"><h2><span class="scribble">気をつけたいこと</span></h2>{ul(t["avoid"], "warn")}</section>' if t["avoid"] else ""
