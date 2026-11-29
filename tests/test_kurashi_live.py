@@ -5,6 +5,7 @@ the home page called the first day new-year cards are accepted 'the nearest dead
 """
 from __future__ import annotations
 
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -44,6 +45,20 @@ class HomeLead(unittest.TestCase):
         answer = next(x for x in gen.all_pages() if x["path"] == "/")["answer"]
         self.assertIn("次に来る日程は", answer)
         self.assertNotIn("最も近い期限", answer)
+
+
+def expiring_counts(text: str) -> list[str]:
+    """'あとN日' counts that turn into 0 before the end of the year: after that day the sentence is wrong (use rel(), which says the day has passed)"""
+    return [x for x in re.findall(r"\{(?:days|weeks):(\d{4}-\d\d-\d\d)\}", text) if x < "2026-12-31"]
+
+
+class ExpiringCounts(unittest.TestCase):
+    def test_no_day_count_expires_before_the_year_ends(self):
+        for p in gen.all_pages():
+            self.assertEqual(expiring_counts(repr(p)), [], p["path"])
+
+    def test_the_old_month_index_sentence_is_detected(self):
+        self.assertEqual(expiring_counts("11月が終わるまで{days:2026-11-30}日、年末まで{days:2026-12-31}日"), ["2026-11-30"])
 
 
 PAGE = "<html><body><header>11月1日</header><main><h1>12月</h1><p>2026年12月28日(月)まで。<span>1月4日</span>から。</p></main></body></html>"
