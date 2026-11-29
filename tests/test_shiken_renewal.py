@@ -46,6 +46,11 @@ def text_of(html: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html))
 
 
+def guide_query_links(pages: dict[str, str]) -> list[str]:
+    """Links to a guide that differ only in '?exam=': the crawler fetches each as one more copy of the guide (39 of them in Search Console, 2026-11-29)."""
+    return [f"{rel}: {href}" for rel, h in pages.items() for href in re.findall(r'<a [^>]*href="([^"]*/guides/[^"#]*[?]exam=[^"]*)"', h)]
+
+
 def page_problems(pages: dict[str, str]) -> list[str]:
     """Faults of the pages as a search engine sees them: one h1, a title and a description of the page's own, the canonical, no leftovers of the making."""
     out, titles, descs = [], {}, {}
@@ -598,6 +603,13 @@ class Renewal(unittest.TestCase):
         self.assertTrue((self.out / "m" / "t.gif").exists())
         self.assertIn("アクセス解析", self.pages["privacy/index.html"])
         self.assertTrue((self.out / "googleabcac004d8b7d556.html").exists())
+
+    def test_the_chosen_exam_of_a_guide_does_not_make_a_second_address(self):
+        pages = read_pages(self.out)
+        self.assertEqual(guide_query_links(pages), [])
+        self.assertTrue(any('href="/guides/prepared/#exam=' in h for h in pages.values()), "no page links to the preparation guide with an exam chosen")
+        # negative: the old form must be found
+        self.assertEqual(guide_query_links({"a.html": '<a class="x" href="/guides/prepared/?exam=boki">準備</a>'}), ["a.html: /guides/prepared/?exam=boki"])
 
     def test_htaccess_redirects_https_and_the_old_pages(self):
         h = (self.out / ".htaccess").read_text(encoding="utf-8")
