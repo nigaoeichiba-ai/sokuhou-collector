@@ -292,6 +292,7 @@ def search_texts() -> list[str]:
 
 
 def is_search_text(site: str, old: str) -> bool:
+    old = old.removesuffix(" | よろこぶプレゼント")        # a <title> is the theme title plus the site name (2026-11-29: the judge took one through the suffix)
     return site == "yorokobu" and len(old) >= 4 and any(old in t for t in search_texts())
 
 

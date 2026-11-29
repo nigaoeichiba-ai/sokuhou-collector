@@ -647,6 +647,16 @@ class SourceAndLearning(unittest.TestCase):
 
 
 class SearchTexts(unittest.TestCase):
+    def test_a_theme_title_with_the_site_name_suffix_is_never_reworded(self):
+        # 2026-11-29: the judge took 「<theme title> | よろこぶプレゼント」 (kind=title) because the suffix hid the theme title
+        with tempfile.TemporaryDirectory() as d:
+            c = Path(d) / "sites" / "yorokobu" / "content"
+            c.mkdir(parents=True)
+            (c / "themes.json").write_text(json.dumps([{"title": "編み物の道具を贈る"}], ensure_ascii=False), encoding="utf-8")
+            with mock.patch.object(sl, "ROOT", Path(d)):
+                self.assertTrue(sl.is_search_text("yorokobu", "編み物の道具を贈る | よろこぶプレゼント"))
+                self.assertFalse(sl.is_search_text("yorokobu", "道具のしまい方 | よろこぶプレゼント"))
+
     def test_a_theme_search_phrase_title_or_name_is_never_reworded(self):
         for old, new in [("お茶 ギフト", "お茶のギフト"), ("ソファ飯", "ソファで食事"),
                          ("宅配で割れにくい 布・革・金属の贈り物", "宅配で割れにくい布・革・金属の贈り物")]:
