@@ -45,14 +45,14 @@
    "pop.r.removed:0": 1
   },
   "2026-11": {
-   "ask.new.o": 1,
+   "ask.new.o": 2,
    "pop.r.dotline:10000195": 1
   }
  },
  "total": {
   "ask.mode.o": 1,
   "ask.n.all": 1,
-  "ask.new.o": 3,
+  "ask.new.o": 4,
   "ask.q1.home": 1,
   "ask.q2.coffee": 1,
   "ask.q3.sweet": 1,
