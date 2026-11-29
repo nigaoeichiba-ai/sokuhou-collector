@@ -654,8 +654,13 @@ class SearchTexts(unittest.TestCase):
             c.mkdir(parents=True)
             (c / "themes.json").write_text(json.dumps([{"title": "編み物の道具を贈る"}], ensure_ascii=False), encoding="utf-8")
             with mock.patch.object(sl, "ROOT", Path(d)):
-                self.assertTrue(sl.is_search_text("yorokobu", "編み物の道具を贈る | よろこぶプレゼント"))
-                self.assertFalse(sl.is_search_text("yorokobu", "道具のしまい方 | よろこぶプレゼント"))
+                old = "編み物の道具を贈る | よろこぶプレゼント"
+                self.assertFalse(sl.is_search_text("yorokobu", old))                                            # the old condition: not found, so the line was taken
+                with mock.patch.object(sl, "check_rewrite", return_value=[]), mock.patch.object(sl, "save_rewrites") as save:
+                    ok, why = sl.add_entry("yorokobu", old, "編み物に使う道具を贈る | よろこぶプレゼント", kind="title")
+                self.assertFalse(ok)
+                self.assertTrue(any("search phrase" in w for w in why), why)
+                save.assert_not_called()
 
     def test_a_theme_search_phrase_title_or_name_is_never_reworded(self):
         for old, new in [("お茶 ギフト", "お茶のギフト"), ("ソファ飯", "ソファで食事"),

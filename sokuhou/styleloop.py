@@ -292,7 +292,6 @@ def search_texts() -> list[str]:
 
 
 def is_search_text(site: str, old: str) -> bool:
-    old = old.removesuffix(" | よろこぶプレゼント")        # a <title> is the theme title plus the site name (2026-11-29: the judge took one through the suffix)
     return site == "yorokobu" and len(old) >= 4 and any(old in t for t in search_texts())
 
 
@@ -442,6 +441,9 @@ def add_entry(site: str, old: str, new: str, by: str = "codex", why: str = "", k
     if SHOP_URL.search(old) or SHOP_URL.search(new):
         return False, ["a shop's address or image is the shop's data: never stored"]
     problems = [] if force else check_rewrite(old, new, site, kind, small_edit=small_edit)
+    # A <title> is the theme title plus the site name (2026-11-29: the judge took one through the suffix).  Only NEW lines are refused; the older ones wait for the desk's decision.
+    if not force and not problems and is_search_text(site, old.removesuffix(" | よろこぶプレゼント")):
+        problems = ["a search phrase, title or name of a theme (inside a <title>): not reworded"]
     if problems:
         return False, problems
     entries = load_rewrites(site)
