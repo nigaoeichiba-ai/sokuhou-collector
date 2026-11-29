@@ -575,6 +575,17 @@ class Renewal(unittest.TestCase):
             self.assertIn("tag=amazonmacs-22", page, slug)
             self.assertEqual(AFF.problems(page), [], slug)
 
+    def test_the_preparation_guide_carries_the_pr_section_of_the_chosen_exam(self):
+        # 2026-11-29: the guide where the reader gets the things for the exam day ready had no affiliate section.  It sits before the questions.
+        def placed(h):
+            check, pr, faq = h.find('id="prep-checks"'), h.find('id="pr-prep-title"'), h.find("受験票が見当たらないときは")
+            return 0 <= check < pr < faq and "hb.afl.rakuten.co.jp/hgc/" in h[pr:faq] and "tag=amazonmacs-22" in h[pr:faq]
+        h = self.pages["guides/prepared/index.html"]
+        self.assertTrue(placed(h))
+        self.assertIn("【PR】", h)
+        self.assertEqual(AFF.problems(h), [])
+        self.assertFalse(placed(h.replace('id="pr-prep-title"', 'id="gone"')))      # negative case: the section is gone
+
     def test_no_affiliate_link_is_a_bare_address_or_lacks_rel(self):
         for rel, h in self.pages.items():
             self.assertEqual(AFF.problems(h), [], rel)

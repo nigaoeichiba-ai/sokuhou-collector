@@ -3,6 +3,7 @@ import {sourceHtml} from './schedule-ui.js';
 import {matchExams,scheduleConflicts,normalizeSchoolPlans} from './guide-model.js';
 import {dayDiff,shiftMonth,jstToday} from './calendar.js';
 import {listedEdition} from './current-round.js';
+import {affiliateSection,groupFor} from './affiliate.js';
 export const guideCopy={
  decided:{heading:'受けたい試験が決まったら',intro:'まずは、申し込みの締切と試験日を確かめておきましょう。受ける級や方式まで確認できると、そのあとの準備も進めやすくなります。',eyebrow:'日程・申し込みを確かめたい方へ',alt:'相談員と申し込みの書類を確かめる女性'},
  discover:{heading:'何を学ぼうか、迷っている方へ',intro:'仕事に役立てたい、英語を学び直したい。まだ試験の名前が決まっていなくても大丈夫です。気になることや受けられそうな時期から、少し見てみませんか。',eyebrow:'資格をこれから選びたい方へ',alt:'本を見ながら学びたい分野を相談する大人たち'},
@@ -62,6 +63,7 @@ export function mountGuide(id,params,context){
   const chosen=exams.find(e=>e.id===params.get('exam'))||exams.find(e=>e.id===state.saved[0])||exams.find(e=>e.id==='boki');
   root.innerHTML=`<section class="g-prep-selected"><div class="g-prep-header"><h2>どの試験の準備を確認しますか</h2><label class="sr-only" for="prepared-select">受ける試験</label><select id="prepared-select">${exams.map(e=>`<option value="${e.id}" ${chosen.id===e.id?'selected':''}>${e.name}</option>`).join('')}</select></div><div class="g-prep-exam"><div><span class="g-personal-label">ご自身の確認用</span><h2>${chosen.name}</h2><p>試験日　${eventSummary(chosen.id,'exam')}</p></div><label class="applied-label"><input type="checkbox" data-applied="${chosen.id}" ${state.applied.includes(chosen.id)?'checked':''}>申し込みを済ませた</label></div>${note}</section>
   <section class="g-prep-workspace"><div class="g-prep-tabs" role="group" aria-label="確認するタイミング"><button data-prep-stage="before" aria-pressed="true">試験までに</button><button data-prep-stage="after" aria-pressed="false">試験のあとに</button></div><div class="g-prep-layout"><div><div class="g-results-header"><h2 id="prep-check-heading">当日までに、ひとつずつ</h2><span class="g-progress-pill" id="prep-progress" aria-live="polite"></span></div><div id="prep-checks"></div></div><div>${adviser('持ち物は、試験ごとに違います','ここでは共通して気にかけたいことをご案内しています。使える筆記用具や本人確認書類は、最後に必ず主催者の案内と照らし合わせてください。')}<div class="g-side-list"><h3>予定も、手元に残しておきませんか</h3><p>試験日や結果発表日を確認できます。詳細ページから、確認日を添えた予定ファイルも保存できます。</p><button class="primary" data-exam="${chosen.id}">日程・結果発表を確認 ›</button></div></div></div></section>
+  ${affiliateSection(groupFor(chosen),'pr-prep')}
   ${faq([['受験票が見当たらないときは？','再発行や問い合わせ先は試験ごとに異なります。申込完了のお知らせや、主催者の受験案内にある連絡先を確認してください。'],['このチェックを付けると、申し込みも完了しますか？','チェックは、ご自身が確かめたことを残すためのものです。申し込み・支払い・主催者への連絡は行われません。']])}`;
   const before=[['受験票を確認する','印刷や写真の貼付が必要か、主催者の案内で確かめておきましょう。'],['会場までの行き方を調べる','集合時刻に間に合うように、出発する時間も決めておきたいですね。'],['持ち物をそろえる','本人確認書類や筆記用具など、公式の持ち物案内とひとつずつ照らし合わせましょう。'],['当日の予定を家族や職場と共有する','必要な方だけで大丈夫です。移動やお迎えなど、お願いしたいことがあれば早めに。']];
   const after=[['結果を確認する日と方法を確かめる','Webでの発表や通知の発送日など、主催者の案内を見ておきましょう。'],['合格後の手続きがあるか確認する','登録や証明書の申請が必要な試験もあります。案内に沿って確かめておきましょう。'],['次の予定を整理する','仕事や進学先に結果を提出する場合は、必要な書類や期限も確認しておきましょう。']];
