@@ -6,3 +6,5 @@ out/
 dist/
 release/
 *.zip
+# owner 2026-11-30: visitor messages never enter the repository, not even encrypted
+data/inbox/*.p7m
