@@ -1,37 +1,37 @@
 {
- "fetched_at": "2026-11-29T06:17:20+09:00",
+ "fetched_at": "2026-12-01T06:16:49+09:00",
  "rows": [
   {
    "daily": null,
-   "effective_date": "2025-12-01",
-   "hourly": 1113,
+   "effective_date": "2026-12-01",
+   "hourly": 1160,
    "industry": "処理牛乳・乳飲料、乳製品、砂糖・でんぷん糖類製造業",
    "pref": "北海道",
-   "regional_applies": true
+   "regional_applies": false
   },
   {
    "daily": null,
-   "effective_date": "2025-12-01",
-   "hourly": 1165,
+   "effective_date": "2026-12-01",
+   "hourly": 1221,
    "industry": "鉄鋼業",
    "pref": "北海道",
    "regional_applies": false
   },
   {
    "daily": null,
-   "effective_date": "2025-12-01",
-   "hourly": 1116,
+   "effective_date": "2026-12-01",
+   "hourly": 1174,
    "industry": "電子部品・デバイス・電子回路、電気機械器具、情報通信機械器具製造業",
    "pref": "北海道",
-   "regional_applies": true
+   "regional_applies": false
   },
   {
    "daily": null,
-   "effective_date": "2025-12-01",
-   "hourly": 1105,
+   "effective_date": "2026-12-01",
+   "hourly": 1162,
    "industry": "船舶製造・修理業、船体ブロック製造業",
    "pref": "北海道",
-   "regional_applies": true
+   "regional_applies": false
   },
   {
    "daily": null,
@@ -71,7 +71,7 @@
    "hourly": 1072,
    "industry": "鉄鋼業、金属線製品、その他の金属製品製造業",
    "pref": "岩手",
-   "regional_applies": false
+   "regional_applies": true
   },
   {
    "daily": null,
@@ -79,7 +79,7 @@
    "hourly": 1039,
    "industry": "電子部品・デバイス・電子回路、電気機械器具、情報通信機械器具製造業",
    "pref": "岩手",
-   "regional_applies": false
+   "regional_applies": true
   },
   {
    "daily": null,
@@ -87,7 +87,7 @@
    "hourly": 1052,
    "industry": "光学器械器具・レンズ、時計・同部分品製造業",
    "pref": "岩手",
-   "regional_applies": false
+   "regional_applies": true
   },
   {
    "daily": null,
@@ -103,7 +103,7 @@
    "hourly": 1068,
    "industry": "自動車小売業",
    "pref": "岩手",
-   "regional_applies": false
+   "regional_applies": true
   },
   {
    "daily": null,
@@ -387,35 +387,35 @@
   },
   {
    "daily": null,
-   "effective_date": "2025-12-01",
-   "hourly": 1161,
+   "effective_date": "2026-12-01",
+   "hourly": 1216,
    "industry": "非鉄金属製造業",
    "pref": "埼玉",
-   "regional_applies": true
+   "regional_applies": false
   },
   {
    "daily": null,
-   "effective_date": "2025-12-01",
-   "hourly": 1168,
+   "effective_date": "2026-12-01",
+   "hourly": 1223,
    "industry": "電子部品・デバイス・電子回路、電気機械器具、情報通信機械器具製造業",
    "pref": "埼玉",
-   "regional_applies": true
+   "regional_applies": false
   },
   {
    "daily": null,
-   "effective_date": "2025-12-01",
-   "hourly": 1165,
+   "effective_date": "2026-12-01",
+   "hourly": 1224,
    "industry": "輸送用機械器具製造業",
    "pref": "埼玉",
-   "regional_applies": true
+   "regional_applies": false
   },
   {
    "daily": null,
-   "effective_date": "2025-12-01",
-   "hourly": 1177,
+   "effective_date": "2026-12-01",
+   "hourly": 1232,
    "industry": "光学機械器具・レンズ、時計・同部分品製造業",
    "pref": "埼玉",
-   "regional_applies": true
+   "regional_applies": false
   },
   {
    "daily": null,
@@ -427,11 +427,11 @@
   },
   {
    "daily": null,
-   "effective_date": "2025-12-01",
-   "hourly": 1152,
+   "effective_date": "2026-12-01",
+   "hourly": 1207,
    "industry": "自動車小売業",
    "pref": "埼玉",
-   "regional_applies": true
+   "regional_applies": false
   },
   {
    "daily": null,
@@ -931,51 +931,51 @@
   },
   {
    "daily": null,
-   "effective_date": "2025-12-04",
-   "hourly": 1191,
+   "effective_date": "2026-12-01",
+   "hourly": 1245,
    "industry": "塗料製造業",
    "pref": "大阪",
-   "regional_applies": true
+   "regional_applies": false
   },
   {
    "daily": null,
-   "effective_date": "2025-12-01",
-   "hourly": 1185,
+   "effective_date": "2026-12-01",
+   "hourly": 1240,
    "industry": "鉄鋼業",
    "pref": "大阪",
-   "regional_applies": true
+   "regional_applies": false
   },
   {
    "daily": null,
-   "effective_date": "2025-12-01",
-   "hourly": 1180,
+   "effective_date": "2026-12-01",
+   "hourly": 1235,
    "industry": "非鉄金属・同合金圧延業、電線・ケーブル製造業",
    "pref": "大阪",
-   "regional_applies": true
+   "regional_applies": false
   },
   {
    "daily": null,
-   "effective_date": "2025-12-01",
-   "hourly": 1197,
+   "effective_date": "2026-12-01",
+   "hourly": 1258,
    "industry": "はん用機械器具製造業、生産用機械器具製造業、業務用機械器具製造業、暖房・調理等装置、配管工事用附属品、金属線製品製造業、船舶製造・修理業、舶用機関製造業",
    "pref": "大阪",
-   "regional_applies": true
+   "regional_applies": false
   },
   {
    "daily": null,
-   "effective_date": "2025-12-04",
-   "hourly": 1197,
+   "effective_date": "2026-12-01",
+   "hourly": 1258,
    "industry": "電子部品・デバイス・電子回路、電気機械器具、情報通信機械器具製造業",
    "pref": "大阪",
-   "regional_applies": true
+   "regional_applies": false
   },
   {
    "daily": null,
-   "effective_date": "2025-12-01",
-   "hourly": 1194,
+   "effective_date": "2026-12-01",
+   "hourly": 1256,
    "industry": "自動車・同附属品製造業",
    "pref": "大阪",
-   "regional_applies": true
+   "regional_applies": false
   },
   {
    "daily": null,
@@ -1099,51 +1099,51 @@
   },
   {
    "daily": null,
-   "effective_date": "2025-12-01",
-   "hourly": 1158,
+   "effective_date": "2026-12-01",
+   "hourly": 1199,
    "industry": "塗料製造業",
    "pref": "兵庫",
-   "regional_applies": true
+   "regional_applies": false
   },
   {
    "daily": null,
-   "effective_date": "2025-12-01",
-   "hourly": 1180,
+   "effective_date": "2026-12-01",
+   "hourly": 1231,
    "industry": "鉄鋼業",
    "pref": "兵庫",
    "regional_applies": false
   },
   {
    "daily": null,
-   "effective_date": "2025-12-01",
-   "hourly": 1150,
+   "effective_date": "2026-12-01",
+   "hourly": 1206,
    "industry": "はん用機械器具製造業、生産用機械器具製造業、業務用機械器具製造業",
    "pref": "兵庫",
-   "regional_applies": true
+   "regional_applies": false
   },
   {
    "daily": null,
-   "effective_date": "2025-12-01",
-   "hourly": 1117,
+   "effective_date": "2026-12-01",
+   "hourly": 1173,
    "industry": "電子部品・デバイス・電子回路製造業、電気機械器具製造業、情報通信機械器具製造業",
    "pref": "兵庫",
-   "regional_applies": true
+   "regional_applies": false
   },
   {
    "daily": null,
-   "effective_date": "2025-12-01",
-   "hourly": 1188,
+   "effective_date": "2026-12-01",
+   "hourly": 1243,
    "industry": "輸送用機械器具製造業",
    "pref": "兵庫",
    "regional_applies": false
   },
   {
    "daily": null,
-   "effective_date": "2025-12-01",
-   "hourly": 1117,
+   "effective_date": "2026-12-01",
+   "hourly": 1173,
    "industry": "計量器・測定器・分析機器・試験機・測量機械器具製造業",
    "pref": "兵庫",
-   "regional_applies": true
+   "regional_applies": false
   },
   {
    "daily": null,
@@ -1671,7 +1671,7 @@
    "hourly": 1063,
    "industry": "電子部品・デバイス・電子回路、電気機械器具、情報通信機械器具製造業",
    "pref": "熊本",
-   "regional_applies": false
+   "regional_applies": true
   },
   {
    "daily": null,
@@ -1679,7 +1679,7 @@
    "hourly": 1074,
    "industry": "自動車・同附属品製造業、船舶製造・修理業,舶用機関製造業",
    "pref": "熊本",
-   "regional_applies": false
+   "regional_applies": true
   },
   {
    "daily": null,
