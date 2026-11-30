@@ -57,7 +57,27 @@
   var KEY = "yorokobu.sale.closed", DAY = 86400000;
   function closed() { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } }
   function saveClosed(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* private window: the bar just comes back */ } }
+  // the cards of /sale/: the tag says what is true now, a finished event is hidden
+  function cards() {
+    var list = document.getElementById("sale-cards");
+    if (!list) return;
+    var events;
+    try { events = JSON.parse(list.getAttribute("data-sales") || "[]"); } catch (e) { return; }
+    var now = Date.now(), left = 0;
+    events.forEach(function (e) {
+      var card = list.querySelector('.sale-card[data-id="' + e.id + '"]');
+      if (!card) return;
+      if (now > Date.parse(e.end)) { card.hidden = true; return; }            // the same end as phase()
+      var m = message(e, now), tag = card.querySelector(".sale-tag");
+      card.className = "sale-card sale-" + (m ? m.phase : "ahead");
+      if (tag) tag.textContent = m ? m.tag : "開催予定";
+      left++;
+    });
+    var none = document.getElementById("sale-none");
+    if (none && !left) { list.hidden = true; none.hidden = false; }
+  }
   function init() {
+    cards();
     var bar = document.getElementById("sale-bar");
     if (!bar) return;
     var events;

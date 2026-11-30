@@ -221,10 +221,15 @@ def sale_page(d: dict, cfg: dict, preview: bool, events: list[dict], href: dict[
         ph = m["phase"] if m else "ahead"
         tag = m["tag"] if m else "開催予定"
         entry = f'<dt>エントリー</dt><dd>{esc(label(_dt(e["entry_start"])))} から</dd>' if e.get("entry_start") else ""
-        cards += (f'<article class="sale-card sale-{ph}"><header><span class="sale-tag">{esc(tag)}</span><h3>{esc(STORE[e["store"]])} {esc(e["name"])}</h3></header>'
+        cards += (f'<article class="sale-card sale-{ph}" data-id="{esc(e["id"])}"><header><span class="sale-tag">{esc(tag)}</span><h3>{esc(STORE[e["store"]])} {esc(e["name"])}</h3></header>'
                   f'<dl class="sale-dl"><dt>期間</dt><dd>{esc(_range(e))}</dd>{entry}</dl><p>{esc(e["note"])}</p>'
                   f'<p class="more"><span class="btn"><a href="{esc(href[e["id"]])}" target="_blank" rel="nofollow sponsored noopener">{esc(STORE[e["store"]])}の公式ページを見る</a></span></p>'
                   f'<p class="sale-src">日程は、{esc(STORE[e["store"]])}の発表で確かめました(確認日 {esc(e["verified"])})。</p></article>')
+    none = "いま発表されているセールはありません。決まりしだい、ここに載せます。"
+    listing = f'<p class="notice">{none}</p>'
+    if cards:                                                # the cards are redrawn for the minute of the visit (assets/sale.js): an event that ended after the build goes away
+        listing = (f'<div class="sale-cards" id="sale-cards" data-sales="{esc(js_data(open_, href))}">{cards}</div>'
+                   f'<p class="notice" id="sale-none" hidden>{none}</p>')
     latest = (d["c"].get("daily") or [None])[0]
     pick_link = f'<li><a href="/picks/{latest["date"]}/">今日のおすすめギフト</a>で候補を先に選んでおく</li>' if latest else ""
     steps = (
@@ -237,12 +242,13 @@ def sale_page(d: dict, cfg: dict, preview: bool, events: list[dict], href: dict[
 {hero(now)}
 <div class="crumbs-wrap">{B.crumbs([("トップ", "/"), ("セールの日程", None)])}</div>
 {B.pr_quiet(cfg)}
-<section class="block"><div class="sec-head"><h2>いまとこれからのセール</h2></div>{f'<div class="sale-cards">{cards}</div>' if cards else '<p class="notice">いま発表されているセールはありません。決まりしだい、ここに載せます。</p>'}</section>
+<section class="block"><div class="sec-head"><h2>いまとこれからのセール</h2></div>{listing}</section>
 {points_section(d, cfg)}
 <section class="block"><div class="sec-head"><h2>プレゼントをセールで買うときの順番</h2></div>{steps}
 <ul class="plain sale-links">{pick_link}<li><a href="/memo/">贈る日を登録して忘れないようにする(たいせつな日メモ)</a></li></ul></section>
 <section class="block"><p class="notice">日程は各店が発表した内容です。変更になることがあるため、購入の前に各店の公式ページで最新の日程をご覧ください。当サイトは各店の公式ページへのリンクを紹介し、購入されると報酬が支払われることがあります。</p></section>"""
-    return B.page(cfg, preview, path="/sale/", title=f"セールの日程と贈り物を買うタイミング | {cfg['site_name']}", description="楽天市場のお買い物マラソン、Amazonのプライム感謝祭など、お得に買える日とプレゼントを選ぶ順番をまとめました。", body=body, amazon_links=any(e["store"] == "amazon" for e in open_), sale=False)
+    return B.page(cfg, preview, path="/sale/", title=f"セールの日程と贈り物を買うタイミング | {cfg['site_name']}", description="楽天市場のお買い物マラソン、Amazonのプライム感謝祭など、お得に買える日とプレゼントを選ぶ順番をまとめました。", body=body, amazon_links=any(e["store"] == "amazon" for e in open_), sale=False,
+                  head_extra='<script src="/assets/sale.js" defer></script>' if cards else "")
 
 
 def build_pages(d: dict, cfg: dict, preview: bool, events: list[dict], href: dict[str, str], now: datetime) -> dict[str, str]:

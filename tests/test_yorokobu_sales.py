@@ -225,6 +225,39 @@ class PagesTest(unittest.TestCase):
         self.assertIn("/sale/", self.read("sitemap.xml"))
         self.assertNotIn("sale-bar", html)
 
+    @unittest.skipUnless(CHROME, "Chrome is not installed")
+    def test_the_sale_page_drops_an_event_that_ended_after_the_build(self):
+        # 2026-11-30: an early sale that ended at 11/29 23:59 stayed on /sale/ (the cards were fixed at the build)
+        html = self.read("sale/index.html")
+        self.assertIn('src="/assets/sale.js"', html)
+        listing = re.search(r'<div class="sale-cards" id="sale-cards".*?</div><p class="notice" id="sale-none" hidden>.*?</p>', html, re.S).group(0)
+        ids = re.findall(r'<article class="sale-card[^"]*" data-id="([^"]+)"', listing)
+        data = {e["id"]: e for e in json.loads(__import__("html").unescape(re.search(r'data-sales="([^"]*)"', listing).group(1)))}
+        self.assertEqual(sorted(ids), sorted(data))
+        ends = sorted(datetime.fromisoformat(data[i]["end"]) for i in ids)
+        self.assertGreater(len(ends), 1)
+        js = (Path(build.__file__).parent / "assets" / "sale.js").read_text(encoding="utf-8")
+
+        def visit(now):
+            page = (f"<!doctype html><meta charset='utf-8'><script>Date.now = function () {{ return {int(now.timestamp() * 1000)}; }};</script>{listing}<pre id='out'></pre><script>{js}</script>"
+                    "<script>document.addEventListener('DOMContentLoaded', function () { document.getElementById('out').textContent = JSON.stringify({"
+                    "shown: [].filter.call(document.querySelectorAll('.sale-card'), function (c) { return !c.hidden; }).map(function (c) { return c.getAttribute('data-id'); }),"
+                    "none: !document.getElementById('sale-none').hidden}); });</script>")
+            tmp = Path(tempfile.mkdtemp(prefix="sale_page_"))
+            try:
+                (tmp / "p.html").write_text(page, encoding="utf-8")
+                dom = run_chrome((tmp / "p.html").as_uri())
+            finally:
+                shutil.rmtree(tmp, ignore_errors=True)
+            return json.loads(__import__("html").unescape(re.search(r"<pre id=.out.>(.*?)</pre>", dom, re.S).group(1)))
+
+        after_first = visit(ends[0] + timedelta(minutes=2))
+        self.assertEqual(sorted(after_first["shown"]), sorted(i for i in ids if datetime.fromisoformat(data[i]["end"]) > ends[0] + timedelta(minutes=2)))
+        self.assertLess(len(after_first["shown"]), len(ids))
+        self.assertFalse(after_first["none"])
+        over = visit(ends[-1] + timedelta(days=1))
+        self.assertEqual(over, {"shown": [], "none": True})
+
     def test_the_sale_page_has_its_drawn_picture_by_season_and_the_files_exist(self):
         html = self.read("sale/index.html")
         self.assertIn("/assets/sale/autumn-1200.webp", html)                    # built on 2026-10-12

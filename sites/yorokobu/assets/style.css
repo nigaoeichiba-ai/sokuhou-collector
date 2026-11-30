@@ -766,7 +766,7 @@ footer.site .src { color: var(--muted); }
 .sale-more { flex: none; margin-top: 4px; font-size: .78rem; white-space: nowrap; }
 .sale-close { flex: none; width: 28px; height: 28px; margin: 0 -6px 0 0; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font: 400 1.2rem/1 var(--sans); cursor: pointer; }
 .sale-close:hover { background: rgba(0, 0, 0, .06); color: var(--ink); }
-.sale-bar[hidden] { display: none; }
+.sale-bar[hidden], .sale-cards[hidden], .sale-card[hidden] { display: none; }
 .sale-cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 .sale-card { padding: 18px 20px 12px; background: #fff; border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); }
 .sale-card header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 6px; }
