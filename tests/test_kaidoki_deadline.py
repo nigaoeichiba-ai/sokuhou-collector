@@ -168,5 +168,17 @@ class DeadlinePageTest(unittest.TestCase):
         self.assertTrue(basis_urls)
 
 
+class DeadlineLinkTextTest(unittest.TestCase):
+    """The leads of the two deadline pages are shown on other pages as link text: on any day they must not name a row's shop (2026-11-30: /deadline/december/ named 日本旅行 through the hub's lead and the deploy stopped)."""
+
+    def test_the_leads_name_no_row(self):
+        code = ("import json;from sites.kaidoki.gen import pages_deadline as P, deadlines as DL;ps=P.pages();"
+                "titles=[r['title'] for r in DL.load()];print(json.dumps([[p['path'],t] for p in ps for t in titles if t in p['answer'] or t in p['description']]))")
+        for day in ("2026-11-24", "2026-11-30", "2026-12-08", "2026-12-23", "2027-01-05"):
+            env = {**os.environ, "KAIDOKI_TODAY": day, "PYTHONIOENCODING": "utf-8"}
+            r = subprocess.run(["python", "-c", code], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", env=env)
+            self.assertEqual(json.loads(r.stdout.strip().splitlines()[-1]), [], f"{day} {r.stderr[-400:]}")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -70,7 +70,8 @@ def pages() -> list[dict]:
     dec = DL.of_month(up, 2026, 12)
     first = up[0] if up else None
     n = len(up)
-    lead = (f"最も近い締切は、{first['title']}({DL.when_short(first)}、{DL.until(first)})です。" if first else "いま、確認できている年内の締切はありません。")
+    # these two sentences also stand on other pages as the text of a link to here: they name no shop (a page that names an affiliated advertiser must carry its link)
+    lead = (f"次の締切は{DL.when_short(first)}で、{DL.until(first)}です。何の締切かは、下の日付順の一覧の先頭にあります。" if first else "いま、確認できている年内の締切はありません。")
     by_kind = {k: [r for r in up if r["kind"] == k] for k in DL.KIND_ORDER}
 
     hub_secs = [
@@ -112,7 +113,7 @@ def pages() -> list[dict]:
         "/deadline/december/", "article", "/deadline/", "12月の締切", f"{dec_title}|年賀状・おせち・ふるさと納税など年内最後の期限",
         ("12月の締切" + (f"{len(dec)}本" if dec else "") + "(年内最後の期限)") if not over_all else "12月の締切の記録(2026年分は終了)",
         f"年賀状、おせち、クリスマスケーキ、ふるさと納税など、12月に締切が来る年内最後のものを日付順にまとめました。各社の公式ページで確かめた日付と、締切のあとの動き方を載せています。",
-        ((f"12月の締切は{len(dec)}本です。最初は{dec[0]['title']}({DL.when_short(dec[0])})、最後は{dec[-1]['title']}({DL.when_short(dec[-1])})です。" if not over_all
+        ((f"12月の締切は{len(dec)}本です。最初が{DL.when_short(dec[0])}、最後が{DL.when_short(dec[-1])}です。" if not over_all
           else f"2026年12月の締切{len(dec)}本は、すべて過ぎています。以下は当時の日付の記録です。") if dec else lead),
         dec_secs, [R("/deadline/", "年内の締切カレンダー"), R("/calendar/", "セール日程の一覧"), R("/rakuten/", "楽天のセール")],
         intent=1, secondary=["年賀状 締切", "ふるさと納税 年内 いつまで", "おせち 予約 締切"], basis=f"各社の公式ページ({jp(TODAY)}時点)",
