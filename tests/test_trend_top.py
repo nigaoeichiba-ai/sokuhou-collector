@@ -183,7 +183,9 @@ class TrendTop(unittest.TestCase):
         """The failure this reproduces: a newly published article missing from the top because the list was fixed by hand."""
         cfg, spec, content = newsite.load_site(SITE)
         new = json.loads(json.dumps(next(p for p in content if p["path"] == "/trend-rice-price/")))
-        new.update({"path": "/trend-test-newest/", "h1": "新しい記事のテスト", "published": "2026-12-01", "seq": 99})
+        # one step newer than whatever is published now (a fixed date and number stopped being the newest on 2026-12-01)
+        last = max((p["published"], p.get("seq", 0)) for p in content if p.get("category"))
+        new.update({"path": "/trend-test-newest/", "h1": "新しい記事のテスト", "published": last[0], "seq": last[1] + 1})
         new.pop("top_lead", None)
         out = hooks.prepare(cfg, spec, content + [new], SITE)
         home = next(p for p in out if p["path"] == "/")

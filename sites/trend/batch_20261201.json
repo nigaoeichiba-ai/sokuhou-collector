@@ -1,0 +1,212 @@
+{
+ "trend-delmonte-nesage-2027": {
+  "name": "デルモンテ値上げ2027",
+  "crumb": "デルモンテの値上げ",
+  "kw": "デルモンテ値上げ2027",
+  "related": [
+   "trend-kagome-nesage-2027",
+   "trend-ajinomoto-mayonnaise-nesage",
+   "trend-umios-nesage-2027"
+  ],
+  "catfrom": "trend-kagome-nesage-2027",
+  "alt": "「ケチャップも値上げ！使い切れる量を確認」の文字と、戸棚の赤い瓶を指さして驚く男性とナポリタンの皿を持つ女の子のイラスト",
+  "todo": [
+   "2027-02-28",
+   "値上げ前",
+   "デルモンテなどの値上げ前に在庫を確認",
+   "3月1日の納品分から改定。使い切れる量だけ買い足しましょう。"
+  ]
+ },
+ "trend-jumpfesta-2027-haishin": {
+  "name": "ジャンプフェスタ2027",
+  "crumb": "ジャンプフェスタ配信",
+  "kw": "ジャンプフェスタ2027",
+  "related": [
+   "trend-konomanga-2027",
+   "trend-game-hatsubai-2026-12",
+   "trend-tga-2026"
+  ],
+  "catfrom": "trend-konomanga-2027",
+  "alt": "「家で漫画の祭り！配信を確認」の文字と、積んだ本の横でタブレットを掲げて喜ぶ女性のイラスト",
+  "todo": [
+   "2026-12-19",
+   "配信",
+   "ジャンプフェスタ2027のステージ配信",
+   "12月19日・20日。観たい作品の開始時刻を予定表に入れておきましょう。"
+  ]
+ },
+ "trend-record-taisho-2026": {
+  "name": "レコード大賞2026",
+  "crumb": "レコード大賞2026",
+  "kw": "レコード大賞2026",
+  "related": [
+   "trend-kohaku-2026",
+   "trend-mste-superlive-2026",
+   "trend-fns-kayosai-2026"
+  ],
+  "catfrom": "trend-kohaku-2026",
+  "alt": "「大賞候補を予習！録画を予約」の文字と、ヘッドホンで曲を聴きながらリモコンを持つ男性と口ずさむ女の子のイラスト",
+  "todo": [
+   "2026-12-30",
+   "放送",
+   "レコード大賞2026は17時30分から",
+   "大賞と最優秀新人賞はTBSの生放送で決定。録画予約を忘れずに。"
+  ]
+ },
+ "trend-kuzefuku-fukubukuro-2027": {
+  "name": "久世福福袋2027",
+  "crumb": "久世福福袋2027",
+  "kw": "久世福福袋2027",
+  "related": [
+   "trend-kaldi-fukubukuro-2027",
+   "trend-komeda-fukubukuro-2027",
+   "trend-hario-fukubukuro-2027"
+  ],
+  "catfrom": "trend-kaldi-fukubukuro-2027",
+  "alt": "「中身が見える福袋！どれを選ぶ？」の文字と、瓶詰めの入った紙袋をのぞき込んで喜ぶ男女のイラスト",
+  "todo": [
+   "2026-12-25",
+   "店舗受取",
+   "久世福福袋の店舗受け取り",
+   "店で予約した福袋の受け渡しは12月25日からです。"
+  ]
+ },
+ "trend-kotoshi-no-kanji-2026": {
+  "name": "今年の漢字2026",
+  "crumb": "今年の漢字2026",
+  "kw": "今年の漢字2026",
+  "related": [
+   "trend-shodo-unesco-2026",
+   "trend-ryukogo-taisho-2026",
+   "trend-kotoshi-no-shingo-2026"
+  ],
+  "catfrom": "trend-shodo-unesco-2026",
+  "alt": "「今年の一字は？応募を忘れずに」の文字と、筆を持って悩む男の子とはがきを掲げる祖母のイラスト",
+  "todo": [
+   "2026-12-09",
+   "応募締切",
+   "今年の漢字のWeb応募",
+   "Webからの応募は12月9日の18時までです。"
+  ]
+ },
+ "trend-gp-final-2026": {
+  "name": "GPファイナル2026",
+  "crumb": "GPファイナル2026",
+  "kw": "GPファイナル2026",
+  "related": [
+   "trend-nhk-hai-figure-2026",
+   "trend-fns-kayosai-2026",
+   "trend-kohaku-2026"
+  ],
+  "catfrom": "trend-nhk-hai-figure-2026",
+  "alt": "「氷上の決戦へ！放送を確認」の文字と、毛布にくるまりテレビのスケートに見入る女性と猫のイラスト",
+  "todo": [
+   "2026-12-10",
+   "開幕",
+   "GPファイナル2026開幕",
+   "12月10日から重慶で競技が始まります。"
+  ]
+ },
+ "trend-aircon-2027-mondai": {
+  "name": "エアコン2027年問題",
+  "crumb": "エアコン2027年問題",
+  "kw": "エアコン2027年問題",
+  "related": [
+   "trend-heating-cost-2026",
+   "trend-mado-reno-2026",
+   "trend-denki-gas-futan-keigen"
+  ],
+  "catfrom": "trend-heating-cost-2026",
+  "alt": "「エアコン、替える？まず年式を確認」の文字と、虫眼鏡でエアコンをのぞく男性とメモを持つ女性のイラスト"
+ },
+ "trend-ps-portal-shingata": {
+  "name": "PSPortal新型",
+  "crumb": "新型PS Portal",
+  "kw": "PS Portal",
+  "related": [
+   "trend-game-hatsubai-2026-12",
+   "trend-christmas-toy-2026",
+   "trend-switch2-eraberu-soft-set"
+  ],
+  "catfrom": "trend-game-hatsubai-2026-12",
+  "alt": "「遊び方に注意！回線を確認」の文字と、ソファで携帯ゲーム機を握り無線の印を見上げる女の子のイラスト",
+  "todo": [
+   "2026-12-10",
+   "12/10発売",
+   "新型PS Portalが発売",
+   "PS5なしで遊ぶならPS Plus プレミアムとWi-Fiが必要です。"
+  ]
+ },
+ "trend-m1-kessho-2026": {
+  "name": "M1決勝2026",
+  "crumb": "M-1決勝2026",
+  "kw": "M-1グランプリ2026",
+  "related": [
+   "trend-kohaku-2026",
+   "trend-mste-superlive-2026",
+   "trend-fns-kayosai-2026"
+  ],
+  "catfrom": "trend-kohaku-2026",
+  "alt": "「漫才の頂上決戦！録画を準備」の文字と、鍋を囲んでテレビを見ながら大笑いする3人のイラスト",
+  "todo": [
+   "2026-12-03",
+   "12/3準決勝",
+   "M-1準決勝は午後4時開始",
+   "決勝進出者の発表会見は午後9時30分ごろの予定です。"
+  ]
+ },
+ "trend-logos-fukubukuro-2027": {
+  "name": "ロゴス福袋2027",
+  "crumb": "ロゴス福袋2027",
+  "kw": "ロゴス福袋2027",
+  "related": [
+   "trend-winter-camp-neru-sobi",
+   "trend-hario-fukubukuro-2027",
+   "trend-yodobashi-fukubukuro-chusen-2027"
+  ],
+  "catfrom": "trend-hario-fukubukuro-2027",
+  "alt": "「キャンプ福袋が来る！中身を先に確認」の文字と、雪のキャンプ場でリボンの袋を抱えて駆ける女性のイラスト",
+  "todo": [
+   "2026-12-03",
+   "12/3発売",
+   "ロゴス福袋2027が発売",
+   "数量限定で販売開始の予定です。中身と開始の案内を前日に見ておきましょう。"
+  ]
+ },
+ "trend-prime-video-2026-12": {
+  "name": "プライム12月配信",
+  "crumb": "プライム12月配信",
+  "kw": "プライム12月配信",
+  "related": [
+   "trend-vivant-eiga-2026",
+   "trend-kusuriya-eiga-yoshu",
+   "trend-netflix-nesage"
+  ],
+  "catfrom": "trend-vivant-eiga-2026",
+  "alt": "「年末は家で観る！配信日を確認」の文字と、こたつでリモコンを掲げる女性と菓子をこぼしそうな男性のイラスト",
+  "todo": [
+   "2026-12-15",
+   "12/15配信",
+   "嵐のドキュメンタリー配信開始",
+   "Prime Videoで『5 - 嵐という時間 -』の配信が始まる日です。"
+  ]
+ },
+ "trend-mos-chicken-yoyaku-2026": {
+  "name": "モスチキン予約",
+  "crumb": "モスチキン予約",
+  "kw": "モスチキン予約",
+  "related": [
+   "trend-kfc-christmas-reserve-2026",
+   "trend-xmas-cake-hayawari",
+   "trend-mos-fukubukuro-2027"
+  ],
+  "catfrom": "trend-kfc-christmas-reserve-2026",
+  "alt": "",
+  "todo": [
+   "2026-12-13",
+   "早割12/13",
+   "モスチキン早割の最終日",
+   "5本パックと冷凍5本入りの100円引きはこの日までです。"
+  ]
+ }
+}
