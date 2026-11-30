@@ -12200,7 +12200,9 @@
       "label": "志願情報登録 締切",
       "exam": "koko-gunma",
       "sourceId": "catalog-koko-gunma",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-11-13",
+      "time": "16:00",
+      "note": "1月4日9時からの志願情報の登録の期限です。"
     },
     {
       "id": "koko-gunma-2",
