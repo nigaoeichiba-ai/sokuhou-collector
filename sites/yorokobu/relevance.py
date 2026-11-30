@@ -162,17 +162,51 @@ def _named(name: str, word: str) -> bool:
     return any(not re.match(ACCESSORY_TAIL, s[at + n:]) for at in word_positions(name, word))
 
 
-def fits_idea(name: str, must: list[str] | tuple[str, ...] | None, never: list[str] | tuple[str, ...] | None = None) -> bool:
+def fits_idea(name: str, must: list[str] | tuple[str, ...] | None, never: list[str] | tuple[str, ...] | None = None, strict: bool = False) -> bool:
     """Is this product the kind of thing the idea is about?  `must` is the idea's list of words (any one is enough; spelling variants are in the list):
     "保温タンブラー" lists タンブラー, ボトル, 水筒, so a card case that the search returned for it is not shown.  An idea without a list accepts everything.
-    `never` (optional) lists words of things that only sound like the idea (a "ピンチハンガー" for hats under 洗濯ピンチ): a title with one of them is not shown."""
+    `never` (optional) lists words of things that only sound like the idea (a "ピンチハンガー" for hats under 洗濯ピンチ): a title with one of them is not shown.
+    `strict` (theme pages): a one-letter or general word never matches by itself (theme_naming_words)."""
     n = _norm(name)
     if never and any(_norm(w) in n for w in never if _norm(w)):
         return False
     if not must:
         return True
+    if strict:
+        return any(_named(name, w) for w in theme_naming_words(must))
     naming = [w for w in must if _norm(w) not in GENERIC_NORM] or list(must)
     return any(_named(name, w) for w in naming)
+
+
+# Theme pages (owner's request 2026-11-30: a one-letter word or a general word ALONE is not a match).  Their ideas name small tools, and a word that many
+# kinds of goods carry took the wrong ones: 「クリップ」 a money clip under kimono clips, 「ブラシ」 a hair brush under a mud brush, 「乾燥」 a face cream under a
+# drying rack, 「カード」 crab ("楽天カードで") under recipe cards.  Such a word says nothing by itself: the title has to hold one of the idea's naming words.
+THEME_BROAD_WORDS = frozenset("""
+スタンド ケース カバー ホルダー ポーチ ブラシ クリーナー クリップ マット シート テープ トレー トレイ ラック ライト ネット フック ボックス 箱 収納 収納ケース バスケット かご カゴ
+プレート ボード 仕切り 回転 持ち手 ハンドル 取っ手 伸縮 充電 充電器 乾燥 ドライ 吸水 撥水 防水 車用 靴用 衣類 布 台 カート キャリー キャリーバッグ カード ラベル シール ステッカー
+ペン クロス タオル スプレー ファイル チェーン クッション アクリル ウール フェルト メジャー スケール 園芸 植物 土 鉢 保温 保冷 保存 保存容器 冷凍 蓋付き 温度 温度調節 高さ調節
+印刷 キット 読書 整理 分類 色分け 識別 作品 文具 料理 旅行 トラベル 保護 滑り止め 携帯 卓上 折りたたみ 吊り下げ メッシュ ヘッド 清掃 掃除 洗浄 レンズ パソコン タブレット
+マウス ドリンク コップ ボトル ミラー 照明 LED 配線 ケーブル コード 雪 子ども 子供 デジタル 食品用 食器棚 防災 扉 窓 結露 壁紙 ピン 支柱 ジャケット ディスプレイ
+バッグ セット ギフト ミニ 大容量 名入れ おしゃれ 手作り 天然 木製 カプセル
+帆布 アルミ 真鍮 コルク 二層 紙製 布用 布製 軽量 耐熱 使い捨て 壁付け 壁面収納 弁当用 室内 名前 本体 玄関 洗面 バス 防犯 可動 足元 小型 着替え 引き出し 非接触 個包装
+リピート 観戦 電車 鉄道 浅型 拡大 観察 目隠し 栽培 結束 新聞
+""".split())
+MATERIAL_LETTERS = ("革",)     # a compound made of a material (本革, 牛革) says what a thing is made of, not what it is
+
+
+def is_weak_theme_word(word: str) -> bool:
+    """A word that does not match by itself on a theme page: one letter, a way something is made or kept, or a name that many kinds of goods carry."""
+    n = _norm(word)
+    return len(n) < 2 or n in {_norm(w) for w in GENERIC_WORDS | THEME_BROAD_WORDS}
+
+
+def theme_naming_words(must: list[str] | tuple[str, ...]) -> list[str]:
+    """The words of a theme idea that name its thing: the strong ones of its list, and the known longer names of its one-letter words (白桃 for 桃)."""
+    out = [w for w in must if not is_weak_theme_word(w)]
+    for w in must:
+        if len(_norm(w)) == 1 and w not in MATERIAL_LETTERS:
+            out += [c for c in ONE_LETTER_COMPOUNDS.get(w, ()) if not is_weak_theme_word(c)]
+    return out
 
 
 def head_position(name: str, must: list[str] | tuple[str, ...] | None, limit: int = 50) -> int | None:

@@ -30,6 +30,10 @@ COPY_RUN = 14          # a stretch of this many characters shared with the shop'
 # claims a shop may make and an editor may not: absolute words, medical effects, "the most", and the hype of an advertisement
 BANNED = ["絶対", "必ず", "No.1", "No１", "ナンバーワン", "最安", "日本一", "世界一", "最高", "完璧", "全員", "誰でも", "間違いなく", "大人気", "爆売れ", "話題の",
           "効果", "効く", "治る", "改善", "若返", "痩せ", "予防", "デトックス", "口コミで"]
+# What an Amazon text may not say about stock: how much is left, or that it changes or runs out (only Amazon's API may show stock; owner's check 2026-11-30).
+# 「在庫はAmazonのページで確認」 states nothing about the stock and passes.
+AMAZON_STOCK = re.compile(r"在庫(?:が|は|も|の|:|:)\s*[^。、]{0,6}?(?:残|少な|わずか|僅か|限ら|変わ|切れ|豊富|あり|な(?:い|し|く))|在庫(?:残|切れ|僅|わずか|あり|なし)"
+                          r"|少ない表示|残りわずか|品切れ|(?<!商)品薄|売り切れ|欠品|完売|入荷待ち")
 TEXT_FIELDS = {"headline": (12, 42), "summary": (60, 170), "good": (40, 150), "care": (30, 130), "scene": (4, 30)}
 LABEL = {"good": "いいところ", "care": "気になるところ"}
 
@@ -119,6 +123,8 @@ def _entry_problems(d: str, store: str, eid: str, e: dict, source: str) -> list[
     out += quality.language_problems(blob, at)
     if store == "amazon" and (re.search(r"[0-9,]+円|[0-9]+万円|[¥￥]|[★☆]|[0-9]+(?:\.[0-9])?つ星|レビュー[0-9]|[0-9,万千]+件", blob)):
         out.append(f"{at}: an Amazon text may not carry a price, a rating or a review count (only Amazon's API may)")
+    if store == "amazon" and AMAZON_STOCK.search(blob):
+        out.append(f"{at}: an Amazon text may not say how the stock is; write only 「在庫はAmazonのページで確認」")
     prose = "。".join([e["headline"], e["summary"], e["good"], e["care"]])
     if source and copied(prose, source, COPY_RUN):                 # names and spec lists repeat the page by nature; the editors' sentences must not
         out.append(f"{at}: repeats {COPY_RUN} or more characters of the shop's own text")

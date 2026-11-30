@@ -13,8 +13,9 @@ from sites.yorokobu import dailypicks as dp
 from sokuhou.sitekit import crumbs, esc
 
 STORE_NAME = {"rakuten": "楽天市場", "amazon": "Amazon"}
-POLICY = ("掲載する商品は贈り物として渡しやすいこと、商品ページで仕様と注意事項が確認できること、購入者の声に大きな不満が目立たないことを基準に毎日選んでいます。"
-          "文章は商品ページの仕様、メーカーなどの公開情報、購入者の声の傾向を読んで、自分たちの言葉でまとめたものです。")
+POLICY = ("掲載する商品は贈り物として渡しやすいことと、商品ページで仕様と注意事項が確認できることを基準に毎日選んでいます。楽天市場の商品は、購入者の声に大きな不満が目立たないことも見ています。"
+          "楽天市場の商品の文章は商品ページの仕様、メーカーなどの公開情報、購入者の声の傾向がもとです。Amazonの商品の文章は商品ページの仕様とメーカーの公開情報がもとです。"
+          "どちらも自分たちの言葉でまとめたものです。")
 
 
 def _b():
@@ -74,7 +75,7 @@ def amazon_card(cfg: dict, d: dict, e: dict, eid: str, n: int, more: str = "") -
     rk = B.search_link(cfg, B.amazon_query(e["name"]))
     fav = B.fav_button("a:" + e["asin"], B.short(e["name"], 40), None, href)
     return (f'<article class="pick" id="{eid}" data-asin="{esc(e["asin"])}"><div class="imgbox mood"><div class="pick-img mood"><a href="{esc(href)}" target="_blank" rel="nofollow sponsored noopener">'
-            f'{B.mood_img(e["mood"], e["name"] + "の商品写真ではなく、贈る場面を表したイメージ", "(max-width: 640px) 100vw, 360px")}<span class="img-note">イメージ画像</span></a></div>{fav}</div>'
+            f'{B.mood_img(e["mood"], B.amazon_mood_alt(e["name"]), "(max-width: 640px) 100vw, 360px")}<span class="img-note">{B.AMAZON_IMG_NOTE}</span></a></div>{fav}</div>'
             f'<div class="pick-body"><p class="pick-meta"><span class="pick-no">{n}</span><span class="tag">{esc(e["kind"])}</span><span class="pick-scene">{esc(e["scene"])}</span></p>'
             f'<h3>{esc(e["headline"])}</h3><p class="pick-name">{esc(e["name"])}</p><p class="pick-sum">{esc(e["summary"])}</p>{_chips(e["for"])}{_facts(e)}'
             f'<p class="pick-price"><small>価格・在庫はAmazonのページでご確認ください。</small></p>'
@@ -169,7 +170,7 @@ def hub_page(d: dict, cfg: dict, preview: bool, days: list[dict]) -> str:
     B = _b()
     latest = days[0]
     rows = "".join(f'<li><a class="tile wide" href="{day_path(x["date"])}"><span><b>{esc(date_label(x["date"], True))}</b><small>{esc(x["theme"])}</small></span></a></li>' for x in days[:60])
-    lead = "楽天市場とAmazonから毎日10点ずつ。商品ページと購入者の声の傾向を読んで、渡す場面と確かめたい点まで自分たちの言葉でまとめています。"
+    lead = "楽天市場とAmazonから毎日10点ずつ。商品ページの仕様やメーカーの公開情報を読んで、渡す場面と確かめたい点まで自分たちの言葉でまとめています。"
     body = f"""{B.head_band("yellow", "", "毎日のおすすめギフト", lead, single=True)}
 <div class="crumbs-wrap">{crumbs([("トップ", "/"), ("毎日のおすすめ", None)])}</div>
 {B.pr_quiet(cfg)}

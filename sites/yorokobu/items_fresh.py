@@ -24,6 +24,7 @@ sys.path.insert(0, str(ROOT))
 from sites.yorokobu import content as ct  # noqa: E402
 from sites.yorokobu import dailypicks as dp  # noqa: E402
 from sites.yorokobu import refresh as rf  # noqa: E402
+from sites.yorokobu import relevance  # noqa: E402
 from sokuhou import rakuten  # noqa: E402
 
 JST = timezone(timedelta(hours=9))
@@ -53,11 +54,23 @@ def searched_with_old_words(page: dict, entry: dict) -> bool:
     return [i.get("query") for i in ideas] != [i.get("query") for i in page["ideas"]]
 
 
+def thin_by_rule(page: dict, entry: dict) -> bool:
+    """A theme page that has enough products in the file but fewer than a page needs once today's matching rule is applied to them: it is searched again, so that a
+    stricter rule does not take a published page away until the next daily fetch (2026-11-30)."""
+    ideas = entry.get("ideas") or []
+    if len({i.get("code") for x in ideas for i in x.get("items") or []}) < THIN_PAGE_ITEMS:
+        return False                                                       # already thin as stored: searched_with_old_words decides
+    kept = {i.get("code") for now, x in zip(page["ideas"], ideas) for i in x.get("items") or []
+            if not i.get("name") or relevance.fits_idea(i["name"], now.get("must"), now.get("not"), strict=True)}      # without a title there is nothing to judge
+    return len(kept) < THIN_PAGE_ITEMS
+
+
 def missing(c: dict, data: dict) -> tuple[list[str], list[str], list[str]]:
     """(item codes of the daily picks that the file does not have, page keys that it does not have or has empty under old search words, recipient slugs whose like lines it does not have)."""
     codes = list(dict.fromkeys(x for x in dp.rakuten_codes(c.get("daily") or []) if x not in (data.get("daily") or {})))   # a code reused on two days is looked up once
     have = data.get("pairs") or {}
-    keys = [k for p in ct.pages(c) if (k := ct.pair_key(p)) not in have or searched_with_old_words(p, have[k])]
+    themes = {ct.pair_key(t) for t in c.get("themes", [])}
+    keys = [k for p in ct.pages(c) if (k := ct.pair_key(p)) not in have or searched_with_old_words(p, have[k]) or (k in themes and thin_by_rule(p, have[k]))]
     likes = [r["slug"] for r in c.get("recipients") or [] if r.get("like_rows") and r["slug"] not in (data.get("likes") or {})]
     return codes, keys, likes
 

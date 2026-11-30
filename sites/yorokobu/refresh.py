@@ -76,8 +76,10 @@ def refresh(c: dict, client: rakuten.Client, picks: dict, limit_pairs: int | Non
         return cache[code]
 
     out_pairs, nonempty = {}, 0
+    theme_keys = {ct.pair_key(t) for t in c.get("themes", [])}
     for p in pairs:
         key = ct.pair_key(p)
+        strict = key in theme_keys                       # a theme page: a one-letter or general word alone does not match (relevance.theme_naming_words)
         sel_all = picks.get(key, [])
         ideas_out, used = [], set()
         for i, idea in enumerate(p["ideas"]):
@@ -89,7 +91,7 @@ def refresh(c: dict, client: rakuten.Client, picks: dict, limit_pairs: int | Non
                     if len(items) >= wanted:
                         break
                     it = get(code)
-                    if it and code not in used and usable(it, filters, p.get("recipient"), relaxed=True) and relevance.fits_idea(it["name"], idea.get("must"), idea.get("not")):
+                    if it and code not in used and usable(it, filters, p.get("recipient"), relaxed=True) and relevance.fits_idea(it["name"], idea.get("must"), idea.get("not"), strict=strict):
                         items.append({**it, "note": note} if note else it)
                         used.add(code)
                         if n >= wanted:
@@ -99,13 +101,13 @@ def refresh(c: dict, client: rakuten.Client, picks: dict, limit_pairs: int | Non
             if len(items) < 2:  # nothing curated survives (or this idea was never curated): the keyword search fills in
                 searched += 1
                 found = fetch._search(client, f"{key} idea {i} fallback", fallback_state, 1000, keyword=idea["query"], hits=fetch.HITS)
-                more = pick(found, None, filters, limit=4 - len(items), recipient=p.get("recipient"), exclude=used, must=idea.get("must"), never=idea.get("not"))
+                more = pick(found, None, filters, limit=4 - len(items), recipient=p.get("recipient"), exclude=used, must=idea.get("must"), never=idea.get("not"), strict=strict)
                 items += more
                 used |= {x["code"] for x in more}
             if len(items) < fetch.IDEA_MIN:                  # still short of the right kind: other searches (the idea's title, its must-words)
                 for q in fetch.extra_queries(idea, p.get("recipient")):
                     found = fetch._search(client, f"{key} idea {i} extra", fallback_state, 1000, keyword=q, hits=fetch.HITS, sort="-reviewCount")
-                    more = pick(found, None, filters, limit=4 - len(items), recipient=p.get("recipient"), exclude=used, must=idea.get("must"), never=idea.get("not"))
+                    more = pick(found, None, filters, limit=4 - len(items), recipient=p.get("recipient"), exclude=used, must=idea.get("must"), never=idea.get("not"), strict=strict)
                     items += more
                     used |= {x["code"] for x in more}
                     if len(items) >= fetch.IDEA_MIN:

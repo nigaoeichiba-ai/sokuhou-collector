@@ -940,6 +940,9 @@ footer.site .src { color: var(--muted); }
 .cmp-sv { text-align: right; font: 700 .8rem var(--num); color: var(--ink); }
 .cmp-sv small { font-weight: 400; color: var(--muted); font-size: .7rem; }
 .az-row { grid-template-columns: 28px 84px minmax(0, 1fr) 74px 132px; }
+.az-row .cmp-img a { width: 84px; height: auto; border: 0; border-radius: 0; overflow: visible; background: none; text-decoration: none; }
+.az-row .cmp-img img { height: auto; aspect-ratio: 1; border: 1px solid var(--line2); border-radius: 12px; background: #fff; box-sizing: border-box; }
+.az-imgnote { display: block; margin-top: 4px; font-size: .62rem; line-height: 1.5; text-align: center; color: var(--ink2); word-break: keep-all; overflow-wrap: anywhere; }   /* breaks after 「・」, not inside a word */
 .az-say { display: grid; gap: 6px; }
 .az-say p { margin: 0; font-size: .84rem; line-height: 1.8; color: var(--ink2); }
 .az-say .cmp-cap { margin-right: .6em; }
@@ -967,6 +970,7 @@ footer.site .src { color: var(--muted); }
 @media (max-width: 480px) {
   .cmp-row { padding: 10px 12px; gap: 8px 10px; grid-template-columns: 26px 72px minmax(0, 1fr); }
   .cmp-img a { width: 72px; height: 72px; }
+  .az-row .cmp-img a { width: 72px; height: auto; }
   .cmp-score { grid-column: 1 / -1; grid-row: 2; text-align: left; }
   .cmp-score b { display: inline; margin-right: 6px; }
   .cmp-num { grid-column: 1 / -1; grid-row: 3; }

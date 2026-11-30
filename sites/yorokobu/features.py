@@ -326,8 +326,8 @@ def feature_page(d: dict, cfg: dict, preview: bool, f: dict, day: dict, entry: d
         price = '<p class="pick-price"><small>価格・在庫・購入者の評価はAmazonのページでご確認ください。</small></p>'
         pl, how = pool(d, f, entry["kind"])
         st = stats(pl, None)
-        photo = (f'<div class="imgbox mood"><div class="feat-photo mood"><a href="{esc(href)}" target="_blank" rel="nofollow sponsored noopener">{B.mood_img(entry["mood"], entry["name"] + "の商品写真ではなく、贈る場面を表したイメージ", "(max-width: 760px) 100vw, 480px", "eager", high=True)}'
-                 f'<span class="img-note">イメージ画像</span></a></div>{B.fav_button("a:" + entry["asin"], B.short(entry["name"], 40), None, href)}</div>')
+        photo = (f'<div class="imgbox mood"><div class="feat-photo mood"><a href="{esc(href)}" target="_blank" rel="nofollow sponsored noopener">{B.mood_img(entry["mood"], B.amazon_mood_alt(entry["name"]), "(max-width: 760px) 100vw, 480px", "eager", high=True)}'
+                 f'<span class="img-note">{B.AMAZON_IMG_NOTE}</span></a></div>{B.fav_button("a:" + entry["asin"], B.short(entry["name"], 40), None, href)}</div>')
     charts = ""
     if st:
         charts = f'<section class="block" id="position"><div class="sec-head"><h2>同じ種類の中での位置</h2></div>{_chart_price(d, f, pl, how, st)}{_chart_facts(d, f, st)}</section>'

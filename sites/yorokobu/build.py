@@ -123,6 +123,13 @@ def mood_img(name: str, alt: str, sizes: str, loading: str = "lazy", high: bool 
     return f'<img src="{base}-480.webp" srcset="{base}-480.webp 480w, {base}.webp 960w" sizes="{sizes}" alt="{esc(alt)}" width="{width}" height="{height}" {load}>'
 
 
+AMAZON_IMG_NOTE = "イメージ画像・Amazonで見る"      # on a mood picture that links to Amazon: the picture itself says where the link goes (owner's check 2026-11-30)
+
+
+def amazon_mood_alt(name: str) -> str:
+    return f"{name}の商品写真ではなく、贈る場面を表したイメージ。Amazonで見る"
+
+
 def short(name: str, limit: int = NAME_LIMIT, code: str | None = None, keep: list[str] | None = None) -> str:
     """The product's name in a few words for a card (shortname.py: brand and product, a size or a count; no promotion, occasion or search words; never cut with "…").
     `limit` is kept for the callers that still pass one; the name is the same everywhere."""
@@ -741,15 +748,18 @@ def top_shown_musts(d: dict, key: str, n: int = 4) -> list[tuple[dict, list[str]
     return [(it, musts.get(it["code"])) for it in shown] if len(shown) >= 3 else []
 
 
-def top_picks(cfg: dict, d: dict, key: str, n: int = 4, label: str = "") -> str:
+def top_picks(cfg: dict, d: dict, key: str, n: int = 4, label: str = "", heading: str = "") -> str:
     """The first thing under a gift page's head: the products people look at first, before any explanation (a visitor came for the gifts).  Each card says the kind of its idea
     (a card of a product that the site's vocabulary does not know was left without any words, and its favourite button read 「気になる品」).
-    `label` is the page's own short title (「先生への送別ギフト」): the heading then names the page's occasion and person; without it (the theme pages) the heading is the common one."""
+    `label` is the page's own short title (「先生への送別ギフト」): the heading then names the page's occasion and person; without it (the theme pages) the heading is the common one.
+    `heading` is a page's own wording of that heading (pairs.json "top_heading"; {label} and {n} are filled in).  A page's wording lives in its data: a dictionary line that rewrote the
+    built heading stopped matching when the common wording changed, and the old heading came back (2026-11-30, three Christmas pages)."""
     shown = top_shown_musts(d, key, n)
     if not shown:
         return ""
     cards = "".join(item_card(cfg, it, rank=i + 1, eager=i < 2, must=must) for i, (it, must) in enumerate(shown))       # the first two are what the visitor sees first: not lazy
-    return (f'<section class="top-picks"><div class="sec-title"><span class="tag">まず見たい</span><h2>{(esc(label) + "、") if label else ""}種類の違う{len(shown)}点</h2></div>'
+    h2 = esc(heading.format(label=label, n=len(shown))) if heading else f'{(esc(label) + "、") if label else ""}種類の違う{len(shown)}点'
+    return (f'<section class="top-picks"><div class="sec-title"><span class="tag">まず見たい</span><h2>{h2}</h2></div>'
             f'<ul class="items">{cards}</ul>{freshness(d)}</section>')
 
 
@@ -936,7 +946,7 @@ def pair_page(d: dict, cfg: dict, preview: bool, p: dict) -> str:
 <div class="crumbs-wrap">{crumbs([("トップ", "/"), (occ["name"], f"/occasion/{occ['slug']}/"), (p["title"].split(" ")[0], None)])}</div>
 {pr_quiet(cfg)}
 {share_bar(cfg, f"/gift/{key}/", f"{p['title'].split(' ')[0]}の候補です。どれが合うか、意見をください。", hint=True)}
-{top_picks(cfg, d, key, label=p["title"].split(" ")[0])}
+{top_picks(cfg, d, key, label=p["title"].split(" ")[0], heading=p.get("top_heading", ""))}
 {gacha_button(d, p)}
 <p class="memo-link"><a href="/memo/?o={p['occasion']}&amp;r={p['recipient']}">この日を忘れない(たいせつな日メモに登録)</a></p>
 {quick_pair_note(c, p)}
@@ -1981,7 +1991,7 @@ def budget_page(d: dict, cfg: dict, preview: bool, tier: dict, pool: list, tiers
     amazon = ""
     if cfg.get("amazon_tracking_id"):
         amazon = (f'<p class="more"><span class="btn"><a href="{esc(amazon_url(cfg, "プレゼント ギフト"))}" target="_blank" rel="nofollow sponsored noopener">'
-                  f'{esc(name)}の贈り物をAmazonで探す</a></span></p>')
+                  f'Amazonで贈り物を探す(価格は絞り込まれません)</a></span></p>')
     lead = f"{name}で贈れる、プレゼントの候補です。贈る相手やイベントが決まっていなくても、この予算から選べます。"
     body = f"""{head_band("yellow", "", f"{esc(name)}で贈る<wbr>プレゼント", lead, single=True)}
 <div class="crumbs-wrap">{crumbs([("トップ", "/"), ("予算から探す", "/budget/"), (name, None)])}</div>
@@ -2011,9 +2021,10 @@ def policy_page(d: dict, cfg: dict, preview: bool) -> str:
     secs = [
         ("運営", f'<p>運営者は<a href="/about/">運営者情報</a>に書いています。ご意見や内容の誤りのご指摘は、<a href="/contact/">お問い合わせ</a>から受け付けています。</p>'),
         ("載せる商品の選び方", "<ul><li>贈り物として渡しやすい品であること(日用品や相手の年齢に合わない品は除きます)。</li>"
-         "<li>商品ページで仕様と注意事項が確かめられること。</li><li>購入者の評価が、一定の水準を満たしていること。</li>"
+         "<li>商品ページで仕様と注意事項が確かめられること。</li><li>楽天市場の商品は、購入者の評価が一定の水準を満たしていること。</li>"
          "<li>同じ店の商品にかたよらないこと。</li></ul><p>広告の報酬の有無や大小で載せる商品や順番を決めることはしません。</p>"),
-        ("文章の作り方", "<p>商品の説明は商品ページの仕様、メーカーなどの公開情報、購入者の声の傾向を読んで、自分たちの言葉でまとめています。"
+        ("文章の作り方", "<p>楽天市場の商品の説明は商品ページの仕様、メーカーなどの公開情報、購入者の声の傾向を読んで、自分たちの言葉でまとめています。"
+         "Amazonの商品の説明は、商品ページの仕様とメーカーの公開情報を読んでまとめています。"
          "商品ページやレビューの文章をそのまま載せることはしません。確かめられないことは書かないようにしています。</p>"),
         ("毎日のおすすめ", '<p><a href="/picks/">毎日のおすすめ</a>では楽天市場とAmazonから10点ずつを選び、渡す場面と贈る前に確かめたい点まで書いています。'
          "公開前に数字や言い回しを別の目でも確かめています。</p>"),
@@ -2114,13 +2125,14 @@ def prepare(c: dict, items: dict | None, cfg: dict) -> dict:
     must_of = {(ct.pair_key(p), idea["label"]): idea.get("must") for p in ct.pages(c) for idea in p["ideas"]}
     must_at = {(ct.pair_key(p), n): idea.get("must") for p in ct.pages(c) for n, idea in enumerate(p["ideas"])}     # (data stored under another label is matched by its place)
     not_at = {(ct.pair_key(p), n): idea.get("not") for p in ct.pages(c) for n, idea in enumerate(p["ideas"])}
+    theme_keys = {ct.pair_key(t) for t in c.get("themes", [])}
     pairs = {}
     for k, v in items.get("pairs", {}).items():
         def ok(i, k=k):
             return usable(i, c["filters"], owner.get(k), relaxed=True)
         if "ideas" in v:                                   # each idea keeps only products of its own kind (its must-words), and a budget list only what an idea shows
             musts = [must_of.get((k, idea["label"])) or must_at.get((k, n)) or idea.get("must") for n, idea in enumerate(v["ideas"])]
-            ideas = [{**idea, "must": musts[n], "items": [i for i in idea["items"] if ok(i) and relevance.fits_idea(i["name"], musts[n], not_at.get((k, n)))]}
+            ideas = [{**idea, "must": musts[n], "items": [i for i in idea["items"] if ok(i) and relevance.fits_idea(i["name"], musts[n], not_at.get((k, n)), strict=k in theme_keys)]}
                      for n, idea in enumerate(v["ideas"])]
             shown = {i["code"] for idea in ideas for i in idea["items"]}
             pairs[k] = {"ideas": ideas, "tiers": {t: [i for i in lst if ok(i) and i["code"] in shown] for t, lst in v["tiers"].items()}}

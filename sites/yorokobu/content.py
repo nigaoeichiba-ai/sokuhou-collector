@@ -120,6 +120,9 @@ def load(content_dir: Path = CONTENT_DIR) -> dict:
         for t in p["tiers"]:
             if t not in tiers:
                 raise BuildError(f"pair {key}: unknown tier {t}")
+        head = p.get("top_heading")
+        if head is not None and ("{n}" not in head or re.search(r"[{}]", head.replace("{n}", "").replace("{label}", "")) or "人気" in head):      # the count comes from the page; nothing backs 「人気」
+            raise BuildError(f"pair {key}: top_heading has to hold {{n}}, may hold {{label}}, and may not say 人気")
     ideas_file = content_dir / "ideas.json"
     ideas = json.loads(ideas_file.read_text(encoding="utf-8")) if ideas_file.exists() else {}
     for p in pairs:

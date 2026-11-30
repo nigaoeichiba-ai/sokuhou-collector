@@ -224,6 +224,8 @@ class PagesTest(unittest.TestCase):
         self.assertEqual(a_part.count("イメージ画像"), 10)
         self.assertIn("/assets/mood/food-1.webp", a_part)
         self.assertIn("商品写真ではなく、贈る場面を表したイメージ", a_part)
+        self.assertEqual(a_part.count('<span class="img-note">イメージ画像・Amazonで見る</span></a>'), 10)   # the picture's link says where it goes (2026-11-30)
+        self.assertEqual(a_part.count("表したイメージ。Amazonで見る"), 10)
         self.assertIn("価格と商品の写真を載せていません", a_part)
 
     def test_the_page_says_how_the_text_was_made_and_does_not_claim_to_have_tried_the_products(self):

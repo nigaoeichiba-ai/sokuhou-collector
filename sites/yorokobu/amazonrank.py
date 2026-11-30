@@ -59,9 +59,9 @@ def _row(cfg: dict, axes: list[dict], e: dict, n: int) -> str:
     B = _b()
     href = B.amazon_dp(cfg, e["asin"])
     fav = B.fav_button("a:" + e["asin"], B.short(e["name"], 40), None, href)
-    img = B.mood_img(e["mood"], e["name"] + "の商品写真ではなく、贈る場面を表したイメージ", "84px")
+    img = B.mood_img(e["mood"], B.amazon_mood_alt(e["name"]), "84px")
     return (f'<li class="cmp-row az-row" data-asin="{esc(e["asin"])}"><span class="cmp-no">{n}</span>'
-            f'<div class="imgbox cmp-img"><a href="{esc(href)}" target="_blank" rel="nofollow sponsored noopener">{img}</a>{fav}</div>'
+            f'<div class="imgbox cmp-img"><a href="{esc(href)}" target="_blank" rel="nofollow sponsored noopener">{img}<span class="az-imgnote">{B.AMAZON_IMG_NOTE}</span></a>{fav}</div>'
             f'<div class="cmp-main"><p class="cmp-shop">{esc(e["kind"])}</p><h3><a href="{esc(href)}" target="_blank" rel="nofollow sponsored noopener">{esc(e["headline"])}</a></h3>'
             f'<p class="cmp-shop">{esc(B.short(e["name"], 56))}</p></div>'
             f'<div class="cmp-score" title="編集点 {e["total"]}点"><b>{e["total"]}</b><small>編集点</small><i style="width:{e["total"]}%"></i></div>'

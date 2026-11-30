@@ -398,10 +398,6 @@ def _cautions(items: list[str]) -> str:
     return f'<section class="data-notes"><h2>見かたの注意</h2>{"".join(f"<p>{c}</p>" for c in items)}</section>'
 
 
-def _range_text(lo: int, hi: int | None) -> str:
-    return f"{hi:,}円以内" if not lo else (f"{lo:,}円以上" if hi is None else f"{lo:,}〜{hi:,}円")
-
-
 def _shop_section(d: dict, b: dict) -> str:
     """Under the charts: the products of each price range that the survey points to, with one button each for Rakuten and Amazon (the numbers lead to the order)."""
     B = _b()
@@ -424,12 +420,11 @@ def _shop_section(d: dict, b: dict) -> str:
                 break
         if len(picked) < 2:
             continue
-        rt = _range_text(r["lo"], r["hi"])
         btns = f'<span class="btn"><a href="{esc(B.search_link(cfg, r["query"]))}" target="_blank" rel="nofollow sponsored noopener">楽天市場で探す</a></span>'
         out += (f'<div class="shop-range"><h3>{esc(r["label"])}</h3><ul class="items">{"".join(B.item_card(cfg, it) for it in picked)}</ul>'
                 f'<p class="more">{btns}</p></div>')
         if cfg.get("amazon_tracking_id"):                             # Amazon's buttons are a part of their own: a part made with the Rakuten Web Service carries Rakuten's links only (Article 8)
-            amazon += (f'<span class="btn"><a href="{esc(B.amazon_url(cfg, r["query"]))}" target="_blank" rel="nofollow sponsored noopener">{esc(r["label"])}をAmazonで探す({esc(rt)})</a></span>')
+            amazon += (f'<span class="btn"><a href="{esc(B.amazon_url(cfg, r["query"]))}" target="_blank" rel="nofollow sponsored noopener">{esc(r["label"])}をAmazonで探す(価格は絞り込まれません)</a></span>')
     B.set_keep()                                                      # (the words kept in titles belong to the page being built; not to the next one)
     if not out:
         return ""
