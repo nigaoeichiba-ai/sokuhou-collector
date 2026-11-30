@@ -1,47 +1,47 @@
 {
  "slug": "muumuu-domain",
- "title": "ムームードメインのGoogle Workspace 25%OFF｜期間・条件",
+ "title": "ムームードメインのGoogle Workspace 実質半年間50%OFF｜期間・条件",
  "kicker": "WEBサービス",
- "h1_html": "ムームードメインの<br>Google Workspace 25%OFF",
+ "h1_html": "ムームードメインの<br>Google Workspace 実質半年間50%OFF",
  "sub": "対象：Google Workspaceの新規契約　期間・条件を、確認日つきでまとめます",
- "meta": "確認日：2026年11月27日",
- "lead": "ムームードメインが案内している、Google Workspaceの初年度25%OFFです。ドメインそのものの割引ではなく、メールやドキュメントのサービスの企画です。",
+ "meta": "確認日：2026年12月1日",
+ "lead": "ムームードメインが案内している、Google Workspaceの初年度の費用が実質半年間50%OFFになる企画です。ドメインそのものの割引ではなく、メールやドキュメントのサービスの企画です。",
  "stores_burst": "",
  "stores_h2": "企画ごとのお得情報",
  "stores": [
   {
-   "name": "Google Workspace 初年度25%OFF",
+   "name": "Google Workspace 実質半年間50%OFF",
    "tag": "企画 1",
    "icon": "✉",
    "headline": {
-    "pre": "初年度",
-    "big": "25%",
+    "pre": "実質半年間",
+    "big": "50%",
     "post": "OFF",
-    "note": "実質3か月分が無料"
+    "note": "初年度の費用が対象"
    },
    "rows": [
     [
      "割引（ストア表示）",
-     "Business Starter・Standard・Plusの新規契約で、初年度の利用料金が通常価格から25%引き（実質3か月分が無料）"
+     "Business Starter・Standard・Plusの新規契約で、初年度の費用が実質半年間50%OFF"
     ],
     [
      "期間",
-     "2026年11月1日0:00〜11月30日23:59"
+     "2026年12月1日0:00〜12月31日23:59"
     ],
     [
      "条件",
-     "期間中の新規契約。追加ライセンスは通常価格。Starterから上位プランへ変えるときの費用は対象外。20〜300シートの年間新規契約は、自動の割引（Starter 7%、Standard・Plus 10%、12月31日まで）と合わせて最大約35%"
+     "期間中の新規契約。追加ライセンスは通常価格。Starterから上位プランへ変えるときの費用は対象外。20ライセンス以上の新規契約は、追加の割引と合わせて最大約35%OFF"
     ],
     [
      "特典",
      "Standard以上をドメインと同時に契約すると、「ドメインずっと無料」の対象になる"
     ]
    ],
-   "checked": "2026年11月27日",
+   "checked": "2026年12月1日",
    "links": [
     [
      "キャンペーン一覧（ムームードメイン）",
-     "https://muumuu-domain.com/information/campaigns"
+     "https://muumuu-domain.com/information/campaigns/5977"
     ]
    ],
    "aff": [
@@ -59,7 +59,7 @@
   "このサイトが出すもの：企画の期間・割引率・ポイント・特典を、確認した内容のまま、確認日つきで示します。数字は表示のまま写し、価格から計算しません。公式の発表をはじめとする複数の情報をもとにしています。",
   "出さないもの：商品の売価、順位、安さの判定は出しません。期間の記載がないものは、記載がないと書きます。"
  ],
- "checked": "2026-11-27",
+ "checked": "2026-12-01",
  "category": "service",
  "crumb": "ムームードメイン",
  "related_text": "Google Workspaceの割引"
