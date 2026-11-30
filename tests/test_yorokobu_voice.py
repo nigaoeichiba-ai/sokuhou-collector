@@ -70,7 +70,7 @@ class WorkflowTest(unittest.TestCase):
         wf = (Path(voice.__file__).resolve().parents[2] / ".github" / "workflows" / "yorokobu-voice.yml").read_text(encoding="utf-8")
         self.assertIn("openssl smime -encrypt", wf)
         self.assertIn("sokuhou/inbox_cert.pem", wf)
-        self.assertIn("git add data/inbox", wf)
+        self.assertNotIn("git add data/inbox", wf)      # owner 2026-11-30: visitor messages never enter the repository, not even encrypted
         self.assertNotIn("git add .", wf)
         self.assertIn("rm -f raw_voice.txt new_voice.jsonl", wf)
 
