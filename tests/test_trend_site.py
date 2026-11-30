@@ -20,6 +20,10 @@ def _pages() -> dict:
     return {p.name: json.loads(p.read_text(encoding="utf-8")) for p in (SITE / "content").glob("*.json")}
 
 
+YAHOO_SEARCH = re.compile(r"https://ck\.jp\.ap\.valuecommerce\.com/servlet/referral\?sid=3788020&amp;pid=892755274"
+                          r"&amp;vc_url=https%3A%2F%2Fshopping\.yahoo\.co\.jp%2Fsearch%3Fp%3D(?:(?!%26)[A-Za-z0-9%._~-])+(?=\\\")")
+
+
 class TrendSite(unittest.TestCase):
     def test_article_is_indexable_and_has_the_numbers_table(self):
         a = _pages()["trend-typhoon32.json"]
@@ -36,6 +40,14 @@ class TrendSite(unittest.TestCase):
         self.assertIn("32年ぶり", text)
         self.assertIn("表の数字から数えたもの", text)         # 6位タイ is the site's own count, not the JMA's wording
 
+    def test_only_the_search_form_of_yahoo_is_allowed(self):
+        head = "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3788020&amp;pid=892755274&amp;vc_url="
+        ok = head + "https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3D%25E7%25BE%25BD\\\""
+        self.assertNotIn("shopping.yahoo", YAHOO_SEARCH.sub("", ok))
+        for bad in ("https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fshop%2Fitem.html", "https%3A%2F%2Fshopping.yahoo.co.jp%2Fproducts%2Fabc",
+                    "https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3Dx%26seller%3Dy"):
+            self.assertIn("shopping.yahoo", YAHOO_SEARCH.sub("", head + bad + "\\\""), bad)
+
     def test_no_mall_data_in_the_public_content(self):
         text = "".join(p.read_text(encoding="utf-8") for p in (SITE / "content").glob("*.json"))
         # the one thing allowed: an owner-approved affiliate link to a Rakuten SEARCH page (no product data in it: no item name, price, image or item URL)
@@ -48,6 +60,8 @@ class TrendSite(unittest.TestCase):
         text = re.sub(r"https://www\.amazon\.co\.jp/s\?k=[^&\"\\ ]+&(?:amp;)?tag=amazonmacs-22", "", text)
         # also allowed (2026-11-23): the ValueCommerce MyLink to the fixed top page of Yahoo! Shopping (trend's own pid; no product data in it)
         text = re.sub(r"https://ck\.jp\.ap\.valuecommerce\.com/servlet/referral\?sid=3788020&amp;pid=892755274&amp;vc_url=https%3A%2F%2Fshopping\.yahoo\.co\.jp%2F(?=\\\")", "", text)
+        # also allowed (2026-11-30, owner): the MyLink to a Yahoo! Shopping SEARCH page with one search word (p= only; no product data, no item or store URL)
+        text = YAHOO_SEARCH.sub("", text)
         # also allowed (2026-11-27): Amazon's fixed Prime Video sign-up page with the associate tag (a service page; no product data, no item URL)
         text = re.sub(r"https://www\.amazon\.co\.jp/gp/video/primesignup\?tag=amazonmacs-22(?=\\\")", "", text)
         # also allowed (2026-11-29): Amazon's fixed Kindle subscription sign-up page with the associate tag (a service page listed in the associates' bounty table; no product data, no item URL)

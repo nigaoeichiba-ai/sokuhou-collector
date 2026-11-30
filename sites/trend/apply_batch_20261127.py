@@ -70,11 +70,7 @@ _day26_link = day26.link_html
 
 
 def link_html(label):
-    # the public content may only carry the fixed top page of Yahoo! Shopping (tests/test_trend_site), and the link says so
-    mm = re.match(r"Yahoo!ショッピングで(.+?)を探す（PR）", label)
-    if mm:
-        return day26.vc("892755274", urllib.parse.quote("https://shopping.yahoo.co.jp/", safe=""),
-                        "Yahoo!ショッピングのトップから" + mm.group(1) + "を探す")
+    # 2026-11-30: Yahoo! links go to the search result page again (owner's choice; the top-page form is no longer added)
     return _day26_link(label)
 
 
