@@ -228,7 +228,7 @@ class RedesignTest(unittest.TestCase):
     def test_no_page_carries_an_ad_of_a_paused_advertiser(self):
         """2026-11-27: Daimaru Matsuzakaya asked every programme member to take its ads down."""
         from sites.kaidoki.redesign import affiliate
-        self.assertIn("daimaru", affiliate.PAUSED)
+        self.assertNotIn("daimaru", affiliate.PAUSED)          # the advertiser announced the restart from 2026-11-30 0:00
         for key in affiliate.PAUSED:
             code = affiliate.VC_PID.get(key) or affiliate.A8_MAT[key][0]
             for rel, html in self.live.items():
@@ -239,11 +239,12 @@ class RedesignTest(unittest.TestCase):
         from unittest import mock
         from sites.kaidoki.redesign import affiliate
         link = affiliate._link("vc", affiliate.vc_text_href(affiliate.VC_PID["daimaru"]), "大丸松坂屋オンラインストアを見る", "daimaru")
-        self.assertEqual(affiliate.lines([link]), "")
-        self.assertEqual(affiliate.anchor(link), "")
-        with mock.patch.dict(affiliate.PAUSED, clear=True):          # once the line is taken out, the link comes back
-            self.assertIn(affiliate.VC_PID["daimaru"], affiliate.lines([link]))
-            self.assertIn(affiliate.VC_PID["daimaru"], render.genre_partners("fashion"))
+        with mock.patch.dict(affiliate.PAUSED, {"daimaru": "test"}):
+            self.assertEqual(affiliate.lines([link]), "")
+            self.assertEqual(affiliate.anchor(link), "")
+            self.assertNotIn(affiliate.VC_PID["daimaru"], render.genre_partners("fashion"))
+        self.assertIn(affiliate.VC_PID["daimaru"], affiliate.lines([link]))          # not paused: the link is there
+        self.assertIn(affiliate.VC_PID["daimaru"], render.genre_partners("fashion"))
 
     def test_negative_a_link_whose_words_are_its_address_is_caught(self):
         self.assertRegex('<a href="https://px.a8.net/x" rel="nofollow">https://example.com/x</a>', self.BARE_URL_TEXT)

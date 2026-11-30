@@ -75,7 +75,7 @@ ASP_NAME = {"his": "HIS", "colorfulbox": "ColorfulBox", "orbis": "オルビス",
 MALLS = ("rakuten", "amazon", "yahoo")
 # An advertiser who asked us to stop showing its ads: no link, banner or counter of it is written anywhere.  The programme's ids stay where they are;
 # deleting the line here brings the links back once the advertiser says so.
-PAUSED = {"daimaru": "2026-11-27 広告主(VC 2304640)から掲載停止の依頼。サイバー攻撃の影響による緊急メンテナンス、全プログラム対象、11/27 0:00から、再開は未定"}
+PAUSED: dict[str, str] = {}      # empty now. (大丸松坂屋: stopped 2026-11-27 at the advertiser's request, shown again from its notice of the restart, 2026-11-30 0:00)
 
 # Shops with no link, and why (reported to the owner; the test pins that every shop of the calendar is here or has a link).
 NO_LINK = {
@@ -85,7 +85,7 @@ NO_LINK = {
     "puma": "2026-11-30にA8の提携中98件を読んで該当なし。アクセストレード(SALEカレンダー)の提携中は11/29の確認で募集の案内1件だけ。バリューコマースのSALEカレンダーの提携済み14件にもない(11/30確認)",
     "xiaomi": "2026-11-30にA8の提携中98件を読んで該当なし。アクセストレード(SALEカレンダー)の提携中は11/29の確認で募集の案内1件だけ。バリューコマースのSALEカレンダーの提携済み14件にもない(11/30確認)",
     "buyma": "2026-11-30にA8の提携中98件を読んで該当なし。アクセストレード(SALEカレンダー)の提携中は11/29の確認で募集の案内1件だけ。バリューコマースのSALEカレンダーの提携済み14件にもない(11/30確認)",
-    "depaco": "大丸松坂屋の広告は、広告主の依頼で2026-11-27から掲載停止。2026-11-30にA8の提携中98件を読んで該当なし。アクセストレード(SALEカレンダー)の提携中は11/29の確認で募集の案内1件だけ。バリューコマースのSALEカレンダーの提携済み14件にもない(11/30確認)",
+    "depaco": "提携があるのは大丸松坂屋オンラインストアで、DEPACOのプログラムはSALEカレンダーでは提携していない(11/30にバリューコマースで確認)。2026-11-30にA8の提携中98件を読んで該当なし。アクセストレード(SALEカレンダー)の提携中は11/29の確認で募集の案内1件だけ。バリューコマースのSALEカレンダーの提携済み14件にもない(11/30確認)",
     "loft": "2026-11-30にA8の提携中98件を読んで該当なし。アクセストレード(SALEカレンダー)の提携中は11/29の確認で募集の案内1件だけ。バリューコマースのSALEカレンダーの提携済み14件にもない(11/30確認)",
     "anamall": "2026-11-30にA8の提携中98件を読んで該当なし。アクセストレード(SALEカレンダー)の提携中は11/29の確認で募集の案内1件だけ。バリューコマースのSALEカレンダーの提携済み14件にもない(11/30確認)",
     "sonystore": "3つのASPに案件がない(アクセストレードでも「ソニーストア」「SONY」「ソニー」を検索して該当なし、2026-11-23確認)。楽天市場・Yahoo!・Amazonの公式ストアは、開いて確かめられなかった",
