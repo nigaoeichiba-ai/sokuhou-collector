@@ -779,7 +779,7 @@ class CountsOnlyTest(unittest.TestCase):
 
     def test_the_page_shows_counts_latest_date_and_the_link_but_no_place(self):
         html = self.read("live/fukushima/index.html")
-        self.assertIn("福島県が公表している令和8年度の記録は、4件です", html)
+        self.assertIn("福島県の令和8年度の記録は4件で、最新は", html)
         self.assertIn("最新は10月3日(4日前)の分です", html)
         self.assertIn("<tr><td>福島市</td><td>3</td><td>10月3日</td></tr>", html)
         self.assertNotIn("https://www.pref.fukushima.lg.jp/x.html", html)

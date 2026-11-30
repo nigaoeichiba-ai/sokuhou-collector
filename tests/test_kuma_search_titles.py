@@ -42,6 +42,14 @@ class CountsHeadingsTest(unittest.TestCase):
             self.assertTrue(got["title"].startswith("長野県のクマの目撃・出没の件数"), got["title"])
             self.assertNotIn("だけの件数", got["lead"])
 
+    def test_the_publisher_is_not_the_subject_of_the_opening_sentence(self):
+        c = {**counts("yamagata", ["山形市", "米沢市"]), "name": "山形県"}
+        got = live_mod.counts_headings(c, "山形県", TODAY)
+        self.assertTrue(got["lead"].startswith("山形県の令和8年度の記録は114件で、最新は10月27日"), got["lead"])
+        self.assertTrue(got["description"].startswith("山形県の令和8年度の"), got["description"])
+        for key in ("lead", "description"):
+            self.assertNotIn("公表", got[key])
+
 
 @unittest.skipUnless(HAVE_PYPDF, "pypdf is not installed")
 class CapturesTitleTest(unittest.TestCase):

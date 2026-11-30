@@ -770,9 +770,10 @@ def counts_headings(c: dict, pname: str, today: date) -> dict[str, str]:
                 "title": f"{city}の熊(クマ)出没・目撃情報【最新{latest}】{pname}・{fy_label(cur)}・{total}件",
                 "description": f"{city}の{fy_label(cur)}のクマの目撃・出没の記録は{total}件で、最新は{latest}の分です。月別の件数{'と、場所を確認できた目撃' if recs else ''}を載せています。"}
     return {"h1": f"{pname}のクマの目撃・出没の件数({fy_label(cur)}・{c['name']})",
-            "lead": f"{c['name']}が公表している{fy_label(cur)}の記録は、{total}件です。最新は{latest}({ago_text(c['latest'], today)})の分です。市町村別・月別の件数を載せています{places}。",
+            # the publisher is not the subject of the sentence (owner, 2026-11-17); the credits and disclaimers further down stay
+            "lead": f"{pname}の{fy_label(cur)}の記録は{total}件で、最新は{latest}({ago_text(c['latest'], today)})の分です。市町村別・月別の件数を載せています{places}。",
             "title": f"{pname}のクマの目撃・出没の件数({fy_label(cur)}・{total}件・市町村別)",
-            "description": f"{c['name']}が公表している{fy_label(cur)}のクマの目撃・出没の件数({total}件)を、市町村別・月別に整理しています。最新は{latest}の分です。"}
+            "description": f"{pname}の{fy_label(cur)}のクマの目撃・出没の件数({total}件)を、市町村別・月別に整理しています。最新は{latest}の分です。"}
 
 
 def counts_page(page, d: dict, c: dict, today: date, links: dict) -> str:
