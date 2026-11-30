@@ -221,6 +221,7 @@ def main() -> None:
     ap.add_argument("--plan", action="store_true", help="count the first-pass requests and exit")
     ap.add_argument("--new-only", action="store_true", help="with --candidates: keep the shortlist of pages that already have one (--out is read first)")
     a = ap.parse_args()
+    ct.require_private()
     c = ct.load()
     if a.plan:
         reqs = plan(c)

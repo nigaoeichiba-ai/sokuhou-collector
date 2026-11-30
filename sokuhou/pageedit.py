@@ -206,7 +206,7 @@ def parse_edit(text: str) -> dict:
 
 
 def edited_path(site: str) -> Path:
-    return sl.DATA / "edited" / f"{site}.json"
+    return sl.private_style_path("edited", site) or sl.DATA / "edited" / f"{site}.json"
 
 
 def load_edited(site: str) -> dict:

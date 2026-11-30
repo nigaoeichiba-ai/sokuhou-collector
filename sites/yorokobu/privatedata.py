@@ -21,10 +21,14 @@ import tempfile
 import time
 from pathlib import Path
 
+from sites.yorokobu import privatecontent
+
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
 REMOTE_DIR = "yorokobu-private"                    # in the SSH user's home, beside public_html: nothing in it is served
-FILES = ("yorokobu_compare.json", "yorokobu_yahoo.json", "yorokobu_ranking.json", "yorokobu_candidates.json", "yorokobu_items.json")
+FILES = ("yorokobu_compare.json", "yorokobu_yahoo.json", "yorokobu_ranking.json", "yorokobu_candidates.json", "yorokobu_items.json",
+         "yorokobu_content.tar.gz",       # the content files with product data (privatecontent.py); a pull unpacks it into sites/yorokobu/content/
+         "yorokobu_ask_pop.json")         # the counters keyed by product (askstats.py)
 BUILD_FILES = ("yorokobu_items_db.json", "yorokobu_gacha_db.json", "yorokobu_rec_db.json")            # made by the build and only pushed (api/items.php reads them); a pull of everything does not fetch them
 WAIT = (0, 10, 30)                                 # seconds before the 1st, 2nd and 3rd try: a connection that fails at once (ssh 255, seen on 2026-10-18 for all four files in two deploys) is tried again after a pause
 PORT = os.environ.get("SSH_PORT", "10022")
@@ -97,10 +101,26 @@ def _pull(ssh: list[str], names: list[str]) -> int:
                     (DATA / m.name).write_bytes(tf.extractfile(m).read())
                     got.add(m.name)
                     print(f"privatedata: pulled {m.name} ({m.size // 1024} KB)")
+                    if m.name == privatecontent.BUNDLE_NAME and not privatecontent.has_master():   # a workflow: put the files where the build reads them (on the owner's PC the master does this)
+                        print(f"privatedata: unpacked {privatecontent.unpack((DATA / m.name).read_bytes())} private content files")
     for n in names:
         if n not in got:
             print(f"privatedata: {n} is not on the server yet; skipped")
     return 0
+
+
+def fetch_bytes(name: str) -> bytes | None:
+    """One file of the server's private folder, into memory only (privatecontent verify); None when it is not there or the connection failed."""
+    with tempfile.TemporaryDirectory() as td:
+        global DATA
+        got = Path(td)
+        keep, DATA = DATA, got
+        try:
+            c = run("pull", [name])
+        finally:
+            DATA = keep
+        f = got / name
+        return f.read_bytes() if c == 0 and f.is_file() else None
 
 
 def _push(ssh: list[str], names: list[str]) -> int:

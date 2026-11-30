@@ -18,7 +18,7 @@ PAGE = """<!doctype html><html><head><title>お中元の贈り物 夏の挨拶�
 <p><b>PR</b> このページには広告を含みます</p>
 <h2>地域の時期に合わせる</h2>
 <p>お中元の時期は地域で少し差があります。関東では七月上旬から中旬、関西では七月中旬から八月中旬を目安に考えることが多いです。</p>
-<ul><li>(removed product)</li><li>★4.8(833件)送料無料</li></ul>
+<ul><li>架空茶園 黒ほうじ ティーバッグ 2本セット</li><li>★4.8(833件)送料無料</li></ul>
 <p>詳しくは<a href="/x/">こちら</a>をご覧ください。</p>
 <blockquote><p>おかげさまで、今年もたのしくすごせました。</p></blockquote>
 <button>リンクをコピー</button></main>
@@ -71,7 +71,7 @@ class Units(unittest.TestCase):
         by_text = {x.text: x for x in u}
         self.assertFalse(by_text["PR このページには広告を含みます"].editable)           # two text nodes: shown, not editable
         self.assertFalse(by_text["詳しくはこちらをご覧ください"].editable) if "詳しくはこちらをご覧ください" in by_text else None
-        self.assertFalse(by_text["(removed product)"].editable)  # a shop's product title is somebody else's data
+        self.assertFalse(by_text["架空茶園 黒ほうじ ティーバッグ 2本セット"].editable)  # a shop's product title is somebody else's data
         self.assertFalse(by_text["★4.8(833件)送料無料"].editable)
         self.assertTrue(by_text["リンクをコピー"].editable)
         for skipped in ("トップ", "運営者情報編集方針", "おかげさまで、今年もたのしくすごせました。"):

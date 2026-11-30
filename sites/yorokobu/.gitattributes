@@ -1,0 +1,2 @@
+# one line per publish of the private content; a merge keeps both sides
+private_content.log merge=union

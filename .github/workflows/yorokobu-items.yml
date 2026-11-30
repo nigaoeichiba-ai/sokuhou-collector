@@ -28,6 +28,12 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
+      - name: Take the private content files (daily picks, articles, picked codes; never in the repository - sites/yorokobu/privatecontent.py)
+        env:
+          XSERVER_SSH_KEY: ${{ secrets.XSERVER_SSH_KEY }}
+          XSERVER_HOST: ${{ secrets.XSERVER_HOST }}
+          XSERVER_USER: ${{ secrets.XSERVER_USER }}
+        run: python -m sites.yorokobu.privatedata pull yorokobu_content.tar.gz
       - name: Fetch the page data
         env:
           RAKUTEN_APP_ID: ${{ secrets.RAKUTEN_APP_ID }}

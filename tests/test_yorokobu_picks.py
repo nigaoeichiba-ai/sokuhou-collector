@@ -211,7 +211,7 @@ class PagesTest(unittest.TestCase):
         self.assertEqual(a_part.count(">楽天市場で探す<"), 10)
         self.assertIn("https://hb.afl.rakuten.co.jp/hgc/aaaa1111.bbbb2222.cccc3333.dddd4444/?pc=", r_part)
         self.assertIn("tag=amazonmacs-22", a_part)
-        self.assertIn("https://www.amazon.co.jp/dp/XXXXXXXXXX/ref=nosim?tag=amazonmacs-22", a_part)
+        self.assertIn(f"https://www.amazon.co.jp/dp/{self.d['amazon'][0]['asin']}/ref=nosim?tag=amazonmacs-22", a_part)
 
     def test_rakuten_cards_show_the_price_from_the_lookup_amazon_cards_show_none_and_say_the_picture_is_an_image(self):
         html = self.read("picks/2026-10-11/index.html")
@@ -256,10 +256,11 @@ class PagesTest(unittest.TestCase):
 
     def test_a_product_that_rakuten_no_longer_lists_as_available_is_left_out(self):
         with tempfile.TemporaryDirectory() as tmp:
-            out = render(Path(tmp), [self.d], live_items(self.d, sold_out=("removed:0",)))
+            gone = self.d["rakuten"][4]["code"]                               # r5 of the sample day
+            out = render(Path(tmp), [self.d], live_items(self.d, sold_out=(gone,)))
             html = (out / "picks/2026-10-11/index.html").read_text(encoding="utf-8")
             self.assertIn("楽天市場で選ぶ9点", html)
-            self.assertNotIn("塚田商店", html)
+            self.assertNotIn(self.d["rakuten"][4]["headline"], html)
             self.assertIn("今日のおすすめギフト19選", html)
 
     def test_without_a_lookup_no_card_of_the_shop_is_shown_because_nothing_of_it_is_stored(self):

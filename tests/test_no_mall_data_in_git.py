@@ -5,8 +5,11 @@ KNOWN_PENDING lists the files that still hold mall data and are being moved to t
 a file that is not on it must be clean, and a file on it that became clean must be taken off the list (so the list never hides new leaks)."""
 import re
 import subprocess
+import tempfile
 import unittest
 from pathlib import Path
+
+from sites.yorokobu import privatecontent
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -21,6 +24,8 @@ SECRET = re.compile(
     r"-----BEGIN [A-Z ]*PRIVATE KEY-----|\b(?:ghp|gho|ghs|github_pat)_[A-Za-z0-9_]{30,}|\bAKIA[0-9A-Z]{16}\b"
     r"|(?i:application_?id|app_?id)[\"']?\s*[:=]\s*[\"']?\d{16,20}\b")
 DATA_EXT = (".json", ".jsonl", ".csv", ".tsv", ".txt")
+# Owner 2026-11-30: no exception - an ASIN, a Rakuten item code or the content files that carry them never enter the public repository (sites/yorokobu/privatecontent.py)
+ID = re.compile(r"""["']asin["']\s*:\s*["'][A-Z0-9]{10}["']|["']B0[A-Z0-9]{8}["']|["'][a-z0-9][a-z0-9_\-]*:\d{8}["']|pop\.a\.[A-Z0-9]{10}|pop\.r\.[a-z0-9_\-]+:\d+""")
 
 
 def tracked():
@@ -46,7 +51,51 @@ def mall_hits(files):
     return bad
 
 
+def private_paths(files):
+    return sorted(p for p in files if privatecontent.PRIVATE_PATH.match(p))
+
+
+def id_hits(files, reader=read):
+    bad = {}
+    for p in files:
+        if p.startswith("tests/") or not p.endswith(DATA_EXT):
+            continue
+        n = len(ID.findall(reader(p)))
+        if n:
+            bad[p] = n
+    return bad
+
+
 class NoMallDataInGit(unittest.TestCase):
+    def test_the_private_content_files_are_not_tracked(self):
+        bad = private_paths(tracked())
+        self.assertEqual(bad[:10], [], f"{len(bad)} private content file(s) are tracked in the PUBLIC repository: never `git add` them; use `python -m sites.yorokobu.privatecontent publish`")
+
+    def test_no_product_identifier_in_data_files(self):
+        bad = id_hits(tracked())
+        self.assertEqual(bad, {}, "an ASIN or a Rakuten item code is in a tracked data file (owner 2026-11-30, no exception): keep it in the private store: " + str(bad))
+
+    @unittest.skipUnless(privatecontent.files_in(privatecontent.CONTENT), "the private content is not here (a run that did not pull it)")
+    def test_no_tracked_file_quotes_a_product_of_the_private_content(self):
+        """every file of the repository against every ASIN, item code and Amazon product name of the private content (runs where that content is: the owner's PC and the yorokobu deploy)"""
+        hits = privatecontent.leak_hits(tracked(), privatecontent.identifiers())
+        self.assertEqual(hits, {}, "tracked file(s) quote a product identifier or name of the private content: " + str(hits))
+
+    def test_the_identifier_checks_detect_a_leak(self):
+        """negative test: each shape of identifier and each private path is flagged; made-up values only"""
+        asin, code = "B0" + "TEST0001", "testshop" + ":" + "10000001"
+        for sample in ('{"asin": "%s"}' % asin, '{"scores": {"%s": [1, 2, 3, 4]}}' % asin, '{"code": "%s"}' % code, '{"backups": ["%s"]}' % code, '{"pop.a.%s": 3}' % asin, '{"pop.r.%s": 3}' % code):
+            self.assertEqual(id_hits(["x.json"], lambda _: sample), {"x.json": 1}, sample)
+        self.assertEqual(id_hits(["x.json"], lambda _: '{"at": "10:00", "note": "ratio 3:2", "slug": "birthday"}'), {})
+        paths = ["sites/yorokobu/content/daily/2026-12-01.json", "sites/yorokobu/content/features/a-b.json", "sites/yorokobu/content/picks.json",
+                 "sites/yorokobu/content/amazon_picks.json", "sites/yorokobu/content/amazon_rank.json"]
+        self.assertEqual(private_paths(paths + ["sites/yorokobu/content/themes.json"]), sorted(paths))
+        ids = {"asin": {asin}, "code": {code}, "name": {"テストの架空の商品の名前"}}
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "a.py").write_text(f"# {asin} {code} テストの架空の商品の名前", encoding="utf-8")
+            (Path(d) / "b.py").write_text("nothing here", encoding="utf-8")
+            self.assertEqual(privatecontent.leak_hits(["a.py", "b.py"], ids, Path(d)), {"a.py": {"asin": 1, "code": 1, "name": 1}})
+
     def test_no_new_mall_data_files(self):
         files = tracked()
         bad = mall_hits(files)

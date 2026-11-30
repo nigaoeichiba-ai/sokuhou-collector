@@ -375,9 +375,21 @@ def rewrites_path(site: str) -> Path:
     return DATA / "rewrites" / f"{site}.json"
 
 
-def load_rewrites(site: str) -> list[dict]:
-    f = rewrites_path(site)
-    if not f.exists():
+def private_style_path(kind: str, site: str) -> Path | None:
+    """yorokobu's style files that quote product names live in the private master, not in the public repository (sites/yorokobu/privatecontent.py).  `kind`: judged, edited or rewrites.
+    None for another site, for a test that moved DATA, and (but for the rewrites a workflow unpacked) where there is no master."""
+    if site != "yorokobu":
+        return None
+    from sites.yorokobu import privatecontent as pc
+    if DATA != pc.ROOT / "data" / "style":
+        return None
+    if pc.has_master():
+        return pc.master_dir() / "style" / (pc.REWRITES_NAME if kind == "rewrites" else f"{kind}.json")
+    return pc.REWRITES_CI if kind == "rewrites" else None
+
+
+def _entries(f: Path | None) -> list[dict]:
+    if not f or not f.exists():
         return []
     try:
         return json.loads(f.read_text(encoding="utf-8")).get("entries", [])
@@ -385,10 +397,25 @@ def load_rewrites(site: str) -> list[dict]:
         return []
 
 
+def load_rewrites(site: str) -> list[dict]:
+    return _entries(rewrites_path(site)) + _entries(private_style_path("rewrites", site))
+
+
 def save_rewrites(site: str, entries: list[dict]) -> None:
     f = rewrites_path(site)
     f.parent.mkdir(parents=True, exist_ok=True)
     entries = sorted(entries, key=lambda e: (e["added"], e["from"]))
+    private = private_style_path("rewrites", site)
+    if private is not None:                                  # a line that holds a product name or a code goes to the private file, never to the public one
+        from sites.yorokobu import privatecontent as pc
+        ids = pc.identifiers()
+        words = ids["asin"] | ids["code"] | ids["name"]
+        kept = {e["from"] for e in _entries(private)}
+        secret = [e for e in entries if e["from"] in kept or any(w in e["from"] or w in e.get("to", "") for w in words)]
+        entries = [e for e in entries if e not in secret]
+        if secret or private.exists():
+            private.parent.mkdir(parents=True, exist_ok=True)
+            private.write_text(json.dumps({"entries": secret}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     f.write_text(json.dumps({"_note": "exact original -> rewording, applied after the build by sokuhou.styleloop (delete a line to undo it)", "entries": entries}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
@@ -702,7 +729,7 @@ def parse_judgement(text: str, n: int) -> dict[int, dict]:
 
 
 def judged_path(site: str) -> Path:
-    return DATA / "judged" / f"{site}.json"
+    return private_style_path("judged", site) or DATA / "judged" / f"{site}.json"
 
 
 def load_judged(site: str) -> dict:

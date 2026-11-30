@@ -36,6 +36,14 @@ def merge(folder: Path) -> dict:
     return {"months": months, "total": dict(sorted(total.items()))}
 
 
+def split(data: dict) -> tuple[dict, dict]:
+    """(public, private): the counters keyed by a product (pop.r.<item code>, pop.a.<ASIN>) leave the file of the public repository."""
+    def part(counts: dict, product: bool) -> dict:
+        return {k: v for k, v in counts.items() if k.startswith("pop.") == product}
+    public = {"months": {m: part(c, False) for m, c in data["months"].items()}, "total": part(data["total"], False)}
+    return public, {"total": part(data["total"], True)}
+
+
 def load(path: Path) -> dict:
     try:
         d = json.loads(path.read_text(encoding="utf-8"))
@@ -74,17 +82,20 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dir")
     ap.add_argument("--out")
     ap.add_argument("--report")
+    ap.add_argument("--pop-out", help="the private file of the counters keyed by product (default: data/yorokobu_ask_pop.json beside --out)")
     a = ap.parse_args(argv)
     if a.report:
         print(report(load(Path(a.report))))
         return 0
     if not (a.dir and a.out):
         ap.error("--dir and --out, or --report")
-    data = merge(Path(a.dir))
+    data, pop = split(merge(Path(a.dir)))
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-    print(f"months: {len(data['months'])}, counters: {len(data['total'])}")
+    pop_out = Path(a.pop_out) if a.pop_out else out.parent / "yorokobu_ask_pop.json"
+    pop_out.write_text(json.dumps(pop, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
+    print(f"months: {len(data['months'])}, counters: {len(data['total'])}, product counters (private): {len(pop['total'])}")
     return 0
 
 

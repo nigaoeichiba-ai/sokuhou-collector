@@ -26,7 +26,7 @@ def fixture_with(picks):
     return dst
 
 
-GOOD = {"asin": "XXXXXXXXXX", "name": "テスト菓子", "maker": "テスト社", "kind": "食べもの・飲みもの", "occasions": ["birthday"],
+GOOD = {"asin": "TESTGOOD01", "name": "テスト菓子", "maker": "テスト社", "kind": "食べもの・飲みもの", "occasions": ["birthday"],
         "why": "個包装なので、家族で分けられます。", "source": "テスト"}
 
 
@@ -80,7 +80,8 @@ class AmazonPicksTest(unittest.TestCase):
 
     def test_a_pick_for_certain_recipients_is_not_shown_to_other_recipients(self):
         c = content.load()
-        glen = next(p for p in c["amazon"] if p["asin"] == "XXXXXXXXXX")
+        glen = next(p for p in c["amazon"] if "father" in (p.get("recipients") or []) and "baby" not in p["recipients"]
+                    and "fathers-day" in p["occasions"] and "mothers-day" not in p["occasions"])
         self.assertIn(glen, build.amazon_picks_for(c, "fathers-day", "father"))
         self.assertNotIn(glen, build.amazon_picks_for(c, "fathers-day", "baby"))
         # a child's page shows only the picks that name the child (2026-11-27: round chocolates on the baby and toddler Christmas pages)

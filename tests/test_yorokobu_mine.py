@@ -48,7 +48,7 @@ class RankingTest(unittest.TestCase):
 
 class CounterKeyTest(unittest.TestCase):
     def test_the_server_twin_accepts_product_keys_and_nothing_else(self):
-        for good in ("pop.r.removed:0", "pop.a.XXXXXXXXXX", "dock.occ.birthday"):
+        for good in ("pop.r.testshop:10000001", "pop.a.TESTTEST01", "dock.occ.birthday"):
             self.assertTrue(ask_mock.STAT.match(good), good)
         for bad in ("pop.x.abc", "pop.r.", "pop.r.a b", "pop.r.../etc", "pop.r.<script>", "ask.q1.home", "pop.r." + "a" * 70, "POP.r.abc"):
             self.assertFalse(ask_mock.STAT.match(bad), bad)
@@ -57,7 +57,7 @@ class CounterKeyTest(unittest.TestCase):
         php = (Path(build.__file__).parent / "ask_receiver.php.tpl").read_text(encoding="utf-8")
         self.assertIn(r"pop\.[ra]\.[A-Za-z0-9._:-]{3,64}", php)
         from sites.yorokobu import askstats
-        self.assertTrue(askstats.KEY.match("pop.r.removed:0"))
+        self.assertTrue(askstats.KEY.match("pop.r.testshop:10000001"))
         self.assertFalse(askstats.KEY.match("pop.r.a b"))
 
 

@@ -140,7 +140,7 @@ class NaturalTextIsLeftAlone(unittest.TestCase):
         self.assertEqual(nj.check_text(text * 2, None, path="privacy/index.html"), [])
 
     def test_names_and_labels_without_a_full_stop_are_not_prose(self):
-        html = "<ul><li>想いを伝える雑貨ギフト irodori ヤフー店</li><li>(removed product)</li></ul>"
+        html = "<ul><li>想いを伝える雑貨ギフト irodori ヤフー店</li><li>架空茶舗 煎茶 三角ティーバッグ 2g×50P</li></ul>"
         self.assertEqual(ids_html(html, "yorokobu"), set())
 
     def test_the_rewritten_examples_are_clean_for_their_own_rule(self):

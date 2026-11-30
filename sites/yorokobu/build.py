@@ -2357,6 +2357,7 @@ def main() -> None:
     items_path = Path(a.items)
     items = json.loads(items_path.read_text(encoding="utf-8")) if items_path.exists() else None
     try:
+        ct.require_private()
         files = render_site(ct.load(), items, cfg, Path(a.out), release=a.release, ranking=rk.load(), compare_data=compare.load(), yahoo_data=compare.load_yahoo())
     except BuildError as e:
         sys.exit(str(e))

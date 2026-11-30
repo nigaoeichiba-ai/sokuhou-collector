@@ -295,6 +295,7 @@ def main() -> None:
         sys.exit("no ranking could be fetched; the file is left unchanged")
     out = Path(a.out)
     from sites.yorokobu import content as ct
+    ct.require_private()
     filters = ct.load()["filters"]
     store = update(load(out), fresh, now.date(), keep=lambda slug, it: shown(it, filters, SEGMENTS[slug].get("strict", True), SEGMENTS[slug].get("recipient")))
     out.parent.mkdir(parents=True, exist_ok=True)

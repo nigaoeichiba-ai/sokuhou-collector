@@ -37,17 +37,10 @@
    "dock.top.coffee_tea": 1,
    "dock.top.cozy_home": 1,
    "dock.type.alone-time": 1,
-   "dock.type.practical-steady": 1,
-   "pop.a.XXXXXXXXXX": 1,
-   "pop.a.XXXXXXXXXX": 1,
-   "pop.r.removed:0": 1,
-   "pop.r.naturavie:10004784": 1,
-   "pop.r.removed:0": 1
+   "dock.type.practical-steady": 1
   },
   "2026-11": {
-   "ask.new.o": 2,
-   "pop.r.canpanera:10093419": 1,
-   "pop.r.dotline:10000195": 1
+   "ask.new.o": 2
   }
  },
  "total": {
@@ -87,13 +80,6 @@
   "dock.top.coffee_tea": 1,
   "dock.top.cozy_home": 1,
   "dock.type.alone-time": 1,
-  "dock.type.practical-steady": 1,
-  "pop.a.XXXXXXXXXX": 1,
-  "pop.a.XXXXXXXXXX": 1,
-  "pop.r.removed:0": 1,
-  "pop.r.canpanera:10093419": 1,
-  "pop.r.dotline:10000195": 1,
-  "pop.r.naturavie:10004784": 1,
-  "pop.r.removed:0": 1
+  "dock.type.practical-steady": 1
  }
 }

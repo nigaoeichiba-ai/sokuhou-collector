@@ -148,6 +148,7 @@ def main() -> None:
     ap.add_argument("--out", default="out/yorokobu_items.json")
     ap.add_argument("--limit-pairs", type=int)
     a = ap.parse_args()
+    ct.require_private()
     c = ct.load()
     picks_file = ct.CONTENT_DIR / "picks.json"
     picks = json.loads(picks_file.read_text(encoding="utf-8")) if picks_file.exists() else {}

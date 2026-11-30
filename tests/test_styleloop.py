@@ -719,6 +719,8 @@ class SearchTexts(unittest.TestCase):
     FEATURE = Path(__file__).resolve().parents[1] / "sites" / "yorokobu" / "content" / "features" / "montblanc-morin.json"
 
     def feature_root(self, d):
+        if not self.FEATURE.exists():                      # the articles are private content (sites/yorokobu/privatecontent.py): only the owner's PC and the yorokobu deploy have them
+            self.skipTest("the private content is not here")
         c = Path(d) / "sites" / "yorokobu" / "content" / "features"
         c.mkdir(parents=True)
         raw = self.FEATURE.read_text(encoding="utf-8")

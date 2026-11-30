@@ -2,7 +2,8 @@ name: yorokobu-ask-stats
 
 # yorokobu-present.com: once a day, copies the COUNTERS of the 診断ドック and of the answers of all "それとなく聞く" surveys (how often each option was chosen: no survey,
 # no person, no answer of anyone) from the server into data/yorokobu_ask_stats.json.  The site shows them as a page of the data room once there are enough, and the
-# routines read them to improve the questions and the report (sites/yorokobu/askstats.py).  The commit touches only that file.
+# routines read them to improve the questions and the report (sites/yorokobu/askstats.py).  The commit touches only that file; the counters keyed by a product (pop.*) go to
+# the server's private folder instead (owner 2026-11-30: no product identifier in the public repository).
 #
 # Needs the XSERVER_* secrets of the deploy.  Without them the job ends quietly.
 
@@ -70,6 +71,13 @@ jobs:
       - name: Merge
         if: steps.gate.outputs.go == 'true'
         run: python -m sites.yorokobu.askstats --dir stats --out data/yorokobu_ask_stats.json
+      - name: Store the counters keyed by product privately (the server's private folder, never the repository)
+        if: steps.gate.outputs.go == 'true'
+        env:
+          XSERVER_SSH_KEY: ${{ secrets.XSERVER_SSH_KEY }}
+          XSERVER_HOST: ${{ secrets.XSERVER_HOST }}
+          XSERVER_USER: ${{ secrets.XSERVER_USER }}
+        run: python -m sites.yorokobu.privatedata push yorokobu_ask_pop.json
       - name: Commit
         if: steps.gate.outputs.go == 'true'
         run: |

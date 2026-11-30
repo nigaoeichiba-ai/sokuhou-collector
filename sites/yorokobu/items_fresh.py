@@ -152,6 +152,7 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     src = Path(a.src)
     data = json.loads(src.read_text(encoding="utf-8")) if src.exists() else None
+    ct.require_private()
     c = ct.load()
     picks_file = ct.CONTENT_DIR / "picks.json"
     picks = json.loads(picks_file.read_text(encoding="utf-8")) if picks_file.exists() else {}

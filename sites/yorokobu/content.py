@@ -9,7 +9,7 @@ import json
 import re
 from pathlib import Path
 
-from sites.yorokobu import surveyguard
+from sites.yorokobu import privatecontent, surveyguard
 from sokuhou.sitekit import BuildError
 
 HERE = Path(__file__).resolve().parent
@@ -71,6 +71,15 @@ def _fallback_ideas(p: dict) -> list[dict]:
 def _load_features(content_dir: Path) -> list[dict]:
     from sites.yorokobu import features
     return features.load(content_dir / "features")
+
+
+def require_private() -> None:
+    """The product content is not in the repository (privatecontent.py).  `load` works without it (minna reads the occasions and recipients only), so every command that
+    publishes or fetches for yorokobu calls this first: without the files the pick and article pages would silently vanish."""
+    try:
+        privatecontent.require()
+    except privatecontent.PrivateContentError as e:
+        raise BuildError(str(e)) from None
 
 
 def load(content_dir: Path = CONTENT_DIR) -> dict:

@@ -36,7 +36,7 @@ jobs:
           XSERVER_SSH_KEY: ${{ secrets.XSERVER_SSH_KEY }}
           XSERVER_HOST: ${{ secrets.XSERVER_HOST }}
           XSERVER_USER: ${{ secrets.XSERVER_USER }}
-        run: python -m sites.yorokobu.privatedata pull yorokobu_ranking.json
+        run: python -m sites.yorokobu.privatedata pull yorokobu_ranking.json yorokobu_content.tar.gz   # the second one: the private content files (privatecontent.py)
       - name: Fetch today's ranking
         env:
           RAKUTEN_APP_ID: ${{ secrets.RAKUTEN_APP_ID }}

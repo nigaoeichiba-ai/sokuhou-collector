@@ -14,6 +14,7 @@ from sokuhou.sitekit import crumbs, esc
 
 ROOT = Path(__file__).resolve().parents[2]
 STATS_FILE = ROOT / "data" / "yorokobu_ask_stats.json"
+POP_FILE = ROOT / "data" / "yorokobu_ask_pop.json"      # the counters keyed by product: private, taken from the server by the deploy (privatedata.py), never in git
 MIN_TOTAL = 60        # presses behind the block, all products together
 MIN_EACH = 3          # presses of a product for it to be listed
 MIN_PRODUCTS = 4      # products that reach MIN_EACH
@@ -27,11 +28,18 @@ def _b():
 
 
 def load_stats(path: Path | None = None) -> dict:
-    try:
-        d = json.loads((path or STATS_FILE).read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return {}
-    return d if isinstance(d, dict) else {}
+    def read(p: Path) -> dict:
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return {}
+        return d if isinstance(d, dict) else {}
+    if path:
+        return read(path)
+    d, pop = read(STATS_FILE), read(POP_FILE)
+    if pop.get("total"):
+        d = {**d, "total": {**d.get("total", {}), **pop["total"]}}
+    return d
 
 
 def ranking(stats: dict, products: dict[str, dict]) -> list[dict]:
