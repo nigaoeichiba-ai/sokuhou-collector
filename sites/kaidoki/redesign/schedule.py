@@ -136,7 +136,7 @@ def R(id, mall, title, rule, href, note, src, days=None, pattern=None, skip=(), 
 
 # The confirmed entries the site did not have before (the Yahoo! official guide read on VERIFIED).
 EXTRA_CONFIRMED = [
-    C("ybrand-2027-02", "yahoo", "ヤフショ Brand Weekクーポン・ポイントキャンペーン", "2027-02-09", "2027-02-15", "2027年2月9日(火)12時から2月15日(月)23時59分まで", "/yahoo/",
+    C("ybrand-2027-02", "yahoo", "ヤフショ Brand Weekクーポン・ポイントキャンペーン", "2027-02-09", "2027-02-15", "2027年2月9日(火)12時から2月15日(月)23時59分まで", "/yahoo/", checked="2026-12-01",
       note="ポイント企画のページは、2月9日12時に公開の予定です。"),
 ]
 
