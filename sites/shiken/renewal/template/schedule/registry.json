@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-16T04:00:00.000Z",
+  "updatedAt": "2026-11-30T03:00:00.000Z",
   "exams": [
     {
       "id": "toeic",
@@ -95,7 +95,7 @@
       "field": "語学",
       "edition": "2026年11月15日実施回",
       "page": "https://www.iibc-global.org/toeic/test/lr/guide01/schedule.html",
-      "description": "午前・午後の2回実施。受験地や受付時刻は、申し込む回の公式案内で確かめておいてください。",
+      "description": "午前・午後の2回実施。受験地や受付時刻は、申し込む回の主催者の案内で確かめておいてください。",
       "category": "qualification"
     },
     {
@@ -107,7 +107,7 @@
       "field": "語学",
       "edition": "2026年12月6日実施回",
       "page": "https://www.iibc-global.org/toeic/test/lr/guide01/schedule.html",
-      "description": "午前・午後の2回実施。受験地や受付時刻は、申し込む回の公式案内で確かめておいてください。",
+      "description": "午前・午後の2回実施。受験地や受付時刻は、申し込む回の主催者の案内で確かめておいてください。",
       "category": "qualification"
     },
     {
@@ -119,7 +119,7 @@
       "field": "語学",
       "edition": "2026年12月19日実施回",
       "page": "https://www.iibc-global.org/toeic/test/lr/guide01/schedule.html",
-      "description": "午前・午後の2回実施。受験地や受付時刻は、申し込む回の公式案内で確かめておいてください。",
+      "description": "午前・午後の2回実施。受験地や受付時刻は、申し込む回の主催者の案内で確かめておいてください。",
       "category": "qualification"
     },
     {
@@ -131,7 +131,7 @@
       "field": "語学",
       "edition": "2027年1月24日実施回",
       "page": "https://www.iibc-global.org/toeic/test/lr/guide01/schedule.html",
-      "description": "午前・午後の2回実施。受験地や受付時刻は、申し込む回の公式案内で確かめておいてください。",
+      "description": "午前・午後の2回実施。受験地や受付時刻は、申し込む回の主催者の案内で確かめておいてください。",
       "category": "qualification"
     },
     {
@@ -143,7 +143,7 @@
       "field": "語学",
       "edition": "2027年2月14日実施回",
       "page": "https://www.iibc-global.org/toeic/test/lr/guide01/schedule.html",
-      "description": "午前・午後の2回実施。受験地や受付時刻は、申し込む回の公式案内で確かめておいてください。",
+      "description": "午前・午後の2回実施。受験地や受付時刻は、申し込む回の主催者の案内で確かめておいてください。",
       "category": "qualification"
     },
     {
@@ -155,7 +155,7 @@
       "field": "語学",
       "edition": "2027年3月6日実施回",
       "page": "https://www.iibc-global.org/toeic/test/lr/guide01/schedule.html",
-      "description": "午前・午後の2回実施。受験地や受付時刻は、申し込む回の公式案内で確かめておいてください。",
+      "description": "午前・午後の2回実施。受験地や受付時刻は、申し込む回の主催者の案内で確かめておいてください。",
       "category": "qualification"
     },
     {
@@ -167,7 +167,7 @@
       "field": "語学",
       "edition": "2027年3月14日実施回",
       "page": "https://www.iibc-global.org/toeic/test/lr/guide01/schedule.html",
-      "description": "午前・午後の2回実施。受験地や受付時刻は、申し込む回の公式案内で確かめておいてください。",
+      "description": "午前・午後の2回実施。受験地や受付時刻は、申し込む回の主催者の案内で確かめておいてください。",
       "category": "qualification"
     },
     {
@@ -1624,7 +1624,7 @@
       "url": "https://www.pref.iwate.jp/_res/projects/default_project/_page_/001/006/462/r9_youkou.pdf"
     },
     "catalog-koko-iwate-extra-1": {
-      "title": "県立高等学校入学者選抜（公式案内、10月22日更新）",
+      "title": "県立高等学校入学者選抜（主催者の案内、10月22日更新）",
       "url": "https://www.pref.iwate.jp/kyouikubunka/kyouiku/gakkou/senbatsu/index.html"
     },
     "catalog-koko-iwate-extra-2": {
@@ -1680,7 +1680,7 @@
       "url": "https://www.pref.saitama.lg.jp/f2208/r9nyuushiqa.html"
     },
     "catalog-koko-saitama-extra-2": {
-      "title": "実施要項・選抜要領（公式案内）",
+      "title": "実施要項・選抜要領（主催者の案内）",
       "url": "https://www.pref.saitama.lg.jp/f2208/r9nyuushi-jisshiyoukou.html"
     },
     "catalog-koko-chiba": {
@@ -2091,7 +2091,7 @@
           "sourceId": "catalog-toeic-20261115"
         }
       ],
-      "notes": "午前・午後の2回実施。受験地や受付時刻は、申し込む回の公式案内で確かめておいてください。",
+      "notes": "午前・午後の2回実施。受験地や受付時刻は、申し込む回の主催者の案内で確かめておいてください。",
       "procedureNotes": [
         "受ける回と受験地を確認し、申込のページへ進みます。",
         "支払い後は、申込履歴で完了を確かめておきましょう。",
@@ -2132,7 +2132,7 @@
           "sourceId": "catalog-toeic-20261206"
         }
       ],
-      "notes": "午前・午後の2回実施。受験地や受付時刻は、申し込む回の公式案内で確かめておいてください。",
+      "notes": "午前・午後の2回実施。受験地や受付時刻は、申し込む回の主催者の案内で確かめておいてください。",
       "procedureNotes": [
         "受ける回と受験地を確認し、申込のページへ進みます。",
         "支払い後は、申込履歴で完了を確かめておきましょう。",
@@ -2173,7 +2173,7 @@
           "sourceId": "catalog-toeic-20261219"
         }
       ],
-      "notes": "午前・午後の2回実施。受験地や受付時刻は、申し込む回の公式案内で確かめておいてください。",
+      "notes": "午前・午後の2回実施。受験地や受付時刻は、申し込む回の主催者の案内で確かめておいてください。",
       "procedureNotes": [
         "受ける回と受験地を確認し、申込のページへ進みます。",
         "支払い後は、申込履歴で完了を確かめておきましょう。",
@@ -2214,7 +2214,7 @@
           "sourceId": "catalog-toeic-20270124"
         }
       ],
-      "notes": "午前・午後の2回実施。受験地や受付時刻は、申し込む回の公式案内で確かめておいてください。",
+      "notes": "午前・午後の2回実施。受験地や受付時刻は、申し込む回の主催者の案内で確かめておいてください。",
       "procedureNotes": [
         "受ける回と受験地を確認し、申込のページへ進みます。",
         "支払い後は、申込履歴で完了を確かめておきましょう。",
@@ -2255,7 +2255,7 @@
           "sourceId": "catalog-toeic-20270214"
         }
       ],
-      "notes": "午前・午後の2回実施。受験地や受付時刻は、申し込む回の公式案内で確かめておいてください。",
+      "notes": "午前・午後の2回実施。受験地や受付時刻は、申し込む回の主催者の案内で確かめておいてください。",
       "procedureNotes": [
         "受ける回と受験地を確認し、申込のページへ進みます。",
         "支払い後は、申込履歴で完了を確かめておきましょう。",
@@ -2296,7 +2296,7 @@
           "sourceId": "catalog-toeic-20270306"
         }
       ],
-      "notes": "午前・午後の2回実施。受験地や受付時刻は、申し込む回の公式案内で確かめておいてください。",
+      "notes": "午前・午後の2回実施。受験地や受付時刻は、申し込む回の主催者の案内で確かめておいてください。",
       "procedureNotes": [
         "受ける回と受験地を確認し、申込のページへ進みます。",
         "支払い後は、申込履歴で完了を確かめておきましょう。",
@@ -2337,7 +2337,7 @@
           "sourceId": "catalog-toeic-20270314"
         }
       ],
-      "notes": "午前・午後の2回実施。受験地や受付時刻は、申し込む回の公式案内で確かめておいてください。",
+      "notes": "午前・午後の2回実施。受験地や受付時刻は、申し込む回の主催者の案内で確かめておいてください。",
       "procedureNotes": [
         "受ける回と受験地を確認し、申込のページへ進みます。",
         "支払い後は、申込履歴で完了を確かめておきましょう。",
@@ -2452,7 +2452,7 @@
       "procedureNotes": [
         "1級学科の受検資格に当てはまるか確かめましょう。",
         "マイページの案内に沿って申請・決済へ進みます。",
-        "受検票の印刷方法、写真、持込み品を公式案内で確認しておきましょう。"
+        "受検票の印刷方法、写真、持込み品を主催者の案内で確認しておきましょう。"
       ],
       "scope": "FP技能検定 1級 学科・きんざい・2026年5月24日実施回",
       "sourceStatus": "verified",
@@ -2492,7 +2492,7 @@
       "procedureNotes": [
         "1級学科の受検資格に当てはまるか確かめましょう。",
         "マイページの案内に沿って申請・決済へ進みます。",
-        "受検票の印刷方法、写真、持込み品を公式案内で確認しておきましょう。"
+        "受検票の印刷方法、写真、持込み品を主催者の案内で確認しておきましょう。"
       ],
       "scope": "FP技能検定 1級 学科・きんざい・2026年9月13日実施回",
       "sourceStatus": "verified",
@@ -3950,7 +3950,7 @@
         "result": "unannounced"
       },
       "fieldNotes": {
-        "exam": "東京都の公式案内では、2027年度の詳細は決まり次第掲載するとされています。新しい案内を待ちながら、ご都合に合わせて準備を進めてください。"
+        "exam": "東京都の主催者の案内では、2027年度の詳細は決まり次第掲載するとされています。新しい案内を待ちながら、ご都合に合わせて準備を進めてください。"
       },
       "notes": [
         "東京都は2027年度試験の詳細について、決まり次第掲載すると案内しています。前年の日程は引き継いでいません。"
@@ -7143,7 +7143,7 @@
       "date": "2027-02-28",
       "type": "exam",
       "label": "二次試験・A日程",
-      "note": "1級〜3級の対象者。指定区分は公式案内・二次受験票で確認",
+      "note": "1級〜3級の対象者。指定区分は主催者の案内・二次受験票で確認",
       "primary": false,
       "sourceId": "eiken",
       "checkedAt": "2026-11-13"
@@ -7165,7 +7165,7 @@
       "date": "2027-03-07",
       "type": "exam",
       "label": "二次試験・B日程",
-      "note": "1級〜3級の対象者。指定区分は公式案内・二次受験票で確認",
+      "note": "1級〜3級の対象者。指定区分は主催者の案内・二次受験票で確認",
       "primary": false,
       "sourceId": "eiken",
       "checkedAt": "2026-11-13"
@@ -8008,7 +8008,7 @@
       "type": "deadline",
       "label": "管理業務主任者・Web申込締切",
       "time": "16:59",
-      "note": "申込情報・支払い・顔写真審査等、公式案内の完了条件を確認してください。",
+      "note": "申込情報・支払い・顔写真審査等、主催者の案内の完了条件を確認してください。",
       "exam": "kanri",
       "sourceId": "catalog-kanri",
       "checkedAt": "2026-11-13"
@@ -9004,7 +9004,9 @@
       "label": "あおもり留学特別選抜 出願 締切",
       "exam": "koko-aomori",
       "sourceId": "catalog-koko-aomori",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-11-13",
+      "time": "16:00",
+      "note": "志願者本人の出願情報の登録と中学校長の承認の期限です。"
     },
     {
       "id": "koko-aomori-5",
@@ -9031,7 +9033,9 @@
       "label": "一般選抜 出願 締切",
       "exam": "koko-aomori",
       "sourceId": "catalog-koko-aomori",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-11-13",
+      "time": "12:00",
+      "note": "志願者本人の出願情報の登録と中学校長の承認の期限です。"
     },
     {
       "id": "koko-aomori-2",
@@ -9416,7 +9420,9 @@
       "label": "志願者情報入力 締切",
       "exam": "koko-ibaraki",
       "sourceId": "catalog-koko-ibaraki",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-11-13",
+      "time": "14:00",
+      "note": "受付は1月6日の9時からです。入学者選抜手数料の電子納付も、この期間に行います。"
     },
     {
       "id": "koko-ibaraki-3",
@@ -9492,7 +9498,9 @@
       "label": "一般・特色選抜 出願 締切",
       "exam": "koko-tochigi",
       "sourceId": "catalog-koko-tochigi",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-11-13",
+      "time": "10:00",
+      "note": "志願者本人がインターネットの出願フォームで登録する期限です。入学考査料の電子納付も出願の手続きに含まれます。"
     },
     {
       "id": "koko-tochigi-2",
@@ -9877,7 +9885,9 @@
       "label": "推薦入学 出願 締切",
       "exam": "koko-ishikawa",
       "sourceId": "catalog-koko-ishikawa",
-      "checkedAt": "2026-11-26"
+      "checkedAt": "2026-11-26",
+      "time": "12:00",
+      "note": "中学校長から高校長へ志願情報を出す期限です。本人が中学校へ出す日は学校の指定に従います。"
     },
     {
       "id": "koko-ishikawa-6",
@@ -9904,7 +9914,9 @@
       "label": "一般入学 出願 締切",
       "exam": "koko-ishikawa",
       "sourceId": "catalog-koko-ishikawa",
-      "checkedAt": "2026-11-26"
+      "checkedAt": "2026-11-26",
+      "time": "12:00",
+      "note": "中学校長から高校長へ志願情報を出す期限です。本人が中学校へ出す日は学校の指定に従います。"
     },
     {
       "id": "koko-ishikawa-2",
@@ -10038,7 +10050,9 @@
       "label": "前期選抜 出願 締切",
       "exam": "koko-nagano",
       "sourceId": "catalog-koko-nagano",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-11-13",
+      "time": "12:00",
+      "note": "1月29日9時からの受付の最終日です。"
     },
     {
       "id": "koko-nagano-2",
@@ -10065,7 +10079,9 @@
       "label": "後期選抜 出願 締切",
       "exam": "koko-nagano",
       "sourceId": "catalog-koko-nagano",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-11-13",
+      "time": "12:00",
+      "note": "2月24日9時からの受付の最終日です。"
     },
     {
       "id": "koko-nagano-5",
@@ -10232,7 +10248,9 @@
       "label": "推薦・特色選抜 出願 締切",
       "exam": "koko-aichi",
       "sourceId": "catalog-koko-aichi",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-11-13",
+      "time": "15:00",
+      "note": "1月25日9時からの出願手続きの期限です。"
     },
     {
       "id": "koko-aichi-2",
@@ -10268,7 +10286,8 @@
       "label": "一般選抜 出願 締切",
       "exam": "koko-aichi",
       "sourceId": "catalog-koko-aichi",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-11-13",
+      "time": "15:00"
     },
     {
       "id": "koko-aichi-6",
@@ -10382,6 +10401,17 @@
       "checkedAt": "2026-11-26"
     },
     {
+      "id": "koko-mie-self-1",
+      "date": "2027-01-14",
+      "type": "deadline",
+      "label": "前期選抜 入学願書のWeb入力 締切(本人)",
+      "note": "12月1日9時からです。高校の書類受付は1月26日までです。",
+      "time": "17:00",
+      "exam": "koko-mie",
+      "sourceId": "catalog-koko-mie",
+      "checkedAt": "2026-11-26"
+    },
+    {
       "id": "koko-kyoto-1",
       "date": "2027-02-05",
       "type": "deadline",
@@ -10467,13 +10497,59 @@
       "checkedAt": "2026-11-13"
     },
     {
+      "id": "koko-kyoto-self-1",
+      "date": "2026-12-14",
+      "type": "deadline",
+      "label": "前期・特別 志願者情報の入力 締切(本人)",
+      "note": "12月8日9時からです。志願者本人がWeb出願システムに入力します。中学校の確認と訂正の連絡は12月21日までです。",
+      "time": "17:00",
+      "exam": "koko-kyoto",
+      "sourceId": "catalog-koko-kyoto",
+      "checkedAt": "2026-11-13"
+    },
+    {
+      "id": "koko-kyoto-self-2",
+      "date": "2027-01-18",
+      "type": "deadline",
+      "label": "前期・特別 出願情報の入力 締切(本人)",
+      "note": "1月12日9時からです。京都堀川音楽高校は1月20日までが中学校の確認期間で、日程が異なります。",
+      "time": "17:00",
+      "exam": "koko-kyoto",
+      "sourceId": "catalog-koko-kyoto",
+      "checkedAt": "2026-11-13"
+    },
+    {
+      "id": "koko-kyoto-self-3",
+      "date": "2027-02-01",
+      "type": "deadline",
+      "label": "前期・特別 手数料の納付 締切(本人)",
+      "note": "1月26日9時からです。京都堀川音楽高校は日程が異なります。",
+      "time": "17:00",
+      "exam": "koko-kyoto",
+      "sourceId": "catalog-koko-kyoto",
+      "checkedAt": "2026-11-13"
+    },
+    {
+      "id": "koko-kyoto-self-4",
+      "date": "2027-03-09",
+      "type": "deadline",
+      "label": "後期 出願情報の入力と手数料の納付 締切(本人)",
+      "note": "3月8日9時からです。",
+      "time": "17:00",
+      "exam": "koko-kyoto",
+      "sourceId": "catalog-koko-kyoto",
+      "checkedAt": "2026-11-13"
+    },
+    {
       "id": "koko-osaka-4",
       "date": "2027-02-03",
       "type": "deadline",
       "label": "特別入学者選抜 音楽科出願 締切",
       "exam": "koko-osaka",
       "sourceId": "catalog-koko-osaka",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-11-13",
+      "time": "14:00",
+      "note": "検定料の納付は、締切の2時間前までに終えます。"
     },
     {
       "id": "koko-osaka-5",
@@ -10491,7 +10567,9 @@
       "label": "特別入学者選抜 出願（音楽科以外） 締切",
       "exam": "koko-osaka",
       "sourceId": "catalog-koko-osaka",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-11-13",
+      "time": "14:00",
+      "note": "検定料の納付は、締切の2時間前までに終えます。"
     },
     {
       "id": "koko-osaka-2",
@@ -10527,7 +10605,9 @@
       "label": "一般入学者選抜 出願 締切",
       "exam": "koko-osaka",
       "sourceId": "catalog-koko-osaka",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-11-13",
+      "time": "14:00",
+      "note": "全日制の締切は14時、定時制は17時です。検定料の納付は、締切の2時間前までに終えます。"
     },
     {
       "id": "koko-osaka-8",
@@ -11825,7 +11905,9 @@
       "label": "推薦等 出願 締切",
       "exam": "koko-oita",
       "sourceId": "catalog-koko-oita",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-11-13",
+      "time": "12:00",
+      "note": "Web出願の最終日は正午までです。"
     },
     {
       "id": "koko-oita-2",
@@ -11861,7 +11943,9 @@
       "label": "一般第一次志願 出願 締切",
       "exam": "koko-oita",
       "sourceId": "catalog-koko-oita",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-11-13",
+      "time": "12:00",
+      "note": "Web出願の最終日は正午までです。"
     },
     {
       "id": "koko-oita-8",
@@ -11870,7 +11954,9 @@
       "label": "一般第二・第三次志願 出願 締切",
       "exam": "koko-oita",
       "sourceId": "catalog-koko-oita",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-11-13",
+      "time": "12:00",
+      "note": "Web出願の最終日は正午までです。"
     },
     {
       "id": "koko-oita-6",
@@ -12228,10 +12314,11 @@
       "date": "2027-03-05",
       "type": "deadline",
       "label": "第2次募集 出願書類提出 締切",
-      "note": "志願者情報の登録と検査料の納付は、3月2日から4日です。",
+      "note": "志願者情報の登録と検査料の納付は、3月2日から4日です。書類は16時30分までに必着です。",
       "exam": "koko-chiba",
       "sourceId": "catalog-koko-chiba",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-11-27",
+      "time": "16:30"
     },
     {
       "id": "koko-chiba-add-3",
@@ -12260,7 +12347,9 @@
       "label": "推薦 入学願書受付 締切",
       "exam": "koko-tokyo",
       "sourceId": "catalog-koko-tokyo",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-11-13",
+      "time": "17:00",
+      "note": "出願サイトへの入力は17時まで。書類も同じ日に必着です。"
     },
     {
       "id": "koko-tokyo-2",
@@ -12296,7 +12385,9 @@
       "label": "第一次募集 入学願書受付 締切",
       "exam": "koko-tokyo",
       "sourceId": "catalog-koko-tokyo",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-11-13",
+      "time": "17:00",
+      "note": "出願サイトへの入力は17時まで。書類の提出期限もあわせて中学校に聞いておきましょう。"
     },
     {
       "id": "koko-tokyo-6",
@@ -12323,7 +12414,9 @@
       "label": "第二次募集・追検査 願書受付 締切",
       "exam": "koko-tokyo",
       "sourceId": "catalog-koko-tokyo",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-11-13",
+      "time": "15:00",
+      "note": "受付は9時から15時までです。"
     },
     {
       "id": "koko-tokyo-9",
@@ -12608,6 +12701,27 @@
       "sourceTitle": "令和9年度鹿児島県公立高等学校入学者選抜実施要綱・1ページ、17ページ、21ページ、24ページ、35ページ、39ページ",
       "exam": "koko-kagoshima",
       "sourceId": "catalog-koko-kagoshima-extra-0",
+      "checkedAt": "2026-11-13"
+    },
+    {
+      "id": "koko-kagoshima-self-1",
+      "date": "2026-12-31",
+      "type": "deadline",
+      "label": "推薦などの納入通知書の申請 締切(オンライン納付が使えない場合)",
+      "note": "クレジットカードの納付が使えないときに、納入通知書で現金を納めるための申請の期限です。年末なので早めに済ませます。",
+      "exam": "koko-kagoshima",
+      "sourceId": "catalog-koko-kagoshima",
+      "checkedAt": "2026-11-13"
+    },
+    {
+      "id": "koko-kagoshima-self-2",
+      "date": "2027-01-22",
+      "type": "deadline",
+      "label": "一般の納入通知書の申請 締切(オンライン納付が使えない場合)",
+      "note": "クレジットカードの納付が使えないときの申請の期限です。",
+      "time": "17:00",
+      "exam": "koko-kagoshima",
+      "sourceId": "catalog-koko-kagoshima",
       "checkedAt": "2026-11-13"
     },
     {
@@ -13006,6 +13120,16 @@
       "checkedAt": "2026-11-26"
     },
     {
+      "id": "koko-shiga-self-1",
+      "date": "2027-01-26",
+      "type": "deadline",
+      "label": "志願者基本情報の確認・入力 締切(本人)",
+      "note": "12月16日からです。一次募集の出願は1月28日9時に始まります。",
+      "exam": "koko-shiga",
+      "sourceId": "catalog-koko-shiga",
+      "checkedAt": "2026-11-26"
+    },
+    {
       "id": "koko-tokushima-1",
       "date": "2027-01-21",
       "type": "deadline",
@@ -13383,6 +13507,36 @@
       "label": "チャレンジ選抜 合格者発表",
       "note": "3月16日9時30分に発表されます。",
       "time": "09:30",
+      "exam": "koko-nagasaki",
+      "sourceId": "catalog-koko-nagasaki",
+      "checkedAt": "2026-11-16"
+    },
+    {
+      "id": "koko-nagasaki-self-1",
+      "date": "2027-01-11",
+      "type": "deadline",
+      "label": "特別選抜など 手数料の納付 締切(本人)",
+      "note": "12月14日からです。特別選抜、離島留学特別選抜、美術・工芸科特別選抜の手数料です。1月11日は祝日です。",
+      "exam": "koko-nagasaki",
+      "sourceId": "catalog-koko-nagasaki",
+      "checkedAt": "2026-11-16"
+    },
+    {
+      "id": "koko-nagasaki-self-2",
+      "date": "2027-01-31",
+      "type": "deadline",
+      "label": "一般選抜 手数料の納付 締切(本人)",
+      "note": "1月18日からです。1月31日は日曜日です。",
+      "exam": "koko-nagasaki",
+      "sourceId": "catalog-koko-nagasaki",
+      "checkedAt": "2026-11-16"
+    },
+    {
+      "id": "koko-nagasaki-self-3",
+      "date": "2027-03-04",
+      "type": "deadline",
+      "label": "チャレンジ選抜 手数料の納付 締切(本人)",
+      "note": "2月19日からです。定時制のⅡ期選抜は2月26日から3月10日までです。",
       "exam": "koko-nagasaki",
       "sourceId": "catalog-koko-nagasaki",
       "checkedAt": "2026-11-16"
