@@ -96,10 +96,35 @@ SHORT_KATAKANA = None     # compiled below
 BOUNDARY_TAILS = ("セット", "ギフト", "ペア", "アソート", "サンド", "タイプ")        # what may follow a short katakana kind word without making it another word
 
 
+# Words that say how a thing is made or kept, not what it is: next to a naming word of the same list they do not match by themselves ("硬貨カプセル" listing カプセル took
+# a supplement, 2026-11-30).  A list made only of such words keeps them, so that no shelf is emptied by this rule.
+GENERIC_WORDS = frozenset("木製 防水 折りたたみ 折り畳み 収納 携帯 卓上 大容量 ミニ セット ギフト 名入れ 手作り 天然 おしゃれ カプセル".split())
+# one-letter words that are also the end or the start of a longer word of the same thing
+ONE_LETTER_COMPOUNDS = {
+    "桃": ("白桃", "黄桃"), "梨": ("和梨", "洋梨"), "皿": ("小皿", "大皿", "豆皿", "角皿", "丸皿", "平皿", "深皿", "銘々皿"), "鉢": ("小鉢", "大鉢", "植木鉢"),
+    "箸": ("夫婦箸", "菜箸", "塗箸", "若狭箸"), "瓶": ("花瓶", "小瓶"), "革": ("本革", "牛革", "皮革"), "傘": ("日傘", "雨傘", "長傘"), "盃": ("酒盃",), "杯": ("酒杯",),
+    "鏡": ("手鏡",), "鋏": ("裁鋏", "裁ち鋏", "糸切鋏"), "栞": ("金属栞",), "網": ("金網",), "鍋": ("土鍋",), "花": ("生花", "切花"), "米": ("白米", "玄米", "新米"),
+    "肉": ("牛肉", "豚肉", "鶏肉", "馬肉"), "酒": ("日本酒", "地酒", "梅酒", "清酒"), "袋": ("巾着袋", "保存袋"), "缶": ("保存缶", "茶缶"),
+}
+ACCESSORY_TAIL = r"(付き|付属|同梱|つき(?!み)|付(?![箋け]))"          # "脱毛器 ... ゴーグル付き" is not goggles
+
+
+def _inside_longer_word(n: str, keep: list[int], at: int, end: int, w: str) -> bool:
+    """A one-letter kind word with a kanji or a number touching it is part of another word (「3種」「缶詰」「肉厚」「花柄」), unless the two make a known name of the thing."""
+    import re
+    i, j = keep[at], keep[end - 1]
+    before, after = n[i - 1:i], n[j + 1:j + 2]
+    touching = re.compile(r"[0-9々〆ヶ㐀-鿿]")
+    if not (touching.match(before) or touching.match(after)):
+        return False
+    return not any(c in n[max(0, i - 3):j + 4] for c in ONE_LETTER_COMPOUNDS.get(w, ()))
+
+
 def word_positions(name: str, word: str) -> list[int]:
     """Where `word` stands in `name` (compared like _norm: width, case and spaces ignored; the numbers count in the text without spaces) AS A WORD.  A short katakana word
     (up to 4 letters) that goes on into more katakana is the beginning of another word: 「トレー」 in 「トレーニング」 and 「ストレート」, 「アンテナ」 in 「アンテナショップ」, 「マグ」 in 「マグネット」
-    (weekly review 2026-10-26: a ginger syrup of an antenna shop was shown as 「アンテナ」, a solar lantern as 「トレー」)."""
+    (weekly review 2026-10-26: a ginger syrup of an antenna shop was shown as 「アンテナ」, a solar lantern as 「トレー」).  A one-letter word inside a longer word does not
+    count either (weekly review 2026-11-30)."""
     import re
     import unicodedata
     n = unicodedata.normalize("NFKC", name).lower()
@@ -117,10 +142,24 @@ def word_positions(name: str, word: str) -> list[int]:
             rest = n[keep[end]:]
             if re.match(r"[ァ-ヶー]", rest) and not any(rest.startswith(t) for t in BOUNDARY_TAILS):
                 ok = False
+        if ok and len(w) == 1 and _inside_longer_word(n, keep, at, end, w):
+            ok = False
         if ok:
             out.append(at)
         at = s.find(w, at + 1)
     return out
+
+
+GENERIC_NORM = frozenset(_norm(w) for w in GENERIC_WORDS)
+
+
+def _named(name: str, word: str) -> bool:
+    """The title names the product with this word: at least one place of it is not followed by 「付き」「同梱」 (that only says what comes with another product)."""
+    import re
+    import unicodedata
+    s = "".join(ch for ch in unicodedata.normalize("NFKC", name).lower() if not ch.isspace())
+    n = len(_norm(word))
+    return any(not re.match(ACCESSORY_TAIL, s[at + n:]) for at in word_positions(name, word))
 
 
 def fits_idea(name: str, must: list[str] | tuple[str, ...] | None, never: list[str] | tuple[str, ...] | None = None) -> bool:
@@ -132,7 +171,8 @@ def fits_idea(name: str, must: list[str] | tuple[str, ...] | None, never: list[s
         return False
     if not must:
         return True
-    return any(word_positions(name, w) for w in must)
+    naming = [w for w in must if _norm(w) not in GENERIC_NORM] or list(must)
+    return any(_named(name, w) for w in naming)
 
 
 def head_position(name: str, must: list[str] | tuple[str, ...] | None, limit: int = 50) -> int | None:
