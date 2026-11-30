@@ -205,5 +205,35 @@ class NoteDepthTest(unittest.TestCase):
             self.assertTrue((ROOT / d["script"]).is_file(), d["slug"])
 
 
+@unittest.skipUnless(HAVE_PYPDF, "pypdf is not installed")
+class NextActionOnNotesTest(unittest.TestCase):
+    """2026-11-30: the winter note was planned with its 「次の行動」 box (PR links to the gear); other notes get none."""
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.out = Path(cls.tmp.name) / "site"
+        raw = raw_data()
+        raw["notices"] = []
+        build.render_site(raw, {**CFG, "rakuten_affiliate_id": "aaa.bbb.ccc.ddd", "amazon_tracking_id": "amazonmacs-22"}, cls.out, release=True, research=DOCS)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_every_research_page_named_for_a_box_exists_and_has_one_with_marked_links(self):
+        named = [rel for rel in build.NEXT_ACTION_PAGES if rel.startswith("research/")]
+        self.assertIn("research/winter-months/index.html", named)
+        for rel in named:
+            html = (self.out / rel).read_text(encoding="utf-8")                      # a mistyped slug has no page and fails here
+            box = re.search(r'<aside class="pr-guide-box next-action">.*?</aside>', html, re.S).group(0)
+            ext = [a for h, a in re.findall(r"<a href=\"([^\"]+)\"([^>]*)>", box) if h.startswith("http")]
+            self.assertGreaterEqual(len(ext), 4)
+            self.assertTrue(all('rel="nofollow sponsored noopener"' in a and 'target="_blank"' in a for a in ext))
+            self.assertIn("PR", box)
+
+    def test_a_note_that_is_not_named_gets_no_box(self):
+        self.assertNotIn("next-action", (self.out / "research" / "hour-of-day" / "index.html").read_text(encoding="utf-8"))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -25,7 +25,7 @@ from sokuhou.sitekit import BuildError, crumbs, esc
 
 DIR = Path(__file__).resolve().parent / "research"
 LINKS = json.loads(Path(__file__).with_name("research_links.json").read_text(encoding="utf-8"))["pages"]     # page path -> the notes of the same subject
-PREF_NOTES = ["injury-rate", "peak-month-type", "capture-vs-sightings", "big-year", "deaths-by-year", "concentration"]      # prefecture pages: the first four of these that have a row for the prefecture
+PREF_NOTES = ["injury-rate", "peak-month-type", "winter-months", "capture-vs-sightings", "big-year", "deaths-by-year", "concentration"]      # prefecture pages: the first four of these that have a row for the prefecture
 LIVE_NOTES = ["concentration", "place-repeat", "first-sighting", "town-rank-stability", "same-town-streak", "hour-of-day", "record-days"]      # /live/<prefecture>/ pages
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 LINK = re.compile(r"\[\[([^\]|]+)\|(/[^\]\s]*)\]\]")

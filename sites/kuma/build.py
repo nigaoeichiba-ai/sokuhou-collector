@@ -929,12 +929,13 @@ def next_action_box(cfg: dict, reason: str, *, with_a8: bool = False) -> str:
 NEXT_ACTION_PAGES = {
     "ranking/sightings/index.html": ("出没の多い県の山や郊外へ出かける予定があるなら、出会わないための道具を、先にそろえておくと安心です。", True),
     "ranking/change/index.html": ("去年より出没が増えている県へ出かけるときは、人の存在を知らせる道具と、日が暮れる前に戻る準備を、先に確かめておきたいところです。", False),
+    "research/winter-months/index.html": ("冬も記録のある県で、雪の中の作業や里山の散歩に出るなら、秋に使った音の出る道具や明かりを、しまわずに手元に置いておくと安心です。", True),
     "season/index.html": ("出没が増える月に山歩きや野外の作業をするなら、音の出る道具と、薄暗くなっても使える明かりを、前もって用意しておくと安心です。", False),
 }
 
 
 def add_next_action(pages: dict, cfg: dict) -> None:
-    """The ranking and season pages end with a 「次の行動」 box (the pages about deaths and injuries never get one)."""
+    """The ranking and season pages, and the research note about winter, end with a 「次の行動」 box (the pages about deaths and injuries never get one)."""
     for rel, (reason, with_a8) in NEXT_ACTION_PAGES.items():
         t = pages.get(rel)
         if t and "</main>" in t and "next-action" not in t:

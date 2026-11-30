@@ -170,7 +170,7 @@ def main() -> None:
         "credits": [data[k]["credit"] for k in SOURCES],
         "script": "sites/kuma/research/scripts/november-start.py",
         "related": [{"label": "10月の後半は前半より減ったか", "href": "/research/october-halves/"}, {"label": "10月にも記録があった市町村の割合", "href": "/research/october-towns/"},
-                    {"label": "宮城県の最新の目撃情報", "href": "/live/miyagi/"}, {"label": "週ごとのまとめ", "href": "/digest/"},
+                    {"label": "宮城県の最新の目撃情報", "href": "/live/miyagi/"}, {"label": "週ごとのまとめ", "href": "/digest/"}, {"label": "12月から3月の出没件数(4回の冬)", "href": "/research/winter-months/"},
                     {"label": "クマに出会わないために(対処法)", "href": "/guide/"}],
     }
     common.write_note(doc)

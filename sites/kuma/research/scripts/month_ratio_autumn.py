@@ -95,7 +95,7 @@ def main() -> None:
         "credits": [common.MOE_CREDIT],
         "script": "sites/kuma/research/scripts/month_ratio_autumn.py",
         "related": [{"label": "全国の月別の出没件数(推移)", "href": "/trend/"}, {"label": "何月に多いか(都道府県別)", "href": "/season/"},
-                    {"label": "出没件数ランキング", "href": "/ranking/sightings/"}, {"label": "クマに出会わないために(対処法)", "href": "/guide/"}],
+                    {"label": "出没件数ランキング", "href": "/ranking/sightings/"}, {"label": "12月から3月の出没件数(4回の冬)", "href": "/research/winter-months/"}, {"label": "クマに出会わないために(対処法)", "href": "/guide/"}],
     }
     common.write_note(doc)
     print(nat_ratio, nat_dec, len(pairs), below, lo, hi, [round(s, 2) for s in spread])
