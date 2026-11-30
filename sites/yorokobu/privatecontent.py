@@ -233,6 +233,15 @@ def unpack(blob: bytes, content: Path | None = None, rewrites: Path | None = Non
 
 # ---------------------------------------------------------------- publishing
 
+def held() -> set[str]:
+    """The drafts that must not be published yet: one relative path per line of <master>/hold.txt ('#' starts a comment).  Take the line out to release the file."""
+    try:
+        lines = (master_dir() / "hold.txt").read_text(encoding="utf-8-sig").splitlines()
+    except OSError:
+        return set()
+    return {x.split("#")[0].strip() for x in lines} - {""}
+
+
 class _Lock:
     def __init__(self, path: Path):
         self.path = path
@@ -302,6 +311,10 @@ def publish(names: list[str] | None = None, commit: bool = True, push=None) -> i
         if unknown:
             print("not a draft (nothing to publish for it): " + ", ".join(sorted(unknown)))
         pick &= set(found)
+        stop = pick & held()
+        if stop:
+            print("on hold, not published (" + str(m / "hold.txt") + "): " + ", ".join(sorted(stop)))
+            pick -= stop
         bad = sorted(r for r in pick if found[r] == "conflict")
         if bad:
             print("stop: the master changed after these drafts were started: " + ", ".join(bad) + "\n  merge by hand (the master's file is under " + str(m / "content") +
@@ -461,7 +474,7 @@ def main(argv: list[str] | None = None) -> int:
             d = drafts()
             print(f"master: {master_dir()}\ndrafts in this work folder: {len(d)}")
             for rel, kind in sorted(d.items()):
-                print(f"  {kind:9s} {rel}")
+                print(f"  {kind:9s} {rel}" + ("   [on hold]" if rel in held() else ""))
             return 0
         if cmd == "publish":
             return publish([x for x in rest if x != "--no-commit"] or None, commit="--no-commit" not in rest)

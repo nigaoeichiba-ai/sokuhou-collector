@@ -200,6 +200,8 @@ class FeatureArticleTest(unittest.TestCase):
             self.assertEqual(sg.run_check(site_pages.root, "yorokobu", "ratchet", baseline=empty)[0], 0)
 
     def test_the_real_articles_are_found(self):
+        if not list((sg.ROOT / "sites" / "yorokobu" / "content" / "features").glob("*.json")):   # private content (sites/yorokobu/privatecontent.py)
+            self.skipTest("the private content is not here")
         hits, n = sg.source_hits("yorokobu")
         self.assertGreaterEqual(n, 1)
 

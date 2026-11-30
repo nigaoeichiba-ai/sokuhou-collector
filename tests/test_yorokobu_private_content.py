@@ -87,6 +87,16 @@ class PublishTest(Case):
         self.mput("daily/2030-01-02.json", "{}\n")
         self.assertEqual(pc.verify(pull=lambda: sent[0]), 1)                 # negative: a server that lags behind is reported
 
+    def test_a_held_draft_is_never_published(self):
+        (self.master / "hold.txt").write_text("daily/2030-01-01.json  # waiting for the owner", encoding="utf-8")
+        self.put(self.content, "daily/2030-01-01.json", "{}")
+        self.put(self.content, "picks.json", "{}")
+        sent = []
+        with mock.patch.object(pc, "validate", return_value=[]):
+            self.assertEqual(pc.publish(["daily/2030-01-01.json", "picks.json"], commit=False, push=lambda: sent.append(pc.BUNDLE.read_bytes()) or 0), 0)
+        self.assertEqual(sorted(pc.read_bundle(sent[0])), ["content/picks.json"])
+        self.assertFalse((self.master / "content" / "daily" / "2030-01-01.json").exists())
+
     def test_a_draft_that_fails_the_gate_is_not_published(self):
         self.put(self.content, "daily/2030-01-01.json", '{"date": "2030-01-01"}\n')
         self.assertEqual(pc.publish(commit=False, push=lambda: self.fail("must not push")), 1)
