@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-30T03:00:00.000Z",
+  "updatedAt": "2026-11-30T21:50:00.000Z",
   "exams": [
     {
       "id": "toeic",
@@ -1874,6 +1874,14 @@
     "catalog-koko-kochi-outline": {
       "title": "令和9年度 高知県公立高等学校入学志願者取扱要領",
       "url": "https://drive.google.com/file/d/1B1X0NAOTm1MFY9JkjvYmHfDPAcLzajiy/view"
+    },
+    "catalog-koko-wakayama-youkou": {
+      "title": "令和9年度和歌山県立高等学校入学者選抜(全日制課程・定時制課程)実施要項・1ページ、23ページ、26ページ、36ページ",
+      "url": "https://www.pref.wakayama.lg.jp/prefg/500200/d00222649_d/fil/youkou_1.pdf"
+    },
+    "catalog-koko-niigata-youkou": {
+      "title": "令和9年度新潟県公立高等学校入学者選抜要項・事務日程、5ページ、6ページ、18ページ",
+      "url": "https://www.pref.niigata.lg.jp/uploaded/attachment/513787.pdf"
     }
   },
   "meta": {
@@ -5045,7 +5053,7 @@
       "short": "新潟県高校入試",
       "field": "高校入試",
       "edition": "2027年度",
-      "checkedAt": "2026-11-13",
+      "checkedAt": "2026-12-01",
       "sourceUrl": "https://www.pref.niigata.lg.jp/uploaded/attachment/513719.pdf",
       "sourceTitle": "令和9年度 新潟県公立高等学校入学者選抜 公式日程",
       "sourceStatus": "verified",
@@ -5077,7 +5085,8 @@
       "family": "school-koko-niigata",
       "scope": "新潟県 公立高校入試・2027年度",
       "sourceIds": [
-        "catalog-koko-niigata"
+        "catalog-koko-niigata",
+        "catalog-koko-niigata-youkou"
       ],
       "fieldSourceIds": {},
       "category": "school"
@@ -5646,7 +5655,7 @@
       "short": "和歌山県高校入試",
       "field": "高校入試",
       "edition": "2027年度",
-      "checkedAt": "2026-11-13",
+      "checkedAt": "2026-12-01",
       "sourceUrl": "https://www.pref.wakayama.lg.jp/prefg/500200/d00221979_d/fil/09nyuusinittei.pdf",
       "sourceTitle": "令和9年度 和歌山県公立高等学校入学者選抜 公式日程",
       "sourceStatus": "verified",
@@ -5693,7 +5702,8 @@
       "family": "school-koko-wakayama",
       "scope": "和歌山県 公立高校入試・2027年度",
       "sourceIds": [
-        "catalog-koko-wakayama"
+        "catalog-koko-wakayama",
+        "catalog-koko-wakayama-youkou"
       ],
       "fieldSourceIds": {},
       "category": "school"
@@ -9727,8 +9737,10 @@
       "type": "deadline",
       "label": "一般選抜 出願 締切",
       "exam": "koko-niigata",
-      "sourceId": "catalog-koko-niigata",
-      "checkedAt": "2026-11-13"
+      "sourceId": "catalog-koko-niigata-youkou",
+      "checkedAt": "2026-12-01",
+      "time": "11:00",
+      "note": "志願者はウェブ出願システムへの登録を、この時刻までに済ませます。出願は中学校長の承認で行うので、中学校の締切も確かめておきましょう。"
     },
     {
       "id": "koko-niigata-2",
@@ -9781,8 +9793,10 @@
       "type": "deadline",
       "label": "二次募集 出願 締切（欠員のある学校のみ）",
       "exam": "koko-niigata",
-      "sourceId": "catalog-koko-niigata",
-      "checkedAt": "2026-11-13"
+      "sourceId": "catalog-koko-niigata-youkou",
+      "checkedAt": "2026-12-01",
+      "time": "12:00",
+      "note": "志願者はウェブ出願システムへの登録を、この時刻までに済ませます。出願は中学校長の承認で行うので、中学校の締切も確かめておきましょう。"
     },
     {
       "id": "koko-niigata-8",
@@ -10769,8 +10783,9 @@
       "type": "deadline",
       "label": "特色化選抜 出願 締切",
       "exam": "koko-wakayama",
-      "sourceId": "catalog-koko-wakayama",
-      "checkedAt": "2026-11-13"
+      "sourceId": "catalog-koko-wakayama-youkou",
+      "checkedAt": "2026-12-01",
+      "time": "15:00"
     },
     {
       "id": "koko-wakayama-2",
@@ -10796,8 +10811,9 @@
       "type": "deadline",
       "label": "一般・スポーツ推薦 一般出願受付 締切",
       "exam": "koko-wakayama",
-      "sourceId": "catalog-koko-wakayama",
-      "checkedAt": "2026-11-13"
+      "sourceId": "catalog-koko-wakayama-youkou",
+      "checkedAt": "2026-12-01",
+      "time": "12:00"
     },
     {
       "id": "koko-wakayama-5",
@@ -10805,8 +10821,10 @@
       "type": "deadline",
       "label": "一般・スポーツ推薦 本出願受付 締切",
       "exam": "koko-wakayama",
-      "sourceId": "catalog-koko-wakayama",
-      "checkedAt": "2026-11-13"
+      "sourceId": "catalog-koko-wakayama-youkou",
+      "checkedAt": "2026-12-01",
+      "time": "15:00",
+      "note": "本出願の受付は、3月2日が午前9時から午後4時まで、3日が午前9時から午後3時までです。"
     },
     {
       "id": "koko-wakayama-6",
@@ -10841,8 +10859,9 @@
       "type": "deadline",
       "label": "追募集 出願 締切",
       "exam": "koko-wakayama",
-      "sourceId": "catalog-koko-wakayama",
-      "checkedAt": "2026-11-13"
+      "sourceId": "catalog-koko-wakayama-youkou",
+      "checkedAt": "2026-12-01",
+      "time": "16:00"
     },
     {
       "id": "koko-wakayama-10",
