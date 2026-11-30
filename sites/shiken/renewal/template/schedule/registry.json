@@ -9749,7 +9749,7 @@
       "label": "一般選抜 学力検査",
       "exam": "koko-niigata",
       "sourceId": "catalog-koko-niigata",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-12-01"
     },
     {
       "id": "koko-niigata-3",
@@ -9758,7 +9758,7 @@
       "label": "一般選抜 学校独自検査等",
       "exam": "koko-niigata",
       "sourceId": "catalog-koko-niigata",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-12-01"
     },
     {
       "id": "koko-niigata-4",
@@ -9767,7 +9767,7 @@
       "label": "一般選抜 追検査",
       "exam": "koko-niigata",
       "sourceId": "catalog-koko-niigata",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-12-01"
     },
     {
       "id": "koko-niigata-5",
@@ -9776,7 +9776,7 @@
       "label": "一般選抜 追検査",
       "exam": "koko-niigata",
       "sourceId": "catalog-koko-niigata",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-12-01"
     },
     {
       "id": "koko-niigata-6",
@@ -9785,7 +9785,7 @@
       "label": "一般選抜 合格発表",
       "exam": "koko-niigata",
       "sourceId": "catalog-koko-niigata",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-12-01"
     },
     {
       "id": "koko-niigata-7",
@@ -9805,7 +9805,7 @@
       "label": "二次募集 検査（欠員のある学校のみ）",
       "exam": "koko-niigata",
       "sourceId": "catalog-koko-niigata",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-12-01"
     },
     {
       "id": "koko-niigata-9",
@@ -9814,7 +9814,7 @@
       "label": "二次募集 合格発表（欠員のある学校のみ）",
       "exam": "koko-niigata",
       "sourceId": "catalog-koko-niigata",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-12-01"
     },
     {
       "id": "koko-toyama-1",
@@ -10794,7 +10794,7 @@
       "label": "特色化選抜 面接等",
       "exam": "koko-wakayama",
       "sourceId": "catalog-koko-wakayama",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-12-01"
     },
     {
       "id": "koko-wakayama-3",
@@ -10803,7 +10803,7 @@
       "label": "特色化選抜 合格内定",
       "exam": "koko-wakayama",
       "sourceId": "catalog-koko-wakayama",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-12-01"
     },
     {
       "id": "koko-wakayama-4",
@@ -10833,7 +10833,7 @@
       "label": "一般・スポーツ推薦 学力検査",
       "exam": "koko-wakayama",
       "sourceId": "catalog-koko-wakayama",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-12-01"
     },
     {
       "id": "koko-wakayama-7",
@@ -10842,7 +10842,7 @@
       "label": "一般・スポーツ推薦 面接・実技等",
       "exam": "koko-wakayama",
       "sourceId": "catalog-koko-wakayama",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-12-01"
     },
     {
       "id": "koko-wakayama-8",
@@ -10851,7 +10851,7 @@
       "label": "合格発表",
       "exam": "koko-wakayama",
       "sourceId": "catalog-koko-wakayama",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-12-01"
     },
     {
       "id": "koko-wakayama-9",
@@ -10870,7 +10870,7 @@
       "label": "追募集 検査",
       "exam": "koko-wakayama",
       "sourceId": "catalog-koko-wakayama",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-12-01"
     },
     {
       "id": "koko-wakayama-11",
@@ -10879,7 +10879,7 @@
       "label": "追募集 合格発表",
       "exam": "koko-wakayama",
       "sourceId": "catalog-koko-wakayama",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-12-01"
     },
     {
       "id": "koko-tottori-1",
