@@ -140,8 +140,8 @@ def auto_sync() -> None:
     if os.environ.get("YOROKOBU_NO_SYNC") or not has_master():
         return
     try:
-        ignore = (ROOT / ".gitignore").read_text(encoding="utf-8")
-        if "sites/yorokobu/content/daily/" not in ignore:                # a checkout from before the move still tracks these files: leave it alone
+        ignore = ROOT / "sites" / "yorokobu" / ".gitignore"
+        if not ignore.is_file() or "content/daily/" not in ignore.read_text(encoding="utf-8"):                # a checkout from before the move still tracks these files: leave it alone
             return
         sync()
     except OSError as e:

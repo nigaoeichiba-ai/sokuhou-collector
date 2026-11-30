@@ -5,11 +5,4 @@ out/
 .claude/
 dist/
 release/
-# Product data of the malls (owner 2026-11-30: everything obtained from outside stays private).  The originals are in sokuhou-sites/private/yorokobu/ (outside git);
-# these paths are work copies / drafts.  Never `git add -f` them: use `python -m sites.yorokobu.privatecontent publish` (sites/yorokobu/privatecontent.py).
-sites/yorokobu/content/daily/
-sites/yorokobu/content/features/
-sites/yorokobu/content/picks.json
-sites/yorokobu/content/amazon_picks.json
-sites/yorokobu/content/amazon_rank.json
 *.zip
