@@ -58,7 +58,7 @@ class CapturesTitleTest(unittest.TestCase):
         self.assertTrue(title.startswith("熊の捕獲数ランキング"), title)
         self.assertIn("許可捕獲数", title)
         self.assertNotIn("環境省", title)
-        self.assertIn("<h1>熊の捕獲数ランキング 都道府県別の許可捕獲数", html)
+        self.assertIn("<h1>熊の捕獲数ランキング(令和7年度の都道府県別・速報値)</h1>", html)
         self.assertIn('content="熊の捕獲数(許可捕獲数)は、令和7年度が全国で14,741頭で、秋田県が2,691頭と最も多く', html)
 
 

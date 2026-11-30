@@ -62,7 +62,7 @@ def ranking_page(page, c: dict, tabs) -> str:
                         uid="cap", marks=[nat[y][2] for y in ys], marks_label="うち非捕殺(放獣など)")
     top = c["ranked"][0]
     body = f"""{crumbs([("全国", "/"), ("ランキング", "/ranking/sightings/"), ("許可捕獲数", None)])}
-<h1>熊の捕獲数ランキング 都道府県別の許可捕獲数({fy_label(done)}の速報値)</h1>
+<h1>熊の捕獲数ランキング({fy_label(done)}の都道府県別・速報値)</h1>
 <p class="lead">{fy_label(done)}の全国のクマ類の許可捕獲数は{n(nat[done][0])}頭で、{esc(pf.full(top))}が{n(by[top][done][0])}頭で最も多くなっています。{fy_label(prev)}は{n(nat[prev][0])}頭で、{fy_label(done)}は{ratio_text(nat[done][0], nat[prev][0])}です。</p>
 {tabs("captures")}
 <h2>全国の推移(平成20年度から)</h2>
