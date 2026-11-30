@@ -2,7 +2,7 @@
  "as_of": "2026-11-27",
  "bad_coords": 0,
  "credit": "出典: 新潟県鳥獣被害対策支援センター「にいがたクマ出没マップ」(https://www.pref.niigata.lg.jp/site/tyoujyutaisakusienn/241009kumamap.html)の公開データを、新潟県環境対策課の許可を得て、加工して作成(新潟県が作成したものではありません)",
- "fetched_at": "2026-11-28T06:19:35.177561+09:00",
+ "fetched_at": "2026-12-01T06:19:09.198252+09:00",
  "fy_current": "R08",
  "monthly": {
   "R07": {
@@ -25,7 +25,7 @@
    "4": 67,
    "5": 161,
    "6": 218,
-   "7": 147,
+   "7": 146,
    "8": 47,
    "9": 28
   }
@@ -2299,16 +2299,6 @@
    "lon": 139.5611,
    "observed_at": "2026-07-06",
    "place": "笹平",
-   "species": "ツキノワグマ"
-  },
-  {
-   "city": "長岡市",
-   "count": 1,
-   "kind": "目撃",
-   "lat": 37.372,
-   "lon": 138.8457,
-   "observed_at": "2026-07-06",
-   "place": "渡沢町",
    "species": "ツキノワグマ"
   },
   {
@@ -7852,7 +7842,7 @@
    "species": "ツキノワグマ"
   }
  ],
- "sightings_in_window": 4244,
+ "sightings_in_window": 4243,
  "source": "niigata",
  "source_file": "https://services6.arcgis.com/SKz58fvdFlaEB35q/arcgis/rest/services/survey123_08d14b98657b47309b868f49602375c8_results/FeatureServer/0",
  "source_page": "https://www.pref.niigata.lg.jp/site/tyoujyutaisakusienn/241009kumamap.html",

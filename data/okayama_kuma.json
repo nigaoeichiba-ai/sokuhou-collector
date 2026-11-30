@@ -1,8 +1,8 @@
 {
- "as_of": "2026-10-26",
+ "as_of": "2026-11-19",
  "bad_coords": 0,
  "credit": "出典:岡山県「岡山県ツキノワグマ出没情報」を加工して作成(公共データ利用規約(第1.0版)に基づく)",
- "fetched_at": "2026-10-27T09:26:56.265865+09:00",
+ "fetched_at": "2026-12-01T06:17:32.126342+09:00",
  "fy_current": "R08",
  "monthly": {
   "R07": {
@@ -19,7 +19,8 @@
    "9": 4
   },
   "R08": {
-   "10": 12,
+   "10": 14,
+   "11": 9,
    "4": 18,
    "5": 12,
    "6": 12,
@@ -30,6 +31,106 @@
  },
  "monthly_note": "KMLは種別を示していないため、全件を目撃として集計しています。",
  "sightings": [
+  {
+   "city": "美作市",
+   "count": null,
+   "kind": "目撃",
+   "lat": 35.1651,
+   "lon": 134.2808,
+   "observed_at": "2026-11-19",
+   "place": "東谷上",
+   "species": "ツキノワグマ"
+  },
+  {
+   "city": "美作市",
+   "count": null,
+   "kind": "目撃",
+   "lat": 34.9863,
+   "lon": 134.1212,
+   "observed_at": "2026-11-18",
+   "place": "位田",
+   "species": "ツキノワグマ"
+  },
+  {
+   "city": "津山市",
+   "count": null,
+   "kind": "目撃",
+   "lat": 35.1298,
+   "lon": 134.0181,
+   "observed_at": "2026-11-11",
+   "place": "上横野",
+   "species": "ツキノワグマ"
+  },
+  {
+   "city": "美作市",
+   "count": null,
+   "kind": "目撃",
+   "lat": 35.1358,
+   "lon": 134.283,
+   "observed_at": "2026-11-09",
+   "place": "東谷上",
+   "species": "ツキノワグマ"
+  },
+  {
+   "city": "津山市",
+   "count": null,
+   "kind": "目撃",
+   "lat": 35.1353,
+   "lon": 134.0231,
+   "observed_at": "2026-11-05",
+   "place": "上横野",
+   "species": "ツキノワグマ"
+  },
+  {
+   "city": "津山市",
+   "count": null,
+   "kind": "目撃",
+   "lat": 35.1303,
+   "lon": 134.065,
+   "observed_at": "2026-11-05",
+   "place": "吉見",
+   "species": "ツキノワグマ"
+  },
+  {
+   "city": "美作市",
+   "count": null,
+   "kind": "目撃",
+   "lat": 35.1187,
+   "lon": 134.3213,
+   "observed_at": "2026-11-05",
+   "place": "古町",
+   "species": "ツキノワグマ"
+  },
+  {
+   "city": "西粟倉村",
+   "count": null,
+   "kind": "目撃",
+   "lat": 35.1839,
+   "lon": 134.3342,
+   "observed_at": "2026-11-03",
+   "place": "影石",
+   "species": "ツキノワグマ"
+  },
+  {
+   "city": "美作市",
+   "count": null,
+   "kind": "目撃",
+   "lat": 34.9991,
+   "lon": 134.1492,
+   "observed_at": "2026-11-02",
+   "place": "三倉田",
+   "species": "ツキノワグマ"
+  },
+  {
+   "city": "津山市",
+   "count": null,
+   "kind": "目撃",
+   "lat": 35.1338,
+   "lon": 134.0652,
+   "observed_at": "2026-10-31",
+   "place": "吉見",
+   "species": "ツキノワグマ"
+  },
   {
    "city": "美作市",
    "count": null,
@@ -68,6 +169,16 @@
    "lon": 134.3429,
    "observed_at": "2026-10-18",
    "place": "東吉田",
+   "species": "ツキノワグマ"
+  },
+  {
+   "city": "美作市",
+   "count": null,
+   "kind": "目撃",
+   "lat": 35.0145,
+   "lon": 134.2156,
+   "observed_at": "2026-10-18",
+   "place": "川北",
    "species": "ツキノワグマ"
   },
   {
@@ -1011,7 +1122,7 @@
    "species": "ツキノワグマ"
   }
  ],
- "sightings_in_window": 131,
+ "sightings_in_window": 142,
  "source": "okayama",
  "source_file": "https://www.google.com/maps/d/kml?mid=1y64vgpv0Yc6srgFeVC5ZkJf37kNuuKI&forcekml=1",
  "source_page": "https://www.pref.okayama.jp/page/1006862.html",

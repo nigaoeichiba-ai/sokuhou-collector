@@ -1,8 +1,8 @@
 {
- "as_of": "2026-11-27",
+ "as_of": "2026-11-30",
  "bad_coords": 0,
  "credit": "出典:空知総合振興局「そらち・ヒグマ情報」(北海道、CC-BY)を加工して作成",
- "fetched_at": "2026-11-28T06:18:05.485776+09:00",
+ "fetched_at": "2026-12-01T06:17:37.182116+09:00",
  "fy_current": "R08",
  "monthly": {
   "R07": {
@@ -10,7 +10,7 @@
   },
   "R08": {
    "10": 22,
-   "11": 6,
+   "11": 7,
    "4": 8,
    "5": 23,
    "6": 25,
@@ -20,6 +20,14 @@
   }
  },
  "sightings": [
+  {
+   "city": "滝川市",
+   "count": null,
+   "kind": "痕跡",
+   "observed_at": "2026-11-28",
+   "place": "泉町",
+   "species": "ヒグマ"
+  },
   {
    "city": "深川市",
    "count": null,
@@ -1389,7 +1397,7 @@
    "species": "ヒグマ"
   }
  ],
- "sightings_in_window": 171,
+ "sightings_in_window": 172,
  "source": "sorachi",
  "source_file": "https://www.sorachi.pref.hokkaido.lg.jp/hk/kks/245135.html",
  "source_page": "https://www.sorachi.pref.hokkaido.lg.jp/hk/kks/245135.html",

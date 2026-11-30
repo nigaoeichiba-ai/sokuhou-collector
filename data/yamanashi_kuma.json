@@ -1,13 +1,13 @@
 {
- "as_of": "2026-11-26",
+ "as_of": "2026-11-29",
  "bad_coords": 1,
  "credit": "出典:「ツキノワグマ出没・目撃情報(令和8年度)」(山梨県)(https://catalog.dataplatform-yamanashi.jp/dataset/kuma1)を加工して作成(山梨県オープンデータ利用規約に基づく)",
- "fetched_at": "2026-11-28T06:18:03.931884+09:00",
+ "fetched_at": "2026-12-01T06:17:35.814589+09:00",
  "fy_current": "R08",
  "monthly": {
   "R08": {
    "10": 86,
-   "11": 67,
+   "11": 73,
    "4": 16,
    "5": 33,
    "6": 53,
@@ -17,6 +17,56 @@
   }
  },
  "sightings": [
+  {
+   "city": "上野原市",
+   "count": 1,
+   "kind": "目撃",
+   "lat": 35.61,
+   "lon": 139.1143,
+   "observed_at": "2026-11-29T18:50:00+09:00",
+   "place": "島田地区\n鶴島地内",
+   "species": "ツキノワグマ"
+  },
+  {
+   "city": "市川三郷町",
+   "count": 1,
+   "kind": "目撃",
+   "lat": 35.5554,
+   "lon": 138.505,
+   "observed_at": "2026-11-29T09:30:00+09:00",
+   "place": "市川大門地内",
+   "species": "ツキノワグマ"
+  },
+  {
+   "city": "身延町",
+   "count": 1,
+   "kind": "目撃",
+   "lat": 35.3429,
+   "lon": 138.4067,
+   "observed_at": "2026-11-28T17:50:00+09:00",
+   "place": "大城地内",
+   "species": "ツキノワグマ"
+  },
+  {
+   "city": "都留市",
+   "count": 1,
+   "kind": "目撃",
+   "lat": 35.5462,
+   "lon": 138.9201,
+   "observed_at": "2026-11-27T17:20:00+09:00",
+   "place": "法能地内",
+   "species": "ツキノワグマ"
+  },
+  {
+   "city": "都留市",
+   "count": 2,
+   "kind": "目撃",
+   "lat": 35.6003,
+   "lon": 138.9375,
+   "observed_at": "2026-11-27T06:15:00+09:00",
+   "place": "田野倉地内",
+   "species": "ツキノワグマ"
+  },
   {
    "city": "富士川町",
    "count": 1,
@@ -225,6 +275,16 @@
    "lon": 138.4574,
    "observed_at": "2026-11-16T22:00:00+09:00",
    "place": "帯金地内",
+   "species": "ツキノワグマ"
+  },
+  {
+   "city": "市川三郷町",
+   "count": 1,
+   "kind": "目撃",
+   "lat": 35.5234,
+   "lon": 138.4837,
+   "observed_at": "2026-11-15T23:10:00+09:00",
+   "place": "黒沢地内",
    "species": "ツキノワグマ"
   },
   {
@@ -3054,7 +3114,7 @@
    "species": "ツキノワグマ"
   },
   {
-   "city": "富士河口湖",
+   "city": "富士河口湖町",
    "count": 1,
    "kind": "目撃",
    "lat": 35.4853,
@@ -3750,7 +3810,7 @@
    "species": "ツキノワグマ"
   }
  ],
- "sightings_in_window": 375,
+ "sightings_in_window": 381,
  "source": "yamanashi",
  "source_file": [
   "https://catalog.dataplatform-yamanashi.jp/dataset/bed5301d-75b2-4976-8687-2b2721ae143a/resource/89d2478e-e29e-46e3-9ad3-19bf44822d4d/download/2026kumadata.csv",
