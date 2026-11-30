@@ -93,6 +93,22 @@ class DayCounts(unittest.TestCase):
         self.assertIn('data-d="2025-12-31" data-p="期限が過ぎた">期限が過ぎた</span>', html)
         self.assertIn('data-d="2031-12-31" data-p="期限が過ぎた">', html)
 
+    def test_the_november_page_stops_asking_to_act_within_november_from_december(self):
+        before = visible(text(self.a, "month/11/index.html"))
+        after = visible(text(self.b, "month/11/index.html"))
+        self.assertIn("11月のうちに決めておく", before)
+        for stale in ("11月のうちに決めておく", "11月に決めておくと", "この月に済ませると", "決める月です"):
+            self.assertNotIn(stale, after)
+        self.assertIn("11月の項目は、日付を過ぎたものがあります", after)
+        self.assertIn("12月の最初の週のうちに決めておく", after)
+
+    def test_every_replaced_block_of_a_later_text_exists_on_its_page(self):
+        found = [p for p in gen.all_pages() if p.get("later")]
+        self.assertTrue(found)
+        for p in found:
+            headings = {s.get("h2") for s in p["sections"]}
+            self.assertLessEqual(set(p["later"]["paras"]), headings, p["path"])      # a renamed heading would leave the old text up
+
     def test_home_lists_only_deadlines_that_have_not_passed(self):
         before = visible(text(self.a, "index.html"))
         after = visible(text(self.b, "index.html"))

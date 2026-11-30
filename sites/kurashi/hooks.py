@@ -88,6 +88,13 @@ def plain(text: str, today: date) -> str:
 def prepare(cfg, spec, pages, site_dir):
     today = today_jst()
     cat = spec.get("deadlines", [])
+    for p in pages:         # a page may carry what it says from a later day on (a month that has ended)
+        later = p.pop("later", None)
+        if later and today >= date.fromisoformat(later["from"]):
+            p["answer"] = later["answer"]
+            for s in p["sections"]:
+                if s.get("h2") in later["paras"]:
+                    s["paras"] = list(later["paras"][s["h2"]])
     for p in pages:
         if p["path"] != "/":
             continue
