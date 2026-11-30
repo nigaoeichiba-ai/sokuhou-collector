@@ -1,9 +1,9 @@
 /* 年賀状印刷の総額シミュレーター(今日の話題)。
- * 数字は各社の公式料金ページ(2026-11-13 確認。各社の締切は 2026-11-17 確認、年賀状スクエアの46%OFF価格と締切は 2026-11-19 確認。45%OFF(11/24〜11/29 23:59。11/28に公式で延長を確認)の21〜30枚の印刷代3,912円は 2026-11-24 と 11-28 に公式で確認、ほかの枚数の45%OFF価格は通常価格×55%から計算した目安)。金額は税込、割引がかかるのは印刷代だけ。
+ * 数字は各社の公式料金ページ(2026-11-13 確認。各社の締切は 2026-11-17 確認、年賀状スクエアの46%OFF価格と締切は 2026-11-19 確認。45%OFF(11/24〜11/29 23:59。11/28に公式で延長を確認)の21〜30枚の印刷代3,912円は 2026-11-24 と 11-28 に公式で確認、ほかの枚数の45%OFF価格は通常価格×55%から計算した目安)。11/30 13時以降の割引(スクエア44%・しまうま10%・挨拶状30%・Rakpo54%)は 2026-11-30 に公式で確認。金額は税込、割引がかかるのは印刷代だけ。
  * 計算は compute() で行い、ブラウザの画面(下半分)はその結果を並べるだけ。 */
 (function (root) {
   "use strict";
-  var CHECKED = "2026-11-28";
+  var CHECKED = "2026-11-30";
   var POSTCARD = 85;       // 年賀はがき1枚(Rakpo だけ 80 円)
   var JST = "+09:00";
   function at(s) { return Date.parse(s + JST); }
@@ -23,6 +23,19 @@
 
   // Rakpo: 10〜100枚(10枚刻み)。[枚数, 定価, 55%OFF価格]
   var RAKPO = [[10, 5200, 2340], [20, 5700, 2565], [30, 6200, 2790], [40, 6700, 3015], [50, 7200, 3240], [60, 7700, 3465], [70, 8200, 3690], [80, 8700, 3915], [90, 9200, 4140], [100, 9700, 4365]];
+
+  // 2026-11-30 の午後に公式の価格ページで確認した割引。確認した時刻(13:00)から、各社の締切まで使う
+  var NOW1130 = at("2026-11-30T13:00:00");
+  var SQUARE_SALE44 = [3377, 3674, 3984, 4313, 4557, 5111, 5426, 5627, 5845, 6146, 6587, 6965, 7418, 7675, 7934, 8190, 8393, 8596, 8806, 9188];   // お買い得定番
+  var AISATSU30 = [2984, 3388, 3831, 4273, 4716, 5159, 5602, 6044, 6487, 6930, 7738, 8547, 9355, 10164, 10972];   // AISATSU と同じ枚数の順
+  var RAKPO54 = [2392, 2622, 2852, 3082, 3312, 3542, 3772, 4002, 4232, 4462];                                      // RAKPO と同じ枚数の順(カラー)
+  var CURRENT = {
+    square: { until: at("2026-12-02T00:00:00"), label: "12月1日(火)23:59", rate: "44%OFF" },
+    shimauma: { until: at("2026-12-07T13:00:00"), label: "12月7日(月)12:59", rate: "10%OFF" },
+    aisatsu: { until: at("2026-12-07T00:00:00"), label: "12月6日(日)24:00", rate: "30%OFF" },
+    rakpo: { until: at("2026-12-01T02:00:00"), label: "11月30日(月)26:00", rate: "54%OFF" }
+  };
+  function current(company, now) { return now >= NOW1130 && now < CURRENT[company].until; }
 
   var DEADLINES = {
     square: { until: at("2026-11-30T00:00:00"), label: "11月29日(日)23:59", rate: "45%OFF", first: at("2026-11-24T00:00:00"), firstLabel: "11月23日(月)23:59", firstRate: "46%OFF" },
@@ -71,44 +84,56 @@
     var sqPrint = !s ? SQUARE_NORMAL[i] : (first ? SQUARE_SALE : SQUARE_SALE45)[i];
     var sqNotes = addr ? ["宛名印刷は、会員なら無料です"] : [];
     if (s && !first && i !== 2) sqNotes.push("45%OFFの印刷代は、通常価格から割引率で計算した目安です。21〜30枚の3,912円だけが公式の価格表で確認した金額です。注文画面で、最終の金額を確認しておきましょう");
+    var sqNow = current("square", now);
+    if (sqNow) { s = true; sqPrint = SQUARE_SALE44[i]; sqNotes = addr ? ["宛名印刷は、会員なら無料です"] : []; sqNotes.push("印刷代は「お買い得定番」の価格です。デザインの種類で金額が変わります"); }
     var sqRow = row("square", { onSale: s, postcard: POSTCARD * n, print: sqPrint, address: 0, shipping: 0, notes: sqNotes });
     if (s && first) { sqRow.saleLabel = sq.firstLabel; sqRow.saleRate = sq.firstRate; }
+    if (sqNow) { sqRow.saleLabel = CURRENT.square.label; sqRow.saleRate = CURRENT.square.rate; }
     out.push(sqRow);
 
     // しまうまプリント: 1枚の単価×枚数。枚数割のあとに早割
     s = sale("shimauma", now);
     var vr = n >= 200 ? 45 : n >= 100 ? 35 : n >= 50 ? 25 : n >= 30 ? 15 : 0;
     var unit = Math.floor(165 * (100 - vr) / 100);
+    var smNow = current("shimauma", now);
     if (s) unit = Math.floor(unit * 88 / 100);
-    out.push(row("shimauma", { onSale: s, postcard: POSTCARD * n, print: unit * n, address: 0, shipping: n <= 108 ? 330 : 880, printQty: n,
-      notes: ["1枚あたり印刷代" + unit + "円(枚数割を適用)。送料はゆうパケット330円(108枚まで)、109枚以上はゆうパック880円です"].concat(addr ? ["宛名印刷は無料です。投函代行を選ぶと送料は0円になります(条件は公式ページで確認)"] : []) }));
+    else if (smNow) unit = Math.floor(unit * 90 / 100);
+    var smRow = row("shimauma", { onSale: s || smNow, postcard: POSTCARD * n, print: unit * n, address: 0, shipping: n <= 108 ? 330 : 880, printQty: n,
+      notes: ["1枚あたり印刷代" + unit + "円(枚数割を適用)。送料はゆうパケット330円(108枚まで)、109枚以上はゆうパック880円です"].concat(addr ? ["宛名印刷は無料です。投函代行を選ぶと送料は0円になります(条件は公式ページで確認)"] : []) });
+    if (smNow) { smRow.saleLabel = CURRENT.shimauma.label; smRow.saleRate = CURRENT.shimauma.rate; }
+    out.push(smRow);
 
     // 挨拶状ドットコム: 公式表は100枚まで
     var second = now >= AISATSU35_FROM && now < AISATSU35_UNTIL;
-    s = sale("aisatsu", now) || second;
+    var aiNow = current("aisatsu", now);
+    s = sale("aisatsu", now) || second || aiNow;
     if (n > 100) {
       out.push(row("aisatsu", { onSale: s, unavailable: true, notes: ["公式の料金表は100枚までです。101枚以上は、同社の見積もりシミュレーションで確認できます"] }));
     } else {
       i = ceilStep(AISATSU, n, true);
       var login = !!opts.aisatsuLogin;
-      var aiRow = row("aisatsu", { onSale: s, postcard: POSTCARD * n, print: second ? AISATSU35[i] : AISATSU[i][s ? 2 : 1], address: addr ? Math.floor(n * 253 / 10) : 0, shipping: login ? 0 : 330,
+      var aiRow = row("aisatsu", { onSale: s, postcard: POSTCARD * n, print: aiNow ? AISATSU30[i] : second ? AISATSU35[i] : AISATSU[i][s ? 2 : 1], address: addr ? Math.floor(n * 253 / 10) : 0, shipping: login ? 0 : 330,
         estimate: AISATSU[i][0] !== n, printQty: AISATSU[i][0],
         notes: ["はがき代は、同社の価格ページにある1枚85円で計算しています。年賀はがきは売り切れると注文できなくなります。注文する前に、同社の注文画面で、はがきが選べるかを確かめておきましょう"]
           .concat(addr ? ["宛名印刷は1件25.3円(基本料金は2027年1月11日まで0円)"] : [])
           .concat(login ? ["マイページにログインして注文する場合の送料無料で計算しています"] : ["送料330円で計算しています。マイページにログインして注文すると0円です"]) });
       if (second) { aiRow.saleLabel = "11月29日(日)24:00"; aiRow.saleRate = "35%OFF"; }
+      if (aiNow) { aiRow.saleLabel = CURRENT.aisatsu.label; aiRow.saleRate = CURRENT.aisatsu.rate; }
       out.push(aiRow);
     }
 
     // Rakpo: 公式表は100枚まで。はがき代は80円
-    s = sale("rakpo", now);
+    var rkNow = current("rakpo", now);
+    s = sale("rakpo", now) || rkNow;
     if (n > 100) {
       out.push(row("rakpo", { onSale: s, unavailable: true, notes: ["公式の料金表は100枚までです。101枚以上は、同社の見積もりで確認できます"] }));
     } else {
       i = ceilStep(RAKPO, n, true);
-      out.push(row("rakpo", { onSale: s, postcard: 80 * n, print: RAKPO[i][s ? 2 : 1], address: addr ? Math.floor(n * 275 / 10) : 0, shipping: 0,
+      var rkRow = row("rakpo", { onSale: s, postcard: 80 * n, print: rkNow ? RAKPO54[i] : RAKPO[i][s ? 2 : 1], address: addr ? Math.floor(n * 275 / 10) : 0, shipping: 0,
         estimate: RAKPO[i][0] !== n, printQty: RAKPO[i][0],
-        notes: ["はがき代は同社が5円引きした1枚80円です"].concat(addr ? ["宛名印刷は会員専用で、1件27.5円(税込)です"] : []) }));
+        notes: ["はがき代は同社が5円引きした1枚80円です"].concat(addr ? ["宛名印刷は会員専用で、1件27.5円(税込)です"] : []) });
+      if (rkNow) { rkRow.saleLabel = CURRENT.rakpo.label; rkRow.saleRate = CURRENT.rakpo.rate; }
+      out.push(rkRow);
     }
 
     // いちばん安い会社(計算できた会社のうち、総額の下限が最小のもの)

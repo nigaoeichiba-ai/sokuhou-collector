@@ -84,7 +84,7 @@ class TestNengajoSimCalc(unittest.TestCase):
         late_r = by_id(compute([mk(30, now=LATE)])[0])
         self.assertEqual((late_r["square"]["onSale"], late_r["square"]["min"]), (False, 7113 + 2550))
         late = by_id(compute([mk(30, now="2026-12-01T00:00:00+09:00")])[0])["shimauma"]
-        self.assertEqual((late["onSale"], late["min"]), (False, 140 * 30 + 2550 + 330))      # unit 165 -> 15% off = 140
+        self.assertEqual((late["onSale"], late["min"]), (True, 126 * 30 + 2550 + 330))       # the next 10% OFF (read 11/30), until 12/7 12:59
 
     def test_aisatsu_second_sale_until_the_29th(self):
         c = [mk(30, now="2026-11-28T09:00:00+09:00"), mk(30, now="2026-11-28T09:00:00+09:00", login=True), mk(30, now="2026-11-30T00:00:00+09:00")]
@@ -96,16 +96,32 @@ class TestNengajoSimCalc(unittest.TestCase):
         after = by_id(res[2])["aisatsu"]
         self.assertEqual((after["onSale"], after["min"]), (False, 11009))
 
+    def test_campaigns_read_on_the_30th(self):
+        res = compute([mk(30, now="2026-11-30T14:00:00+09:00"), mk(30, now="2026-11-30T14:00:00+09:00", login=True)])
+        r = by_id(res[0])
+        self.assertEqual([r[k]["min"] for k in ("rakpo", "square", "shimauma", "aisatsu")], [6077, 6534, 6660, 8798])
+        self.assertEqual(res[0]["cheapest"], "rakpo")
+        self.assertEqual(by_id(res[1])["aisatsu"]["min"], 8468)
+        edges = ("2026-12-01T01:59:00+09:00", "2026-12-01T02:00:00+09:00", "2026-12-01T23:59:00+09:00", "2026-12-02T00:00:00+09:00",
+                 "2026-12-06T23:59:00+09:00", "2026-12-07T00:00:00+09:00", "2026-12-07T12:59:00+09:00", "2026-12-07T13:00:00+09:00")
+        g = [by_id(x) for x in compute([mk(30, now=t) for t in edges])]
+        T, F = True, False
+        self.assertEqual([x["rakpo"]["onSale"] for x in g], [T, F, F, F, F, F, F, F])
+        self.assertEqual([x["square"]["onSale"] for x in g], [T, T, T, F, F, F, F, F])
+        self.assertEqual([x["aisatsu"]["onSale"] for x in g], [T, T, T, T, T, F, F, F])
+        self.assertEqual([x["shimauma"]["onSale"] for x in g], [T, T, T, T, T, T, T, F])
+
     def test_deadline_edges_in_jst(self):
         c = [mk(30, now=t) for t in ("2026-11-17T01:59:00+09:00", "2026-11-17T02:00:00+09:00", "2026-11-18T23:59:30+09:00", "2026-11-19T00:00:00+09:00",
                                       "2026-11-19T12:59:00+09:00", "2026-11-19T13:00:00+09:00", "2026-11-23T23:59:00+09:00", "2026-11-24T00:00:00+09:00",
                                       "2026-11-29T23:59:00+09:00", "2026-11-30T00:00:00+09:00", "2026-11-30T12:59:00+09:00", "2026-11-30T13:00:00+09:00")]
         g = [by_id(x) for x in compute(c)]
         T, F = True, False
-        self.assertEqual([x["rakpo"]["onSale"] for x in g], [T, F, F, F, F, F, F, F, F, F, F, F])
-        self.assertEqual([x["square"]["onSale"] for x in g], [T, T, T, T, T, T, T, T, T, F, F, F])
-        self.assertEqual([x["aisatsu"]["onSale"] for x in g], [T, T, T, T, T, T, T, F, T, F, F, F])
-        self.assertEqual([x["shimauma"]["onSale"] for x in g], [T] * 11 + [F])
+        self.assertEqual([x["rakpo"]["onSale"] for x in g], [T, F, F, F, F, F, F, F, F, F, F, T])
+        self.assertEqual([x["square"]["onSale"] for x in g], [T, T, T, T, T, T, T, T, T, F, F, T])
+        self.assertEqual([x["aisatsu"]["onSale"] for x in g], [T, T, T, T, T, T, T, F, T, F, F, T])
+        self.assertEqual([x["shimauma"]["onSale"] for x in g], [T] * 12)
+        self.assertEqual([x["shimauma"]["saleRate"] for x in g][10:], ["12%OFF", "10%OFF"])
         self.assertEqual([x["square"]["saleRate"] for x in g][6:9], ["46%OFF", "45%OFF", "45%OFF"])   # the 46% sale ends 11/23 23:59, the 45% one starts 11/24 0:00
 
     def test_quantities_between_published_steps(self):
@@ -190,7 +206,7 @@ class TestNengajoSimPage(unittest.TestCase):
         self.assertIn('<legend>宛名印刷</legend>', t)
         self.assertIn('<label class="opt" for="nsim-login">', t)
         # after the total-price table, before the next heading
-        self.assertLess(t.index("6,462円"), t.index("nsim-form"))
+        self.assertLess(t.index("6,077円"), t.index("nsim-form"))
         self.assertLess(t.index("nsim-form"), t.index("割引率だけ見ると損するワケ"))
         self.assertNotIn("この記事の表がそのまま使えます", t)
         self.assertIn("シミュレーターに入れて", t)
