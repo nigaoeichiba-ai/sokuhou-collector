@@ -322,7 +322,7 @@ def index_page(d: dict, cfg: dict, preview: bool) -> str:
 </section>
 <p class="notice" style="margin-top:12px">{freshness(d)}</p>
 {live_home}<h2>お住まいの地域の、最新の出没情報は</h2>
-<p>環境省の数字は、公表までに時間がかかります。<strong>いま近くで出ているかどうかは、お住まいの都道府県・市町村の公式ページで確認してください。</strong>各道府県のページから、公式の出没情報へ案内します。</p>
+<p>環境省の数字は、公表までに時間がかかります。<strong>いま近くで出ているかどうかは、お住まいの都道府県・市町村の公式ページで確認してください。</strong>このサイトの<a href="/ranking/sightings/">各道府県のページ</a>では、公表された件数を見られます。</p>
 <section id="mypref" class="mypref" hidden><h3>{icon("location")}マイ都道府県</h3><div class="mp-body"></div><label>都道府県を選ぶ <select><option value="">選んでください</option></select></label></section>
 {tile_map(d)}
 <h2>{fy_label(done)}に出没が多かった道府県</h2>
@@ -579,7 +579,7 @@ def news_page(d: dict, cfg: dict, preview: bool) -> str:
 <h1>環境省の、クマに関するお知らせ</h1>
 <p class="lead">環境省の「クマに関する各種情報・取組」のページに載っている、日付つきのお知らせを、新しい順に並べました。大臣の談話・会見、自治体への事務連絡、講習会の案内などです。</p>
 <ul class="link-list news-list">{rows}</ul>
-<p class="notice">題名は、環境省のページの表記のままです(日付の後ろにある発信元の記載は省いています)。このサイトでは、報道各社の記事は載せていません。お住まいの地域の最新の情報は、<a href="/ranking/sightings/">各道府県のページ</a>から、公式の出没情報へ進んでください。{' 都道府県・市町村が自分のサイトで発表したお知らせは、<a href="/notices/">自治体のクマ関連のお知らせ</a>で確認できます。' if d.get("muni_notices") else ''}</p>
+<p class="notice">題名は、環境省のページの表記のままです(日付の後ろにある発信元の記載は省いています)。このサイトでは、報道各社の記事は載せていません。お住まいの地域のいまの情報は、都道府県・市町村の発表で確認してください。このサイトで見られる件数は、<a href="/ranking/sightings/">各道府県のページ</a>にまとめています。{' 都道府県・市町村が自分のサイトで発表したお知らせは、<a href="/notices/">自治体のクマ関連のお知らせ</a>で確認できます。' if d.get("muni_notices") else ''}</p>
 <p class="notice credit">出典: 環境省「クマに関する各種情報・取組」を加工して作成。環境省が作成したものではありません。取得日: {jp_date(d['fetched_date'])}。</p>"""
     return page(cfg, preview, path="/news/", title="環境省のクマに関するお知らせ(新着)",
                 description="環境省が公表している、クマに関する大臣の談話・会見、自治体への事務連絡などの新着を、日付順に一覧にしています。", body=body)
@@ -713,7 +713,7 @@ def pref_page(d: dict, r: dict, cfg: dict, preview: bool, links: dict) -> str:
 <div class="next-box"><h2>次に見る</h2><ul><li><a href="/ranking/sightings/">{icon("chart")}出没件数ランキング</a></li><li><a href="/trend/">{icon("calendar")}月別の推移</a></li><li><a href="/season/">{icon("calendar")}何月に多いか(都道府県別)</a></li><li><a href="/emergency/">{icon("emergency")}緊急銃猟</a></li><li><a href="/guide/">{icon("guide")}クマへの対処法</a></li></ul></div>
 <p class="notice">{freshness(d)}</p>"""
     return page(cfg, preview, scripts=True, path=f"/{r['slug']}/", title=f"{r['name']}の熊(クマ)による死亡事故・出没件数・人身被害({fy_label(done)}・環境省の速報値)",
-                description=f"{fatal_summary(d, r)}出没件数(月別)、人身被害、緊急銃猟、公式の出没情報への案内もあります。環境省の速報値をもとにしています。", body=body)
+                description=f"{fatal_summary(d, r)}出没件数(月別)、人身被害、緊急銃猟の数字をまとめています。環境省の速報値をもとにしています。", body=body)
 
 
 def guide_hub(cfg: dict, preview: bool) -> str:

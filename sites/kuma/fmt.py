@@ -33,8 +33,13 @@ def ratio_text(new: int, old: int) -> str:
         return "同じ"
     if new > old * 1.5:
         return f"約{new / old:.1f}倍"
-    pct = round(abs(new - old) / old * 100)
-    return f"{pct}%{'増' if new > old else '減'}"
+    raw = abs(new - old) / old * 100
+    word = "増" if new > old else "減"
+    pct = round(raw)
+    if pct:
+        return f"{pct}%{word}"
+    # 21,599 against 21,551 was shown as "0%増" (weekly review 2026-11-30): keep one decimal, so a real change never reads as zero
+    return f"{raw:.1f}%{word}" if raw >= 0.05 else f"0.1%未満の{word}"
 
 
 def table(head: list[str], rows: list[list[str]], cls: str = "") -> str:

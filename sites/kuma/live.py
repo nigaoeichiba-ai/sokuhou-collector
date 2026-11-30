@@ -270,7 +270,7 @@ def hub_page(page, d: dict, lv: dict) -> str:
 <ul class="mini-list">{pref_links}</ul>
 <h2>取得元と、更新の状況</h2>
 {table(["取得元", f"{fy_label(cur)}の記録", "最新", "更新について"], src_rows)}
-{counts_section(lv)}<p class="notice">再利用の許可が明示されている取得元は、詳しい記録を載せています。明示されていない取得元は、件数と最新の日付だけです{'(複数の公開情報で一致を確認できた目撃は、場所も載せています)' if any(c.get('records') for c in lv.get('counts') or []) else '(場所などの詳しい記録は、公式のページへ)'}。載っていない地域は、<a href="/ranking/sightings/">各道府県のページ</a>から、公式の出没情報へ進んでください。取得は、週1回です。取得元は<a href="/cite/">データの数え方・利用条件・引用のしかた</a>にまとめています。各都道府県の公式のページは<a href="/official/">リンク集</a>から開けます。<a href="/search/">市町村名から探す</a>こともできます。</p>"""
+{counts_section(lv)}<p class="notice">再利用の許可が明示されている取得元は、詳しい記録を載せています。明示されていない取得元は、件数と最新の日付だけです{'(複数の公開情報で一致を確認できた目撃は、場所も載せています)' if any(c.get('records') for c in lv.get('counts') or []) else '(場所などの詳しい記録は載せていません)'}。載っていない地域は、<a href="/ranking/sightings/">各道府県のページ</a>で件数を確認し、いまの情報は都道府県・市町村の発表をご覧ください。取得は、週1回です。取得元は<a href="/cite/">データの数え方・利用条件・引用のしかた</a>にまとめています。都道府県ごとの状況は<a href="/official/">都道府県別の最新の情報と環境省の件数</a>にまとめています。<a href="/search/">市町村名から探す</a>こともできます。</p>"""
     return page(path="/live/", title=f"クマの最新の目撃情報(自治体の公式・{len(infos)}か所・{fy_label(cur)})",
                 description=f"{'・'.join(i['name'] for i in infos.values())}が公表しているクマの目撃情報を新しい順に一覧にしています。{fy_label(cur)}の記録は{n(len(recs))}件です。",
                 body=body, alternates=(("最新の目撃", "/live/feed.xml"),))
@@ -284,10 +284,10 @@ def counts_section(lv: dict) -> str:
     cur = cs[0]["fy"]
     if any(c.get("records") for c in cs):
         rows = [[f'<a href="/live/{c["slug"]}/">{esc(c["name"])}</a>', n(c["total"]), md(c["latest"]) + "の分まで", (n(len(c["records"])) + "件") if c.get("records") else "-"] for c in cs]
-        return ("<h2>件数を載せている取得元</h2>\n<p>次の取得元は、件数と最新の日付を載せています。複数の公開情報で一致を確認できた目撃は、場所も載せています(それ以外の詳しい記録は、公式のページへ)。</p>\n"
+        return ("<h2>件数を載せている取得元</h2>\n<p>次の取得元は、件数と最新の日付を載せています。複数の公開情報で一致を確認できた目撃は、場所も載せています(それ以外の詳しい記録は載せていません)。</p>\n"
                 + table(["取得元", f"{fy_label(cur)}の件数", "最新", "場所を確認できた目撃"], rows) + "\n")
     rows = [[f'<a href="/live/{c["slug"]}/">{esc(c["name"])}</a>', n(c["total"]), md(c["latest"]) + "の分まで"] for c in cs]
-    return ("<h2>件数だけを載せている取得元</h2>\n<p>次の取得元は、件数と最新の日付だけを載せています(詳しい記録は、公式のページへ)。</p>\n"
+    return ("<h2>件数だけを載せている取得元</h2>\n<p>次の取得元は、件数と最新の日付だけを載せています(詳しい記録は載せていません)。</p>\n"
             + table(["取得元", f"{fy_label(cur)}の件数", "最新"], rows) + "\n")
 
 
