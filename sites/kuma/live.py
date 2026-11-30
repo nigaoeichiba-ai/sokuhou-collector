@@ -750,10 +750,36 @@ def confirmed_page(page, d: dict, c: dict, today: date, links: dict) -> str:
                 description=f"{pname}で、複数の公開情報で一致を確認できた{fy_label(cur)}のクマの目撃({n(c['total'])}件)を、市町村別・月別・場所つきで整理しています。最新は{md(c['latest'])}の分です。", body=body)
 
 
+def single_city(c: dict) -> str | None:
+    """The municipality's name when a counts source covers that one municipality only (scope 「〇〇市のみ」), else None."""
+    scope = LIVE_SOURCES.get(c["key"], {}).get("scope") or ""
+    if len(c["munis"]) == 1 and scope == f"{c['munis'][0][0]}のみ":
+        return c["munis"][0][0]
+    return None
+
+
+def counts_headings(c: dict, pname: str, today: date) -> dict[str, str]:
+    """h1, lead, title and description of a counts page.  A one-municipality page is named after the municipality (searched as
+    「長野市 熊 情報 最新」, Search Console 2026-11) and says that its count is not the whole prefecture's."""
+    cur, total, latest, recs = c["fy"], n(c["total"]), md(c["latest"]), c.get("records") or []
+    places = "。場所は、確認できた目撃だけ載せています" if recs else ""
+    city = single_city(c)
+    if city:
+        return {"h1": f"{city}の熊(クマ)出没・目撃情報({pname}・{fy_label(cur)})",
+                "lead": f"{city}の{fy_label(cur)}の記録は{total}件で、最新は{latest}({ago_text(c['latest'], today)})の分です。{pname}全体ではなく、{city}だけの件数です。月別の件数を載せています{places}。",
+                "title": f"{city}の熊(クマ)出没・目撃情報【最新{latest}】{pname}・{fy_label(cur)}・{total}件",
+                "description": f"{city}の{fy_label(cur)}のクマの目撃・出没の記録は{total}件で、最新は{latest}の分です。月別の件数{'と、場所を確認できた目撃' if recs else ''}を載せています。"}
+    return {"h1": f"{pname}のクマの目撃・出没の件数({fy_label(cur)}・{c['name']})",
+            "lead": f"{c['name']}が公表している{fy_label(cur)}の記録は、{total}件です。最新は{latest}({ago_text(c['latest'], today)})の分です。市町村別・月別の件数を載せています{places}。",
+            "title": f"{pname}のクマの目撃・出没の件数({fy_label(cur)}・{total}件・市町村別)",
+            "description": f"{c['name']}が公表している{fy_label(cur)}のクマの目撃・出没の件数({total}件)を、市町村別・月別に整理しています。最新は{latest}の分です。"}
+
+
 def counts_page(page, d: dict, c: dict, today: date, links: dict) -> str:
     if LIVE_SOURCES.get(c["key"], {}).get("confirmed_only"):
         return confirmed_page(page, d, c, today, links)
     cur, slug, pname = c["fy"], c["slug"], pref_name(c["slug"])
+    head_text = counts_headings(c, pname, today)
     mc = {m: c["monthly"][str(m)] for m in FY_MONTHS if c["monthly"].get(str(m))}
     chart = charts.bars([f"{m}月" for m in mc], list(mc.values()), title=f"{c['name']}の月別の件数", desc=f"{c['name']}が公表した{fy_label(cur)}の件数の月別",
                         uid="cc") if len(mc) >= 2 else ""
@@ -779,8 +805,8 @@ def counts_page(page, d: dict, c: dict, today: date, links: dict) -> str:
     note_text = (CONFIRMED_NOTE if recs else COUNTS_NOTE).format(name=esc(c['name']))
     credit_text = "".join(v for k, v in CITY_CREDITS.items() if any(x["city"] == k for x in recs))
     body = f"""{crumbs([("全国", "/"), ("最新の目撃情報", "/live/"), (pname, None)])}
-<h1>{esc(pname)}のクマの目撃・出没の件数({fy_label(cur)}・{esc(c['name'])})</h1>
-<p class="lead">{esc(c['name'])}が公表している{fy_label(cur)}の記録は、{n(c['total'])}件です。最新は{md(c['latest'])}({ago_text(c['latest'], today)})の分です。市町村別・月別の件数を載せています{'。場所は、確認できた目撃だけ載せています' if recs else ''}。</p>
+<h1>{esc(head_text['h1'])}</h1>
+<p class="lead">{esc(head_text['lead'])}</p>
 <div class="stats">{stat(f"{fy_label(cur)}の件数", f"{n(c['total'])}件", "公表された、すべての記録", True)}{stat("最新の日付", md(c['latest']), ago_text(c['latest'], today))}</div>
 <h2>市町村別の件数({fy_label(cur)})</h2>
 {table(["市町村", "件数", "最新の日付"], rows)}
@@ -790,5 +816,4 @@ def counts_page(page, d: dict, c: dict, today: date, links: dict) -> str:
 {where_html}
 {off_html}{f'<p class="notice credit">{credit_text}</p>' if credit_text else ''}<p class="notice">{note_text}取得日: {jp_date(c['fetched'])}。{esc(c['note'])}。{CAUTION}</p>
 <p><a href="/{slug}/">{esc(pname)}の出没件数・人身被害(環境省)</a></p>"""
-    return page(path=f"/live/{slug}/", title=f"{pname}のクマの目撃・出没の件数({fy_label(cur)}・{n(c['total'])}件・市町村別)",
-                description=f"{c['name']}が公表している{fy_label(cur)}のクマの目撃・出没の件数({n(c['total'])}件)を、市町村別・月別に整理しています。最新は{md(c['latest'])}の分です。", body=body)
+    return page(path=f"/live/{slug}/", title=head_text["title"], description=head_text["description"], body=body)

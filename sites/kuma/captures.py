@@ -62,7 +62,7 @@ def ranking_page(page, c: dict, tabs) -> str:
                         uid="cap", marks=[nat[y][2] for y in ys], marks_label="うち非捕殺(放獣など)")
     top = c["ranked"][0]
     body = f"""{crumbs([("全国", "/"), ("ランキング", "/ranking/sightings/"), ("許可捕獲数", None)])}
-<h1>クマの許可捕獲数ランキング({fy_label(done)}・環境省の速報値)</h1>
+<h1>熊の捕獲数ランキング 都道府県別の許可捕獲数({fy_label(done)}の速報値)</h1>
 <p class="lead">{fy_label(done)}の全国のクマ類の許可捕獲数は{n(nat[done][0])}頭で、{esc(pf.full(top))}が{n(by[top][done][0])}頭で最も多くなっています。{fy_label(prev)}は{n(nat[prev][0])}頭で、{fy_label(done)}は{ratio_text(nat[done][0], nat[prev][0])}です。</p>
 {tabs("captures")}
 <h2>全国の推移(平成20年度から)</h2>
@@ -72,8 +72,9 @@ def ranking_page(page, c: dict, tabs) -> str:
 {table(head, rows)}
 <p class="notice">{NOTE}{fy_label(cur)}は、{c['as_of_text']}までの暫定値です。{NOT_LISTED}</p>
 <p class="notice credit">出典: 環境省「クマ類の捕獲数(許可捕獲数)について[速報値]」を加工して作成。環境省が作成したものではありません。環境省の更新日: {jp_date(c['updated'])}。</p>"""
-    return page(path="/ranking/captures/", title=f"クマの許可捕獲数ランキング({fy_label(done)}・道府県別・環境省の速報値)",
-                description=f"{fy_label(done)}のクマ類の許可捕獲数は全国で{n(nat[done][0])}頭。道府県別のランキングと、平成20年度からの全国の推移を、環境省の速報値からまとめています。", body=body)
+    # the searched words are 「熊の捕獲数」「熊 捕獲数」 (Search Console, 2026-11)
+    return page(path="/ranking/captures/", title=f"熊の捕獲数ランキング {fy_label(done)}の都道府県別(許可捕獲数の速報値)",
+                description=f"熊の捕獲数(許可捕獲数)は、{fy_label(done)}が全国で{n(nat[done][0])}頭で、{pf.full(top)}が{n(by[top][done][0])}頭と最も多くなっています。道府県別の順位、捕殺と非捕殺の内訳、平成20年度からの推移を載せています。", body=body)
 
 
 def pref_block(c: dict | None, short: str, name: str) -> str:
