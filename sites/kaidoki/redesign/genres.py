@@ -8,11 +8,11 @@ from __future__ import annotations
 # genre id -> (page path, the shops of schedule.ENT that sell in it, the word of the Amazon search link on the page, the page's own title and description)
 GENRES: dict[str, dict] = {
     "electronics": {"path": "/kaden/", "brands": ("xiaomi", "yamada", "sonystore", "google", "asus", "lg", "sharp", "panasonic", "nec", "lenovo", "dyson", "kojima", "canon", "nikon", "fujifilm", "omsystem", "dospara", "mouse", "hp", "anker", "ksdenki", "au", "microsoft", "samsung", "fmv", "tfal", "dji", "balmuda", "jbl", "minisforum"), "amazon": "家電", "crumb": "家電・デジタル"},
-    "food": {"path": "/food/", "brands": ("kaldi", "greenbeans", "seven", "famima", "dennys", "kayanoya"), "amazon": "食品", "crumb": "食品・飲料"},
+    "food": {"path": "/food/", "brands": ("kaldi", "greenbeans", "seven", "famima", "dennys", "kayanoya", "yoshinoya", "gindako"), "amazon": "食品", "crumb": "食品・飲料"},
     "daily": {"path": "/daily/", "brands": ("loft", "anamall", "kao", "welcia", "tsuruha", "akachan", "apita"), "amazon": "日用品", "crumb": "日用品"},
     "fashion": {"path": "/fashion/", "brands": ("puma", "buyma", "uniqlo", "zozo", "gap", "zoff", "jins", "owndays", "mistore", "takashimaya", "mitsuioutlet", "lalaport", "premiumoutlets", "abcmart", "newyorker", "levis"), "amazon": "ファッション", "crumb": "ファッション"},
-    "beauty": {"path": "/beauty/", "brands": ("refa", "depaco", "qoo10", "dhc", "orbis", "shiseido", "atcosme"), "amazon": "美容", "crumb": "美容・健康"},
-    "home": {"path": "/home/", "brands": ("nitori", "yogibo", "lowya"), "amazon": "インテリア", "crumb": "家具・暮らし"},
+    "beauty": {"path": "/beauty/", "brands": ("refa", "depaco", "qoo10", "dhc", "orbis", "shiseido", "atcosme", "decencia"), "amazon": "美容", "crumb": "美容・健康"},
+    "home": {"path": "/home/", "brands": ("nitori", "yogibo", "lowya", "iittala"), "amazon": "インテリア", "crumb": "家具・暮らし"},
     "hobby": {"path": "/hobby/", "brands": ("pokecen", "playstation", "toysrus", "squareenix", "capcom", "sega", "bandainamco", "nintendo"), "amazon": "スポーツ アウトドア", "crumb": "趣味・レジャー"},
     "service": {"path": "/service/", "brands": ("xserver", "xdomain", "stardomain", "colorfulbox", "his", "jtb", "rtravel", "muumuu"), "amazon": "", "crumb": "WEBサービス"},
 }

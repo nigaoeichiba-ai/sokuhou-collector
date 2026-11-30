@@ -47,7 +47,7 @@ ENT = {"rakuten": ("楽天市場", "楽", "mall"), "amazon": ("Amazon", "A", "ma
        "omsystem": ("OM SYSTEM", "O", "brand"), "jins": ("JINS", "J", "brand"), "owndays": ("OWNDAYS", "眼", "brand"), "mistore": ("三越伊勢丹オンラインストア", "三", "ec"), "takashimaya": ("高島屋オンラインストア", "高", "ec"), "akachan": ("アカチャンホンポ", "赤", "ec"),
        "mitsuioutlet": ("三井アウトレットパーク", "井", "store"), "lalaport": ("ららぽーと", "ら", "store"), "premiumoutlets": ("プレミアム・アウトレット", "プ", "store"), "muumuu": ("ムームードメイン", "ム", "web"),
        "dospara": ("ドスパラ", "ス", "ec"), "mouse": ("マウスコンピューター", "マ", "brand"), "hp": ("日本HP", "H", "brand"), "anker": ("Anker", "ア", "brand"), "ksdenki": ("ケーズデンキオンラインショップ", "ケ", "ec"),
-       "au": ("au", "a", "ec"), "newyorker": ("NEWYORKER", "N", "brand"), "squareenix": ("スクウェア・エニックス", "ス", "brand"), "capcom": ("カプコン", "カ", "brand"), "sega": ("セガ・アトラス", "セ", "brand"), "bandainamco": ("バンダイナムコエンターテインメント", "バ", "brand"), "lowya": ("LOWYA", "ロ", "brand"), "atcosme": ("@cosme", "コ", "ec"), "dji": ("DJI", "D", "brand"), "kayanoya": ("茅乃舎", "茅", "brand"), "balmuda": ("バルミューダ", "バ", "brand"), "apita": ("アピタ・ピアゴ", "ア", "store"), "seven": ("セブン-イレブン", "7", "store"), "famima": ("ファミリーマート", "フ", "store"), "dennys": ("デニーズ", "デ", "store"), "abcmart": ("ABC-MART", "A", "brand"), "microsoft": ("Microsoft Store", "M", "brand"), "samsung": ("Samsung", "サ", "brand"), "fmv": ("FMV Store", "F", "brand"), "nintendo": ("Nintendo Store", "任", "brand"), "levis": ("リーバイス", "L", "brand"), "jbl": ("JBL", "J", "brand"), "minisforum": ("MINISFORUM", "M", "brand"), "tfal": ("ティファール", "テ", "brand")}
+       "au": ("au", "a", "ec"), "newyorker": ("NEWYORKER", "N", "brand"), "squareenix": ("スクウェア・エニックス", "ス", "brand"), "capcom": ("カプコン", "カ", "brand"), "sega": ("セガ・アトラス", "セ", "brand"), "bandainamco": ("バンダイナムコエンターテインメント", "バ", "brand"), "lowya": ("LOWYA", "ロ", "brand"), "atcosme": ("@cosme", "コ", "ec"), "dji": ("DJI", "D", "brand"), "kayanoya": ("茅乃舎", "茅", "brand"), "balmuda": ("バルミューダ", "バ", "brand"), "apita": ("アピタ・ピアゴ", "ア", "store"), "seven": ("セブン-イレブン", "7", "store"), "famima": ("ファミリーマート", "フ", "store"), "dennys": ("デニーズ", "デ", "store"), "abcmart": ("ABC-MART", "A", "brand"), "microsoft": ("Microsoft Store", "M", "brand"), "samsung": ("Samsung", "サ", "brand"), "fmv": ("FMV Store", "F", "brand"), "nintendo": ("Nintendo Store", "任", "brand"), "yoshinoya": ("吉野家", "吉", "store"), "gindako": ("築地銀だこ", "銀", "store"), "decencia": ("ディセンシア", "デ", "brand"), "iittala": ("イッタラ・アラビア公式オンライン", "イ", "brand"), "levis": ("リーバイス", "L", "brand"), "jbl": ("JBL", "J", "brand"), "minisforum": ("MINISFORUM", "M", "brand"), "tfal": ("ティファール", "テ", "brand")}
 AFF.ENT_NAME.update({k: v[0] for k, v in ENT.items()})
 MALL_OF = {"楽天": "rakuten", "Amazon": "amazon", "Yahoo!ショッピング": "yahoo"}
 MALL_PAGE = {"rakuten": "/rakuten/", "amazon": "/amazon/sale-calendar/", "yahoo": "/yahoo/"}
@@ -434,6 +434,22 @@ EXTRA_CONFIRMED += [
       note="公式オンラインストアの企画です。対象と条件は、リーバイスの表示にあります。"),
     C("c-jbl-winter", "jbl", "JBL・AKG ウィンター・セール 2026", "2026-11-27", "2026-12-09", _span("2026-11-27", "2026-12-09"), "", src=PRESS2, checked="2026-12-01",
       note="対象の製品と売り場は、メーカーの案内にあります。"),
+]
+
+# 2026-12-01 の朝の更新(2回目)
+EXTRA_CONFIRMED += [
+    C("c-yogibo-xmas", "yogibo", "Yogibo クリスマスセール", "2026-12-01", "2026-12-26", f"実店舗は{jpd('2026-12-01', True)}から{jpd('2026-12-25')}まで、公式オンラインストアは{jpd('2026-12-26')}の8時59分まで", "", src=SRC_PAGE, checked="2026-12-01",
+      note="売り場によって、終わる日が違います。"),
+    C("c-yoshinoya-nenmatsu", "yoshinoya", "吉野家 年末感謝祭(アプリのクーポン)", "2026-12-01", "2026-12-28", _span("2026-12-01", "2026-12-28", "", "24:00"), "", src=SRC_PAGE, checked="2026-12-01",
+      note="週ごとに内容が替わるアプリ限定のクーポンです。一部の店は対象外です。"),
+    C("c-gindako-nenmatsu", "gindako", "築地銀だこ 年末大感謝祭", "2026-12-02", "2026-12-06", _span("2026-12-02", "2026-12-06"), "", src=SRC_PAGE, checked="2026-12-01",
+      note="日によって内容が違います。一部の店は対象外です。"),
+    C("c-decencia-holiday", "decencia", "ディセンシア ホリデースペシャルキャンペーン 2026", "2026-11-10", "2026-12-25", _span("2026-11-10", "2026-12-25"), "", src=SRC_PAGE, checked="2026-12-01",
+      note="公式通販と一部の店舗の企画です。対象のセットがあります。"),
+    C("c-iittala-xmas", "iittala", "イッタラ・アラビア公式オンライン クリスマスキャンペーン(購入特典)", "2026-10-30", "2026-12-25", _span("2026-10-30", "2026-12-25"), "", src=SRC_PAGE, checked="2026-12-01",
+      note="購入額の条件を満たすと特典が付きます。なくなり次第終了します。"),
+    C("c-jalan-couponfes", "jalan", "じゃらんクーポンフェス(クーポンの配布)", "2026-11-05", "2026-12-04", _span("2026-11-05", "2026-12-04"), "", src=SRC_PAGE, checked="2026-12-01",
+      note="配布の期間は予定です。最後の回は11月26日からです。"),
 ]
 
 EXPECTED = [

@@ -71,7 +71,7 @@ STORES = {
 }
 # The shops of an ASP programme that is already ours (the programme's own landing page).
 ASP = {"minisforum": ("vctext", "minisforum", ""), "muumuu": ("a8", "muumuu", ""), "dhc": ("vc", "dhc", "https://www.dhc.co.jp/goods/campaign.jsp"), "xdomain": ("a8", "xdomain", ""), "xserver": ("a8", "xserver", ""), "stardomain": ("a8", "stardomain", ""), "nta": ("vc", "nta", "https://www.nta.co.jp/cpn/campaign/black-friday/"),
-       "jalan": ("vc", "jalan", "https://www.jalan.net/theme/otoku_10days/"),      # じゃらんnet (VC programme 2021810, approved for this site 2026-11-20); MyLink code read from the VC tool 2026-11-20; only the programme's own domain
+       "jalan": ("vc", "jalan", "https://www.jalan.net/theme/jalancouponfes/"),      # じゃらんnet (VC programme 2021810, approved for this site 2026-11-20); MyLink code read from the VC tool 2026-11-20; only the programme's own domain
        "expedia": ("vctext", "expedia", ""), "his": ("vc", "his", "https://www.his-j.com/"), "colorfulbox": ("a8", "colorfulbox", ""), "lenovo": ("vctext", "lenovo", ""), "orbis": ("vctext", "orbis", "")}      # expedia: a VC free-text ad (material 2927839, its landing page is the Black Friday page), code read from the VC tool 2026-11-17      # stardomain: approved at A8 (code read from the A8 tool 2026-11-15)
 ASP_BY_ID = {"c-xs-init": "xbiz"}                                  # エックスサーバー Business = the XServerビジネス programme
 ASP_NAME = {"minisforum": "MINISFORUM", "his": "HIS", "colorfulbox": "ColorfulBox", "orbis": "オルビス", "happy": "家電レンタルみんなのHappy", "lenovo": "Lenovo公式オンラインストア", "expedia": "エクスペディア", "jalan": "じゃらんnet", "nta": "日本旅行", "dhc": "DHC", "xdomain": "XServerドメイン", "xserver": "エックスサーバー", "xbiz": "XServerビジネス", "alpen": "スポーツデポ・アルペン", "oisix": "Oisix", "muumuu": "ムームードメイン", "mixhost": "mixhost", "lolipop": "ロリポップ！", "sakura": "さくらのレンタルサーバ", "stardomain": "スタードメイン", "onamae": "お名前.com", "nenga": "年賀状スクエア"}
@@ -82,6 +82,10 @@ PAUSED = {"daimaru": "広告主(VC 2304640)の依頼で2026-11-27から掲載停
 
 # Shops with no link, and why (reported to the owner; the test pins that every shop of the calendar is here or has a link).
 NO_LINK = {
+    "yoshinoya": "2026-12-01にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。A8は再認証、アクセストレードはログインの時間切れで、管理画面の検索は未確認。バリューコマースの検索も未確認",
+    "gindako": "2026-12-01にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。A8は再認証、アクセストレードはログインの時間切れで、管理画面の検索は未確認。バリューコマースの検索も未確認",
+    "decencia": "2026-12-01にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。A8は再認証、アクセストレードはログインの時間切れで、管理画面の検索は未確認。バリューコマースの検索も未確認",
+    "iittala": "2026-12-01にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。A8は再認証、アクセストレードはログインの時間切れで、管理画面の検索は未確認。バリューコマースの検索も未確認",
     "kaldi": "2026-11-30にA8の提携中98件を読んで該当なし。アクセストレード(SALEカレンダー)の提携中は11/29の確認で募集の案内1件だけ。バリューコマースのSALEカレンダーの提携済み14件にもない(11/30確認)",
     "refa": "2026-11-30にA8の提携中98件を読んで該当なし。アクセストレード(SALEカレンダー)の提携中は11/29の確認で募集の案内1件だけ。バリューコマースのSALEカレンダーの提携済み14件にもない(11/30確認)",
     "pokecen": "2026-11-30にA8の提携中98件を読んで該当なし。アクセストレード(SALEカレンダー)の提携中は11/29の確認で募集の案内1件だけ。バリューコマースのSALEカレンダーの提携済み14件にもない(11/30確認)",
