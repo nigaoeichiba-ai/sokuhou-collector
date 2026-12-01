@@ -3,11 +3,11 @@
 The data is data/yorokobu_compare.json (compare_fetch.py: Rakuten's own search results of each kind, price, the shop's point multiplier, shipping, reviews).  The build only
 reads it.  Every number on a page comes from that file; the score is a plain formula that the page itself prints, so nobody has to take it on trust:
 
-    総合点 (0-100) = 実質価格 40 + レビュー 40 + 送料 10 + ギフト対応 10
+    総合点 (0-100) = 実質価格 80 + 送料 10 + ギフト対応 10
 
   実質価格  the price less the points the shop's multiplier gives (the multiplier is the shop's own, shown on its item page; a member's other point campaigns are not counted),
-            as a place among the products of the table: the cheapest gets 40, the dearest 0.
-  レビュー  the review average pulled toward the table's median by REVIEW_PRIOR reviews (a 5.0 from two reviews does not beat a 4.6 from a thousand), then 3.5 → 0 and 4.9 → 40.
+            as a place among the products of the table: the cheapest gets 80, the dearest 0.
+  The Rakuten review average is NOT part of this score (2026-12-01: Rakuten forbids editing or re-using its reviews, docs/MALL_RULES_VERIFIED.md 4.1); it is shown as obtained.
   送料      free shipping 10.   ギフト対応  the shop offers gift wrapping 10.
 
 What this does not say: that a product is good or that it is the cheapest anywhere.  The products of one table differ in size and contents, which the page says too.
@@ -41,7 +41,7 @@ MIN_SHOPS = 3                  # shops in a table (one shop's catalogue is not a
 MAX_ROWS = 20
 PER_SHOP = 3
 REVIEW_PRIOR = 30
-W_PRICE, W_REVIEW, W_SHIP, W_GIFT = 40, 40, 10, 10
+W_PRICE, W_SHIP, W_GIFT = 80, 10, 10
 RATING_LO, RATING_HI = 3.5, 4.9
 SORTS = (("score", "総合点が高い順"), ("price", "実質価格が安い順"), ("rating", "レビューが高い順"), ("points", "ポイントが多い順"))
 
@@ -91,17 +91,13 @@ def score_table(items: list[dict]) -> list[dict]:
     """Each item with its parts and its total; the list is sorted by the total (then by price)."""
     eff = [effective(i) for i in items]
     lo, hi = min(eff), max(eff)
-    rated = [i["rating"] for i in items if i["reviews"]]
-    prior = statistics.median(rated) if rated else 4.0
     out = []
     for it, e in zip(items, eff):
         price_part = W_PRICE * ((hi - e) / (hi - lo) if hi > lo else 1.0)
-        b = bayes(it["rating"], it["reviews"], prior)
-        review_part = W_REVIEW * min(1.0, max(0.0, (b - RATING_LO) / (RATING_HI - RATING_LO)))
         ship_part = W_SHIP if it["free_shipping"] else 0
         gift_part = W_GIFT if it.get("gift") else 0
-        total = price_part + review_part + ship_part + gift_part
-        out.append({**it, "points": points_of(it), "effective": e, "bayes": round(b, 2), "parts": (round(price_part), round(review_part), ship_part, gift_part), "total": round(total)})
+        total = price_part + ship_part + gift_part
+        out.append({**it, "points": points_of(it), "effective": e, "parts": (round(price_part), ship_part, gift_part), "total": round(total)})
     out.sort(key=lambda r: (-r["total"], r["effective"], r["code"]))
     return out
 
@@ -188,18 +184,17 @@ def path(slug: str | None = None) -> str:
 
 def formula_html() -> str:
     return ('<details class="cmp-formula"><summary>総合点のつけ方</summary>'
-            '<p>総合点は次の4つの合計です(100点満点)。当サイトの計算で商品の品質を評価した点数ではありません。</p>'
+            '<p>総合点は次の3つの合計です(100点満点)。レビューは点数に入れていません。当サイトの計算で商品の品質を評価した点数ではありません。</p>'
             '<ul class="cmp-parts">'
             f'<li><b>実質価格 {W_PRICE}点</b>価格からショップのポイント倍率で付くポイントを引いた額が、この表の中で安いほど高くなります(いちばん安い商品が{W_PRICE}点、いちばん高い商品が0点)。会員ランクなどのほかのポイントは入れていません。</li>'
-            f'<li><b>レビュー {W_REVIEW}点</b>レビューの平均をこの表の中央値に{REVIEW_PRIOR}件分だけ寄せて見ます(件数の少ない満点が、件数の多い高評価を上回らないようにするためです)。平均{RATING_LO}で0点、{RATING_HI}で{W_REVIEW}点です。</li>'
             f'<li><b>送料 {W_SHIP}点</b>送料無料なら{W_SHIP}点です。</li>'
             f'<li><b>ギフト対応 {W_GIFT}点</b>ギフト包装などに対応しているショップなら{W_GIFT}点です。</li></ul>'
-            '<p>各商品の下の「ひとこと」と4本のバーは、この点数の元になった数字から書いています。商品を使った感想ではありません。バーは、それぞれの満点に対する割合です。</p>'
+            '<p>各商品の下の「ひとこと」と3本のバーは、この点数の元になった数字から書いています。商品を使った感想ではありません。バーは、それぞれの満点に対する割合です。</p>'
             '<p>同じ表の商品でも、大きさや内容量、セットの中身は違います。価格は中身をそろえた比較ではありません。商品ページで中身と届く日を確かめてください。</p></details>')
 
 
 def say(r: dict, rank: int, n: int, median_eff: int) -> str:
-    """The row's one-line reading, written from its own numbers (rank by real price among the n rows, the review count, shipping, gift wrapping).  It says what the score rests on; it is not an opinion of the product."""
+    """The row's one-line reading, written from its own numbers (rank by real price among the n rows, shipping, gift wrapping).  It says what the score rests on; it is not an opinion of the product."""
     gap = median_eff - r["effective"]
     if rank == 1:
         price = "実質価格はこの表でいちばん安い水準です。"
@@ -211,26 +206,13 @@ def say(r: dict, rank: int, n: int, median_eff: int) -> str:
         price = "実質価格は表の中ほどです。"
     if rank > 1 and abs(gap) >= 100:
         price += f"中央値より{abs(gap):,}円{'安く' if gap > 0 else '高く'}なっています。"
-    rv, rt = r["reviews"], r["rating"]
-    if not rv:
-        review = "レビューはまだありません。"
-    elif rv < 10:
-        review = f"レビューは{rv}件と少なく評価は参考程度です。"
-    elif rv >= 100 and rt >= 4.5:
-        review = f"レビューは★{rt:.2f}で{rv:,}件と多く、評価が固まっています。"
-    elif rv >= 100 and rt < 4.0:
-        review = f"レビューは{rv:,}件あり、平均は★{rt:.2f}と低めです。"
-    elif rt >= 4.5:
-        review = f"レビューは★{rt:.2f}と高く、件数は{rv}件です。"
-    else:
-        review = f"レビューは★{rt:.2f}({rv}件)です。"
     notes = []
     if not r["free_shipping"]:
         notes.append("送料は別にかかります")
     if not r.get("gift"):
         notes.append("ショップのギフト対応の表示はありません")
     tail = ("。".join(notes) + "。") if notes else "送料無料でギフト対応の表示もあります。"
-    return price + review + tail
+    return price + tail
 
 
 def places(rows: list[dict]) -> dict[str, int]:
@@ -240,8 +222,8 @@ def places(rows: list[dict]) -> dict[str, int]:
 
 def stat_html(r: dict) -> str:
     """Four bars, one per part of the score, each as a share of its own maximum with the points written out (so the page does not rest on colour)."""
-    p, rv, sh, gf = r["parts"]
-    rows = (("実質価格", p, W_PRICE), ("レビュー", rv, W_REVIEW), ("送料", sh, W_SHIP), ("ギフト対応", gf, W_GIFT))
+    p, sh, gf = r["parts"]
+    rows = (("実質価格", p, W_PRICE), ("送料", sh, W_SHIP), ("ギフト対応", gf, W_GIFT))
     return '<ul class="cmp-stat" aria-label="総合点の内訳">' + "".join(
         f'<li><span class="cmp-sl">{k}</span><span class="cmp-st"><i style="width:{round(v * 100 / m)}%"></i></span><span class="cmp-sv">{v}<small>/{m}</small></span></li>'
         for k, v, m in rows) + "</ul>"
@@ -262,15 +244,15 @@ def _row(cfg: dict, r: dict, n: int, rank: int = 0, total: int = 0, median_eff: 
     if r["points"]:
         price += f'<p class="cmp-pt">ポイント約{r["points"]:,}pt<br>実質 {B.yen(r["effective"])}</p>'
     stars = f'<span class="stars">★{r["rating"]:.2f}</span>({r["reviews"]:,}件)' if r["reviews"] else "レビューなし"
-    attrs = (f'data-code="{esc(r["code"])}" data-price="{r["effective"]}" data-rating="{r["bayes"]}" data-points="{r["points"]}" data-score="{r["total"]}" data-order="{n}"')
+    attrs = (f'data-code="{esc(r["code"])}" data-price="{r["effective"]}" data-rating="{r["rating"]}" data-points="{r["points"]}" data-score="{r["total"]}" data-order="{n}"')
     fav = B.fav_button(r["code"], line or "気になる品", r["price"], r["url"])
-    p, rv, sh, gf = r["parts"]
+    p, sh, gf = r["parts"]
     return (f'<li class="cmp-row" {attrs}><span class="cmp-no">{n}</span>'
             f'<div class="imgbox cmp-img"><a href="{esc(href)}" target="_blank" rel="nofollow sponsored noopener"><img src="{esc(r["image"])}" alt="{esc(line or "楽天市場の商品ページ")}"></a>{fav}</div>'
             f'<div class="cmp-main"><p class="cmp-shop">{esc(r["shop"])}</p>{f'<p class="cmp-blurb">{esc(line)}</p>' if line else ""}<p class="cmp-tags">{tags}</p></div>'
             f'<div class="cmp-num">{price}</div>'
             f'<div class="cmp-num cmp-rev"><p>{stars}</p></div>'
-            f'<div class="cmp-score" title="実質価格{p}・レビュー{rv}・送料{sh}・ギフト対応{gf}"><b>{r["total"]}</b><small>総合点</small><i style="width:{r["total"]}%"></i></div>'
+            f'<div class="cmp-score" title="実質価格{p}・送料{sh}・ギフト対応{gf}"><b>{r["total"]}</b><small>総合点</small><i style="width:{r["total"]}%"></i></div>'
             f'<div class="cmp-go"><span class="btn"><a href="{esc(href)}" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a></span></div>'
             f'<div class="cmp-why"><p class="cmp-say"><span class="cmp-cap">ひとこと</span>{esc(say(r, rank, total, median_eff))}</p>{stat_html(r)}</div></li>')
 
@@ -387,7 +369,7 @@ def hub_page(d: dict, cfg: dict, preview: bool) -> str:
 <section class="block"><div class="sec-head"><h2>この比較について</h2></div>
 <ul class="plain">
 <li>価格、ポイント倍率、送料、レビューは楽天市場が公開している情報です。調べた日時を各ページに載せています。</li>
-<li>総合点は実質価格・レビュー・送料・ギフト対応を足した、当サイトの計算です。式は各ページで確かめられます。商品の品質を評価した点数ではありません。</li>
+<li>総合点は実質価格・送料・ギフト対応を足した、当サイトの計算です。式は各ページで確かめられます。商品の品質を評価した点数ではありません。</li>
 <li>{"表は楽天市場の商品です。Yahoo!ショッピングの商品は、種類ごとのページに、楽天の表とは混ぜずに別の表で載せています(点数のつけ方も別です)。" if any(g.get("yahoo") for g in cv["groups"]) else "いまは楽天市場の商品だけを比べています。"}Amazonは価格を表示できる条件が当サイトに合わないため、表には入れず、価格のない採点ページに分けています。</li>
 <li>同じ表の商品でも、大きさや内容量は違います。商品ページで中身と届く日を確かめてください。</li></ul></section>"""
     return B.page(cfg, preview, path=path(), title=f"商品比較(楽天市場の価格・ポイント・レビューを並べる) | {cfg['site_name']}", description=lead, body=body)

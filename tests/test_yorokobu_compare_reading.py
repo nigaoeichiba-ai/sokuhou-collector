@@ -14,22 +14,21 @@ A8 = "4BEGD8+UYL0A+4DMG+5YJRM"
 
 
 def row(**kw):
-    base = {"effective": 2000, "reviews": 120, "rating": 4.6, "free_shipping": True, "gift": True, "parts": (30, 30, 10, 10)}
+    base = {"effective": 2000, "reviews": 120, "rating": 4.6, "free_shipping": True, "gift": True, "parts": (60, 10, 10)}
     base.update(kw)
     return base
 
 
 class SayTest(unittest.TestCase):
-    def test_it_names_the_place_of_the_price_the_reviews_and_what_is_missing(self):
+    def test_it_names_the_place_of_the_price_and_what_is_missing_and_says_nothing_of_the_reviews(self):
         s = compare.say(row(), 1, 20, 2500)
         self.assertIn("いちばん安い水準", s)
-        self.assertIn("★4.60で120件と多く", s)
         self.assertIn("送料無料でギフト対応の表示もあります", s)
         s = compare.say(row(effective=4000, reviews=0, rating=0, free_shipping=False, gift=False), 19, 20, 2500)
-        for needle in ("高い方", "中央値より1,500円高く", "レビューはまだありません", "送料は別にかかります", "ギフト対応の表示はありません"):
+        for needle in ("高い方", "中央値より1,500円高く", "送料は別にかかります", "ギフト対応の表示はありません"):
             self.assertIn(needle, s, needle)
-        self.assertIn("参考程度", compare.say(row(reviews=4, rating=5.0), 7, 20, 2000))
-        self.assertIn("低め", compare.say(row(reviews=400, rating=3.7), 7, 20, 2000))
+        for rv, rt in ((0, 0.0), (4, 5.0), (400, 3.7), (120, 4.6)):
+            self.assertNotRegex(compare.say(row(reviews=rv, rating=rt), 7, 20, 2000), "レビュー|★")
 
     def test_it_never_gives_a_verdict_on_the_product_and_passes_the_language_gate(self):
         for rank in (1, 2, 3, 4, 10, 18, 20):
@@ -51,11 +50,12 @@ class TiesTest(unittest.TestCase):
 
 
 class StatTest(unittest.TestCase):
-    def test_four_bars_each_a_share_of_its_own_maximum_with_the_points_written_out(self):
-        html = compare.stat_html(row(parts=(20, 30, 10, 0)))
-        self.assertEqual(html.count("<li>"), 4)
-        for needle in ("width:50%", "width:75%", "width:100%", "width:0%", ">20<small>/40</small>", ">30<small>/40</small>", ">10<small>/10</small>", ">0<small>/10</small>"):
+    def test_three_bars_each_a_share_of_its_own_maximum_with_the_points_written_out(self):
+        html = compare.stat_html(row(parts=(20, 10, 0)))
+        self.assertEqual(html.count("<li>"), 3)
+        for needle in ("width:25%", "width:100%", "width:0%", ">20<small>/80</small>", ">10<small>/10</small>", ">0<small>/10</small>"):
             self.assertIn(needle, html, needle)
+        self.assertNotIn("レビュー", html)
 
 
 class AmazonRankTest(unittest.TestCase):
@@ -111,14 +111,14 @@ class PagesTest(unittest.TestCase):
     def read(self, rel, root=None):
         return (Path(root or self.root.as_posix()) / rel).read_text(encoding="utf-8")
 
-    def test_every_row_has_its_reading_and_four_bars_and_the_formula_says_where_they_come_from(self):
+    def test_every_row_has_its_reading_and_three_bars_and_the_formula_says_where_they_come_from(self):
         html = self.read("compare/tumbler/index.html")
         rows = html.count('<li class="cmp-row"')
         self.assertEqual(rows, 15)
         self.assertEqual(html.count('class="cmp-why"'), rows)
         self.assertEqual(html.count('class="cmp-say"'), rows)
         self.assertEqual(html.count('<ul class="cmp-stat"'), rows)
-        self.assertEqual(html.count('<span class="cmp-sl">'), rows * 4)
+        self.assertEqual(html.count('<span class="cmp-sl">'), rows * 3)
         self.assertIn("商品を使った感想ではありません", html)
 
     def test_the_amazon_page_ranks_scored_products_with_no_price_picture_or_review_of_amazon(self):

@@ -32,20 +32,20 @@ def raw_with(items, slug="tumbler"):
 
 class ScoreTest(unittest.TestCase):
     def test_the_weights_add_up_to_a_hundred_and_a_table_is_scored_among_its_own_products(self):
-        self.assertEqual(compare.W_PRICE + compare.W_REVIEW + compare.W_SHIP + compare.W_GIFT, 100)
+        self.assertEqual(compare.W_PRICE + compare.W_SHIP + compare.W_GIFT, 100)
         rows = compare.score_table([item(1, price=1000, ship=True, gift=True), item(2, price=3000, ship=False, gift=False)])
         by = {r["code"]: r for r in rows}
         cheap, dear = by["s1:1"], by["s2:2"]
         self.assertEqual(cheap["parts"][0], compare.W_PRICE)                    # the cheapest gets all of the price part
         self.assertEqual(dear["parts"][0], 0)                                   # the dearest none
-        self.assertEqual((cheap["parts"][2], cheap["parts"][3], dear["parts"][2], dear["parts"][3]), (10, 10, 0, 0))
+        self.assertEqual((cheap["parts"][1], cheap["parts"][2], dear["parts"][1], dear["parts"][2]), (10, 10, 0, 0))
         self.assertTrue(all(0 <= r["total"] <= 100 for r in rows))
         self.assertEqual(rows[0]["code"], "s1:1")                               # sorted by the total
 
-    def test_few_reviews_do_not_beat_many(self):
-        rows = compare.score_table([item(1, rating=5.0, reviews=2), item(2, rating=4.6, reviews=1500), item(3, rating=4.5, reviews=300), item(4, rating=4.4, reviews=200)])
-        by = {r["code"]: r for r in rows}
-        self.assertLess(by["s1:1"]["bayes"], by["s2:2"]["bayes"])               # 5.0 from two reviews is below 4.6 from 1500
+    def test_reviews_are_not_part_of_the_rakuten_score(self):      # 2026-12-01: Rakuten forbids editing or re-using its reviews
+        rows = compare.score_table([item(1, price=2000, rating=5.0, reviews=2000), item(2, price=2000, rating=1.0, reviews=3), item(3, price=2000, rating=0, reviews=0)])
+        self.assertEqual(len({r["total"] for r in rows}), 1)
+        self.assertTrue(all(len(r["parts"]) == 3 and "bayes" not in r for r in rows))
 
     def test_a_running_point_multiplier_lowers_the_effective_price_and_an_ended_one_does_not(self):
         build.SALE_NOW = None
