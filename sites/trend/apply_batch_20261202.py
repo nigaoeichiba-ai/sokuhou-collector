@@ -12,6 +12,7 @@ sys.path.insert(0, HERE)
 import apply_batch_20261129 as day29  # noqa: E402
 import apply_a8_batch2_20261128 as a8b2  # noqa: E402
 from sokuhou import rakutenlinks  # noqa: E402
+from apply_batch_20261128 import a8  # noqa: E402
 
 day27, day26, prev = day29.day27, day29.day26, day29.prev
 TODAY = "2026-12-02"
@@ -28,6 +29,12 @@ def link_html(label):
         with open(p, encoding="utf-8") as fh:
             d = json.load(fh)
         return next(s["html"] for s in d["sections"] if "event.rakuten.co.jp%2Ffurusato" in s.get("html", ""))
+    if label == "アルペン":
+        # the A8 text as issued (docs/office/A8_PROGRAMS.md); nothing added to it
+        # copied from the published page that already carries the issued code (the a8() helper adds attributes)
+        with open(os.path.join(prev.CONTENT, "trend-logos-fukubukuro-2027.json"), encoding="utf-8") as fh:
+            d = json.load(fh)
+        return next(s["html"] for s in d["sections"] if "4BGJFW+4V1M16+3OSK+5ZMCI" in s.get("html", ""))
     mm = re.match(r"楽天(?:市場|ブックス)で(.+?)を探す（PR）", label)
     if mm:
         # the Rakuten code exactly as the affiliate screen issued it (sokuhou/rakutenlinks.py); only the words are ours
