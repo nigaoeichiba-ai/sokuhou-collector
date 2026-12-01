@@ -41,9 +41,20 @@ class Accepted(unittest.TestCase):
         body = (f'<div class="w">{A8}</div>\n<p>{VC}</p>\n<aside>{WIDGET}</aside>\n<p>{RK_GOOD}</p>\n<p>{YAHOO}</p>\n'
                 '<p><a href="https://www.amazon.co.jp/dp/B000000000/ref=nosim?tag=test-22">Amazonで見る</a></p>\n'
                 '<p><a href="https://www.amazon.co.jp/s?k=%E9%98%B2%E7%81%BD&amp;tag=test-22">Amazonで探す</a></p>')
-        probs, n = adgate.judge(page(body), "p.html", CTX)
+        ctx = adgate.Ctx(ads=CTX.ads, tags=CTX.tags, widgets=CTX.widgets, amazon_ids=CTX.amazon_ids)
+        probs, n = adgate.judge(page(body), "p.html", ctx)
         self.assertEqual(probs, [])
         self.assertEqual(n, 7)
+        self.assertEqual(len(ctx.undecided), 1)             # the search address is counted, not stopped (D45)
+
+    def test_amazon_search_and_page_addresses_are_counted_not_stopped(self):
+        ctx = adgate.Ctx(ads=CTX.ads, tags=CTX.tags, widgets=CTX.widgets, amazon_ids=CTX.amazon_ids)
+        for ok in ('<a href="https://www.amazon.co.jp/primeday?tag=test-22">x</a>', '<a href="https://www.amazon.co.jp/gp/goldbox?tag=test-22">x</a>',
+                   '<a href="https://www.amazon.co.jp/s?k=x&amp;tag=test-22">x</a>'):
+            self.assertEqual(adgate.judge(page(ok), "p.html", ctx)[0], [], ok)
+        self.assertEqual(len(ctx.undecided), 3)
+        info = adgate.report("x", [], {"files": 1, "originals": 0, "held": 0, "undecided": 3})
+        self.assertIn("undecided_amazon=3", info)
 
     def test_a_page_without_ads_passes(self):
         self.assertEqual(refused('<p>A8.net と楽天アフィリエイトに参加しています。<a href="https://example.com/">公式</a></p>'), [])
@@ -103,7 +114,8 @@ class Refused(unittest.TestCase):
         self.stops('<a href="https://www.amazon.co.jp/dp/B000000000/ref=nosim?tag=other-22">x</a>', "amazon")
         self.stops('<a href="https://www.amazon.co.jp/dp/B000000000?tag=test-22">x</a>', "amazon")
         self.stops('<a href="https://www.amazon.co.jp/s?k=x&amp;low-price=1&amp;tag=test-22">x</a>', "amazon")
-        self.stops('<a href="https://www.amazon.co.jp/primeday?tag=test-22">x</a>', "amazon")
+        self.stops('<a href="https://www.amazon.co.jp/primeday?tag=other-22">x</a>', "amazon")
+        self.stops('<a href="https://www.amazon.co.jp/primeday?linkCode=ll1&amp;tag=test-22">x</a>', "amazon")
         self.stops(BAD_AMAZON, "amazon")
 
     def test_a_finished_address_in_a_table_passes_but_one_put_together_does_not(self):
@@ -113,7 +125,7 @@ class Refused(unittest.TestCase):
         escaped = '{"u":"https:\\/\\/www.amazon.co.jp\\/s?k=x\\u0026tag=test-22"}'
         self.assertEqual(adgate.judge(escaped, "a.json", CTX)[0], [])
         for bad in ('const u=`https://www.amazon.co.jp/s?k=${w}&tag=test-22`;', 'const u="https://www.amazon.co.jp/s?k="+w+"&tag=test-22";',
-                    'const T={"x":"https://www.amazon.co.jp/s?k=x&tag=other-22"};', 'const T={"x":"https://www.amazon.co.jp/primeday?tag=test-22"};',
+                    'const T={"x":"https://www.amazon.co.jp/s?k=x&tag=other-22"};', 'const T={"x":"https://www.amazon.co.jp/primeday?tag=other-22"};',
                     'const T={"x":"https://www.amazon.co.jp/s?k=x&low-price=1&tag=test-22"};'):
             self.assertTrue(adgate.judge(bad, "a.js", CTX)[0], bad)
 

@@ -9,8 +9,10 @@ What is a verbatim original is decided by the registers of the modules that hold
   sokuhou/adcodes.py       A8 / AccessTrade / ValueCommerce codes  (data/ad_code_hashes.json: hashes only)
   sokuhou/rakutenlinks.py  Rakuten text links as the affiliate screen issued them, with only their words free  (data/rakuten_link_codes.json)
   sokuhou/rakutenwidget.py the Rakuten widget codes
-and by two formulas the programmes' own records allow: a ValueCommerce MyLink of Yahoo! Shopping, and an Amazon address in the form of Amazon's help
-(/dp/<ASIN>/ref=nosim?tag=<id> and /s?k=<words>&tag=<id>, the id being a site's own configured one).
+and by what the programmes' own records allow: a ValueCommerce MyLink of Yahoo! Shopping, and an Amazon product address in the form of Amazon's help
+(/dp/<ASIN>/ref=nosim?tag=<id>, the id being a site's own configured one).
+Two kinds are UNDECIDED and only COUNTED, never stopped, until the owner decides: an Amazon search address (/s?k=<words>&tag=<id>) or an Amazon page address with only
+the tag added (a campaign or service page) - the help names no such form (owner decision D45); and a ValueCommerce ad space with no obtained original (D46).
 Anything else that traces back to an affiliate programme (an address, a tracking id, a widget, a script that builds one) is a problem: a code that is not an original,
 a link with one attribute more or less, another order, other words, no counting picture, an address a site built itself, a kind nobody registered.
 
@@ -59,7 +61,8 @@ TRACES: tuple[tuple[str, re.Pattern], ...] = tuple((k, re.compile(p, re.I)) for 
 ))
 TAG_RE = re.compile(r"<([a-zA-Z][a-zA-Z0-9]*)\b((?:[^<>\"']|\"[^\"]*\"|'[^']*')*)>")
 AMAZON_DP = re.compile(r"^https://www\.amazon\.co\.jp/dp/[A-Z0-9]{10}/ref=nosim\?tag=(?P<tag>[a-z0-9-]+)$")
-AMAZON_SEARCH = re.compile(r"^https://www\.amazon\.co\.jp/s\?k=[A-Za-z0-9%._~+-]+&tag=(?P<tag>[a-z0-9-]+)$")
+AMAZON_PAGE = re.compile(r"^https://www\.amazon\.co\.jp/(?!dp/|gp/product/)[A-Za-z0-9/_.-]*\?tag=(?P<tag>[a-z0-9-]+)$")      # a page of Amazon with only the tag added (D45: undecided)
+AMAZON_SEARCH = re.compile(r"^https://www\.amazon\.co\.jp/s\?k=[A-Za-z0-9%._~+/-]+&tag=(?P<tag>[a-z0-9-]+)$")
 
 
 def traces(text: str) -> list[tuple[int, str]]:
@@ -77,7 +80,8 @@ class Ctx:
     tags: dict[str, str] = field(default_factory=dict)        # a Rakuten opening tag as issued -> its destination
     widgets: tuple[str, ...] = ()
     amazon_ids: frozenset[str] = frozenset()
-    held: list[str] = field(default_factory=list)            # ValueCommerce ads whose ad space has no obtained original: held, not judged (the desk's decision of 2026-12-01, sokuhou/adcodes.py HELD)
+    undecided: list[str] = field(default_factory=list)      # Amazon search / page addresses with the tag: counted, not stopped (owner decision D45)
+    held: list[str] = field(default_factory=list)            # ValueCommerce ads whose ad space has no obtained original: held, not judged (owner decision D46; sokuhou/adcodes.py HELD)
     spaces: frozenset[str] = frozenset()
 
     def __post_init__(self):
@@ -135,7 +139,8 @@ def _literal(text: str, pos: int) -> tuple[tuple[int, int], str] | None:
 
 
 def _href(text: str, span: tuple[int, int]) -> str:
-    m = re.search(r'href="([^"]+)"', text[span[0]:span[1]])
+    seg = text[span[0]:span[1]].replace('\\"', '"').replace('\\/', "/")      # a link written inside a JSON string has escaped quotes
+    m = re.search(r'href="([^"]+)"', seg)
     return m.group(1).replace("&amp;", "&") if m else ""
 
 
@@ -188,7 +193,7 @@ def judge(text: str, page: str, ctx: Ctx | None = None) -> tuple[list[Problem], 
                 re.sub(r"^.*?src=[\"']([^\"']+).*$", r"\1", text[span[0]:span[1]], flags=re.S).replace("&amp;", "&")):
             spans.append(span)
             continue
-        # 4c a ValueCommerce ad space with no obtained original is HELD, as the desk decided (sokuhou/adcodes.py): counted in ctx.held, not judged
+        # 4c a ValueCommerce ad space with no obtained original is HELD (owner decision D46; sokuhou/adcodes.py): counted in ctx.held, not judged
         if span and kind == "valuecommerce":
             seg = text[span[0]:span[1]]
             space = adcodes._space(seg.replace("&amp;", "&"))
@@ -200,17 +205,23 @@ def judge(text: str, page: str, ctx: Ctx | None = None) -> tuple[list[Problem], 
         if kind == "amazon" and (span is None or not text.startswith("<a", span[0])):
             lit = _literal(text, pos)
             if lit:
-                address = lit[1].replace("&amp;", "&").replace("\\u0026", "&").replace("\\/", "/")
-                m = AMAZON_DP.match(address) or AMAZON_SEARCH.match(address)
-                if m and m.group("tag") in ctx.amazon_ids:
+                address = lit[1].replace("&amp;", "&").replace("\\u0026", "&").replace("\\/", "/").rstrip(chr(92))      # a string inside a JSON string ends with an escaped quote
+                m = AMAZON_DP.match(address)
+                u = AMAZON_SEARCH.match(address) or AMAZON_PAGE.match(address)
+                if (m or u) and (m or u).group("tag") in ctx.amazon_ids:
                     spans.append(lit[0])
+                    if not m:
+                        ctx.undecided.append(f"{page}:{line(pos)}")
                     continue
         # 5 an Amazon address in the form of Amazon's help, with a site's own configured id
         if span and kind == "amazon":
             href = _href(text, span)
-            m = AMAZON_DP.match(href) or AMAZON_SEARCH.match(href)
-            if m and m.group("tag") in ctx.amazon_ids:
+            m = AMAZON_DP.match(href)
+            u = AMAZON_SEARCH.match(href) or AMAZON_PAGE.match(href)
+            if (m or u) and (m or u).group("tag") in ctx.amazon_ids:
                 spans.append(span)
+                if not m:
+                    ctx.undecided.append(f"{page}:{line(pos)}")
                 continue
         unit = span[0] if span else ("line", line(pos))
         if unit in done:
@@ -220,7 +231,7 @@ def judge(text: str, page: str, ctx: Ctx | None = None) -> tuple[list[Problem], 
                "accesstrade": "an AccessTrade code that is not an obtained original",
                "valuecommerce": "a ValueCommerce code that is not an obtained original",
                "rakuten": "a Rakuten address or id that is not a code the affiliate screen issued, nor a widget code as obtained",
-               "amazon": "an Amazon address that is not one of the two forms of Amazon's help with the site's own id (/dp/<ASIN>/ref=nosim?tag= or /s?k=&tag=)",
+               "amazon": "an Amazon address that is not the product form of Amazon's help with the site's own id (/dp/<ASIN>/ref=nosim?tag=), nor a search / page address with only the tag (undecided, D45)",
                "other": "an affiliate programme nobody registered"}.get(kind, "an affiliate trace that is not allowed")
         if not span:
             why += "; it sits in a script, data or template line (a link put together by a script is refused)"
@@ -240,7 +251,7 @@ def check_dir(root: Path, ctx: Ctx | None = None) -> tuple[list[Problem], dict]:
         p, n = judge(f.read_bytes().decode("utf-8", errors="replace"), f.relative_to(root).as_posix(), ctx)
         problems += p
         good += n
-    return problems, {"files": len(files), "originals": good, "held": len(ctx.held)}
+    return problems, {"files": len(files), "originals": good, "held": len(ctx.held), "undecided": len(ctx.undecided)}
 
 
 def check_pages(pages: dict, ctx: Ctx | None = None) -> list[Problem]:
@@ -282,7 +293,7 @@ def site_of_script() -> str | None:
 
 
 def report(site: str, problems: list[Problem], info: dict, limit: int = 40, stops: bool = True) -> str:
-    head = (f"ADGATE site={site} enforced={'yes' if stops else 'no'} files={info['files']} verbatim={info['originals']} held_valuecommerce={info.get('held', 0)} "
+    head = (f"ADGATE site={site} enforced={'yes' if stops else 'no'} files={info['files']} verbatim={info['originals']} held_valuecommerce={info.get('held', 0)} undecided_amazon={info.get('undecided', 0)} "
             f"refused={len(problems)} pages={len({p.page for p in problems})}")
     if not problems:
         return head + "\naffiliate-link gate: every affiliate link is an obtained original or an allowed form"
