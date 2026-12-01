@@ -417,6 +417,96 @@
    "sites": [
     "kaidoki"
    ]
+  },
+  {
+   "id": "a8-041",
+   "advertiser": "shikaku-square",
+   "len": 223,
+   "lead": 17,
+   "sha256": "ad52cae2397327e76ca1df3feae52187eadc44e3f4f93a4a4c0baeda2c00df86",
+   "sites": [
+    "shiken"
+   ]
+  },
+  {
+   "id": "a8-042",
+   "advertiser": "shikaku-square",
+   "len": 210,
+   "lead": 17,
+   "sha256": "e001eaace77e72dcac016aaa382a7660decc383fb8510ee7c81779b4ab37a733",
+   "sites": [
+    "shiken"
+   ]
+  },
+  {
+   "id": "a8-043",
+   "advertiser": "agaroot",
+   "len": 218,
+   "lead": 17,
+   "sha256": "eaf3e55a0cce2f661e24db825fbc81ed0ea4827aafb88c8ebfcfc50ccc79451b",
+   "sites": [
+    "shiken"
+   ]
+  },
+  {
+   "id": "a8-044",
+   "advertiser": "agaroot",
+   "len": 212,
+   "lead": 17,
+   "sha256": "4a2a792c22675bafd0d889e7440281436cc126ea41054525b4f0ec1f99f08ede",
+   "sites": [
+    "shiken"
+   ]
+  },
+  {
+   "id": "a8-045",
+   "advertiser": "agaroot",
+   "len": 213,
+   "lead": 17,
+   "sha256": "1e582f13b800196196bdcce30a2c4bae7a756b656da9a86e9b5ffa8738324af7",
+   "sites": [
+    "shiken"
+   ]
+  },
+  {
+   "id": "a8-046",
+   "advertiser": "agaroot",
+   "len": 211,
+   "lead": 17,
+   "sha256": "6741b337b6f9755fdc21d6c673c715c55564578931d9e30dfc66a8285868ed4d",
+   "sites": [
+    "shiken"
+   ]
+  },
+  {
+   "id": "a8-047",
+   "advertiser": "itojuku",
+   "len": 213,
+   "lead": 17,
+   "sha256": "667ef64dd9200f0cfc7e7798de43de60e04d394106bc420a6a1cc17f744d0328",
+   "sites": [
+    "shiken"
+   ]
+  },
+  {
+   "id": "a8-048",
+   "advertiser": "itojuku",
+   "len": 221,
+   "lead": 17,
+   "sha256": "eb8ca5737dc28c49bf46ecd2a9a1b2904394b97e8778b775671ee58e4f7a2985",
+   "sites": [
+    "shiken"
+   ]
+  },
+  {
+   "id": "a8-049",
+   "advertiser": "itojuku",
+   "len": 227,
+   "lead": 17,
+   "sha256": "48e3171a14a3d221e0fd8bfdc5967404e634b47dcde2e9d6d599811b892a8cc1",
+   "sites": [
+    "shiken"
+   ]
   }
  ]
 }

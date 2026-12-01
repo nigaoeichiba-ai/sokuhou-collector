@@ -14,6 +14,7 @@ import re
 import tempfile
 import unittest
 from pathlib import Path
+from sokuhou import adcodes
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "sites" / "shiken"
@@ -87,7 +88,6 @@ def page_problems(pages: dict[str, str]) -> list[str]:
 
 
 APPLY_URLS = {m["applyPage"]["url"] for m in REGISTRY["meta"].values() if m.get("applyPage")}
-PIXEL_HOST = {"5YJRM": "www15", "614CY": "www12", "61Z82": "www16", "60H7M": "www18"}
 FOOTER_SENTENCE = "掲載の日程は、公式の発表をはじめとする複数の情報をもとにしています。申し込みの前に、主催者の最新の案内もご確認ください。"
 
 
@@ -105,7 +105,8 @@ def source_problems(html: str, apply_urls: set[str] | None = None) -> list[str]:
     for blk in apply_blocks:
         body = body.replace(blk, "")
     for tag in re.findall(r"<a [^>]*href=\"https?://[^\"]*\"[^>]*>", body):
-        if "sponsored" not in tag:
+        obtained = 'href="https://px.a8.net/' in tag and not adcodes.problems(html)      # an A8 code as it was given carries no rel of ours (2026-12-01)
+        if "sponsored" not in tag and not obtained:
             out.append("an outside link that is not an affiliate link: " + tag[:80])
     for blk in apply_blocks:
         links = re.findall(r'<a [^>]*href="(https?://[^"]*)"([^>]*)>', blk)
@@ -541,12 +542,27 @@ class Renewal(unittest.TestCase):
             n += 1
         self.assertEqual(n, 104, sys_path)
 
-    def test_no_course_link_without_an_obtained_original(self):
-        # 2026-12-01: no obtained original is on record for the A8 programmes of this site, so no course link and no sentence offering one
+    def test_courses_of_the_partners_are_the_obtained_codes_on_the_exams_they_cover(self):
+        # 2026-12-01: each A8 ad is the code obtained again from the link creation screen, character for character (sites/shiken/renewal/template/dist/affiliate.js: A8)
+        def ads(page):
+            return sorted(set(re.findall(r"a8mat=(4BGJF[ST]\+[0-9A-Z]+\+[0-9A-Z]+\+[0-9A-Z]+)", page)))
+        sq, ag, ito = "4BGJFS+FXCMIA+373C+", "4BGJFS+GCTW8I+44M0+", "4BGJFT+ZQ78Y+2GHA+"
+        want = {"takken": [sq + "7CX1E", ag + "61Z82"], "gyosei": [sq + "7CPBM", ag + "609HU", ito + "60H7M"], "sharoshi": [ag + "60H7M", ito + "5YJRM"],
+                "shindanshi": [ag + "5YJRM", ito + "5YJRM"], "komuin-sogo": [ag + "5YJRM", ito + "5ZEMQ"], "komuin-ippan": [ag + "5YJRM", ito + "5ZEMQ"],
+                "kaigo": [], "nurse": [], "toeic": [], "eiken": [], "fp": []}
+        for eid, codes in want.items():
+            h = self.pages[f"exams/{eid}/index.html"]
+            self.assertEqual(ads(h), sorted(codes), eid)
+            self.assertEqual(AFF.problems(h), [], eid)
+            if any(c.startswith(ag) for c in codes):
+                self.assertIn("動画の講義", text_of(h), eid)                                                   # the advertiser wants a description of the course near the link
         for page, h in self.pages.items():
-            self.assertNotIn("px.a8.net", h, page)
-            self.assertNotIn("資格スクエアの講座ページ", h, page)
-        self.assertEqual(AFF.problems('<p>広告(PR)<a href="https://px.a8.net/svt/ejp?a8mat=4BGJFS+GCTW8I+44M0+614CY">講座</a></p>') != [], True)   # negative: a link that is not the obtained code
+            tx = text_of(h)
+            if "アガルート" in tx:
+                for bad in ("合格実績", "全額返金", "97%", "カバー率"):
+                    self.assertNotIn(bad, tx, f"{page}: {bad}")
+        h = self.pages["exams/takken/index.html"]
+        self.assertTrue(AFF.problems(h.replace('rel="nofollow">宅建士講座', 'rel="nofollow sponsored">宅建士講座')))   # negative: an attribute added to an obtained code is caught
 
     def test_the_articles_that_fit_have_their_pr_section(self):
         for slug in ("boki", "boki-net", "eiken", "fp", "komuin", "koko", "minkan", "takken-junbi", "goukaku-ritsu", "kokkoritsu", "zenki-koki", "nyushi"):
@@ -559,15 +575,16 @@ class Renewal(unittest.TestCase):
         # 2026-11-26: /takken-toroku/ (updated for the 11/25 results) had no affiliate link.  The section sits right after "落ちていたときは".
         def placed(h):
             a, pr, faq = h.find("落ちていたときは、来年の準備に切り替える</h2>"), h.find('id="pr-takken-toroku-title"'), h.find("よくある質問</h2>")
-            return 0 <= a < pr < faq and "tag=amazonmacs-22" in h[pr:faq]
+            return 0 <= a < pr < faq and "a8mat=4BGJFS+GCTW8I+44M0+61Z82" in h[pr:faq]
         h = self.pages["takken-toroku/index.html"]
         self.assertTrue(placed(h))
         self.assertEqual(h.count('id="pr-takken-toroku-title"'), 1)
         self.assertEqual(AFF.problems(h), [])
-        self.assertFalse(placed(h.replace('id="pr-takken-toroku-title"', 'id="gone"')))      # negative case: the section is gone
+        self.assertFalse(placed(h.replace("61Z82", "00000")))                  # negative case: the course link is gone
         for slug in ("deadlines", "fees", "flow", "results", "yama"):
             page = self.pages[f"{slug}/index.html"]
-            self.assertIn("【PR】資格試験の参考書・問題集を探すなら", page, slug)
+            self.assertIn("a8mat=4BGJFS+GCTW8I+44M0+5YJRM", page, slug)
+            self.assertIn("【PR】資格試験の勉強を始めるなら", page, slug)
             self.assertIn("tag=amazonmacs-22", page, slug)
             self.assertEqual(AFF.problems(page), [], slug)
 
