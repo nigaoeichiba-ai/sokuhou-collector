@@ -28,6 +28,16 @@ const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 async function listFiles(dir,prefix=''){const files=[];for(const entry of await readdir(dir,{withFileTypes:true})){const rel=prefix+entry.name;if(entry.isDirectory())files.push(...await listFiles(path.join(dir,entry.name),rel+'/'));else files.push(rel);}return files.sort();}
 async function sourceRevision(){const files={};for(const f of await listFiles(path.join(rootDir,'dist')))files['dist/'+f]=sha(await readFile(path.join(rootDir,'dist',f)));for(const f of await listFiles(path.join(rootDir,'legacy')))files['legacy/'+f]=sha(await readFile(path.join(rootDir,'legacy',f)));for(const f of ['scripts/build-site.mjs','scripts/render-pages.mjs','scripts/legacy-pages.mjs','scripts/tsuikensa.mjs','scripts/apache-config.mjs','package-lock.json'])files[f]=sha(await readFile(path.join(rootDir,f)));return digest(files);}
 
+// exam id -> the newest 4 indexable articles whose "ids:" related list names it
+export function articlesByExam(legacy,pageConfig){
+ const out={};
+ const list=Object.entries(legacy).filter(([slug,d])=>pageConfig[slug]&&!pageConfig[slug].noindex&&d.kind!=='hub').sort((a,b)=>String(b[1].published||'').localeCompare(String(a[1].published||''))||a[0].localeCompare(b[0]));
+ for(const [slug,data] of list)for(const scope of pageConfig[slug].related||[]){
+  if(!scope.startsWith('ids:'))continue;
+  for(const id of scope.slice(4).split(',')){const a=out[id]||=[];if(a.length<4&&!a.some(x=>x.slug===slug))a.push({slug,title:data.title});}
+ }
+ return out;
+}
 export async function buildSite(out){
  const registry=await loadRegistry(),today=jstToday();
  const id='v'+sha(digest(registry)+await sourceRevision()).slice(0,12),prefix='/_versions/'+id;
@@ -38,10 +48,11 @@ export async function buildSite(out){
  await writeFile(path.join(source,'package.json'),'{"type":"module"}');
  const g=generated(registry);await writeFile(path.join(source,'schedule-records.js'),g.records);await writeFile(path.join(source,'expanded-catalog.js'),g.catalog);
  for(const name of await listFiles(source)){if(!/\.(js|html|css)$/.test(name))continue;const f=path.join(source,name);let text=await readFile(f,'utf8');text=text.replaceAll('/assets/',prefix+'/assets/');if(name==='index.html')text=text.replace(/(href|src)="\/(?!assets|_versions)([^"/]+\.(?:css|js))"/g,`$1="${prefix}/$2"`);await writeFile(f,text);}
+ const legacy=fillTsuikensa(await loadLegacy(root),registry);
+ await writeFile(path.join(source,'related-articles.js'),`export const relatedArticles=${JSON.stringify(articlesByExam(legacy,config))};`);
  const result=await run(process.execPath,[path.join(rootDir,'scripts/render-pages.mjs'),source],{cwd:rootDir,maxBuffer:200*1024*1024,env:process.env});
  const pages=JSON.parse(result.stdout);
  const {document:shell}=parseHTML(pages[0].html);
- const legacy=fillTsuikensa(await loadLegacy(root),registry);
  // round pages (one round of TOEIC / Eiken / Boki / FP) share the parent page's copy: noindex,follow, unless the page already shows in Google (schedule/search-keep.json, from Search Console).  The parent page lists every round with its dates and links to it.
  const ROUND_RE=/^(toeic-\d{8}|eiken-\d{4}-\d|boki-\d{3}|fp1-gakka-\d{8}|fp1-jafp-\d{4}|fp23-(?:jafp|kinzai)-\d{4})$/;
  const keepIndexed=new Set(JSON.parse(await readFile(new URL('schedule/search-keep.json',root),'utf8')).ids);

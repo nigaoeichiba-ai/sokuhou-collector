@@ -4,6 +4,7 @@ import {sourceHtml,eventSourceHtml,futureHtml} from './schedule-ui.js';
 import {examDetails,detailPhases} from './exam-details-data.js';
 import {affiliateSection,groupFor} from './affiliate.js';
 import {shownRound} from './current-round.js';
+import {relatedArticles} from './related-articles.js';
 let detailAbort;
 export function mountExam(id,params,c){
  detailAbort?.abort();detailAbort=new AbortController();const signal=detailAbort.signal;
@@ -36,6 +37,9 @@ export function mountExam(id,params,c){
  const todayJ=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  const siblings=exams.filter(e=>exam.field==='高校入試'?e.field==='高校入試':e.family===exam.family&&(sid===id||e.id!==id));
  const key=s=>`exam-${id}-${s}`;
+ // the way back from an exam page to the articles that link to it (2026-12-01)
+ const articles=relatedArticles[id]||[];
+ const articlesHtml=articles.length?`<section class="ed-rounds ed-articles"><div class="ed-section-title"><h2>${esc(exam.short)}のくわしい解説</h2></div><ul>${articles.map(a=>`<li><a href="/${a.slug}/">${esc(a.title)}</a></li>`).join('')}</ul></section>`:'';
  const nav=[['dates','日程'],['flow','受験までの流れ'],['packing','持ち物・当日の流れ'],['faq','よくある質問']];
  const verified=scheduleMeta[sid];
  root.dataset.theme=meta.theme;
@@ -52,6 +56,7 @@ export function mountExam(id,params,c){
  </div><aside class="ed-sidebar"><div class="ed-adviser"><span class="ed-adviser-mark">ひとこと</span><h2>${meta.advice}</h2><p>${meta.adviceBody}</p></div><div class="ed-official-card"><h2>${applyClosed?'受験の前に、主催者の最新の案内も':'申し込むときは、主催者の最新の案内も'}</h2><p>このページの試験・受け方が、ご自身の申し込みと合っているか確かめてからお進みください。</p><label class="applied-label"><input type="checkbox" data-applied="${id}" ${state.applied.includes(id)?'checked':''}>申し込みを済ませた</label><p class="small-note">ご自身の確認用のチェックです。</p></div>${applyClosed?'':`<div class="ed-focus"><h2>申し込み前の確認に</h2><ul>${meta.focus.map(t=>`<li>${t}</li>`).join('')}</ul></div>`}<a class="ed-compare-link" href="#/guide/compare">ほかの試験も受ける予定の方へ<span>日程を並べて確認できます ›</span></a></aside></div>
  ${affiliateSection(groupFor(exam),key('pr'))}
  ${applySection}
+ ${articlesHtml}
  ${roundsHtml()}<section class="ed-other"><div class="ed-section-title"><h2>ほかの試験も見てみる</h2><a href="#/guide/decided">試験を探す ›</a></div><div>${exams.filter(e=>e.id!==id).map(e=>`<a href="#/exam/${e.id}"><span>${e.field}</span><strong>${e.short}</strong><b aria-hidden="true">›</b></a>`).join('')}</div></section>`;
  const $=s=>root.querySelector(s);
  $('#exam-round-select')?.addEventListener('change',e=>location.hash='#/exam/'+e.target.value,{signal});
