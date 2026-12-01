@@ -61,6 +61,17 @@ class GateTest(unittest.TestCase):
         self.assertEqual(self.mutated(lambda f: f["evidence"].append({"label": "販売ページ(楽天市場)"})), [])         # a label alone is fine
         self.assertTrue(all("item.rakuten.co.jp" not in str(e.get("url", "")) for f in self.c["features"] for e in f["evidence"]))
 
+    def test_a_page_does_not_say_where_a_fact_was_read(self):
+        for old in ("公式の説明では20気圧防水です。", "メーカーの案内では電子レンジが使えます。", "公式ページには青のカートリッジが付くと書かれています。",
+                    "メーカーによるとすべて箱に収まります。", "メーカーの公式サイトの数字です。"):         # negative examples: sentences the pages showed on 2026-11-30
+            out = self.mutated(lambda f, s=old: f["faq"][0].__setitem__("a", f["faq"][0]["a"] + s))
+            self.assertTrue(any("where a fact was read" in x for x in out), old)
+        out = self.mutated(lambda f: f["specs"][0].__setitem__("v", f["specs"][0]["v"] + "(メーカーの案内では同じ)"))
+        self.assertTrue(any("where a fact was read" in x for x in out), "the specification table is on the page too")
+        for fine in ("通販の公式ショップで買えます。", "ブランドの直営店でも扱いがあります。"):                  # a shop's name is not a source
+            self.assertFalse(features.source_talk({"faq": [{"a": fine}]}), fine)
+        self.assertFalse(features.source_talk({"evidence": [{"label": "メーカーの商品ページには寸法がある"}]}), "the editors' record is not shown")
+
     def test_an_advertisement_claim_is_refused(self):
         for word in ("絶対", "最高", "間違いなく", "話題の"):
             out = self.mutated(lambda f, w=word: f["verdict"].__setitem__(0, f["verdict"][0] + w))

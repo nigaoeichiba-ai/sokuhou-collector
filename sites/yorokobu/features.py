@@ -52,6 +52,24 @@ def load(dir: Path | None = None) -> list[dict]:
     return sorted(out, key=lambda f: (f["date"], f["slug"]), reverse=True)
 
 
+# Owner 2026-11-15 / 11-17: a page does not say where a fact was read (「公式の説明では」「メーカーによると」「公式ページには」). The fact stays, in the site's own sentence.
+SOURCE_TALK = re.compile(r"(?:公式|メーカー)[^。、]{0,12}?(?:の(?:説明|案内|表示|紹介|言い方)(?:では|は|によると|です|[（(])|の(?:仕様|数字|情報)(?:では|は|によると|です|[（(])|によると|によれば|(?:ページ|サイト|欄)(?:では|には|によると|にあ))")
+NOT_ON_PAGE = ("evidence", "facts", "slug", "compare")           # records for the editors
+
+
+def source_talk(f: dict) -> list[str]:
+    """The sentences of a feature that name the place a fact was read."""
+    out: list[str] = []
+    stack = [v for k, v in f.items() if k not in NOT_ON_PAGE]
+    while stack:
+        v = stack.pop(0)
+        if isinstance(v, str):
+            out += [x for x in re.split(r"(?<=。)", v) if SOURCE_TALK.search(x)]
+        elif isinstance(v, (dict, list)):
+            stack += list(v.values()) if isinstance(v, dict) else v
+    return out
+
+
 def prose(f: dict) -> list[str]:
     """Every sentence the editors wrote (what the number check and the length gate look at)."""
     out = [f["catch"], *f["verdict"], *f["who"]["yes"], *f["who"]["no"], *f["good"], *f["care"], *f["give"], f["scene"]["text"], f["scene"]["reaction"]]
@@ -129,6 +147,8 @@ def problems(f: dict, entry: dict | None, img_dir: Path | None = None) -> list[s
         out.append(f"{slug}: evidence needs labels (the pages the specification was read on), each with an https link where the page is not a shop's product page")
     if any(dp.MALL_URL.search(str(e.get("url", ""))) for e in f["evidence"]):
         out.append(f"{slug}: evidence must not link a shop's product page (the repository is public; a mall URL is the shop's data): give the label only")
+    for x in source_talk(f):
+        out.append(f"{slug}: the page says where a fact was read (write the fact in your own sentence): {x}")
     text = "".join(prose(f))
     if len(text) < MIN_TEXT:
         out.append(f"{slug}: {len(text)} characters of text (need {MIN_TEXT}; a thin page is not published)")
