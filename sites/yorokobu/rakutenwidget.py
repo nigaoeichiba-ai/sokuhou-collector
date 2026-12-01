@@ -6,7 +6,7 @@ At most MAX_WIDGETS per page: after the lead, in the middle of a long page, and 
 """
 import re
 
-from sokuhou.rakutenwidget import CODE
+from sokuhou.rakutenwidget import slot_box
 
 MAX_WIDGETS = 3
 # 2026-12-01 (owner): the code is the one the tool gave, as it is (sokuhou/rakutenwidget.py); no switching by screen width or position.
@@ -20,9 +20,9 @@ RELATED_H2 = re.compile(r"関連|ほかの|あわせて|こちらも|次に")
 SECTION = re.compile(r"<section\b")
 
 
-def block(position: str) -> str:
+def block(position: str, i: int = 0, n: int = 1) -> str:
     return ('<aside class="rk-widget" data-pos="' + position + '" aria-label="広告"><p class="rk-pr"><span class="pr-chip">PR</span>'
-            '<span class="rk-pr-text">楽天市場のおすすめ</span></p><div class="rk-box">' + CODE + '</div></aside>')
+            '<span class="rk-pr-text">楽天市場のおすすめ</span></p>' + slot_box(i, n) + '</aside>')
 
 
 def eligible(path: str) -> bool:
@@ -50,6 +50,7 @@ def insert(body: str, path: str) -> str:
         if h2 and RELATED_H2.search(re.sub(r"<[^>]+>", "", h2.group(1))) and secs[-1] > spots[-1][0]:
             last = secs[-1]                                                   # before the related links
     spots.append((last, "end"))
-    for pos, name in sorted(spots[:MAX_WIDGETS], key=lambda s: -s[0]):
-        body = body[:pos] + block(name) + body[pos:]
+    placed = sorted(spots[:MAX_WIDGETS], key=lambda s: s[0])
+    for i in range(len(placed) - 1, -1, -1):
+        body = body[:placed[i][0]] + block(placed[i][1], i, len(placed)) + body[placed[i][0]:]
     return body

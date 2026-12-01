@@ -6,7 +6,7 @@ from datetime import date
 from pathlib import Path
 
 from sites.yorokobu import build, content, rakutenwidget as rw
-from sokuhou.rakutenwidget import CODE
+from sokuhou.rakutenwidget import CODES, TALL, WIDE
 from tests.test_rakutenwidget import code_problems
 from tests.test_yorokobu_build import CFG
 
@@ -50,7 +50,7 @@ class WidgetTest(unittest.TestCase):
                 self.assertNotIn("<a ", b, path)                                           # no text link of ours inside the block (no product-name links)
                 self.assertNotIn("amazon", b.lower(), path)
                 self.assertNotIn("valuecommerce", b.lower(), path)
-                self.assertEqual(b.count(CODE), 1, path)                                   # the obtained code, whole
+                self.assertEqual(sum(b.count(c) for c in CODES), 1, path)                                   # the obtained code, whole
                 self.assertEqual(b.count("<script"), 2, path)
             self.assertEqual(code_problems(t), [], path)
             if "rk-widget" in t:
@@ -67,8 +67,8 @@ class WidgetTest(unittest.TestCase):
 
     def test_a_changed_code_is_detected(self):
         b = rw.block("lead")
-        self.assertEqual(b.count(CODE), 1)
-        self.assertTrue(code_problems(b.replace("300x250", "200x600")))
+        self.assertEqual(sum(b.count(c) for c in CODES), 1)
+        self.assertTrue(code_problems(b.replace("728x200", "468x160")))
         css = (build.HERE / "assets" / "style.css").read_text(encoding="utf-8")
         self.assertIn(".rk-box { width: 300px; min-height: 250px; margin-left: calc(50% - 150px); }", css)
 
