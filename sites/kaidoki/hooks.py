@@ -409,6 +409,24 @@ def add_shops(pages: dict) -> dict:
     return shops.add_shops(pages)
 
 
+def add_jalan_notice(pages: dict) -> dict:
+    """じゃらんnet(VC 2021810)の掲載条件: じゃらんの広告があるページは、ページ上部に広告である旨を出す(2026-12-01)。広告の有無は、そのページの HTML にある広告番号で決める。"""
+    from sites.kaidoki.redesign import affiliate
+    mark = "pid=" + affiliate.VC_PID["jalan"]
+    for rel, html in list(pages.items()):
+        if not (rel.endswith(".html") and isinstance(html, str)) or JALAN_NOTICE in html:
+            continue
+        if mark not in html.replace("&amp;", "&").replace(chr(92) + "u0026", "&"):
+            continue
+        out, n = re.subn(r"<main[^>]*>", lambda m: m.group(0) + JALAN_NOTICE, html, count=1)
+        assert n == 1, f"kaidoki hooks: {rel} has a jalan ad and no <main>"
+        pages[rel] = out
+    return pages
+
+
+JALAN_NOTICE = '<p class="ad-top" style="margin:0;padding:8px 16px;font-size:14px;text-align:center">#アフィリエイト広告 このページには広告が含まれます。</p>'
+
+
 def prepare(cfg: dict, spec: dict, content: list, site_dir) -> list:
     """Only for the redesign (KAIDOKI_REDESIGN=1, sites/kaidoki/redesign/): the new site name.  Otherwise the content is left as it is."""
     from sites.kaidoki.redesign import render
@@ -425,7 +443,7 @@ def htaccess_extra(cfg: dict) -> str:
 def post(pages: dict, content: list, cfg: dict, spec: dict, site_dir) -> dict:
     from sites.kaidoki.redesign import render
     if render.enabled(cfg):          # the new design is built beside the current one (another output folder); the current build below is untouched
-        return add_shops(word_the_optout_link(add_missing_mall_links(add_sony_search_links(render.apply(add_affiliate_links(pages, cfg), content, cfg, spec, site_dir), cfg), cfg)))      # the kit rebuilds the sections by h2: the shops' box goes in after it
+        return add_jalan_notice(add_shops(word_the_optout_link(add_missing_mall_links(add_sony_search_links(render.apply(add_affiliate_links(pages, cfg), content, cfg, spec, site_dir), cfg), cfg))))      # the kit rebuilds the sections by h2: the shops' box goes in after it
     html = pages["index.html"]
     new, n = ICONS_OLD.subn(ICONS_NEW, html, count=1)
     assert n == 1, "kaidoki hooks: the icon links of the layout changed"
@@ -438,7 +456,7 @@ def post(pages: dict, content: list, cfg: dict, spec: dict, site_dir) -> dict:
     html, n = re.subn(r'<h1>[^<]*</h1>\n(<p class="answer">)', r"\1", html, count=1)      # the hero's h1 is the only h1; the answer line stays (it counts in the page's readable length)
     assert n == 1, "kaidoki hooks: the top page no longer starts with h1 and answer"
     pages["index.html"] = html
-    return add_shops(word_the_optout_link(add_missing_mall_links(add_affiliate_links(pages, cfg), cfg)))
+    return add_jalan_notice(add_shops(word_the_optout_link(add_missing_mall_links(add_affiliate_links(pages, cfg), cfg))))
 
 
 def _ver(site_dir) -> str:
