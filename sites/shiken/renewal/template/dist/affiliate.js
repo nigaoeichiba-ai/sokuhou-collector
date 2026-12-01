@@ -17,7 +17,7 @@ const AGAROOT={
  takken:{label:'アガルートアカデミー 宅建士試験の講座',code:'61Z82',px:'www16',text:'アガルートアカデミーの宅建士試験の講座'},
  sharoshi:{label:'アガルートアカデミー 社労士試験の講座',code:'60H7M',px:'www18',text:'アガルートアカデミーの社労士試験の講座',news:'2027年（令和9年度）に受ける方向けの講座として、「社労士試験 速習カリキュラム」が出ています。料金は税込217,800円の例です（2026年11月18日時点）。'}
 };
-// Itojuku (A8, program s00000011467001, approved 2026-11-23): text links of the A8 media console (site 資格・試験への道); a8mat = <this prefix> + the code of the material
+// Itojuku (A8, approved 2026-11-23): text links of the A8 media console (site 資格・試験への道); a8mat = <this prefix> + the code of the material
 const A8_ITO='4BGJFT+ZQ78Y+2GHA+';
 const ITO={
  sogo:{label:'伊藤塾 | 法律資格・公務員試験の講座',code:'5YJRM',px:'www16',text:'伊藤塾の講座一覧'},

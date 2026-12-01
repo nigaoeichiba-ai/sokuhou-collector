@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""2026-11-28: the 挨拶状ドットコム A8 programme (s00000007052003, approved today) on the New Year card early-order
+"""2026-11-28: the 挨拶状ドットコム A8 programme (approved today) on the New Year card early-order
 article, after the price table.  A condition of the programme: the company / service name is not in <title> or any
 <meta>, so the description no longer names the companies.  The desk gave the a8mat; the link text is ours.
 Safe to run twice."""
