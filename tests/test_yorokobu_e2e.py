@@ -211,19 +211,43 @@ async function load(url) {
 
 def run_chrome(url: str, attempts: int = 4) -> str:
     """The DOM of the page after its scripts ran.  A headless Chrome occasionally stalls right after another run on this machine, so a stalled
-    run is killed after 30 s and tried again instead of blocking the whole suite for minutes."""
+    run is killed after 30 s and tried again instead of blocking the whole suite for minutes.  A run that dumps the DOM before the scenario wrote its
+    result (the result box still empty; seen on 2026-12-01 in three suites and in one deploy) is tried again too."""
     for attempt in range(attempts):
         profile = tempfile.mkdtemp(prefix="yorokobu_e2e_")
         try:
             r = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-first-run", "--no-sandbox", f"--user-data-dir={profile}",
                                 "--virtual-time-budget=30000", "--dump-dom", url], capture_output=True, timeout=30)
-            return r.stdout.decode("utf-8", "replace")
+            dom = r.stdout.decode("utf-8", "replace")
+            if '<pre id="out"></pre>' not in dom or attempt == attempts - 1:
+                return dom
         except subprocess.TimeoutExpired:
             if attempt == attempts - 1:
                 raise
         finally:
             shutil.rmtree(profile, ignore_errors=True)
     return ""
+
+
+class RunChromeTest(unittest.TestCase):
+    """The browser helper itself (no browser needed)."""
+
+    def _run(self, answers, attempts=4):
+        from unittest import mock
+        calls = []
+
+        def fake(*a, **k):
+            calls.append(1)
+            return subprocess.CompletedProcess(a, 0, stdout=answers[min(len(calls), len(answers)) - 1].encode("utf-8"))
+
+        with mock.patch.object(subprocess, "run", fake):
+            return run_chrome("about:blank", attempts), len(calls)
+
+    def test_a_dump_taken_before_the_result_is_tried_again(self):
+        empty, done = '<pre id="out"></pre>', '<pre id="out">{}</pre>'
+        self.assertEqual(self._run([empty, done]), (done, 2))
+        self.assertEqual(self._run([done]), (done, 1))
+        self.assertEqual(self._run([empty], attempts=3), (empty, 3))    # it never wrote one: the caller sees the empty box and fails
 
 
 @unittest.skipUnless(CHROME, "Chrome is not installed")
