@@ -12,7 +12,7 @@ os.environ.setdefault("KAIDOKI_REDESIGN", "1")
 from sites.kaidoki import gen  # noqa: E402
 from sites.kaidoki.redesign import rakuten_widget as rw  # noqa: E402
 from sokuhou import newsite  # noqa: E402
-from sokuhou.rakutenwidget import CODE  # noqa: E402
+from sokuhou.rakutenwidget import CODES, TALL, WIDE  # noqa: E402
 from tests.test_rakutenwidget import code_problems
 
 SITE = Path(__file__).resolve().parents[1] / "sites" / "kaidoki"
@@ -41,7 +41,7 @@ class RakutenWidgetTest(unittest.TestCase):
                 self.assertIn('<span class="pr-chip">PR</span>', b, rel)
                 self.assertNotIn("<a ", b, rel)
                 self.assertNotIn("amazon", b.lower().replace("rakuten_widget", ""), rel)
-                self.assertEqual(b.count(CODE), 1, rel)
+                self.assertEqual(sum(b.count(c) for c in CODES), 1, rel)
                 self.assertEqual(b.count("<script"), 2, rel)
             self.assertEqual(code_problems(html), [], rel)
 
@@ -55,8 +55,8 @@ class RakutenWidgetTest(unittest.TestCase):
         body = '<section class="content-block">a</section>' * 8 + '<h2>関連</h2><div class="article-links"></div><p class="credit">x</p>'
         out = rw.inject(body)
         self.assertEqual(len(BLOCK.findall(out)), 3)
-        self.assertEqual(out.count(CODE), 3)
-        self.assertTrue(code_problems(out.replace("300x250", "468x160")))
+        self.assertEqual(out.count(WIDE) + out.count(TALL), 3)
+        self.assertTrue(code_problems(out.replace("728x200", "468x160")))
 
     def test_the_last_block_goes_to_the_end_when_credit_is_above(self):
         body = '<p class="credit">x</p>' + '<section class="content-block">a</section>' * 9

@@ -7,12 +7,12 @@ from __future__ import annotations
 
 import re
 
-from sokuhou.rakutenwidget import CODE
+from sokuhou.rakutenwidget import slot_box
 
 
-def block() -> str:
+def block(i: int = 0, n: int = 1) -> str:
     return ('<aside class="rk-widget" aria-label="広告(楽天市場)"><p class="rk-pr"><span class="pr-chip">PR</span>楽天市場のおすすめ(広告)</p>'
-            '<div class="rk-box">' + CODE + '</div></aside>')
+            + slot_box(i, n) + '</aside>')
 
 
 CANDIDATE = re.compile(r'<section class="(?:content-block|section)[ "]')
@@ -43,6 +43,6 @@ def inject(body: str) -> str:
     for p in pos:                             # in order, one block per place
         if not keep or p > keep[-1]:
             keep.append(p)
-    for p in reversed(keep):
-        body = body[:p] + block() + body[p:]
+    for i in range(len(keep) - 1, -1, -1):
+        body = body[:keep[i]] + block(i, len(keep)) + body[keep[i]:]
     return body
