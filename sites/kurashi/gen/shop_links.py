@@ -56,36 +56,34 @@ def section(path: str) -> dict:
     return {"h2": h2, "paras": [intro], "html": html}
 
 
-# 2026-11-13: an A8.net programme (年賀状スクウェア / しまうまプリント) on /nengajo/.  The code is the text link of the SALEカレンダー media (007):
-# kurashi has no media of its own at A8 yet, so replace the code (and the pixel host) once the media is registered.  Words and form as A8 gave them (a8mat only), PR note first.
-# 2026-12-01(オーナー指示「発行のままに戻す」): 取得した原本が控えに無いリンクは外した。原本を取り直したら、発行されたままの形で足す(sokuhou/adcodes.py)。
-A8_SECTIONS: dict[str, tuple] = {}
+# A8.net: 年賀状スクウェア(しまうまプリント)のテキスト広告。このサイトの掲載サイト(010)で 2026-12-01 に取り直した発行コードを、そのまま出す
+# (足さない・引かない。sokuhou/adcodes.py)。PR の表示と前の文は当サイトのもの。
+NENGAJO_CODE = "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BGH3G+CRMUQI+33J0+15UCEA\" rel=\"nofollow\">喪中・年賀状印刷は年賀状スクウェアで</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www14.a8.net/0.gif?a8mat=4BGH3G+CRMUQI+33J0+15UCEA\" alt=\"\">"
+A8_SECTIONS = {
+    "/nengajo/": ("ネットで注文するなら【PR】", "年賀状を自分で作る時間がないなら、印刷をネットで頼む手もあります。締切は会社ごとに違います。引受開始の12月20日以降に出す日程から逆算して、注文の日を決めます。", NENGAJO_CODE),
+    "/nenmatsu-nenshi/": ("年賀状の準備をネットで済ませるなら【PR】", "年末年始は、役所や銀行の窓口が閉まる期間と、年賀状の差し出しの日程が重なります。印刷をネットで頼むなら、引受開始の12月20日以降に出す日から逆算して、注文の日を決めます。締切は会社ごとに違うので、注文画面の案内に従います。", NENGAJO_CODE),
+    "/month/12/": ("年賀状をネットで注文するなら【PR】", "12月は年賀状の準備の月です。印刷をネットで頼むなら、引受開始の12月20日以降に出す日から逆算して、注文の日を決めます。締切は会社ごとに違います。", NENGAJO_CODE),
+}
 
 
 def a8_section(path: str) -> dict:
-    h2, intro, mat, host, label = A8_SECTIONS[path]
-    html = ('<p class="pr-note"><strong>【PR】</strong>このリンクは広告（アフィリエイト）です。</p>'
-            f'<p><a href="https://px.a8.net/svt/ejp?a8mat={mat}" {REL}>{label}</a>\n'
-            f'<img border="0" width="1" height="1" src="https://{host}.a8.net/0.gif?a8mat={mat}" alt=""></p>')
+    h2, intro, code = A8_SECTIONS[path]
+    html = '<p class="pr-note"><strong>【PR】</strong>このリンクは広告（アフィリエイト）です。</p>' f'<p>{code}</p>'
     return {"h2": h2, "paras": [intro], "html": html}
 
 
-# 2026-11-25: AccessTrade programmes of this site (media 1170205), joined 11/25.  href, rk and the 1x1 image are as issued (the terms forbid changing them);
-# the link words are the issued words.  Conditions: docs/office/A8_PROGRAMS.md (BIGLOBE: PR shown, no price unless the tax-included total, no copy of the official site).
-AT_REL = 'rel="nofollow sponsored noopener" referrerpolicy="no-referrer-when-downgrade" target="_blank"'
-AT_PORTA = ("引っ越し業者を手配するなら【PR】", "引っ越しの日が決まったら、業者の手配に進みます。サービスの内容と条件は、申し込み先の画面に書かれています。",
-            "0100q8vc00p2xp", "引っ越しポルタ")
-AT_BIGLOBE = ("引っ越し先のネット回線を申し込むなら【PR】", "光回線は申し込みから開通まで日数がかかることがあるので、引っ越し日が決まったら早めに手配します。対応する地域と料金も、申し込み先の画面に書かれています。",
-              "0100q7ix00p2xp", "【公式】BIGLOBE光プラス by auひかりプラス")
-# 2026-12-01(オーナー指示「発行のままに戻す」): 取得した原本が控えに無いリンクは外した。原本を取り直したら、発行されたままの形で足す(sokuhou/adcodes.py)。
-AT_SECTIONS: dict[str, list] = {}
+# AccessTrade programmes of this site (media 1170205): the codes as the link code screen gave them (obtained again 2026-12-01), published as they are.
+# Conditions: docs/office/A8_PROGRAMS.md (BIGLOBE: PR shown, no price unless the tax-included total, no copy of the official site).
+PORTA_CODE = "<a href=\"https://h.accesstrade.net/sp/cc?rk=0100q8vc00p2xp\" rel=\"nofollow\" referrerpolicy=\"no-referrer-when-downgrade\">引っ越しポルタ<img src=\"https://h.accesstrade.net/sp/rr?rk=0100q8vc00p2xp\" width=\"1\" height=\"1\" border=\"0\" alt=\"\"></a>"
+BIGLOBE_CODE = "<a href=\"https://h.accesstrade.net/sp/cc?rk=0100q7ix00p2xp\" rel=\"nofollow\" referrerpolicy=\"no-referrer-when-downgrade\">【公式】BIGLOBE光プラス by auひかりプラス<img src=\"https://h.accesstrade.net/sp/rr?rk=0100q7ix00p2xp\" width=\"1\" height=\"1\" border=\"0\" alt=\"\"></a>"
+AT_PORTA = ("引っ越し業者を手配するなら【PR】", "引っ越しの日が決まったら、業者の手配に進みます。サービスの内容と条件は、申し込み先の画面に書かれています。", PORTA_CODE)
+AT_BIGLOBE = ("引っ越し先のネット回線を申し込むなら【PR】", "光回線は申し込みから開通まで日数がかかることがあるので、引っ越し日が決まったら早めに手配します。対応する地域と料金も、申し込み先の画面に書かれています。", BIGLOBE_CODE)
+AT_SECTIONS = {path: [AT_PORTA, AT_BIGLOBE] for path in ("/moving/", "/moving/tenshutsu/", "/month/3/", "/shin-seikatsu/")}
 
 
 def at_sections(path: str) -> list[dict]:
     out = []
-    for h2, intro, rk, label in AT_SECTIONS[path]:
-        html = ('<p class="pr-note"><strong>【PR】</strong>このリンクは広告（アフィリエイト）です。</p>'
-                f'<p><a href="https://h.accesstrade.net/sp/cc?rk={rk}" {AT_REL}>{label}'
-                f'<img src="https://h.accesstrade.net/sp/rr?rk={rk}" width="1" height="1" border="0" alt=""></a></p>')
+    for h2, intro, code in AT_SECTIONS[path]:
+        html = '<p class="pr-note"><strong>【PR】</strong>このリンクは広告（アフィリエイト）です。</p>' f'<p>{code}</p>'
         out.append({"h2": h2, "paras": [intro], "html": html})
     return out

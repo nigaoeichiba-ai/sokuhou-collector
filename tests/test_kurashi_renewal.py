@@ -14,6 +14,7 @@ import unittest
 from pathlib import Path
 
 from sokuhou import newsite
+from sokuhou import adcodes
 from sokuhou import rakutenlinks
 from sites.kurashi.gen.shop_links import A8_SECTIONS, SHOP_PAGES
 
@@ -60,8 +61,10 @@ def guides() -> dict:
 def links_without_rel(html: str) -> list[str]:
     """the links to a shop or an ad network: each needs rel nofollow sponsored noopener, target=_blank, and a word (not the address) as its text"""
     bad = []
+    obtained = not adcodes.problems(html)          # an A8 ad that is the obtained code as it is carries no rel / target of ours (2026-12-01)
     for attrs, text in re.findall(r'<a ([^>]*href="https?://(?:hb\.afl\.rakuten\.co\.jp|px\.a8\.net|www\.amazon\.co\.jp)[^"]*"[^>]*)>(.*?)</a>', html, re.S):
-        if not all(w in attrs for w in ("nofollow", "sponsored", "noopener", 'target="_blank"')):
+        issued = obtained and 'href="https://px.a8.net/' in attrs
+        if not issued and not all(w in attrs for w in ("nofollow", "sponsored", "noopener", 'target="_blank"')):
             bad.append("rel/target: " + attrs[:60])
         if re.match(r"^\s*(https?://|www\.)", re.sub(r"<[^>]+>", "", text)):
             bad.append("address as the text: " + text[:40])
@@ -208,11 +211,11 @@ class Renewal(unittest.TestCase):
             self.assertEqual(links_without_rel(html), [], path)
 
     def test_the_a8_link_is_on_each_of_its_pages(self):
-        for path in A8_SECTIONS:
+        for path, (_h2, _intro, code) in A8_SECTIONS.items():
             html = self.page(path)
-            self.assertIn("a8mat=4BGH3G+CRMUQI+33J0+15OK2A", html, path)
-            self.assertIn('src="https://www15.a8.net/0.gif?a8mat=4BGH3G+CRMUQI+33J0+15OK2A"', html, path)
+            self.assertEqual(html.count(code), 1, path)
             self.assertIn("【PR】", html, path)
+            self.assertEqual(adcodes.problems(html), [], path)
             self.assertEqual(links_without_rel(html), [], path)
 
     def test_no_affiliate_link_shows_its_address_as_the_text(self):

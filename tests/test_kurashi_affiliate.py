@@ -5,7 +5,7 @@ import json
 import unittest
 from pathlib import Path
 
-from sites.kurashi.gen.shop_links import SHOP_PAGES
+from sites.kurashi.gen.shop_links import A8_SECTIONS, AT_SECTIONS, SHOP_PAGES
 from tests.test_trend_affiliate import problems
 
 from sokuhou import adcodes
@@ -28,15 +28,39 @@ class KurashiAffiliate(unittest.TestCase):
                 self.assertIn("amazon.co.jp/s?k=", h, path)
             self.assertEqual(problems(h), [], path)
 
+    def test_nengajo_pages_carry_the_obtained_a8_code(self):
+        # A8.net 年賀状スクウェア (しまうまプリント): the code obtained for this site's own medium (010) on 2026-12-01, as it is, after the PR note
+        for path, (_h2, _intro, code) in A8_SECTIONS.items():
+            h = html_of(path)
+            self.assertEqual(h.count(code), 1, path)
+            self.assertIn("【PR】", h, path)
+            self.assertEqual(adcodes.problems(h), [], path)
+        self.assertIn("a8mat=4BGH3G+CRMUQI+33J0+", html_of("/nengajo/"))
+
     def test_no_ad_that_is_not_an_obtained_code(self):
-        # 2026-12-01: no obtained original is on record for kurashi's A8 / AccessTrade programmes, so none is published
         for file in CONTENT.glob("*.json"):
             self.assertEqual(adcodes.problems(" ".join(s.get("html", "") for s in json.loads(file.read_text(encoding="utf-8")).get("sections", []))), [], file.name)
-        self.assertTrue(adcodes.problems('<a href="https://px.a8.net/svt/ejp?a8mat=A+B+C+D" rel="nofollow sponsored noopener" target="_blank">x</a>'))
+        code = next(iter(A8_SECTIONS.values()))[2]
+        self.assertEqual(adcodes.problems(code), [])
+        self.assertTrue(adcodes.problems(code.replace('rel="nofollow"', 'rel="nofollow sponsored noopener" target="_blank"')))
 
     def test_missing_link_is_caught(self):
         self.assertNotIn("hb.afl.rakuten.co.jp/hgc/", "<p>年賀状</p>")
         self.assertTrue(problems('<a href="https://hb.afl.rakuten.co.jp/hgc/I/?pc=x">https://hb.afl.rakuten.co.jp/</a>（PR）'))
+
+
+class KurashiAccessTrade(unittest.TestCase):
+    def test_moving_pages_carry_both_programmes(self):
+        for path, ads in AT_SECTIONS.items():
+            h = html_of(path)
+            for _h2, _intro, code in ads:
+                self.assertEqual(h.count(code), 1, path)
+            self.assertIn("【PR】", h, path)
+            self.assertEqual(adcodes.problems(h), [], path)
+
+    def test_a_changed_code_is_caught(self):
+        code = next(iter(AT_SECTIONS.values()))[0][2]
+        self.assertTrue(adcodes.problems(code.replace('rel="nofollow"', 'rel="nofollow" target="_blank"')))
 
 
 def stale_dates(site_updated: str, pages: dict) -> list[str]:

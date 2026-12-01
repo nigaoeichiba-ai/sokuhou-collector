@@ -577,6 +577,66 @@
    "sites": [
     "kuma"
    ]
+  },
+  {
+   "id": "a8-057",
+   "advertiser": "nengajo-square",
+   "len": 215,
+   "lead": 17,
+   "sha256": "8cdb7ae1b17f081c44e28a4a5aa46e6b825417b767519267b91f605e1f163313",
+   "sites": [
+    "kurashi"
+   ]
+  },
+  {
+   "id": "accesstrade-003",
+   "advertiser": "hikkoshi-porta",
+   "len": 230,
+   "lead": 17,
+   "sha256": "279347d9d6f28dd0c6e48a62ee79e77c32f3b23b436c2bb975199088a999934b",
+   "sites": [
+    "kurashi"
+   ]
+  },
+  {
+   "id": "accesstrade-004",
+   "advertiser": "biglobe",
+   "len": 250,
+   "lead": 17,
+   "sha256": "d814784683c90a9f9ce5643ec5f012d436573504b4c14b3f4ef4ab4f77f8288b",
+   "sites": [
+    "kurashi"
+   ]
+  },
+  {
+   "id": "accesstrade-005",
+   "advertiser": "hikkoshi-porta",
+   "len": 230,
+   "lead": 17,
+   "sha256": "2295af60ed54facc148a3b0f5b13d50bc14a52bab1320cce70c72de7c4dad1a6",
+   "sites": [
+    "moneyinfo"
+   ]
+  },
+  {
+   "id": "accesstrade-006",
+   "advertiser": "biglobe",
+   "len": 250,
+   "lead": 17,
+   "sha256": "8618221d9968f2c13139b77958e199c29406d9f0a745c9e4a34353da12cab584",
+   "sites": [
+    "moneyinfo"
+   ]
+  },
+  {
+   "id": "accesstrade-007",
+   "advertiser": "cfone",
+   "len": 250,
+   "lead": 17,
+   "sha256": "dea8434455b115fd511c05033dc4322de5068d74fd4cf3fddf70a5963656fe8a",
+   "sites": [
+    "moneyinfo"
+   ]
   }
  ]
 }
