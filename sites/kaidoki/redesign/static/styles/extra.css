@@ -329,9 +329,5 @@ body{background:var(--p-paper)}
 .rk-widget{clear:both;max-width:760px;margin:28px auto;padding:12px 10px 14px;text-align:center;background:#fff8dc;border:3px solid var(--p-red,#c0141c);border-radius:12px;box-sizing:border-box}
 .rk-widget .rk-pr{margin:0 0 8px;font-weight:800;font-size:15px;color:#3b2a00}
 .rk-widget .pr-chip{display:inline-block;margin-right:8px;font-size:16px;padding:4px 14px}
-.rk-widget .rk-frame{max-width:100%;margin:0 auto;overflow:hidden}
-.rk-widget .rk-m250{min-height:250px}
-.rk-widget .rk-m600{min-height:600px}
-@media (min-width:540px){.rk-widget .rk-frame{min-height:160px}}
-@media (min-width:800px){.rk-widget .rk-frame{min-height:200px}}
+.rk-widget .rk-box{width:300px;min-height:250px;margin-left:calc(50% - 150px)}
 @media (max-width:360px){.rk-widget{padding:10px 0 12px;border-width:2px;border-radius:8px}}

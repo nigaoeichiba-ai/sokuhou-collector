@@ -12,6 +12,8 @@ os.environ.setdefault("KAIDOKI_REDESIGN", "1")
 from sites.kaidoki import gen  # noqa: E402
 from sites.kaidoki.redesign import rakuten_widget as rw  # noqa: E402
 from sokuhou import newsite  # noqa: E402
+from sokuhou.rakutenwidget import CODE  # noqa: E402
+from tests.test_rakutenwidget import code_problems
 
 SITE = Path(__file__).resolve().parents[1] / "sites" / "kaidoki"
 BLOCK = re.compile(r'<aside class="rk-widget".*?</aside>', re.S)
@@ -39,10 +41,9 @@ class RakutenWidgetTest(unittest.TestCase):
                 self.assertIn('<span class="pr-chip">PR</span>', b, rel)
                 self.assertNotIn("<a ", b, rel)
                 self.assertNotIn("amazon", b.lower().replace("rakuten_widget", ""), rel)
-                self.assertEqual(re.findall(r"https?://[^\"\s']+", b), [rw.SCRIPT_URL], rel)       # document.write form, only the widget script
-                self.assertEqual(b.count("<script>"), 1, rel)
-                self.assertIn("rakuten_items=\"'+m+'\"", b, rel)
-                self.assertIn('w>=800?"728x200":(w>=540?"468x160":', b, rel)
+                self.assertEqual(b.count(CODE), 1, rel)
+                self.assertEqual(b.count("<script"), 2, rel)
+            self.assertEqual(code_problems(html), [], rel)
 
     def test_not_inside_a_table_or_before_the_lead(self):
         for rel, html in self.pages.items():
@@ -50,27 +51,18 @@ class RakutenWidgetTest(unittest.TestCase):
                 before = html[:m.start()]
                 self.assertEqual(before.count("<table"), before.count("</table>"), f"{rel}: widget inside a table")
 
-    def test_types_and_sizes(self):
+    def test_blocks_are_the_obtained_code(self):
         body = '<section class="content-block">a</section>' * 8 + '<h2>関連</h2><div class="article-links"></div><p class="credit">x</p>'
         out = rw.inject(body)
-        blocks = BLOCK.findall(out)
-        self.assertEqual(len(blocks), 3)
-        self.assertIn('m="ctsmatch"', blocks[0]); self.assertIn('"300x250")', blocks[0])
-        self.assertIn('m="ctsmatch"', blocks[1]); self.assertIn('"200x600")', blocks[1])
-        self.assertIn('m="ranking"', blocks[2]); self.assertIn('"200x600")', blocks[2])
-        self.assertEqual(out.count("rakuten_size"), 3)
-        self.assertNotIn("__M__", out); self.assertNotIn("__MOBILE__", out)
+        self.assertEqual(len(BLOCK.findall(out)), 3)
+        self.assertEqual(out.count(CODE), 3)
+        self.assertTrue(code_problems(out.replace("300x250", "468x160")))
 
-    def test_last_is_ranking_even_when_credit_is_above(self):
+    def test_the_last_block_goes_to_the_end_when_credit_is_above(self):
         body = '<p class="credit">x</p>' + '<section class="content-block">a</section>' * 9
-        blocks = BLOCK.findall(rw.inject(body))
-        self.assertEqual(len(blocks), 3)
-        self.assertIn('m="ranking"', blocks[-1])
-
-    def test_pages_with_two_or_more_blocks_end_with_ranking(self):
-        for rel, html in self.pages.items():
-            if html.count('class="rk-widget"') >= 2:
-                self.assertIn('m="ranking"', BLOCK.findall(html)[-1], rel)
+        out = rw.inject(body)
+        self.assertEqual(len(BLOCK.findall(out)), 3)
+        self.assertTrue(out.endswith("</aside>"))
 
     def test_inject_negative(self):
         body = '<section class="content-block">a</section>' * 3 + '<h2>関連</h2><div class="article-links"></div><p class="credit">x</p>'
