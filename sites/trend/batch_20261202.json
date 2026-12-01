@@ -1,0 +1,92 @@
+{
+ "trend-furusato-nenmatsu-schedule-2026": {
+  "name": "ふるさと納税年末2026",
+  "crumb": "ふるさと納税の年末の流れ",
+  "kw": "ワンストップ",
+  "related": [
+   "trend-furusato-nozei-nenmatsu",
+   "trend-nenmatsu-chosei-shorui",
+   "trend-nenmatsu-9renkyu-2026"
+  ],
+  "catfrom": "trend-furusato-nozei-nenmatsu",
+  "alt": "「ギリギリでも間に合う！寄付の手順を先に確認」の文字と、ノートパソコンの前で頭を抱える女性、積み上がった段ボールを持ち上げて笑う男性のイラスト",
+  "todo": [
+   "2026-12-31",
+   "12月31日が決済の期限",
+   "ふるさと納税は年内の決済を終える",
+   "12月31日までの決済が今年分。ワンストップの申請書は1月10日必着です。"
+  ]
+ },
+ "trend-osechi-saishu-shimekiri-2026": {
+  "name": "おせち予約締切2026",
+  "crumb": "おせちの最終締切",
+  "kw": "おせち",
+  "related": [
+   "trend-osechi-2027",
+   "trend-oseibo-hayawari",
+   "trend-nenmatsu-9renkyu-2026"
+  ],
+  "catfrom": "trend-osechi-2027",
+  "alt": "「おせち、まだ間に合う？締切の早い店から確認」の文字と、スマホを見せて驚く女性、重箱を抱えて目を丸くする祖母のイラスト",
+  "todo": [
+   "2026-12-24",
+   "最終締切は店ごと",
+   "おせちの最終締切を早い順に確かめる",
+   "12月10日で終わる店もあれば、12月24日までの店もあります。数量限定の品は先に売り切れることがあります。"
+  ]
+ },
+ "trend-kodomo-nisa-2027": {
+  "name": "こどもNISA2027",
+  "crumb": "こどもNISA",
+  "kw": "こどもNISA",
+  "related": [
+   "trend-ideco-kyoshutsu-2026",
+   "trend-nenmatsu-chosei-kaisei-fuyo62",
+   "trend-furusato-nozei-nenmatsu"
+  ],
+  "catfrom": "trend-ideco-kyoshutsu-2026",
+  "alt": "「1月スタート！親が年内にやること」の文字と、書類を前に身を乗り出す父と母、お祝い袋を持つ女の子のイラスト",
+  "todo": [
+   "2027-01-05",
+   "1月スタート",
+   "こどもNISAは年末のうちに家族で話す",
+   "2027年1月から始まる制度です。引き出しが原則できない点を先に共有しましょう。"
+  ]
+ },
+ "trend-iryohi-koujo-2026": {
+  "name": "医療費控除2026",
+  "crumb": "医療費控除の年末の準備",
+  "kw": "医療費控除",
+  "related": [
+   "trend-nenmatsu-chosei-shorui",
+   "trend-furusato-nozei-nenmatsu",
+   "trend-ideco-kyoshutsu-2026"
+  ],
+  "catfrom": "trend-nenmatsu-chosei-shorui",
+  "alt": "「領収書、集めた？12月31日の前にやること」の文字と、テーブルいっぱいの領収書を仕分ける女性、湿布を貼って苦笑いする男性のイラスト",
+  "todo": [
+   "2026-12-31",
+   "12月31日までの支払い",
+   "医療費控除は年内に払った分で決まる",
+   "今年の領収書を1か所に集めて、支払いが年内かを確かめましょう。"
+  ]
+ },
+ "trend-seven-fukubukuro-2027": {
+  "name": "セブン福袋2027",
+  "crumb": "セブンの福袋2027",
+  "kw": "セブン福袋2027",
+  "related": [
+   "trend-mos-fukubukuro-2027",
+   "trend-kaldi-fukubukuro-2027",
+   "trend-mcdonalds-fukubukuro-2027"
+  ],
+  "catfrom": "trend-mos-fukubukuro-2027",
+  "alt": "「時計入り福袋！予約の前に在庫を確認」の文字と、お店の形をした置き時計を手にはしゃぐ女性のイラスト",
+  "todo": [
+   "2026-12-24",
+   "予約は数量限定",
+   "セブンの福袋は在庫を見てから決める",
+   "お店そっくりの時計入りで3,850円。予約はネットだけで、なくなり次第終了です。"
+  ]
+ }
+}
