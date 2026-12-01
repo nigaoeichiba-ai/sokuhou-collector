@@ -1975,9 +1975,12 @@
         }
       ],
       "related_series": [
+        "oseibo-reijo-wa",
+        "oseibo-gifts-flat",
         "frames-kawaii"
       ],
-      "date": "2026-10-10"
+      "date": "2026-10-10",
+      "modified": "2026-12-01"
     },
     {
       "slug": "shichigosan-guide",

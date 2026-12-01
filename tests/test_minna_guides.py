@@ -65,6 +65,16 @@ class GuidesTest(unittest.TestCase):
             finally:
                 build.HERE = old
 
+    def test_a_series_page_links_back_to_the_guide_that_shows_it(self):
+        general = [{"slug": s, "title": s, "description": s} for s in ("tomei-png", "shoyo-license", "hoiku-otayori", "christmas-card")]
+        wide = {"slug": "wide", "title": "w", "description": "w", "related_series": ["a", "b", "c"]}
+        narrow = {"slug": "narrow", "title": "n", "description": "n", "related_series": ["a"]}
+        guides = general + [wide, narrow]
+        self.assertEqual([g["slug"] for g in build.guides_for("season", "flat", guides, series="a")], ["narrow", "christmas-card"])   # the most specific guide first
+        self.assertEqual([g["slug"] for g in build.guides_for("season", "flat", guides, series="b")][0], "wide")
+        self.assertEqual([g["slug"] for g in build.guides_for("season", "flat", guides, series="z")], ["christmas-card", "hoiku-otayori"])  # no guide shows it: by genre
+        self.assertNotIn("narrow", [g["slug"] for g in build.guides_for("season", "flat", guides)])
+
     def test_the_top_page_picks_up_the_newest_guides(self):
         newest = sorted(self.guides, key=lambda g: (g.get("date", ""), g["slug"]), reverse=True)
         box = build.new_guides_box(self.guides)

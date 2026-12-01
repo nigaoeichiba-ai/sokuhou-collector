@@ -83,9 +83,14 @@ def load_guides() -> list[dict]:
     return out
 
 
-def guides_for(genre: str, touch: str, guides: list[dict], n: int = 2) -> list[dict]:
+def guides_for(genre: str, touch: str, guides: list[dict], n: int = 2, series: str = "") -> list[dict]:
+    """The guides of a series or picture page.  A guide that shows this series (related_series) comes first, so that the link goes both ways; of several, the one
+    that shows the fewest series is the most specific one."""
     by = {g["slug"]: g for g in guides}
     want = list(GUIDE_BY_GENRE.get(genre, [])) + (["nurie-insatsu"] if touch == "lineart" else []) + GUIDE_DEFAULT
+    own = sorted((g for g in guides if series and series in g.get("related_series", [])), key=lambda g: len(g["related_series"]))
+    if own:
+        want = [own[0]["slug"]] + want
     out = []
     for slug in want:
         if slug in by and by[slug] not in out:
@@ -1128,7 +1133,7 @@ def series_page(cfg, preview, s: dict, items, series, og: bool, guides=()) -> st
 {series_facts_box(s, series)}
 {pose_note(s)}{series_pr_box(cfg, s['slug'])}{share(cfg, s['url'], s['title'] + '(無料・商用OKのイラスト)')}
 {family_box(s, series)}{('<section style="margin-top:44px"><h2><span class="scribble">他の' + esc(g) + 'のセット</span></h2>' + set_grid(same_genre) + '</section>') if same_genre else ''}
-{guide_box(guides_for(s['genre'], s['touch'], list(guides)))}
+{guide_box(guides_for(s['genre'], s['touch'], list(guides), series=s['slug']))}
 <script type="application/ld+json">{ld}</script>"""
     return page(cfg, preview, path=s["url"], title=f"{series_head_title(s)} | {cfg['site_name']}", description=(s["lead"][:90] + "無料・商用OK・登録不要。")[:140],
                 body=body, og_image=f"/og/{s['slug']}.webp" if og else None)
@@ -1242,7 +1247,7 @@ def illust_page(cfg, preview, it: dict, items, series, guides=()) -> str:
 {('<section style="margin-top:44px"><h2><span class="scribble">同じ題材の別のタッチ</span></h2>' + grid(same_subject) + '</section>') if same_subject else ''}
 {similar_box(it)}
 {('<section style="margin-top:44px"><h2><span class="scribble">他の' + esc(g) + 'のイラスト</span></h2>' + grid(others) + '</section>') if others else ''}
-{guide_box(guides_for(it['genre'], it['touch'], list(guides)))}
+{guide_box(guides_for(it['genre'], it['touch'], list(guides), series=it['series']))}
 <script type="application/ld+json">{ld}</script>"""
     ig = itemguides.meta(it["id"]) or {}
     return page(cfg, preview, path=f"/illust/{it['id']}/", title=f"{ig.get('title') or illust_page_title(it, items, s) + ' 無料・商用OKのイラスト'} | {cfg['site_name']}",
