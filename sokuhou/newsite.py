@@ -499,6 +499,7 @@ def build_pages(site_dir: Path, *, release: bool = False, allow_example: bool = 
     if errors:
         raise BuildError(f"{len(errors)} SEO / content problem(s):\n  " + "\n  ".join(errors[:80]))
 
+    sitekit.add_amazon_notice(pages, cfg)      # after the SEO checks: the sentence is not the page's own text
     lastmod = {rel_of[p["path"]]: page_updated(p, spec) for p in content}
     pages.update(sitekit.standard_files(pages, cfg, preview, spec["updated"]))
     if measure_tag:

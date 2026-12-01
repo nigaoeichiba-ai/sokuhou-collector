@@ -235,6 +235,29 @@ def amazon_disclosure(cfg: dict) -> str:
     return f"<p>Amazonのアソシエイトとして、{esc(name)}は適格販売により収入を得ています。</p>"
 
 
+_AMAZON_LINK = re.compile(r'''href=["']https?://(?:www\.)?amazon\.co\.jp/[^"']*[?&](?:amp;)?tag=''')
+
+
+def add_amazon_notice(pages: dict, cfg: dict) -> dict:
+    """The same sentence, where a reader sees it: right under the heading of every page that carries an Amazon link (the privacy page alone is not enough, 2026-12-01)."""
+    sentence = amazon_disclosure(cfg)
+    if not sentence:
+        return pages
+    notice = sentence.replace("<p>", '<p class="notice amazon-notice">', 1)
+    for rel, t in pages.items():
+        if not (rel.endswith(".html") and isinstance(t, str)) or not _AMAZON_LINK.search(t) or "amazon-notice" in t:
+            continue
+        end = t.find("</h1>")
+        if end >= 0:
+            end += len("</h1>")
+        else:
+            end = next((i for i in (t.find("</main>"), t.find("<footer")) if i >= 0), -1)
+        if end < 0:
+            raise BuildError(f"{rel}: an Amazon link and nowhere to put the Associates sentence")
+        pages[rel] = t[:end] + "\n" + notice + t[end:]
+    return pages
+
+
 def contact_summary(cfg: dict) -> str:
     parts = []
     if cfg.get("contact_own") or cfg.get("contact_form_url"):
