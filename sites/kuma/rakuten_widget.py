@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import re
 
-from sokuhou.rakutenwidget import BOX_CSS, CODE
+from sokuhou.rakutenwidget import slot_box
 
 MARK = 'class="rk-ad"'
 MAX_PER_PAGE = 3
@@ -21,13 +21,13 @@ HARM_H1 = re.compile(r"死亡|死者|人身|被害|負傷|けが|襲")
 HARM_H2 = re.compile(r"死亡|死者|人身被害")
 
 _STYLE = ('<style>.rk-ad{margin:28px auto;max-width:740px;text-align:center}.rk-ad .rk-pr{margin:0 0 6px;font-size:1.05rem;font-weight:700;letter-spacing:.12em;color:#444}'
-          + BOX_CSS + '</style>'+chr(10))
+          + '</style>'+chr(10))
 _LEAD = re.compile(r'<h2[\s>]|<div class="(?:tabs|tablewrap|stats|chart-box)"|<ul class="(?:link-list|mini-list)"')
 _TAGS = re.compile(r"<[^>]+>")
 
 
-def block(first: bool) -> str:
-    return (_STYLE if first else "") + f'<aside {MARK} aria-label="広告"><p class="rk-pr">PR</p><div class="rk-box">' + CODE + '</div></aside>'+chr(10)
+def block(first: bool, i: int = 0, n: int = 1) -> str:
+    return (_STYLE if first else "") + f'<aside {MARK} aria-label="広告"><p class="rk-pr">PR</p>' + slot_box(i, n) + '</aside>'+chr(10)
 
 
 def page_kind(t: str) -> str:
@@ -77,7 +77,7 @@ def add(rel: str, t: str) -> str:
         return t
     slots = _slots(rel, t)
     for i in range(len(slots) - 1, -1, -1):          # from the back, so earlier offsets stay valid
-        t = t[:slots[i]] + block(first=(i == 0)) + t[slots[i]:]
+        t = t[:slots[i]] + block(first=(i == 0), i=i, n=len(slots)) + t[slots[i]:]
     return t
 
 

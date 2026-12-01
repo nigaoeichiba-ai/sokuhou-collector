@@ -8,7 +8,7 @@ from pathlib import Path
 
 from sites.kuma import build
 from sites.kuma import rakuten_widget as rw
-from sokuhou.rakutenwidget import CODE
+from sokuhou.rakutenwidget import CODES, TALL, WIDE
 from tests.test_rakutenwidget import code_problems
 from tests.test_kuma_build import CFG, HAVE_PYPDF, LINKS, raw_data
 from sokuhou import adcodes
@@ -31,7 +31,7 @@ def widget_problems(rel: str, t: str) -> list[str]:
     if blocks and rw.page_kind(t) == "harm":
         if len(blocks) != 1 or t.find('class="rk-ad"') < t.find("<h2"):
             out.append(f"{rel}: 人身被害のページで、最後の1つ以外にウィジェットがある")
-    if code_problems(t) or any(b.count(CODE) != 1 or b.count("<script") != 2 for b in blocks):
+    if code_problems(t) or any(sum(b.count(c) for c in CODES) != 1 or b.count("<script") != 2 for b in blocks):
         out.append(f"{rel}: 取得したコードのままでない")
     return out
 
@@ -82,9 +82,9 @@ class WidgetTemplate(unittest.TestCase):
 
     def test_each_block_is_the_obtained_code_and_a_change_is_detected(self):
         t = rw.add("x/index.html", page(h2s=[f"節{i}" for i in range(7)]))
-        self.assertEqual(t.count(CODE), 3)
+        self.assertEqual(t.count(WIDE) + t.count(TALL), 3)
         self.assertNotIn("itemCode", t)
-        self.assertNotIn("overflow", t)
+        self.assertNotRegex(t, r"display:\s*none|visibility")      # a widget is never hidden by CSS
         self.assertTrue(widget_problems("x", t.replace('rakuten_items="ctsmatch"', 'rakuten_items="ranking"')))
 
 
