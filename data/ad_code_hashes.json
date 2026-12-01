@@ -507,6 +507,76 @@
    "sites": [
     "shiken"
    ]
+  },
+  {
+   "id": "a8-050",
+   "advertiser": "akamaru-bousai",
+   "len": 212,
+   "lead": 17,
+   "sha256": "897892ae93b50904785fc0b1d87710ab1778b3d5ba01934d92436c46508aec1c",
+   "sites": [
+    "kuma"
+   ]
+  },
+  {
+   "id": "a8-051",
+   "advertiser": "suturre",
+   "len": 201,
+   "lead": 17,
+   "sha256": "cb031842e5faed4cbe8ea3f16d934b1afc59fe00404c5e1305e2c646b0ed4e2e",
+   "sites": [
+    "kuma"
+   ]
+  },
+  {
+   "id": "a8-052",
+   "advertiser": "waq",
+   "len": 221,
+   "lead": 17,
+   "sha256": "37b4b2afbe22ddbd66107d3811a58c516b8ad2412a232573b5f59f75e03e6020",
+   "sites": [
+    "kuma"
+   ]
+  },
+  {
+   "id": "a8-053",
+   "advertiser": "hinata-store",
+   "len": 207,
+   "lead": 17,
+   "sha256": "1306ac8f8251a503ff8f9c54a7644a966f431661e179d74c532f21a5cf48117e",
+   "sites": [
+    "kuma"
+   ]
+  },
+  {
+   "id": "a8-054",
+   "advertiser": "alpha-foods",
+   "len": 211,
+   "lead": 17,
+   "sha256": "d2957c5b44d8c53e8856a4bcf5417d3723e9a0d96bfeee3e0f136ce386c86370",
+   "sites": [
+    "kuma"
+   ]
+  },
+  {
+   "id": "a8-055",
+   "advertiser": "xebio",
+   "len": 222,
+   "lead": 17,
+   "sha256": "65304b7ccc4eb5c64c7942f9892b628ff61ed02cc1f04eb4cf180c1684354acb",
+   "sites": [
+    "kuma"
+   ]
+  },
+  {
+   "id": "a8-056",
+   "advertiser": "alpen-kuma",
+   "len": 220,
+   "lead": 17,
+   "sha256": "4827eb57035029a68b27fc0ac333d51455f9d6e78b1cbe0596fe4b1c0581d86e",
+   "sites": [
+    "kuma"
+   ]
   }
  ]
 }

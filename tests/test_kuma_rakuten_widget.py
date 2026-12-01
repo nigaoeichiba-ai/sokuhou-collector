@@ -11,6 +11,7 @@ from sites.kuma import rakuten_widget as rw
 from sokuhou.rakutenwidget import CODE
 from tests.test_rakutenwidget import code_problems
 from tests.test_kuma_build import CFG, HAVE_PYPDF, LINKS, raw_data
+from sokuhou import adcodes
 
 BLOCK_RE = re.compile(r'<aside class="rk-ad".*?</aside>', re.S)
 
@@ -117,7 +118,8 @@ class RealBuild(unittest.TestCase):
             t = self.read(rel)
             box = re.search(r'<aside class="pr-guide-box next-action">.*?</aside>', t, re.S).group(0)
             links = re.findall(r"<a href=\"([^\"]+)\"([^>]*)>", box)
-            ext = [(h, a) for h, a in links if h.startswith("http")]
+            self.assertEqual(adcodes.problems(box), [], rel)      # an A8 ad is the obtained code: no rel / target of ours is asked of it (2026-12-01)
+            ext = [(h, a) for h, a in links if h.startswith("http") and not h.startswith("https://px.a8.net/")]
             self.assertGreaterEqual(len(ext), 4, rel)
             for h, a in ext:
                 self.assertIn('rel="nofollow sponsored noopener"', a)

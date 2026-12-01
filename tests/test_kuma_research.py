@@ -11,6 +11,7 @@ from sokuhou import sitecheck
 from sokuhou.sitekit import BuildError
 from sokuhou.sources import env_kuma
 from tests.test_kuma_build import CFG, FIX, HAVE_PYPDF, raw_data
+from sokuhou import adcodes
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = research.load()
@@ -226,7 +227,8 @@ class NextActionOnNotesTest(unittest.TestCase):
         for rel in named:
             html = (self.out / rel).read_text(encoding="utf-8")                      # a mistyped slug has no page and fails here
             box = re.search(r'<aside class="pr-guide-box next-action">.*?</aside>', html, re.S).group(0)
-            ext = [a for h, a in re.findall(r"<a href=\"([^\"]+)\"([^>]*)>", box) if h.startswith("http")]
+            self.assertEqual(adcodes.problems(box), [], rel)      # an A8 ad is the obtained code: no rel / target of ours is asked of it (2026-12-01)
+            ext = [a for h, a in re.findall(r"<a href=\"([^\"]+)\"([^>]*)>", box) if h.startswith("http") and not h.startswith("https://px.a8.net/")]
             self.assertGreaterEqual(len(ext), 4)
             self.assertTrue(all('rel="nofollow sponsored noopener"' in a and 'target="_blank"' in a for a in ext))
             self.assertIn("PR", box)

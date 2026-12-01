@@ -833,34 +833,42 @@ def amazon_url(cfg: dict, query: str) -> str:
     return f"https://www.amazon.co.jp/s?k={quote(query, safe='')}&tag={quote(cfg['amazon_tracking_id'], safe='')}"
 
 
-# A8.net text links, media 005 (クマ出没速報), as A8's link-creation screen gave them on 2026-11-13: the href and the 1x1 tracking image carry the same a8mat.  The link text
-# is the programme's own wording (never the URL).  A programme is shown only if it is listed here; both are approved (docs/office/A8_PROGRAMS.md).
-# 2026-12-01(オーナー指示「発行のままに戻す」): 取得した原本が控えに無いリンクは外した。原本を取り直したら、発行されたままの形で足す(sokuhou/adcodes.py)。
-A8_BOUSAI: list[dict] = []
-A8_INTRO = "クマの出没で外に出にくい日や、停電・断水をともなう災害に備えて、家に置く防災グッズのセットを探すときの例です。セットの中身・点数・価格は、販売ページでご確認ください。"
+# A8.net text ads of media 005 (クマ出没速報): "code" is what the link creation screen gave (obtained again 2026-12-01), published as it is - nothing added or removed
+# (sokuhou/adcodes.py).  A programme is shown only if it is listed here.  The PR mark and the sentence beside it are ours, outside the code.
+A8_BOUSAI = [
+    {"program": "あかまる防災", "note": "防災士・消防士が監修した、44点の防災グッズのセットです。",
+     "code": '<a href="https://px.a8.net/svt/ejp?a8mat=4BEL1J+AMTTUA+5HQC+5YJRM" rel="nofollow">防災士監修の防災グッズ44点セット</a>\n<img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BEL1J+AMTTUA+5HQC+5YJRM" alt="">'},
+    {"program": "スツーレ", "note": "普段使いから非常時まで使える、防災グッズ専門のブランドです。",
+     "code": '<a href="https://px.a8.net/svt/ejp?a8mat=4BEL1J+ATDLHU+5VK4+5YRHE" rel="nofollow">【スツーレ】</a>\n<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BEL1J+ATDLHU+5VK4+5YRHE" alt="">'},
+]
+A8_INTRO = "クマの出没で外に出にくい日や、停電・断水をともなう災害の日に使う、家に置く防災グッズのセットを探すときの例です。セットの中身・点数・価格は、販売ページでご確認ください。"
 
 
 def a8_bousai_list() -> str:
     rows = "".join(
-        f'<li><a href="https://px.a8.net/svt/ejp?a8mat={esc(a["a8mat"])}" target="_blank" rel="nofollow sponsored noopener">'
-        f'<span class="pr-note">PR</span>{esc(a["text"])}</a>'
-        f'<img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat={esc(a["a8mat"])}" alt="">'
-        f'<br><span class="a8-note">{esc(a["program"])}: {esc(a["note"])}</span></li>' for a in A8_BOUSAI)
+        f'<li><span class="pr-note">PR</span>{a["code"]}<br><span class="a8-note">{esc(a["program"])}: {esc(a["note"])}</span></li>' for a in A8_BOUSAI)
     return f'<ul class="link-list">{rows}</ul>' if rows else ""
 
 
-# A8.net, media 005: 山・野外の装備と非常食(2026-11-22 に提携完了、窓口が発行したリンクコード。docs/office/A8_PROGRAMS.md)。リンク文字は広告主の名前。置く理由の1文をリンクの直前に出す。
-# 2026-12-01(オーナー指示「発行のままに戻す」): 取得した原本が控えに無いリンクは外した。原本を取り直したら、発行されたままの形で足す(sokuhou/adcodes.py)。
-A8_OUTDOOR: list[dict] = []
+# A8.net, media 005: 山・野外の装備と非常食(2026-11-22 に提携。2026-12-01 に取り直した発行コードをそのまま出す)。置く理由の1文をリンクの直前に出す。
+A8_OUTDOOR = [
+    {"program": "WAQ アウトドアストア", "why": "山や野外の作業に出る日の装備を、アウトドア用品のお店でまとめて見られます。",
+     "code": '<a href="https://px.a8.net/svt/ejp?a8mat=4BGR94+A7CK42+3YN0+5YJRM" rel="nofollow">日本発のアウトドアブランド【WAQアウトドアストア】</a>\n<img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BGR94+A7CK42+3YN0+5YJRM" alt="">'},
+    {"program": "hinataストア", "why": "キャンプや野外で使う道具を、セレクトショップで探せます。",
+     "code": '<a href="https://px.a8.net/svt/ejp?a8mat=4BGR94+AGA26Q+4U5Q+BX3J6" rel="nofollow">【hinataストア】</a>\n\n<img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BGR94+AGA26Q+4U5Q+BX3J6" alt="">'},
+    {"program": "アルファー食品 安心米", "why": "登山の行動食や、家に置いておく非常食に使える、保存のきくご飯です。",
+     "code": '<a href="https://px.a8.net/svt/ejp?a8mat=4BGR94+AKG3F6+50BY+5YJRM" rel="nofollow">もしもの時に、備えて安心。安心米</a>\n<img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BGR94+AKG3F6+50BY+5YJRM" alt="">'},
+    {"program": "スーパースポーツゼビオ", "why": "登山靴やウェアなど、山に入る日のスポーツ用品を、通販で見られます。",
+     "code": '<a href="https://px.a8.net/svt/ejp?a8mat=4BGR94+ALMYMQ+4ABU+5YJRM" rel="nofollow">【公式】スポーツ用品総合通販ならスーパースポーツゼビオ</a>\n<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BGR94+ALMYMQ+4ABU+5YJRM" alt="">'},
+    {"program": "アルペン スポーツデポ", "why": "ザックやレインウェアなど、登山・アウトドア用品を、通販で見られます。",
+     "code": '<a href="https://px.a8.net/svt/ejp?a8mat=4BGJFW+4V1JPU+3OSK+5YJRM" rel="nofollow">【最短翌日配送】スポーツデポの公式オンラインストア</a>\n<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BGJFW+4V1JPU+3OSK+5YJRM" alt="">'},
+]
 A8_OUTDOOR_INTRO = "山や林に入る日の装備と、家に置く非常食を探すときの例です。商品の中身・価格は、販売ページでご確認ください。"
 
 
 def a8_outdoor_list() -> str:
     rows = "".join(
-        f'<li><span class="a8-note">{esc(a["why"])}</span><br>'
-        f'<a href="https://px.a8.net/svt/ejp?a8mat={esc(a["a8mat"])}" target="_blank" rel="nofollow sponsored noopener">'
-        f'<span class="pr-note">PR</span>{esc(a["text"])}</a>'
-        f'<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat={esc(a["a8mat"])}" alt=""></li>' for a in A8_OUTDOOR)
+        f'<li><span class="a8-note">{esc(a["why"])}</span><br><span class="pr-note">PR</span>{a["code"]}</li>' for a in A8_OUTDOOR)
     return f'<ul class="link-list">{rows}</ul>' if rows else ""
 
 
@@ -881,7 +889,7 @@ def guide_goods_box(slug: str, cfg: dict) -> str:
             rows_a += (f'<li><a href="{esc(amazon_url(cfg, g["query"]))}" target="_blank" rel="nofollow sponsored noopener">'
                        f'<span class="pr-note">PR</span>{esc(g["title"])}をAmazonで探す</a></li>')
     amazon = f'<ul class="link-list">{rows_a}</ul>' if rows_a else ""
-    a8_box = (f'<h3>家の備えに: 防災グッズのセット</h3><p>{esc(A8_INTRO)}</p>{a8_bousai_list()}' if slug in ("prepare", "home") and A8_BOUSAI else "")
+    a8_box = (f'<h3>家に置く防災グッズのセット</h3><p>{esc(A8_INTRO)}</p>{a8_bousai_list()}' if slug in ("prepare", "home") and A8_BOUSAI else "")
     if slug == "prepare" and A8_OUTDOOR:
         a8_box += f'<h3>山・野外に出る日の装備と非常食</h3><p>{esc(A8_OUTDOOR_INTRO)}</p>{a8_outdoor_list()}'
     return (f'<aside class="pr-guide-box"><h2><span class="pr-note">PR</span>この備えに使う道具を探す</h2>'
@@ -901,7 +909,7 @@ def next_action_box(cfg: dict, reason: str, *, with_a8: bool = False) -> str:
         if cfg.get("amazon_tracking_id"):
             rows_a += (f'<li><a href="{esc(amazon_url(cfg, g["query"]))}" target="_blank" rel="nofollow sponsored noopener">'
                        f'<span class="pr-note">PR</span>{esc(g["title"])}をAmazonで探す</a></li>')
-    a8 = f'<h3>家に置く備え: 防災グッズのセット</h3><p>{esc(A8_INTRO)}</p>{a8_bousai_list()}' if with_a8 and A8_BOUSAI else ""
+    a8 = f'<h3>家に置く防災グッズのセット</h3><p>{esc(A8_INTRO)}</p>{a8_bousai_list()}' if with_a8 and A8_BOUSAI else ""
     return (f'<aside class="pr-guide-box next-action"><h2><span class="pr-note">PR</span>次の行動: 出かける前に、道具をそろえる</h2>'
             f'<p>{esc(reason)}選ぶときの確認点は<a href="/goods/">クマ対策のグッズ</a>にまとめています。</p>'
             f'<ul class="link-list">{rows_r}</ul><ul class="link-list">{rows_a}</ul>{a8}'
@@ -929,7 +937,7 @@ def a8_goods_sections() -> str:
     """The A8 sections of /goods/; a section with no link is not shown."""
     note = '<p class="notice">このセクションのリンクは、広告(A8.net)です。リンク先で申し込み・購入されると、運営者に報酬が支払われることがあります。</p>\n'
     out = ""
-    for heading, intro, links in (("家の備え: 防災グッズのセット", A8_INTRO, a8_bousai_list()), ("山・野外に出る日の装備と非常食", A8_OUTDOOR_INTRO, a8_outdoor_list())):
+    for heading, intro, links in (("家に置く防災グッズのセット", A8_INTRO, a8_bousai_list()), ("山・野外に出る日の装備と非常食", A8_OUTDOOR_INTRO, a8_outdoor_list())):
         if links:
             out += f"<h2>{heading}</h2>\n<p>{esc(intro)}</p>\n{links}\n{note}"
     return out
