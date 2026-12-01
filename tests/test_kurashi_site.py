@@ -278,6 +278,51 @@ class StaleFailures(unittest.TestCase):
             warnings.warn(f"kurashi: {what} は {len(days)}日取得できていない({', '.join(days)}):別の経路で読む", stacklevel=1)
 
 
+class RecordsStayPrivate(unittest.TestCase):
+    """Owner 2026-12-01 (D41): the log of the fetches and the notes of what was read are not in the public repository, and no new source address is added to it.
+    The addresses that were already there are still needed by two older checks; until the report desk decides how to move them, their number may only go down."""
+
+    MOST = {"sites/kurashi/gen/common.py": 39, "sites/kurashi/site.json": 39, "sites/kurashi/guides/_site.json": 36}
+    ADDRESS = re.compile(r"https?://")
+
+    @classmethod
+    def ledger_problems(cls, source: str) -> list:
+        out = []
+        if cls.ADDRESS.search(source):
+            out.append("an address")
+        if re.search(r"""\(\s*["']\d{4}-\d\d-\d\d["']\s*,""", source):
+            out.append("a fetch log row")
+        block = re.search(r"CHECKED_ON = \{.*?\n\}", source, re.S)
+        if block and "#" in block.group(0):
+            out.append("a note beside a checked page")
+        return out
+
+    @classmethod
+    def addresses(cls, text: str) -> int:
+        return len(re.findall(r'"url"\s*:\s*"https?://', text))
+
+    def test_the_ledger_file_holds_no_record(self):
+        self.assertEqual(self.ledger_problems((SITE / "gen" / "checks.py").read_text(encoding="utf-8")), [])
+
+    def test_source_addresses_do_not_grow(self):
+        root = SITE.parents[1]
+        for rel, most in self.MOST.items():
+            self.assertLessEqual(self.addresses((root / rel).read_text(encoding="utf-8")), most, rel)
+
+    def test_negative_a_record_put_back_is_found(self):
+        self.assertEqual(self.ledger_problems('FETCH_LOG = [\n    ("2026-12-02", "x", "y", "ok", "z"),\n]'), ["a fetch log row"])
+        self.assertEqual(self.ledger_problems('x = "https://example.test/a"'), ["an address"])
+        self.assertEqual(self.ledger_problems('CHECKED_ON = {\n    "2026-12-02": ["/x/",  # read\n    ],\n}'), ["a note beside a checked page"])
+        self.assertEqual(self.addresses('{"url": "https://example.test/a"}, {"url":"http://example.test/b"}'), 2)
+
+    def test_the_log_is_read_from_the_private_folder_and_is_empty_without_it(self):
+        from sites.kurashi.gen import checks
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(checks.load_fetch_log(Path(d)), [])
+            (Path(d) / "fetch_log.json").write_text('[["2026-12-02", "A", "x", "failed", "n"]]', encoding="utf-8")
+            self.assertEqual(checks.load_fetch_log(Path(d)), [("2026-12-02", "A", "x", "failed", "n")])
+
+
 class CheckDayInBuiltPages(unittest.TestCase):
     """Every page of the ledger shows the ledger's day in the built HTML (the content pages and the guide pages differ in where they show it)."""
 
