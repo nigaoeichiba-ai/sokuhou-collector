@@ -150,6 +150,9 @@ def buzzword():
         d["sections"] = replace(d["sections"], old, new, hits)
         assert hits, (slug, old)
     save(path, d, before)
+    # the card was redrawn after the result (assets/img/eye-…webp replaced the same day)
+    edit(slug, [("「今年の言葉は？発表は目前！」の文字と、金色のマイクの前で身を乗り出す女性のイラスト",
+                 "「今年の言葉が決定！10語を知ってる？」の文字と、金色のマイクの前で両手を広げて驚く女性のイラスト")])
 
 
 if __name__ == "__main__":
