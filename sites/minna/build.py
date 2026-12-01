@@ -780,6 +780,7 @@ GUIDE_PR = {
 # Sets that readers print (cards, wall displays): the box sits on the set page and on each of its picture pages, right after how to use them.
 SERIES_PR = {
     "birth-flowers-linecolor": ("印刷して飾る・贈るときに", [("はがきサイズの用紙", "はがき 用紙 インクジェット"), ("写真用紙", "写真用紙 A4 光沢"), ("フォトフレーム", "フォトフレーム はがきサイズ")]),
+    "oseibo-reijo-wa": ("お礼状を印刷して送るときに", [("はがきサイズの用紙", "はがき 用紙 インクジェット"), ("便せん・封筒", "便せん 封筒 縦書き"), ("筆ペン", "筆ペン 黒")]),
 }
 
 
