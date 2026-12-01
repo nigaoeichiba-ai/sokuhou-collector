@@ -105,39 +105,40 @@ class RaiseGuideTest(SiteFixture):
             self.assertNotIn(url, page)   # 出典のリンクは画面に出さない(2026-11-15)
 
 
-# The codes as A8's link-creation screen gave them for media 004 (2026-10-20), written out here separately from content.py; since 2026-11-15 with the rel and target the site's rules require (sponsored, noopener, new tab) added.
-MAMAWORKS = ('主婦のための求人応援サイト<br>\n<a href="https://px.a8.net/svt/ejp?a8mat=4BEL1J+AAX4YY+3CLE+5YRHE" target="_blank" rel="nofollow sponsored noopener">「ママワークス」</a>\n'
-             '<img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BEL1J+AAX4YY+3CLE+5YRHE" alt="">')
-COCONALA = ('<a href="https://px.a8.net/svt/ejp?a8mat=4BEL1J+AJ97FU+2PEO+5YJRM" target="_blank" rel="nofollow sponsored noopener">ココナラ</a>\n'
-            '<img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BEL1J+AJ97FU+2PEO+5YJRM" alt="">')
+# The codes as A8's link-creation screen gave them for media 004 (obtained again 2026-12-01), written out here separately from content.py: nothing added, nothing removed.
+MAMAWORKS = '<a href="https://px.a8.net/svt/ejp?a8mat=4BEL1J+AAX4YY+3CLE+5YJRM" rel="nofollow">【ママワークス】</a>\n<img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BEL1J+AAX4YY+3CLE+5YJRM" alt="">'
+COCONALA = '<a href="https://px.a8.net/svt/ejp?a8mat=4BEL1J+AJ97FU+2PEO+5YJRM" rel="nofollow">ココナラ</a>\n<img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BEL1J+AJ97FU+2PEO+5YJRM" alt="">'
 
 
 class AffiliateBlockTest(SiteFixture):
-    """2026-12-01: an A8 link is published only as the obtained code.  None is on record for this site, so no link, no lead sentence and no PR label of a link block."""
+    def test_the_provided_codes_are_on_both_pages_exactly_as_given(self):
+        self.assertEqual(content.AFFILIATE["mamaworks"]["html"], MAMAWORKS)
+        self.assertEqual(content.AFFILIATE["coconala"]["html"], COCONALA)
+        for slug in ("wall", "raise"):
+            page = self.read(f"guide/{slug}/index.html")
+            self.assertEqual(page.count(f'<div class="aff">{MAMAWORKS}</div>'), 1, slug)
+            self.assertEqual(page.count(f'<div class="aff">{COCONALA}</div>'), 1, slug)
+            self.assertEqual(len(re.findall(r"a8mat=", page)), 6, slug)             # three links, three 1x1 images; nothing else carries a tracking id
+            self.assertEqual(len(re.findall(r'href="https://px\.a8\.net/', page)), 3, slug)
 
-    def test_no_a8_link_and_no_sentence_pointing_at_one(self):
-        for rel in (r for r in self.files if r.endswith(".html")):
-            page = self.read(rel)
-            self.assertNotIn("a8mat=", page, rel)
-            for words in ("次のリンクは広告です", "求人サイトの例です", "給与計算代行会社の探し方の例です"):
-                self.assertNotIn(words, page, (rel, words))
-
-    def test_with_a_code_the_blocks_show_it_as_it_is_after_the_pr_label(self):
-        from unittest import mock
-
-        from sites.saichin import work_pages
-        code = '<a href="https://px.a8.net/svt/ejp?a8mat=TEST" rel="nofollow">x</a>'
-        programs = {k: {"html": code} for k in ("mamaworks", "workstaff", "coconala", "emeao", "kyujin")}
-        with mock.patch.dict(content.AFFILIATE, programs):
-            for block in (work_pages.jobs_block("lead"), work_pages.region_jobs("r", "n", "t"), work_pages.pref_employer("n", "a", "e"), work_pages.wall_jobs(), work_pages.range_jobs()):
-                self.assertIn(f'<div class="aff">{code}</div>', block)
-                self.assertLess(block.index("次のリンクは広告です"), block.index(code))
-        for block in (work_pages.jobs_block("lead"), work_pages.region_jobs("r", "n", "t"), work_pages.pref_employer("n", "a", "e"), work_pages.wall_jobs(), work_pages.range_jobs()):
-            self.assertEqual(block, "")
+    def test_the_ad_is_labelled_in_the_first_view_and_again_before_the_links(self):
+        for slug in ("wall", "raise"):
+            page = self.read(f"guide/{slug}/index.html")
+            top = page.index('<p class="pr-note"><strong>PR</strong>このページには、広告(アフィリエイト広告)を含みます。</p>')
+            self.assertLess(page.index("<h1>"), top)
+            self.assertLess(top, page.index('<p class="lead">'))                    # above the lead, before the banner image and the text
+            block = page.index('<p class="pr-note"><strong>PR</strong>次のリンクは広告です。</p>')
+            self.assertLess(block, page.index("a8mat="))
+            self.assertLess(block, page.index('<div class="aff">'))
 
     def test_a_program_without_a_code_shows_nothing(self):
         from sites.saichin import work_pages
-        self.assertEqual(work_pages.aff("mamaworks"), "")
+        saved = dict(content.AFFILIATE)
+        try:
+            content.AFFILIATE.clear()
+            self.assertEqual(work_pages.aff("mamaworks"), "")
+        finally:
+            content.AFFILIATE.update(saved)
 
     def test_no_wording_the_program_rules_forbid(self):
         for slug in ("wall", "raise"):
@@ -145,20 +146,69 @@ class AffiliateBlockTest(SiteFixture):
             for word in ("稼げる", "クリックして", "絶対", "必ず", "おすすめ", "オススメ", "100%", "ご協力", "他社にはない", "No.1"):
                 self.assertNotIn(word, text, (slug, word))
 
+    def test_the_cautions_come_before_the_side_job_link(self):
+        page = self.read("guide/wall/index.html")
+        self.assertLess(page.index("扶養内で働くときは、先に、勤め先、健康保険組合、年金事務所で、収入の数え方を確かめてください"), page.index("a8mat=4BEL1J+AJ97FU"))
+
     def test_the_privacy_policy_names_the_affiliate_service(self):
         page = self.read("privacy/index.html")
         self.assertIn("アフィリエイトサービス「A8.net」を利用しており", page)
         self.assertIn("個人を特定する情報は使われません", page)
 
 
+WORKSTAFF = '<a href="https://px.a8.net/svt/ejp?a8mat=4BEL1J+AFOLT6+5WA8+5YRHE" rel="nofollow">【ワークスタッフナビ】</a>\n<img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BEL1J+AFOLT6+5WA8+5YRHE" alt="">'
+# every approved A8 programme of media 004 and the pages that must carry its link (2026-11-13: a link left off an approved programme fails here)
+A8_APPROVED_PLACES = {
+    "mamaworks": ("guide/wall", "guide/raise", "guide/monthly"),
+    "coconala": ("guide/wall", "guide/raise"),
+    "workstaff": ("guide/wall", "guide/raise", "guide/monthly"),
+}
+
+
+def missing_a8_links(read, affiliate):
+    """(program, page) pairs where an approved programme's code is not on a page that should carry it."""
+    return [(prog, page) for prog, pages in A8_APPROVED_PLACES.items() for page in pages
+            if f'<div class="aff">{affiliate[prog]["html"]}</div>' not in read(f"{page}/index.html")]
+
+
+class WorkstaffLinkTest(SiteFixture):
+    def test_the_approved_programme_is_on_the_job_search_sections_with_pr_rel_and_target(self):
+        self.assertEqual(content.AFFILIATE["workstaff"]["html"], WORKSTAFF)
+        for slug in ("wall", "raise", "monthly"):
+            page = self.read(f"guide/{slug}/index.html")
+            self.assertEqual(page.count(f'<div class="aff">{WORKSTAFF}</div>'), 1, slug)
+            self.assertLess(page.index('<p class="pr-note"><strong>PR</strong>次のリンクは広告です。</p>'), page.index("a8mat=4BEL1J+AFOLT6"), slug)
+            self.assertEqual(re.findall(r">(https?://[^<]+)</a>", page), [], slug)           # no link whose text is a URL
+
+    def test_every_approved_programme_is_on_every_page_it_belongs_to(self):
+        self.assertEqual(missing_a8_links(self.read, content.AFFILIATE), [])
+
+    def test_a_forgotten_link_is_detected(self):
+        """negative: a page without the programme's code is reported."""
+        def read(rel):
+            return self.read(rel).replace(content.AFFILIATE["workstaff"]["html"], "")
+        self.assertIn(("workstaff", "guide/wall"), missing_a8_links(read, content.AFFILIATE))
+
+
+class MonthlyGuideAffiliateTest(SiteFixture):
+    def test_the_monthly_guide_has_the_job_link_with_the_pr_notice_before_it(self):
+        """2026-11-13: the guide about reading monthly-pay job ads ends with the programme's link, as given, after the PR notices."""
+        page = self.read("guide/monthly/index.html")
+        self.assertEqual(page.count(f'<div class="aff">{MAMAWORKS}</div>'), 1)
+        self.assertLess(page.index('<p class="pr-note"><strong>PR</strong>このページには、広告(アフィリエイト広告)を含みます。</p>'), page.index('<p class="lead">'))
+        self.assertLess(page.index('<p class="pr-note"><strong>PR</strong>次のリンクは広告です。</p>'), page.index("a8mat="))
+        self.assertEqual(re.findall(r">(https?://[^<]+)</a>", page), [])
+
+
 class BothGuidesTest(SiteFixture):
-    def test_only_the_official_sources_are_linked_and_no_ai_wording(self):
+    def test_only_the_two_approved_a8_programs_and_the_official_sources_are_linked_and_no_ai_wording(self):
         for slug in ("wall", "raise"):
             page = re.sub(r'<aside class="rk-ad".*?</aside>', "", self.read(f"guide/{slug}/index.html"), flags=re.S)   # the Rakuten widget (2026-11-22) is its own block
             for word in ("rakuten", "amazon", "valuecommerce", "Claude", "AIの支援", "自動作成"):
                 self.assertNotIn(word, page, (slug, word))
             hosts = set(re.findall(r'href="https?://([^/"]+)', page))
-            self.assertLessEqual(hosts, {"saichin-sokuho.com", "www.nenkin.go.jp", "www.mhlw.go.jp", "saiteichingin.mhlw.go.jp", "jsite.mhlw.go.jp", "laws.e-gov.go.jp", "www.digital.go.jp"}, slug)
+            self.assertLessEqual(hosts, {"saichin-sokuho.com", "px.a8.net", "www.nenkin.go.jp", "www.mhlw.go.jp", "saiteichingin.mhlw.go.jp", "jsite.mhlw.go.jp", "laws.e-gov.go.jp", "www.digital.go.jp"}, slug)
+            self.assertIn("px.a8.net", hosts, slug)
 
     def test_the_guides_are_linked_from_the_hub_the_home_page_and_the_prefecture_pages(self):
         for slug in ("wall", "raise"):

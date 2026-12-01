@@ -1,12 +1,12 @@
 """saichin: 楽天モーションウィジェットを、広告を出さないページ以外の全ページに共通テンプレートで入れる(オーナー指示 2026-11-22)。
 1ページ最大3つ・『PR』を真上に・楽天の部品に他モールのリンクを混ぜない・固定/ポップアップなし・広告を出さないページ(NO_ADS_PATHS・運営者情報・プライバシー)には入れない。
-検査の関数に、決まりを破った形を渡して「検出できること」(負例)も確かめる。求人導線(A8)の有無は test_saichin_work.py。"""
+検査の関数に、決まりを破った形を渡して「検出できること」(負例)も確かめる。県別・地方別ページの求人導線(提携済みの A8)も確かめる。"""
 from __future__ import annotations
 
 import re
 import unittest
 
-from sites.saichin import build, rakuten_widget as rw
+from sites.saichin import build, content, rakuten_widget as rw, work_pages
 from sokuhou.rakutenwidget import CODE
 from tests.test_rakutenwidget import code_problems
 from tests.test_saichin_pages import SiteFixture
@@ -91,6 +91,65 @@ class WidgetOnTheSite(SiteFixture):
         for rel in self.pages():
             if self.path_of(rel) in NO_WIDGET:
                 self.assertNotIn("adsbygoogle", self.read(rel), rel)
+
+
+class SeekerJobs(SiteFixture):
+    def test_every_prefecture_page_has_the_job_links_and_a_pr_label(self):
+        # the links sit in the 令和9年度の試算 section (outlook.py), written before this block; one place per page, not two
+        for r in self.d["rows"]:
+            t = self.read(f"{r['slug']}/index.html")
+            for code in ("4BEL1J+AAX4YY", "4BEL1J+AFOLT6"):
+                self.assertEqual(t.count(f"a8mat={code}+"), 2, (r["slug"], code))      # the link and its 1x1 counter image
+            self.assertIn('<p class="pr-note"><strong>PR</strong>', t, r["slug"])
+
+    def test_region_pages_have_the_job_links(self):
+        for slug, _, _ in build.REGIONS:
+            t = self.read(f"area/{slug}/index.html")
+            self.assertIn("a8mat=4BEL1J+AAX4YY", t, slug)
+            self.assertIn("a8mat=4BEL1J+AFOLT6", t, slug)
+
+    def test_a_program_without_a_code_is_not_shown(self):
+        saved = content.AFFILIATE.pop("workstaff")
+        try:
+            self.assertNotIn("ワークスタッフナビ", work_pages.region_jobs("中部地方", "静岡県", "1,097円"))
+        finally:
+            content.AFFILIATE["workstaff"] = saved
+
+
+class EmployerLinks(SiteFixture):
+    def test_every_prefecture_page_has_the_employer_links_after_a_reason(self):
+        for r in self.d["rows"]:
+            t = self.read(f"{r['slug']}/index.html")
+            i = t.index(f"{r['name']}で人を雇う方へ")
+            for code, reason in (("4BGR94+A07C2Y", "給与計算を任せる"), ("4BGR94+A3RXPM", "求人を出す")):
+                j = t.index(reason, i)
+                self.assertLess(j, t.index(f"a8mat={code}", i), (r["slug"], code))      # the reason sentence comes first
+                self.assertEqual(t.count(f"a8mat={code}+"), 2, (r["slug"], code))        # the link and its 1x1 image
+            self.assertLess(t.index("a8mat=4BGR94+A3RXPM", i), t.index("<h2>関連ページ</h2>"))
+
+    def test_the_two_guides_have_them(self):
+        for slug, both in (("below", True), ("excluded", False)):
+            t = self.read(f"guide/{slug}/index.html")
+            self.assertIn("事業主の方へ", t)
+            self.assertIn("a8mat=4BGR94+A07C2Y", t)
+            self.assertEqual("a8mat=4BGR94+A3RXPM" in t, both)
+
+    def test_the_analysis_pages_on_raises_and_dates_have_them(self):
+        for slug, both in (("raises", True), ("dates", False)):
+            t = self.read(f"analysis/{slug}/index.html")
+            self.assertIn("事業主の方へ", t)
+            self.assertIn("a8mat=4BGR94+A07C2Y", t)
+            self.assertEqual("a8mat=4BGR94+A3RXPM" in t, both)
+        for slug in ("gap", "milestones", "ranks"):
+            self.assertNotIn("a8mat=4BGR94", self.read(f"analysis/{slug}/index.html"), slug)
+
+    def test_nothing_is_shown_without_a_code(self):
+        saved = content.AFFILIATE.pop("emeao"), content.AFFILIATE.pop("kyujin")
+        try:
+            self.assertEqual(work_pages.pref_employer("愛知県", "1,195円", "2026年10月1日"), "")
+            self.assertEqual(work_pages.GUIDE_EMPLOYER["below"](), "")
+        finally:
+            content.AFFILIATE["emeao"], content.AFFILIATE["kyujin"] = saved
 
 
 if __name__ == "__main__":

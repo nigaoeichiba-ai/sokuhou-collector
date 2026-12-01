@@ -491,6 +491,27 @@ UPDATES = [
 
 
 # ---------------------------------------------------------------- affiliate links (A8.net, media 004 最低賃金速報)
-# 2026-12-01(オーナー指示「発行のままに戻す」): 取得した原本が控えに無いリンクは外した。原本を取り直したら、発行されたままの形で足す(sokuhou/adcodes.py)。
-# {program: {"program": 名前, "asset": 素材, "html": 発行されたままのコード}}。ここにあるプログラムだけを出し、無いものは文ごと出さない。
-AFFILIATE: dict[str, dict] = {}
+# 2026-12-01(オーナー指示「発行のままに戻す」): "html" は A8 の広告リンク作成画面で取り直したコードそのまま(1字も足さない・引かない。rel や target も足さない)。
+# 変えるときは画面で取り直して data/ad_code_hashes.json にも登録する(sokuhou/adcodes.py)。囲み・PR 表示・前後の文は当サイトのもの。コードがあるプログラムだけを出す。
+AFFILIATE: dict[str, dict] = {
+    "mamaworks": {
+        "program": "ママワークス", "asset": "素材(【ママワークス】)",
+        "html": '<a href="https://px.a8.net/svt/ejp?a8mat=4BEL1J+AAX4YY+3CLE+5YJRM" rel="nofollow">【ママワークス】</a>\n<img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BEL1J+AAX4YY+3CLE+5YJRM" alt="">',
+    },
+    "workstaff": {
+        "program": "ワークスタッフナビ", "asset": "テキスト",
+        "html": '<a href="https://px.a8.net/svt/ejp?a8mat=4BEL1J+AFOLT6+5WA8+5YRHE" rel="nofollow">【ワークスタッフナビ】</a>\n<img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BEL1J+AFOLT6+5WA8+5YRHE" alt="">',
+    },
+    "emeao": {
+        "program": "EMEAO(給与計算代行)", "asset": "素材001",
+        "html": '<a href="https://px.a8.net/svt/ejp?a8mat=4BGR94+A07C2Y+2LHA+4YM976" rel="nofollow">あなたにぴったりの給与計算代行会社がわずか1分でさがせる！</a>\n<img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BGR94+A07C2Y+2LHA+4YM976" alt="">',
+    },
+    "kyujin": {
+        "program": "求人広告ドットコム", "asset": "素材002",
+        "html": '<a href="https://px.a8.net/svt/ejp?a8mat=4BGR94+A3RXPM+52NU+BX3J6" rel="nofollow">【求人広告ドットコム】</a>\n<img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BGR94+A3RXPM+52NU+BX3J6" alt="">',
+    },
+    "coconala": {
+        "program": "ココナラ", "asset": "素材001",
+        "html": '<a href="https://px.a8.net/svt/ejp?a8mat=4BEL1J+AJ97FU+2PEO+5YJRM" rel="nofollow">ココナラ</a>\n<img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BEL1J+AJ97FU+2PEO+5YJRM" alt="">',
+    },
+}

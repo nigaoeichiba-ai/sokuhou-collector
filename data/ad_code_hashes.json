@@ -227,6 +227,66 @@
    "sites": [
     "minna"
    ]
+  },
+  {
+   "id": "a8-022",
+   "advertiser": "mamaworks",
+   "len": 240,
+   "lead": 35,
+   "sha256": "bf0d016cafe380a5644abad74095d730839baca9670368bd788541e4ddcdd8eb",
+   "sites": [
+    "saichin"
+   ]
+  },
+  {
+   "id": "a8-023",
+   "advertiser": "workstaff",
+   "len": 206,
+   "lead": 17,
+   "sha256": "1185933af5580d1cadb4e98d8c3e5e7b103d207af4540c1b4d2aa26e34685424",
+   "sites": [
+    "saichin"
+   ]
+  },
+  {
+   "id": "a8-024",
+   "advertiser": "emeao",
+   "len": 226,
+   "lead": 17,
+   "sha256": "f81f157eb48b6a0b7110891918465d0e6e2e58c024bd7a4121db8ffece4eed52",
+   "sites": [
+    "saichin"
+   ]
+  },
+  {
+   "id": "a8-025",
+   "advertiser": "kyujin",
+   "len": 206,
+   "lead": 17,
+   "sha256": "6d5826ed0b11e9760652876ae1a3bfabfd7ccaa46945ca854fb01cd09bf0040b",
+   "sites": [
+    "saichin"
+   ]
+  },
+  {
+   "id": "a8-026",
+   "advertiser": "coconala",
+   "len": 199,
+   "lead": 17,
+   "sha256": "29c943336a89007a622f771296cf98f18277b39842d442af881a74126da172fb",
+   "sites": [
+    "saichin"
+   ]
+  },
+  {
+   "id": "a8-027",
+   "advertiser": "mamaworks",
+   "len": 203,
+   "lead": 17,
+   "sha256": "da0195311d6642fa9862deeada118cdf980eeecd1b02756783bfa8eada41f11c",
+   "sites": [
+    "saichin"
+   ]
   }
  ]
 }
