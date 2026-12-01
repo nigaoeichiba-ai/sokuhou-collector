@@ -2,17 +2,20 @@
 Only search-page links (Rakuten hb.afl search / Amazon s?k&tag), never mall product names/prices/images.  Re-runnable."""
 import json
 from pathlib import Path
+import sys
 from urllib.parse import quote
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from sokuhou import rakutenlinks  # noqa: E402
+
 CONTENT = Path(__file__).resolve().parents[1] / "content"
-RID = "583f273a.77c989b6.583f273b.0a6a5fff"
 REL = 'rel="nofollow sponsored noopener" target="_blank"'
 MARK = "探すなら"
 
 
 def rakuten(kw):
-    inner = quote("https://search.rakuten.co.jp/search/mall/" + quote(kw) + "/", safe="")
-    return f'<a href="https://hb.afl.rakuten.co.jp/hgc/{RID}/?pc={inner}" {REL}>楽天市場で「{kw}」を探す</a>（PR）'
+    """The code the affiliate screen issued for the word's search page, as it is (sokuhou/rakutenlinks.py)."""
+    return rakutenlinks.search_anchor(kw) + "（PR）"
 
 
 def amazon(kw):

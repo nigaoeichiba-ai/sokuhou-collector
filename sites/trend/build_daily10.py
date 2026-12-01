@@ -129,7 +129,8 @@ def article(a: dict, titles: dict[str, str], labels: dict[str, str]) -> dict:
             secs.append({"html": f'<figure class="pic"><img src="/assets/img/ill-{slug}.webp" alt="{esc(ALT[slug]["ill"])}" width="1200" loading="lazy"></figure>'})
         for w, sid in SHELF_AFTER.get(slug, []):
             if s["h2"].startswith(w):
-                secs.append({"html": f'<div class="shelf" data-shelf="{sid}" data-label="{esc(labels[sid])}" hidden></div><script src="/assets/shelf.js" defer></script>'})
+                from sokuhou import mallstore as shelf  # noqa: E402
+                secs.append({"html": shelf.shelf_html(labels[sid])})
     related = []
     for r in RELATED[slug]:
         if r.startswith("/"):
@@ -147,7 +148,7 @@ def main() -> int:
         raise SystemExit(f"expected 10 articles, found {len(arts)}")
     sys.path.insert(0, str(HERE.parents[1]))
     from sokuhou import mallstore  # noqa: E402
-    labels = {s["id"]: s["label"] for s in mallstore.load_shelves(HERE)}
+    labels = {s["id"]: s for s in mallstore.load_shelves(HERE)}
     images()
     titles = {a["slug"]: parse(a["lines"])["title"] for a in arts}
     cdir = HERE / "content"

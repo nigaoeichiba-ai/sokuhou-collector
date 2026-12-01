@@ -8,6 +8,7 @@ import json
 import re
 import tempfile
 import unittest
+from sokuhou import rakutenlinks
 from pathlib import Path
 
 from sokuhou import newsite, sitecheck
@@ -66,6 +67,10 @@ class TrendSite(unittest.TestCase):
         text = re.sub(r"https://www\.amazon\.co\.jp/gp/video/primesignup\?tag=amazonmacs-22(?=\\\")", "", text)
         # also allowed (2026-11-29): Amazon's fixed Kindle subscription sign-up page with the associate tag (a service page listed in the associates' bounty table; no product data, no item URL)
         text = re.sub(r"https://www\.amazon\.co\.jp/kindle-dbs/hz/signup\?tag=amazonmacs-22(?=\\\")", "", text)
+        # also allowed (2026-12-01): the Rakuten links the affiliate screen issued, as they are (sokuhou/rakutenlinks.py): a search page, a campaign page or a front page, never an item
+        for tag in {row[0] for row in rakutenlinks.load()["links"].values()}:
+            self.assertNotIn("item.rakuten", tag)
+            text = text.replace(json.dumps(tag, ensure_ascii=False)[1:-1], "")
         for bad in ("rakuten.co.jp", "item.rakuten", "hb.afl", "affiliate", "applicationId", "accessKey", "amazon.co.jp", "shopping.yahoo"):
             self.assertNotIn(bad, text)
 

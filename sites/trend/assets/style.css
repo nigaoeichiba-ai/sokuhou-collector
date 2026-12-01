@@ -98,7 +98,9 @@ footer.site .fcats { margin-right:16px; }
 footer.site .legal span { font-size:0; }
 footer.site .legal span::after { content:"© 2026 今日の話題"; font-size:.85rem; }
 
-/* product shelves (sokuhou/mallshelf.js) */
+/* the Rakuten search link where a product shelf was placed (sokuhou/mallstore.shelf_html) */
+.shelf-link { background:var(--warm); border:1px solid #f0dcae; border-radius:14px; padding:12px 14px; margin:1em 0 1.4em; }
+/* old product cards (no page makes them since 2026-12-01) */
 .shelf { background:var(--warm); border:1px solid #f0dcae; border-radius:14px; padding:12px 14px; margin:1em 0 1.4em; }
 .shelf[hidden] { display:none; }
 .shelf-pr { margin:0 0 8px; font-size:.82rem; font-weight:700; color:var(--brand-d); }

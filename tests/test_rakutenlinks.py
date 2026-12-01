@@ -1,6 +1,7 @@
 """Rakuten text links are the codes the affiliate screen issued, as they are (owner 2026-12-01).  The negative cases show that each kind of change is detected."""
 import hashlib
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -83,6 +84,42 @@ class LinkageTest(unittest.TestCase):
         for site in R.load()["enforced"]:
             self.assertTrue(linkage._rakuten(bad, site), site)
         self.assertEqual(linkage._rakuten(bad, "yorokobu"), [])
+
+
+
+# A Rakuten address put together by code: the host followed by a placeholder / a closing quote (string joining), or a call of one of the old formula helpers.
+BUILDS = re.compile(r"""hb\.afl\.rakuten\.co\.jp/(?:hgc|ichiba|hsc)/(?:\{|\$\{|__|%s|["'`]\s*[+)])|\baffiliate_(?:link|href)\(""")
+# yorokobu prints the address the API returns (owner 2026-12-01, its own rule); sokuhou/rakuten.py holds its helper and rakutenlinks.py the comparison with the screen's codes.
+# atomou is not published (owner 2026-11-21) and was not moved: it must be moved before it is published again.
+NOT_SCANNED = ("sites/yorokobu/", "sites/atomou/", "sokuhou/rakuten.py", "sokuhou/rakutenlinks.py")
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def builders(files: dict[str, str]) -> list[str]:
+    return sorted(name for name, text in files.items() if not name.startswith(NOT_SCANNED) and BUILDS.search(text))
+
+
+class NoFormulaTest(unittest.TestCase):
+    """Owner 2026-12-01: on a site that is not registered for the API, only the codes the affiliate screen issued.  No code puts a Rakuten address together
+    (the template of new sites, sokuhou/newsite.py, included)."""
+
+    def test_no_code_builds_a_rakuten_address(self):
+        files = {p.relative_to(ROOT).as_posix(): p.read_text(encoding="utf-8", errors="replace")
+                 for top in ("sites", "sokuhou") for p in (ROOT / top).rglob("*")
+                 if p.suffix in (".py", ".js", ".mjs", ".php", ".tpl") and "node_modules" not in p.parts and p.name != "rakuten-codes.js"}
+        self.assertIn("sokuhou/newsite.py", files)
+        self.assertEqual(builders(files), [])
+
+    def test_each_way_of_building_one_is_detected(self):
+        for name, text in {
+            "sites/x/a.py": 'u = f"https://hb.afl.rakuten.co.jp/hgc/{ID}/?pc={enc}"',
+            "sites/x/b.js": "const u=`https://hb.afl.rakuten.co.jp/hgc/${ID}/?pc=`+enc;",
+            "sokuhou/c.php.tpl": "'https://hb.afl.rakuten.co.jp/hgc/__AFF__/?pc=' . rawurlencode($u)",
+            "sites/x/d.py": "u = 'https://hb.afl.rakuten.co.jp/ichiba/' + ident",
+            "sites/x/e.py": "href = rakuten.affiliate_link(ident, None, target)",
+            "sites/x/f.py": "href = affiliate_href(ident, url)",
+        }.items():
+            self.assertEqual(builders({name: text}), [name], name)
 
 
 if __name__ == "__main__":

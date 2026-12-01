@@ -2,6 +2,7 @@
 """2026-11-23: (1) the credit line of 25 articles -> the final drafts' source section (kind + date only);
 (2) the JAF battery title/h1/answer back to the final draft; (3) add the Meiji price-revision article.
 Safe to run twice."""
+import sys
 import glob
 import json
 import os
@@ -45,6 +46,9 @@ CREDIT_LINES = {
 }
 OLD = "各社の発表と報道をもとに作成"
 
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+from sokuhou import rakutenlinks  # noqa: E402
 
 def source_lines(path):
     t = open(path, encoding="utf-8").read()
@@ -99,11 +103,6 @@ def fix_jaf():
             open(p, "w", encoding="utf-8", newline="").write(out)
             n += 1
     return n
-
-
-def rakuten(q):
-    return ("https://hb.afl.rakuten.co.jp/hgc/583f273a.77c989b6.583f273b.0a6a5fff/?pc="
-            + urllib.parse.quote("https://search.rakuten.co.jp/search/mall/" + urllib.parse.quote(q) + "/", safe=""))
 
 
 def amazon(q):
@@ -182,7 +181,7 @@ def add_meiji():
     p = os.path.join(CONTENT, slug + ".json")
     md = open(DRIVE + "記事最終稿_明治値上げ65品_2026-11-23.md", encoding="utf-8").read()
     title = re.match(r"# (.+)", md).group(1).strip()
-    secs = md_sections(md, "<p>" + a(rakuten("チーズ"), "楽天市場でチーズを探す") + "（PR）</p><p>"
+    secs = md_sections(md, "<p>" + rakutenlinks.search_anchor("チーズ") + "（PR）</p><p>"
                        + a(amazon("バター"), "Amazonでバターを探す") + "（PR）</p>")
     lead = secs[0]["paras"][0]
     secs.insert(0, {"html": '<p class="eyecatch"><img src="/assets/img/eye-trend-meiji-nesage-2027.webp" width="1280" alt="'

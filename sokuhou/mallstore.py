@@ -1,9 +1,9 @@
-"""The shared, site-independent store of the Rakuten products that a site's pages show in "shelves" (棚).
+"""The shared, site-independent store of the Rakuten products fetched for a site's "shelves" (棚).
 
 The rule (owner's decision 2026-11-07; Rakuten Web Service terms Article 10 (1) (9): no keeping of the shops' data where many people can read it):
 the repository, the Actions logs, the artifacts and the cache never hold a product name, price, picture or link of a shop.  They hold only the *definition* of a shelf
-(`sites/<name>/shelves.json`: an id, the site's own label, a search word, the bars a product has to pass).  The products themselves live in the server's private folder
-`~/<name>-private/` (outside public_html) and a small PHP file (`api/shelf.php`, made here) gives out a few of them at a time to the pages of the same site.
+(`sites/<name>/shelves.json`: an id, the site's own label, a search word, the bars a product has to pass).  The fetched products live in the server's private folder
+`~/<name>-private/` (outside public_html).  Since 2026-12-01 no page shows them and no PHP gives them out: a page shows the issued search link of the shelf's word (shelf_html).
 
     python -m sokuhou.mallstore plan                      # the sites that have shelves and how many calls a refresh makes (no network, no keys)
     python -m sokuhou.mallstore refresh [--sites a,b]     # every site in turn (one application ID allows one request a second): fetch -> select -> push (needs RAKUTEN_APP_ID / RAKUTEN_ACCESS_KEY and the SSH secrets)
@@ -26,6 +26,8 @@ import time
 import urllib.parse
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+from sokuhou import rakutenlinks
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = Path(__file__).resolve().parent
@@ -138,48 +140,12 @@ def shop_data_in(text: str) -> list[str]:
     return [m for m in SHOP_DATA if m in text]
 
 
-# ---------------------------------------------------------------- the answer of api/shelf.php (the same logic in Python: the tests and the test server use it; the PHP does exactly this)
-def affiliate_href(affiliate_id: str, product_url: str) -> str:
-    """Rakuten's own redirect form (API specification: hgc/<ID>/?pc=<URL>): nothing is added behind the ID and the product page is the one the API gave."""
-    return f"https://hb.afl.rakuten.co.jp/hgc/{affiliate_id}/?pc={urllib.parse.quote(product_url, safe='')}"
-
-
-def answer(query: dict, db: dict, affiliate_id: str) -> tuple[int, object]:
-    s = query.get("s", "")
-    if not isinstance(s, str) or not SLUG.match(s):
-        return 400, None
-    rows = (db.get("shelves") or {}).get(s) or []
-    if not rows:
-        return 200, {"u": db.get("updated", ""), "items": []}
-    return 200, {"u": db.get("updated", ""), "items": [{"i": r["i"], "h": affiliate_href(affiliate_id, r["u"]), "p": r["p"]} for r in rows[:6]]}
-
-
-def shelf_php(cfg: dict) -> str:
-    aff = cfg.get("rakuten_affiliate_id")
-    if not aff or not re.fullmatch(r"[0-9a-f.]{10,60}", aff):
-        raise ShelfError("config.json needs rakuten_affiliate_id (a site with shelves)")
-    name = cfg["_site_name_key"]
-    return ((HERE / "mallshelf.php.tpl").read_text(encoding="utf-8").replace("__SITE_URL__", cfg["site_url"].rstrip("/")).replace("__PRIVATE__", f"{name}-private")
-            .replace("__AFF__", aff).replace("__DB__", DB_NAME).replace("__LIMIT__", str(DAILY_LIMIT)))
-
-
-def shelf_js() -> str:
-    return (HERE / "mallshelf.js").read_text(encoding="utf-8")
-
-
-def shelf_html(shelf_id: str, label: str) -> str:
-    """The place of a shelf in a page: empty and hidden until the page's script has the products (nothing shows when there are none)."""
-    from html import escape
-    return (f'<div class="shelf" data-shelf="{escape(shelf_id)}" data-label="{escape(label)}" hidden></div>'
-            '<script src="/assets/shelf.js" defer></script>')
-
-
-def build_files(site_dir: Path, cfg: dict) -> dict[str, str]:
-    """The files a site with shelves ships: api/shelf.php and assets/shelf.js (none for a site without shelves.json)."""
-    if not load_shelves(site_dir):
-        return {}
-    cfg = dict(cfg, _site_name_key=Path(site_dir).name)
-    return {"api/shelf.php": shelf_php(cfg), "assets/shelf.js": shelf_js()}
+# ---------------------------------------------------------------- what a page shows where a shelf was placed
+def shelf_html(shelf: dict) -> str:
+    """Owner 2026-12-01: a site that is not registered for the API shows only the Rakuten links the affiliate screen issued, as they are.  The product cards (links put
+    together from the API's product pages) are gone; the place shows the link to the search page of the shelf's word (sokuhou/rakutenlinks.py).  A word without an
+    issued code stops the build."""
+    return f'<p class="shelf-link">{rakutenlinks.search_anchor(shelf["keyword"])}（PR）</p>'
 
 
 # ---------------------------------------------------------------- the private store on the server (one SSH connection, a tar stream; like sites/yorokobu/privatedata.py, for any site)
