@@ -22,6 +22,7 @@ from sites.kuma import live as live_mod
 from sokuhou import rakutenlinks, sitecheck
 from sokuhou.sitekit import BuildError
 from sokuhou.sources import env_kuma
+from sokuhou import adcodes
 
 FIX = Path(__file__).parent / "fixtures"
 CFG = {"site_url": "https://kuma-sokuho.com", "site_name": "クマ出没速報", "operator_name": "テスト運営",
@@ -578,14 +579,32 @@ class GoodsTest(unittest.TestCase):
         self.assertEqual(html.count("の検索結果</a>"), 8)
         self.assertEqual(html.count("Amazonで探す"), 8)
 
-    def test_no_a8_link_and_no_empty_a8_section_without_an_obtained_original(self):
-        """2026-12-01: no obtained original of media 005 is on record, so no A8 link, heading or lead sentence is written."""
+    def test_the_a8_outdoor_programmes_are_linked_with_a_reason_before_each_link(self):
+        """2026-11-22: WAQ・hinata・安心米・ゼビオ・アルペン (media 005). PR and a reason sentence right before the ad; the ad is the obtained code (2026-12-01); on /goods/ and /guide/prepare/."""
         guide = next(x for x in __import__("sites.kuma.content", fromlist=["x"]).GUIDES if x["slug"] == "prepare")
         pages = {"goods": self.read("goods/index.html"), "prepare": build.guide_page(guide, self.cfg, False)}
-        self.assertEqual((build.A8_BOUSAI, build.A8_OUTDOOR), ([], []))
+        self.assertEqual(len(build.A8_OUTDOOR), 5)
         for name, html in pages.items():
-            for words in ("px.a8.net", "防災グッズのセット", "山・野外に出る日の装備と非常食", "・A8.net", "広告(A8.net)"):
-                self.assertNotIn(words, html, (name, words))
+            for a in build.A8_OUTDOOR:
+                self.assertEqual(html.count(a["code"]), 1, (name, a["program"]))
+                self.assertIn(f'<span class="a8-note">{a["why"]}</span><br><span class="pr-note">PR</span>{a["code"]}', html, (name, a["program"]))
+            self.assertEqual(adcodes.problems(html), [], name)
+            self.assertEqual(re.findall(r">(https?://[^<]+)</a>", html), [], name)
+        code = build.A8_OUTDOOR[0]["code"]
+        self.assertTrue(adcodes.problems(pages["goods"].replace(code, code.replace('rel="nofollow"', 'rel="nofollow sponsored" target="_blank"'))))   # negative
+
+    def test_the_approved_a8_programmes_are_linked_on_the_goods_page_and_the_prepare_guide(self):
+        """2026-11-13: あかまる防災 and スツーレ (media 005) - the obtained code as it is, with PR; a forgotten or changed code fails."""
+        guide = next(x for x in __import__("sites.kuma.content", fromlist=["x"]).GUIDES if x["slug"] == "prepare")
+        pages = {"goods": self.read("goods/index.html"), "prepare": build.guide_page(guide, self.cfg, False)}
+        for name, html in pages.items():
+            for a in build.A8_BOUSAI:
+                self.assertEqual(html.count(f'<span class="pr-note">PR</span>{a["code"]}'), 1, (name, a["program"]))
+        self.assertEqual({a["program"] for a in build.A8_BOUSAI}, {"あかまる防災", "スツーレ"})
+        self.assertIn("A8.net", json.loads(Path("sites/kuma/config.json").read_text(encoding="utf-8"))["privacy_affiliate_note_html"])
+        code = build.A8_BOUSAI[0]["code"]
+        self.assertTrue(adcodes.problems(code.replace("44点", "45点")))       # negative: changed words are found
+        self.assertEqual(adcodes.problems(code), [])
 
     def test_disclosures(self):
         self.assertIn("Amazonのアソシエイトとして、クマ出没速報は適格販売により収入を得ています。", self.read("goods/index.html"))
