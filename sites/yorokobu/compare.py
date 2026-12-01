@@ -271,7 +271,7 @@ def y_formula_html() -> str:
     return ('<details class="cmp-formula"><summary>この表の点数のつけ方</summary>'
             f'<p>この表の点数は、次の3つの合計です(100点満点)。商品の品質を評価した点数ではありません。</p><ul class="cmp-parts">'
             f'<li><b>価格 {YW_PRICE}点</b>表示価格が、この表の中で安いほど高くなります(いちばん安い商品が{YW_PRICE}点、いちばん高い商品が0点)。</li>'
-            f'<li><b>レビュー {YW_REVIEW}点</b>楽天の表と同じ見方です。レビューの平均を、この表の中央値に{REVIEW_PRIOR}件分だけ寄せて見ます。平均{RATING_LO}で0点、{RATING_HI}で{YW_REVIEW}点です。</li>'
+            f'<li><b>レビュー {YW_REVIEW}点</b>レビューの平均を、この表の中央値に{REVIEW_PRIOR}件分だけ寄せて見ます。平均{RATING_LO}で0点、{RATING_HI}で{YW_REVIEW}点です。</li>'
             f'<li><b>送料 {YW_SHIP}点</b>送料無料なら{YW_SHIP}点です。「条件つきで送料無料」は、送料無料には数えていません。</li></ul>'
             '<p>Yahoo!ショッピングの情報には、ギフト対応を示す項目がありません。そのため楽天の表の総合点とは別の点数で、2つの表の点数は比べられません。'
             'ポイントは、通常の会員に付く分(ストアの上乗せと期間限定をふくむ)を、価格とは別に書いています。価格から引いてはいません。</p></details>')

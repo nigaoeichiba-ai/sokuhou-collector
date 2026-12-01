@@ -42,6 +42,10 @@ class ScoreTest(unittest.TestCase):
         self.assertTrue(all(0 <= r["total"] <= 100 for r in rows))
         self.assertEqual(rows[0]["code"], "s1:1")                               # sorted by the total
 
+    def test_the_yahoo_formula_does_not_say_the_rakuten_table_scores_reviews(self):
+        self.assertNotIn("楽天の表と同じ", compare.y_formula_html())
+        self.assertIn("レビューは点数に入れていません", compare.formula_html())
+
     def test_reviews_are_not_part_of_the_rakuten_score(self):      # 2026-12-01: Rakuten forbids editing or re-using its reviews
         rows = compare.score_table([item(1, price=2000, rating=5.0, reviews=2000), item(2, price=2000, rating=1.0, reviews=3), item(3, price=2000, rating=0, reviews=0)])
         self.assertEqual(len({r["total"] for r in rows}), 1)
