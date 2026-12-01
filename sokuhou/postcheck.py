@@ -22,7 +22,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
-from sokuhou import adgate, linkage
+from sokuhou import adcodes, adgate, linkage      # adcodes: the register the tests stand in for
 from sokuhou import sitecheck as sc
 
 OUTBOX = Path("H:/マイドライブ/sokuhou/outbox")

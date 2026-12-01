@@ -80,6 +80,10 @@ class Ctx:
     held: list[str] = field(default_factory=list)            # ValueCommerce ads whose ad space has no obtained original: held, not judged (the desk's decision of 2026-12-01, sokuhou/adcodes.py HELD)
     spaces: frozenset[str] = frozenset()
 
+    def __post_init__(self):
+        if not self.spaces:                 # the ad spaces that have an obtained original (only the other ValueCommerce ad spaces are held)
+            self.spaces = frozenset(r["space_sha256"] for r in self.ads if r.get("space_sha256"))
+
     @classmethod
     def load(cls) -> "Ctx":
         from sokuhou import adcodes, rakutenlinks, rakutenwidget
@@ -92,7 +96,7 @@ class Ctx:
             if v:
                 ids.add(v)
         rows = adcodes.load()
-        return cls(rows, {row[0]: target for target, row in rakutenlinks.load()["links"].items()}, tuple(rakutenwidget.CODES), frozenset(ids), [], frozenset(r["space_sha256"] for r in rows if r.get("space_sha256")))
+        return cls(rows, {row[0]: target for target, row in rakutenlinks.load()["links"].items()}, tuple(rakutenwidget.CODES), frozenset(ids), [])
 
 
 @dataclass(frozen=True)
