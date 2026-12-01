@@ -308,6 +308,7 @@ self.addEventListener('notificationclick', function (e) {
 });
 """
 
+LINKS: dict = {}  # product code -> True when its link is the API's affiliateUrl (item_href fills it; counted by link_report)
 SEEN: dict = {}   # every product a page showed (code -> name, price, image, links): the data behind api/items.php (a private file: the shops' data is not a public file)
 PRIVATE: dict = {}   # file name -> text of the files the build leaves for the server's private folder (items, gacha and rec data of api/items.php); main() writes them to data/
 OG: set = set()   # the share-card images drawn in this build ("gift/<key>", "occasion/<slug>", "for/<slug>", "default")
@@ -408,13 +409,22 @@ PORTRAIT_KEYS = {
 
 def rakuten_link(cfg: dict, target: str) -> str:
     """The affiliate link of the Rakuten Web Service spec: https://hb.afl.rakuten.co.jp/hgc/<our ID>/?pc=<the page>.  Nothing after the ID, no tracking ID, no other parameter, and no m= (there is
-    no separate mobile URL to give).  `target` is used as it is (a product's itemUrl as the API gave it)."""
+    no separate mobile URL to give).  `target` is used as it is.  For the pages the API gives no link for (search, event, travel); a product's link is item_href's."""
     return f"https://hb.afl.rakuten.co.jp/hgc/{cfg['rakuten_affiliate_id']}/?pc={quote(target, safe='')}"
 
 
 def item_href(cfg: dict, it: dict) -> str:
-    """A Rakuten product's link: the spec's formula over the itemUrl the API gave, as it is."""
-    return rakuten_link(cfg, it["url"])
+    """A Rakuten product's link: the affiliateUrl the API gave, as it is - nothing added, taken off or rebuilt (owner, 2026-12-01).  Only a record that has none (data fetched before the
+    fetches asked with our affiliate ID, or a product the API gave none for) keeps the earlier link, the spec's formula over its page; main() says how many there are."""
+    aff = it.get("aff")
+    LINKS[it.get("code") or it["url"]] = bool(aff)
+    return aff or rakuten_link(cfg, it["url"])
+
+
+def link_report() -> str:
+    """Counts only (this line goes to the public build log): no URL, code or ID."""
+    given = sum(LINKS.values())
+    return f"rakuten product links: {given} products with the API's affiliateUrl as it is, {len(LINKS) - given} without one (the earlier link)"
 
 
 def search_link(cfg: dict, keyword: str) -> str:
@@ -443,7 +453,7 @@ def point_badge(it: dict) -> str:
 
 
 def item_card(cfg: dict, it: dict, own: bool = False, rank: int | None = None, tier: str = "", kind: str = "", eager: bool = False, must: list[str] | None = None) -> str:
-    url = it["url"]                                                             # the itemUrl as the API gave it (what the ♡ keeps); the link is item_href's
+    url = it["url"]                                                             # the product's page (what the ♡ keeps); the link is item_href's
     name = it.get("display") or rakuten.clean_title(it["name"])
     if own:
         href, rel = url, "noopener"
@@ -2221,6 +2231,7 @@ def render_site(c: dict, items: dict | None, cfg: dict, out: Path, release: bool
     cards: dict[str, bytes] = {}
     OG.clear()
     SEEN.clear()
+    LINKS.clear()
     PRIVATE.clear()
     if ogimage.available():
         site = cfg["site_name"]
@@ -2381,6 +2392,7 @@ def main() -> None:
         (ROOT / "data").mkdir(exist_ok=True)
         for name, text in PRIVATE.items():                                  # git-ignored (data/.gitignore); the deploy copies them to the server's private folder
             (ROOT / "data" / name).write_text(text, encoding="utf-8")
+    print(link_report())
     print(f"built {len(files)} files into {a.out}")
 
 

@@ -67,7 +67,7 @@ if (isset($_GET['pk'], $_GET['t'])) {
     $exc = array();
     foreach (explode(',', (string)($_GET['exc'] ?? '')) as $e) { if (preg_match('/^\d{1,2}$/', $e) === 1) { $exc[] = (int)$e; } }
     $shown = array();
-    foreach (explode(',', (string)($_GET['x'] ?? '')) as $x) { if ($x !== '' && strlen($x) <= 400) { $shown[] = $x; } }
+    foreach (explode(',', (string)($_GET['x'] ?? '')) as $x) { if ($x !== '' && strlen($x) <= __MAX_LINK__) { $shown[] = $x; } }
     $db = load_db($priv . '/yorokobu_gacha_db.json');
     $tiers = isset($db['pair'][$pk]['tiers']) && is_array($db['pair'][$pk]['tiers']) ? $db['pair'][$pk]['tiers'] : array();
     $order = array();

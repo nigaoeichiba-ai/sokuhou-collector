@@ -53,7 +53,7 @@ def rakuten_card(cfg: dict, d: dict, e: dict, eid: str, n: int, more: str = "") 
     if live is None or not live.get("available", True):
         return None                                                      # not found by the API today, or sold out: not shown (the shop's data is not stored here, so there is nothing to show without it)
     url = live["url"]
-    href = B.rakuten_link(cfg, url)
+    href = B.item_href(cfg, live)
     img = live["image"]
     line = B.blurb_line(live)                                            # the site's own words (never the shop's name)
     stars = f'<span class="stars">★{live["rating"]:.1f}</span>({live["reviews"]:,}件)' if live["reviews"] else ""

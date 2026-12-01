@@ -13,6 +13,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DAILY_LIMIT = 600           # requests per sender and day (a page of favourites asks once; a gacha spin once)
+MAX_LINK = 1000             # the longest product link taken back in x= (the API's affiliateUrl holds the page twice, encoded)
 PRIVATE_FILES = {"items": "yorokobu_items_db.json", "gacha": "yorokobu_gacha_db.json", "rec": "yorokobu_rec_db.json"}
 CODE = re.compile(r"^[A-Za-z0-9._:-]{1,64}$")
 SLUG = re.compile(r"^[a-z0-9_-]{1,40}$")
@@ -20,7 +21,7 @@ SLUG = re.compile(r"^[a-z0-9_-]{1,40}$")
 
 def items_php(cfg: dict) -> str:
     url = cfg["site_url"].rstrip("/")
-    return (HERE / "items_receiver.php.tpl").read_text(encoding="utf-8").replace("__SITE_URL__", url).replace("__LIMIT__", str(DAILY_LIMIT))
+    return (HERE / "items_receiver.php.tpl").read_text(encoding="utf-8").replace("__SITE_URL__", url).replace("__LIMIT__", str(DAILY_LIMIT)).replace("__MAX_LINK__", str(MAX_LINK))
 
 
 def _int(v) -> int | None:
@@ -84,7 +85,7 @@ def _pair_answer(query: dict, db: dict, rnd) -> tuple[int, object]:
         n = 3
     take = _int(query.get("k"))
     exc = {int(x) for x in str(query.get("exc") or "").split(",") if re.fullmatch(r"\d{1,2}", x)}
-    shown = {x for x in str(query.get("x") or "").split(",") if x and len(x) <= 400}
+    shown = {x for x in str(query.get("x") or "").split(",") if x and len(x) <= MAX_LINK}
     tiers = ((db["gacha"].get("pair") or {}).get(pk) or {}).get("tiers") or {}
     order = [x for x in (db["gacha"].get("order") or []) if isinstance(x, str)]
     near = sorted((x for x in order if x != t and x in tiers), key=lambda x: (abs(order.index(x) - order.index(t)), order.index(x))) if t in order else []

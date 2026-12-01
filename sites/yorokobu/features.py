@@ -326,7 +326,7 @@ def feature_page(d: dict, cfg: dict, preview: bool, f: dict, day: dict, entry: d
     unavailable = bool(live is not None and not live.get("available", True))
     if f["ref"].startswith("r"):
         url = live["url"]                                                                  # the shop's data is today's API answer only (a feature whose product the API does not find is not built: see build.py)
-        href = B.rakuten_link(cfg, url)
+        href = B.item_href(cfg, live)
         img = live["image"]                                                                # the picture as the API gave it; its size on the page is the CSS's
         line = B.blurb_line(live)
         buy = f'<span class="btn big"><a href="{esc(href)}" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a></span>'
