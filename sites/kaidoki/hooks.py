@@ -16,6 +16,8 @@ from html import escape
 from urllib.parse import quote
 from datetime import date, datetime, timedelta, timezone
 
+from sokuhou import rakutenlinks
+
 JST = timezone(timedelta(hours=9))
 
 SWITCH_AT = datetime(2026, 11, 11, 1, 59, tzinfo=JST)      # the marathon ends: from here on the Yahoo! Black Friday first view
@@ -263,7 +265,7 @@ _Y = "yahoo"
 
 def _kaden_links(word: str) -> list:
     q = quote(word, safe="")
-    return [(_R, f"https://search.rakuten.co.jp/search/mall/{q}/", f"楽天市場で{word}を探す"),
+    return [(_R, rakutenlinks.search_url(word), rakutenlinks.search_text(word)),
             (_A, f"https://www.amazon.co.jp/s?k={q}", f"Amazonで{word}を探す"),
             (_Y, f"https://shopping.yahoo.co.jp/search?p={q}", f"Yahoo!ショッピングで{word}を探す")]
 
@@ -286,8 +288,6 @@ OFFICIAL_END = re.compile(r'(<h2>申し込む前の最終確認</h2>\n(?:<p>.*?<
 
 
 def affiliate_url(mall: str, target: str, cfg: dict) -> str:
-    if mall == _R:
-        return f"https://hb.afl.rakuten.co.jp/hgc/{cfg['rakuten_affiliate_id']}/?pc={quote(target, safe='')}"      # the form of sokuhou/mallstore.affiliate_href
     if mall == _A:
         return f"{target}{'&' if '?' in target else '?'}tag={cfg['amazon_tracking_id']}"          # the official URL and tag, nothing else
     if mall == _Y:
@@ -295,9 +295,16 @@ def affiliate_url(mall: str, target: str, cfg: dict) -> str:
         return affiliate.vc_href(affiliate.VC_PID["yahoo"], target)          # the MyLink of this site (ValueCommerce tool), see redesign/affiliate.py
 
 
-def affiliate_block(mall: str, target: str, label: str, cfg: dict) -> str:
+def affiliate_anchor(mall: str, target: str, label: str, cfg: dict, counter: str = "", quoted: bool = False) -> str:
+    """A mall's link.  Rakuten: the code the affiliate screen issued for the destination, as it is, with our words (sokuhou/rakutenlinks.py)."""
+    if mall == _R:
+        return rakutenlinks.anchor(target, label)
     href = affiliate_url(mall, target, cfg)
-    a = f'<a href="{href}" target="_blank" rel="{AFF_REL}">{label}</a>'
+    return f'<a href="{escape(href, quote=True) if quoted else href}" target="_blank" rel="{AFF_REL}">{label}{counter}</a>'
+
+
+def affiliate_block(mall: str, target: str, label: str, cfg: dict) -> str:
+    a = affiliate_anchor(mall, target, label, cfg)
     note = f"広告({PROGRAMME[mall]})のリンクです。リンク先で購入されると、運営者に報酬が支払われることがあります。"
     if mall == _A:
         note += f"Amazonのアソシエイトとして、{cfg['amazon_disclosure_name'] if cfg.get('amazon_disclosure_name') else cfg['site_name']}は適格販売により収入を得ています。"
@@ -310,9 +317,8 @@ def affiliate_multi_block(items: list, cfg: dict) -> str:
     from sites.kaidoki.redesign import affiliate
     btns, notes = "", []
     for mall, target, label in items:
-        href = affiliate_url(mall, target, cfg)
         counter = affiliate.vc_counter(affiliate.VC_PID["yahoo"]) if mall == _Y else ""
-        btns += f'<p class="aff-btn"><a href="{escape(href, quote=True)}" target="_blank" rel="{AFF_REL}">{label}{counter}</a></p>'
+        btns += f'<p class="aff-btn">{affiliate_anchor(mall, target, label, cfg, counter, quoted=True)}</p>'
         notes.append(f"{MALL_NAME[mall]}は{PROGRAMME[mall]}")
     note = "広告(" + "・".join(notes) + ")のリンクです。リンク先で購入されると、運営者に報酬が支払われることがあります。"
     if any(m == _A for m, _, _ in items):

@@ -8,6 +8,7 @@ from __future__ import annotations
 import os
 import re
 import unittest
+from sokuhou import rakutenlinks
 from pathlib import Path
 
 os.environ.setdefault("KAIDOKI_TODAY", "2026-11-12")
@@ -17,7 +18,7 @@ from sites.kaidoki.redesign import schedule as S  # noqa: E402
 from tests.test_kaidoki_redesign import build  # noqa: E402
 
 from tests.kaidoki_issued import marked
-SPONSORED = re.compile(r'<a href="[^"]+" target="_blank" rel="nofollow sponsored noopener">.*?</a>', re.S)
+SPONSORED = re.compile(r'<a href="[^"]+" target="_blank" rel="nofollow sponsored noopener"(?: style="word-wrap:break-word;")?>.*?</a>', re.S)
 LINKED = set(AFF.MALLS) | set(AFF.ASP) | set(AFF.STORES) | {"rtravel"}
 
 
@@ -100,7 +101,7 @@ class CoverageTest(unittest.TestCase):
             for l in lines:
                 self.assertTrue(l["label"] and not re.search(r"最安|おすすめ|ランキング|人気|お得|今すぐ|クリック|こちら", l["label"]), l)
                 if l["kind"] == "rakuten":
-                    self.assertTrue(l["href"].startswith(f"https://hb.afl.rakuten.co.jp/hgc/{cfg['rakuten_affiliate_id']}/?pc=https%3A%2F%2F"), l)
+                    self.assertEqual(rakutenlinks.problems(AFF.anchor(l)), [], l)      # the code the affiliate screen issued, as it is
                     self.assertNotRegex(l["href"], r"amazon|yahoo|valuecommerce|a8\.net|&m=", l)
                 elif l["kind"] == "amazon":
                     self.assertRegex(l["href"], r"^https://www\.amazon\.co\.jp/(?:[a-z/]+\?tag=|s\?k=[^&]+&tag=)" + cfg["amazon_tracking_id"] + "$")
@@ -117,6 +118,8 @@ class CoverageTest(unittest.TestCase):
                 html = AFF.anchor(l)
                 if l["key"] in AFF.ISSUED:
                     self.assertEqual(html, AFF.ISSUED[l["key"]])
+                elif l["kind"] == "rakuten":
+                    self.assertTrue(html.startswith(rakutenlinks.open_tag(l["target"])), html)
                 else:
                     self.assertIn('target="_blank" rel="nofollow sponsored noopener">', html)
 
@@ -205,7 +208,7 @@ class CoverageTest(unittest.TestCase):
         for href, rel, text in anchors:
             self.assertEqual(rel, "nofollow sponsored noopener")
             self.assertNotIn("http", text)
-            self.assertTrue(text.endswith("を見る"), text)
+            self.assertTrue(text.endswith(("を見る", "の検索結果")), text)
         self.assertIn("hb.afl.rakuten.co.jp", anchors[0][0])
         self.assertIn("tag=amazonmacs-22", anchors[1][0])
         self.assertIn("valuecommerce.com", anchors[2][0])

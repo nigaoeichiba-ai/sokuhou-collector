@@ -7,6 +7,7 @@ import re
 import shutil
 import subprocess
 import unittest
+from sokuhou import rakutenlinks
 from datetime import date
 from pathlib import Path
 
@@ -20,7 +21,7 @@ from sokuhou import newsite  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "sites" / "kaidoki"
 AFF_BOX = re.compile(r'<aside class="aff-box">.*?</aside>', re.S)
-PR_LINK = re.compile(r'<a href="[^"]+" target="_blank" rel="nofollow sponsored noopener">.*?</a>', re.S)
+PR_LINK = re.compile(r'<a href="[^"]+" target="_blank" rel="nofollow sponsored noopener"(?: style="word-wrap:break-word;")?>.*?</a>', re.S)
 WD = "月火水木金土日"
 FULL = re.compile(r"(\d{4})年(\d{1,2})月(\d{1,2})日\(([月火水木金土日])\)")
 
@@ -127,13 +128,14 @@ class KaidokiTest(unittest.TestCase):
             mall = hooks.AFF_LINKS[rel][0]
             h = hrefs[0]
             if mall == "rakuten":
-                self.assertTrue(h.startswith("https://hb.afl.rakuten.co.jp/hgc/" + cfg["rakuten_affiliate_id"] + "/?pc=https%3A%2F%2Fevent.rakuten.co.jp%2F"), h)
+                self.assertIn("?pc=https%3A%2F%2Fevent.rakuten.co.jp%2F", h)
+                self.assertEqual(rakutenlinks.problems(bx[0]), [], rel)      # the code the affiliate screen issued, as it is
                 self.assertNotRegex(h, r"amazon|yahoo|valuecommerce", rel)
             elif mall == "amazon":
                 self.assertRegex(h, r"^https://www\.amazon\.co\.jp/[a-z/]+\?tag=" + re.escape(cfg["amazon_tracking_id"]) + "$")
                 self.assertIn("Amazonのアソシエイトとして", bx[0])
             self.assertIn('<span class="pr-chip">PR</span>', bx[0], rel)
-            self.assertIn('target="_blank" rel="nofollow sponsored noopener">', bx[0], rel)
+            self.assertIn('target="_blank" rel="nofollow sponsored noopener"', bx[0], rel)
             self.assertNotRegex(bx[0], r"今すぐ|お見逃し|クリック|こちら|最安|お得", rel)
 
     def test_yahoo_valuecommerce_link_is_the_one_of_this_site(self):
@@ -159,8 +161,8 @@ class KaidokiTest(unittest.TestCase):
         self.assertNotIn("amazon", r)
         a = hooks.affiliate_block("amazon", "https://www.amazon.co.jp/primeday", "x", cfg)
         self.assertEqual(re.findall(r'href="([^"]+)"', a), ["https://www.amazon.co.jp/primeday?tag=" + cfg["amazon_tracking_id"]])
-        bad = r.replace("hgc/" + cfg["rakuten_affiliate_id"], "hgc/other")
-        self.assertNotIn(cfg["rakuten_affiliate_id"], bad)      # a changed id would no longer match the config: the test above compares with it
+        self.assertEqual(rakutenlinks.problems(r.replace(">x</a>", ">楽天市場のお買い物マラソンのページを見る</a>")), [])
+        self.assertTrue(rakutenlinks.problems(r.replace("&link_type=text", "")))      # a changed code is caught
 
 
 if __name__ == "__main__":

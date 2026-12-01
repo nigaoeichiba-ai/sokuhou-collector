@@ -557,6 +557,8 @@ def payload(items: list[dict]) -> str:
         for l in AFF.links_for(it):
             if AFF.publishable(l) and l["key"] in AFF.ISSUED:
                 shown.append({"t": l["key"]})      # an obtained code: not copied into the data; calendar.js takes it from the page's <template> (ad_templates)
+            elif AFF.publishable(l) and l["kind"] == "rakuten":
+                shown.append({"t": AFF.rakuten_template_key(l)})      # an issued Rakuten code: the same way
             elif AFF.anchor(l, False):
                 shown.append(AFF.anchor(l, False))
         if shown:
@@ -573,8 +575,10 @@ def payload(items: list[dict]) -> str:
 
 def ad_templates(items: list[dict]) -> str:
     """The obtained codes the day's detail may show, each once and whole, in an inert <template> (nothing loads until the script puts it on the page)."""
-    keys = sorted({l["key"] for it in items for l in AFF.links_for(it) if AFF.publishable(l) and l["key"] in AFF.ISSUED})
-    return "".join(f'<template class="cal-ad" data-ad="{k}">{AFF.ISSUED[k]}</template>' for k in keys)
+    links = [l for it in items for l in AFF.links_for(it) if AFF.publishable(l)]
+    codes = {l["key"]: AFF.ISSUED[l["key"]] for l in links if l["key"] in AFF.ISSUED}
+    codes.update({AFF.rakuten_template_key(l): AFF.anchor(l) for l in links if l["kind"] == "rakuten"})
+    return "".join(f'<template class="cal-ad" data-ad="{k}">{codes[k]}</template>' for k in sorted(codes))
 
 
 # ------------------------------------------------------------------ html

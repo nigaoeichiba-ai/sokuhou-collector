@@ -1,7 +1,7 @@
 """Affiliate links of the calendar (owner 2026-11-12: every entry of an affiliated advertiser or mall carries its affiliate link, with the PR mark).
 
 Four kinds of links, each in the form its programme gave:
-  rakuten  https://hb.afl.rakuten.co.jp/hgc/<id>/?pc=<url>          (the form of sokuhou/mallstore.affiliate_href, no m=)
+  rakuten  the code the affiliate screen issued for the destination, as it is (sokuhou/rakutenlinks.py)
   amazon   <official page>?tag=<tag>   or   https://www.amazon.co.jp/s?k=<term>&tag=<tag>      (tag only; never a price or an image)
   vc       the ValueCommerce MyLink of the site (sid), code of the tool: //ck.jp.ap.valuecommerce.com/servlet/referral?sid=&pid=&vc_url=  and its 1x1 counter inside the link
   a8       the A8.net text link of the site: https://px.a8.net/svt/ejp?a8mat=...  and its 1x1 pixel after the link
@@ -10,10 +10,14 @@ The codes below were read from the pages of the programmes' own tools on 2026-11
 """
 from __future__ import annotations
 
+import hashlib
 import json
+import re
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
+
+from sokuhou import rakutenlinks
 
 CFG = json.loads((Path(__file__).resolve().parents[1] / "config.json").read_text(encoding="utf-8"))
 SITE_NAME = json.loads((Path(__file__).resolve().parent / "site.json").read_text(encoding="utf-8"))["name"]       # the redesign's name (config.json still has the old one)
@@ -154,8 +158,32 @@ NO_LINK = {
 }
 
 
-def rakuten_href(target: str) -> str:
-    return f"https://hb.afl.rakuten.co.jp/hgc/{CFG['rakuten_affiliate_id']}/?pc={quote(target, safe='')}"
+# The words of a Rakuten link must say where it goes (only the words may be ours; sokuhou/rakutenlinks.py).  The pages of Rakuten's events by their names:
+RAKUTEN_NAMES = {
+    "https://event.rakuten.co.jp/": "楽天市場のイベント一覧のページ",
+    "https://event.rakuten.co.jp/beauty/korea/": "楽天市場の韓国コスメのページ",
+    "https://event.rakuten.co.jp/campaign/point-up/marathon/": "楽天市場のお買い物マラソンのページ",
+    "https://event.rakuten.co.jp/campaign/sports/": "楽天市場の勝ったら倍のページ",
+    "https://event.rakuten.co.jp/campaign/supersale/": "楽天市場のスーパーSALEのページ",
+    "https://event.rakuten.co.jp/card/pointday/": "楽天の「5と0のつく日」のページ",
+    "https://event.rakuten.co.jp/furusato/": "楽天ふるさと納税のページ",
+    "https://event.rakuten.co.jp/genre/festival/": "楽天市場のジャンル祭のページ",
+    "https://event.rakuten.co.jp/newyear/": "楽天市場の福袋・初売りのページ",
+    "https://event.rakuten.co.jp/oseibo/early/": "楽天市場のお歳暮のページ",
+    "https://event.rakuten.co.jp/toshikoshi/": "楽天市場のおせち特集",
+    "https://event.rakuten.co.jp/xmas/": "楽天市場のクリスマス特集",
+    "https://event.travel.rakuten.co.jp/special/supersale/": "楽天トラベルのセールのページ",
+}
+
+
+def rakuten_link(target: str, label: str) -> dict:
+    """A Rakuten link: the code the affiliate screen issued for this destination, as it is, with our words (a destination without an issued code stops the build)."""
+    tag = rakutenlinks.open_tag(target)
+    return {"kind": "rakuten", "href": re.search(r'href="([^"]+)"', tag).group(1), "label": label, "key": "", "target": target}
+
+
+def rakuten_template_key(l: dict) -> str:
+    return "rk-" + hashlib.sha1(rakutenlinks.anchor(l["target"], l["label"]).encode("utf-8")).hexdigest()[:10]
 
 
 def amazon_href(target: str) -> str:
@@ -225,9 +253,10 @@ def links_for(it: dict) -> list[dict]:
     """The affiliate links of one calendar entry (a list: a shop with stores in several malls has one link per mall)."""
     mall, iid, page = it["mall"], it["id"].split("@")[0], it.get("href") or ""
     if mall == "rakuten":
-        return [_link("rakuten", rakuten_href(RAKUTEN_EVENT.get(page, RAKUTEN_DEFAULT)), "楽天市場のページを見る")]
+        target = RAKUTEN_EVENT.get(page, RAKUTEN_DEFAULT)
+        return [rakuten_link(target, RAKUTEN_NAMES[target] + "を見る")]
     if mall == "rtravel":      # Rakuten Travel is a Rakuten service: the same affiliate redirect, to the travel sale page
-        return [_link("rakuten", rakuten_href("https://event.travel.rakuten.co.jp/special/supersale/"), "楽天トラベルのセールのページを見る")]
+        return [rakuten_link("https://event.travel.rakuten.co.jp/special/supersale/", "楽天トラベルのセールのページを見る")]
     if mall == "amazon":
         return [_link("amazon", amazon_href(AMAZON_PAGE.get(page, AMAZON_DEFAULT)), "Amazonのページを見る")]
     if mall == "yahoo":
@@ -245,7 +274,7 @@ def links_for(it: dict) -> list[dict]:
     for kind, target in STORES.get(mall, []):
         name = STORE_LABEL.get(mall) or ENT_NAME.get(mall, mall)
         if kind == "rakuten":
-            out.append(_link("rakuten", rakuten_href(target), f"{name}の楽天市場ストアを見る" + STORE_ASIDE.get(iid, "")))
+            out.append(rakuten_link(target, f"{name}の楽天市場ストアを見る" + STORE_ASIDE.get(iid, "")))
         elif kind == "yahoo":
             out.append(_link("vc", vc_href(VC_PID["yahoo"], target), f"{name}のYahoo!ショッピングストアを見る", "yahoo"))
         elif kind == "amazon_s":
@@ -264,6 +293,8 @@ def anchor(l: dict, pixels: bool = True) -> str:
         return ""
     if l["key"] in ISSUED:       # the whole obtained code or nothing: the copy for the script's JSON (pixels=False) carries none
         return ISSUED[l["key"]] if pixels else ""
+    if l["kind"] == "rakuten":   # the issued code as it is (the script takes it from the page's <template>, never from its data)
+        return rakutenlinks.anchor(l["target"], l["label"]) if pixels else ""
     counter = vc_counter(VC_PID[l["key"]]) if l["kind"] == "vc" and pixels else ""
     return f'<a href="{escape(l["href"], quote=True)}" target="_blank" rel="{REL}">{escape(l["label"])}{counter}</a>'
 
@@ -292,7 +323,7 @@ def product_links(pr: dict, st: dict) -> list[dict]:
     for spec in st.get("aff", []):          # the row's own links, as the data names them (a shop's programme, or the mall's campaign page); each in the form its programme gave
         k = spec["k"]
         if k == "rakuten":
-            out.append(_link("rakuten", rakuten_href(spec["url"]), spec["label"]))
+            out.append(rakuten_link(spec["url"], spec["label"]))
         elif k == "yahoo":
             out.append(_link("vc", vc_href(VC_PID["yahoo"], spec["url"]), spec["label"], "yahoo"))
         elif k == "amazon_s":

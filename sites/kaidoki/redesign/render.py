@@ -389,7 +389,7 @@ def split_sections(rest: str):
 
 PAGE_AFFILIATE = {
     "/randoseru/": ("次の行動は、展示会のあとに売り場で比べること", "ランドセルは、専門店やメーカーの直販のページでも買えます。展示会などで候補を決めたあとに、価格や在庫を比べたいときは、モールの売り場でも探せます。モールの価格や在庫は、このページには載せていません。",
-                    ("rakuten", "https://search.rakuten.co.jp/search/mall/%E3%83%A9%E3%83%B3%E3%83%89%E3%82%BB%E3%83%AB/", "楽天のランドセル売り場を見る"),
+                    ("rakuten", "https://search.rakuten.co.jp/search/mall/%E3%83%A9%E3%83%B3%E3%83%89%E3%82%BB%E3%83%AB/", "楽天市場の「ランドセル」の検索結果"),
                     ("amazon_s", "ランドセル", "Amazonのランドセル売り場を見る"),
                     ("yahoo", "https://shopping.yahoo.co.jp/search?p=%E3%83%A9%E3%83%B3%E3%83%89%E3%82%BB%E3%83%AB", "Yahoo!ショッピングのランドセル売り場を見る")),
 }
@@ -404,7 +404,7 @@ def page_affiliate(path: str) -> str:
     links = []
     for kind, target, label in items:
         if kind == "rakuten":
-            links.append(affiliate._link("rakuten", affiliate.rakuten_href(target), label))
+            links.append(affiliate.rakuten_link(target, label))
         elif kind == "amazon_s":
             links.append(affiliate._link("amazon", affiliate.amazon_search_href(target), label))
         else:
@@ -568,7 +568,7 @@ def genre_sale_items(ctx: "Ctx", gid: str) -> tuple[list[dict], list[dict]]:
 def genre_affiliate(gid: str, nxt: str) -> str:
     """The malls' own pages for the genre, each on its own line with the PR mark (a mall's link never shares a line with another mall's).  The shops' programmes sit on their own rows."""
     g = genres.GENRES[gid]
-    links = [affiliate._link("rakuten", affiliate.rakuten_href(affiliate.RAKUTEN_DEFAULT), "楽天市場のイベントのページを見る")]
+    links = [affiliate.rakuten_link(affiliate.RAKUTEN_DEFAULT, "楽天市場のイベント一覧のページを見る")]
     if g["amazon"]:
         links.append(affiliate._link("amazon", affiliate.amazon_search_href(g["amazon"]), f"Amazonで{g['amazon']}を探す"))
     else:

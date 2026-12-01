@@ -22,7 +22,7 @@ from sokuhou import newsite  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "sites" / "kaidoki"
 AFF_BOX = re.compile(r'<aside class="aff-box">.*?</aside>', re.S)
-PR_LINK = re.compile(r'<a href="[^"]+" target="_blank" rel="nofollow sponsored noopener">.*?</a>', re.S)
+PR_LINK = re.compile(r'<a href="[^"]+" target="_blank" rel="nofollow sponsored noopener"(?: style="word-wrap:break-word;")?>.*?</a>', re.S)
 PROMISE = re.compile(r"その日のうちに|発表されたら.{0,12}足します|発表の日に.{0,12}足します|毎日つくり直|更新は、主催者が発表した日に行います")
 
 FIXTURE = {"slug": "test-phone", "title": "テスト機のお得情報", "kicker": "スマートフォン", "h1_html": "テスト機<br><span class=\"gold\">4店</span>", "sub": "価格は出さない。",
