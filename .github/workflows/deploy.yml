@@ -106,6 +106,10 @@ jobs:
           python-version: "3.13"
           cache: pip
           cache-dependency-path: requirements.txt
+      - name: Affiliate-link gate seal and list (a site taken off data/ad_gate_sites.json stops every job; for a listed site the gate's files must be the ones the owner sealed in the variable ADGATE_SEAL)
+        env:
+          SEAL: ${{ vars.ADGATE_SEAL }}
+        run: python3 -m sokuhou.adgate seal --expect "$SEAL" --site ${{ matrix.site }}
       - name: Gate (secrets, and the kuma switch)
         id: gate
         env:
@@ -360,6 +364,9 @@ jobs:
           fi
           # the panel does not show a subdomain's document root: Xserver's default is public_html/<host name>, the owner's note says public_html/demo; both get the demo (both behind the password)
           for d in demo demo.atomou.com; do mkdir -p "release/$d"; cp -a demo_build/. "release/$d/"; done
+      - name: Affiliate-link gate (owner 2026-12-01 - for a site listed in data/ad_gate_sites.json every affiliate link of the real build must be the obtained code, character for character, and a stop here leaves the live site as it is; an unlisted site is only counted)
+        if: steps.gate.outputs.go == 'true'
+        run: python -m sokuhou.adgate release release --site ${{ matrix.site }}
       - name: Check the server (read only)
         id: servercheck
         if: steps.gate.outputs.go == 'true'
@@ -496,6 +503,10 @@ jobs:
               sleep 30
               python -m sokuhou.sitecheck --live --base "$URL" --probe "$PROBE" "${LIGHT[@]}" || ok=0
             fi
+          fi
+          # the affiliate links of the REAL pages, against the obtained originals (every page, also in the fast lane); a difference puts the previous version back
+          if [ "$ok" = "1" ] && [ "${#AUTH[@]}" -eq 0 ]; then
+            python -m sokuhou.adgate live --base "$URL" --site "$SITE" --enforced-only || ok=0
           fi
           if [ "$ok" != "1" ]; then
             echo "verification failed, rolling back"

@@ -1351,6 +1351,8 @@ def main() -> None:
         files = render_site(mhlw_minwage.collect(), cfg, Path(args.out), release=args.release, wage=wage, industry=industry)
     except BuildError as e:
         sys.exit(str(e))
+    from sokuhou import adgate
+    adgate.guard_folder(Path(args.out), "saichin")          # the affiliate-link gate, build stage (owner 2026-12-02)
     print(f"built {len(files)} files into {args.out}")
 
 

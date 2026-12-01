@@ -27,6 +27,8 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from pathlib import Path
 
+from sokuhou import adgate
+
 TEXT_LIMIT = 500
 TEXT_MARGIN = 30                    # the real limit is 500; stay under 470 because emoji counting is by bytes
 EVIDENCE_MAX_HOURS = 72             # a fact from an announcement is stale after 72 hours
@@ -191,6 +193,13 @@ def check_post(p: dict, ctx: dict | None = None) -> list[Finding]:
             add("P01", "G/W/M facts need human_checked (a person read the official text)")
     if kind == "E" and p.get("calendar_status") not in ("◎", "○"):
         add("P01", "a calendar topic needs calendar_status ◎ or ○ (confirmed)")
+
+    # an affiliate link in a post is published like one on a page: only the obtained original (sokuhou/adgate.py, owner 2026-12-01)
+    found = adgate.problems_in_post(f"{body} {reply}")
+    if found:      # an error for a site on the gate's enforced list (ctx["site"]), a warning until the site is listed
+        level = "error" if ctx.get("site") and ctx["site"] in adgate.enforced_sites() else "warn"
+        for bad in found:
+            add("AD1", "an affiliate link in the post is not the obtained original", bad.why, level)
 
     # P02-P04, P09 word lists (body and reply)
     for w in _hits(both, ALARM):

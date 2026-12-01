@@ -1,0 +1,50 @@
+name: ad-patrol
+
+# The daily patrol of the affiliate links (owner 2026-12-01): the REAL pages of every site are fetched and every affiliate link is compared with the obtained originals
+# (sokuhou/adgate.py).  Read only: nothing is changed on the server.  For a site listed in data/ad_gate_sites.json a difference (or a page that cannot be fetched) fails
+# the run, and so does a shortened list or (once a site is listed) a changed gate; GitHub reports it to the owner by e-mail.  An unlisted site is only counted.
+
+on:
+  schedule:
+    - cron: "40 20 * * *"   # 05:40 JST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      sites: ${{ steps.list.outputs.sites }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - id: list
+        run: |
+          python3 -c "import json;print('sites='+json.dumps([{'name':s['name'],'url':'https://'+s['domain']} for s in json.load(open('data/sites.json',encoding='utf-8'))['sites']]))" >> "$GITHUB_OUTPUT"
+      - name: The list of enforced sites was not shortened, and (once a site is listed) the gate's own files are the sealed ones
+        env:
+          SEAL: ${{ vars.ADGATE_SEAL }}
+        run: python3 -m sokuhou.adgate seal --expect "$SEAL"
+  patrol:
+    needs: plan
+    if: always() && needs.plan.outputs.sites != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        site: ${{ fromJSON(needs.plan.outputs.sites) }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: The live pages of ${{ matrix.site.name }}
+        run: python -m sokuhou.adgate live --base ${{ matrix.site.url }} --site ${{ matrix.site.name }}

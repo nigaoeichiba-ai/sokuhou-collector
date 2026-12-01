@@ -93,6 +93,8 @@ def main(argv=None) -> int:
     ap.add_argument("--release", action="store_true")      # kept for the shared build command; the output is the same
     args = ap.parse_args(argv)
     info = make_site(Path(args.out))
+    from sokuhou import adgate
+    adgate.guard_folder(Path(args.out).resolve(), "shiken")          # the affiliate-link gate, build stage (owner 2026-12-02)
     print(f"shiken: {info['pages']} pages, {info['files']} files ({info['today']}) -> {args.out}")
     return 0
 

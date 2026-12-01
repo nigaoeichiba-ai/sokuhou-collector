@@ -30,6 +30,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0   # the affiliate-link gate reads the history of its list of enforced sites
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
@@ -46,9 +48,12 @@ jobs:
           ATOMOU_MASTODON_TOKEN: ${{ secrets.ATOMOU_MASTODON_TOKEN }}
           SEND: ${{ github.event_name == 'schedule' || github.event.inputs.post == 'true' }}
         run: |
-          flag=""
-          if [ "$SEND" = "true" ]; then flag="--post"; fi
-          python -m sites.atomou.social --out "$GITHUB_STEP_SUMMARY" --assets "$RUNNER_TEMP/kit" $flag
+          # drafted first, then the affiliate-link gate reads every text (owner 2026-12-01); only what passed is sent
+          python -m sites.atomou.social --out "$RUNNER_TEMP/posts.md" --assets "$RUNNER_TEMP/kit"
+          mkdir -p "$RUNNER_TEMP/kit"
+          python -m sokuhou.adgate post "$RUNNER_TEMP/posts.md" "$RUNNER_TEMP/kit" --site atomou
+          cat "$RUNNER_TEMP/posts.md" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$SEND" = "true" ]; then python -m sites.atomou.social --out /dev/null --post; fi
       - name: The pictures and captions for Instagram, TikTok and YouTube Shorts
         uses: actions/upload-artifact@v4
         with:
