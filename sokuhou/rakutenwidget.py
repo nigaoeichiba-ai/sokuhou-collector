@@ -9,3 +9,27 @@ CODE = ('''<script type="text/javascript">rakuten_design="slide";rakuten_affilia
         '''<script type="text/javascript" src="https://xml.affiliate.rakuten.co.jp/widget/js/rakuten_widget.js?20230106"></script>''')
 
 BOX_CSS = ".rk-box{width:300px;min-height:250px;margin-left:calc(50% - 150px)}"
+
+
+# 2026-12-02 (owner: "use both the tall and the wide one, wherever they fit"): the two sizes that show the most products at once, obtained on the same screen
+# (page match, picture and text, the user-tailored display OFF, rotation on, no border).  Each is the code as the screen gave it; the private record is
+# sokuhou-sites/data/ad_originals/rakuten_widgets.json and the SHA-256 of each is pinned in tests/test_rakutenwidget.py.
+def _screen_code(size: str, ts: str) -> str:
+    return ('<script type="text/javascript">rakuten_design="slide";rakuten_affiliateId="%s";rakuten_items="ctsmatch";rakuten_genreId="0";rakuten_size="%s";rakuten_target="_blank";'
+            'rakuten_theme="gray";rakuten_border="off";rakuten_auto_mode="on";rakuten_genre_title="off";rakuten_recommend="off";rakuten_ts="%s";</script>'
+            '<script type="text/javascript" src="https://xml.affiliate.rakuten.co.jp/widget/js/rakuten_widget.js?20230106"></script>') % (_ID, size, ts)
+
+
+_ID = "0fbf5187.c5400194.0fbf5188.09a2b95f"
+TALL = _screen_code("200x600", "1796157103952")      # four products in a column
+WIDE = _screen_code("728x200", "1796157118044")      # three products in a row
+CODES = (CODE, TALL, WIDE)
+KINDS = ("wide", "tall", "wide")      # the kinds of the places of a page, in page order (a page with one place gets the wide one)
+
+
+def slot_box(i: int, n: int) -> str:
+    """The box of place i of n on a page: the code as it is inside a plain box.  The wide one (728px) sits in a box that scrolls sideways on a phone, so it is shown (never
+    hidden by CSS: whether a hidden widget may be loaded is not known) and the page does not get wider.  Looks come from this outer box only; the code is not touched."""
+    if n == 1 or KINDS[i % len(KINDS)] == "wide":
+        return ('<div class="rk-wide-scroll" style="max-width:100%;overflow-x:auto"><div class="rk-w" style="width:728px;min-height:200px;margin:0 auto">' + WIDE + '</div></div>')
+    return '<div class="rk-t" style="width:200px;min-height:600px;margin:0 auto">' + TALL + '</div>'

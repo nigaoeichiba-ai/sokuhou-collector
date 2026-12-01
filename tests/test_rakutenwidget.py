@@ -8,11 +8,15 @@ import unittest
 from sokuhou import rakutenwidget as rw
 
 OBTAINED_SHA256 = "ea29880647c816e2f461ba1d9cbf5ee1f904985d4de59a4a5f972012f89fbfcb"
+OBTAINED_TALL = "100d3e06d3711540be64d4b588156736ba0f36383531476183fc10b294ee056b"      # 200x600, obtained 2026-12-02 on the widget screen
+OBTAINED_WIDE = "a97f144a752211d561167cfaecb2dfe2342fab789bb7b210e7a08369c72359a1"      # 728x200
 
 
 def code_problems(html: str) -> list[str]:
     """Every trace of the widget in a page lies inside a verbatim copy of the obtained code."""
-    rest = html.replace(rw.CODE, "")
+    rest = html
+    for code in rw.CODES:
+        rest = rest.replace(code, "")
     return [mark for mark in ("rakuten_widget.js", "rakuten_design", "rakuten_affiliateId", "rakuten_size") if mark in rest]
 
 
@@ -20,6 +24,21 @@ class Original(unittest.TestCase):
     def test_the_code_is_the_obtained_one(self):
         self.assertEqual(hashlib.sha256(rw.CODE.encode("utf-8")).hexdigest(), OBTAINED_SHA256)
         self.assertEqual(code_problems("<div>" + rw.CODE + "</div>"), [])
+
+    def test_the_tall_and_the_wide_codes_are_the_obtained_ones(self):
+        self.assertEqual(hashlib.sha256(rw.TALL.encode("utf-8")).hexdigest(), OBTAINED_TALL)
+        self.assertEqual(hashlib.sha256(rw.WIDE.encode("utf-8")).hexdigest(), OBTAINED_WIDE)
+        self.assertIn('rakuten_recommend="off"', rw.TALL + rw.WIDE)      # the user-tailored display is off (owner 2026-12-02)
+
+    def test_a_box_carries_the_code_whole_and_shows_it(self):
+        for n in (1, 2, 3):
+            for i in range(n):
+                html = rw.slot_box(i, n)
+                self.assertEqual(code_problems(html), [], (i, n))
+                self.assertNotRegex(html, r"display:\s*none|hidden|visibility")      # never hidden by CSS
+        self.assertIn(rw.WIDE, rw.slot_box(0, 1))
+        self.assertIn(rw.TALL, rw.slot_box(1, 2))
+        self.assertIn(rw.WIDE, rw.slot_box(2, 3))
 
     def test_a_changed_wrapped_or_resized_code_is_found(self):
         for bad in (rw.CODE.replace("300x250", "728x200"), rw.CODE.replace('"ctsmatch"', '"ranking"'), rw.CODE.replace('type="text/javascript" src', "async src"),

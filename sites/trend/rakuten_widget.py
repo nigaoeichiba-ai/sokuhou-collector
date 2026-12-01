@@ -6,19 +6,19 @@ from __future__ import annotations
 
 import re
 
-from sokuhou.rakutenwidget import BOX_CSS, CODE
+from sokuhou.rakutenwidget import slot_box
 
 MARK = 'class="rk-ad"'
 MAX_PER_PAGE = 3
 MIDDLE_MIN_H2 = 6
 
 _STYLE = ('<style>.rk-ad{margin:28px auto;max-width:728px;text-align:center}.rk-ad .rk-pr{margin:0 0 6px;font-size:1.05rem;font-weight:700;letter-spacing:.12em;color:#444}'
-          + BOX_CSS + '</style>')
+          + '</style>')
 
 
-def block(first: bool) -> str:
-    """first: the style tag goes with this block."""
-    return (_STYLE if first else "") + f'<aside {MARK} aria-label="広告"><p class="rk-pr">PR</p><div class="rk-box">' + CODE + '</div></aside>'
+def block(first: bool, i: int = 0, n: int = 1) -> str:
+    """first: the style tag goes with this block; i, n: this is place i of n on the page (sokuhou/rakutenwidget.slot_box: the wide or the tall code)."""
+    return (_STYLE if first else "") + f'<aside {MARK} aria-label="広告"><p class="rk-pr">PR</p>' + slot_box(i, n) + '</aside>'
 
 
 def _slots(rel: str, t: str) -> list[int]:
@@ -56,5 +56,5 @@ def add(rel: str, t: str) -> str:
         return t
     slots = _slots(rel, t)
     for i in range(len(slots) - 1, -1, -1):          # from the back, so earlier offsets stay valid
-        t = t[:slots[i]] + block(first=(i == 0)) + t[slots[i]:]
+        t = t[:slots[i]] + block(first=(i == 0), i=i, n=len(slots)) + t[slots[i]:]
     return t
