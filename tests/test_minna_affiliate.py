@@ -5,6 +5,7 @@ import unittest
 from datetime import date
 from pathlib import Path
 
+from sokuhou import rakutenlinks
 from sites.minna import build
 
 BASE = {"site_url": "https://minna-no-illust.com", "site_name": "みんなのイラスト", "operator_name": "テスト", "contact_own": True}
@@ -20,7 +21,8 @@ class AffiliateTest(unittest.TestCase):
         html = build.pr_box({**BASE, **IDS}, "年賀状づくりに", [("プリンターのインク", "プリンター インク 純正")])
         self.assertIn('class="pr-note">PR<', html)
         self.assertEqual(html.count('rel="nofollow sponsored noopener"'), 1)
-        self.assertIn("hb.afl.rakuten.co.jp/hgc/aaaa.bbbb.cccc.dddd/?pc=", html)
+        self.assertIn(rakutenlinks.search_anchor("プリンター インク 純正"), html)      # the code the affiliate screen issued, as it is
+        self.assertEqual(rakutenlinks.problems(html), [])
         self.assertIn("広告(楽天アフィリエイト)", html)
         self.assertNotIn("amazon", html.lower())
         self.assertNotIn("適格販売", html)
@@ -30,7 +32,7 @@ class AffiliateTest(unittest.TestCase):
         import re
         from unittest import mock
         with mock.patch.dict(build.PR_STORES, {"amazon": build.amazon_box}):
-            html = build.pr_box({**BASE, **IDS}, "x", [("インク", "プリンター インク"), ("用紙", "年賀状 プリンター用紙")])
+            html = build.pr_box({**BASE, **IDS}, "x", [("インク", "プリンター インク 純正"), ("用紙", "年賀状 プリンター用紙")])
         boxes = re.findall(r"<aside class=\"pr-box\">.*?</aside>", html, re.S)
         self.assertEqual(len(boxes), 2)
         rakuten, amazon = [b for b in boxes if "rakuten" in b][0], [b for b in boxes if "amazon" in b.lower()][0]
@@ -44,42 +46,35 @@ class AffiliateTest(unittest.TestCase):
             self.assertIn("pr-small", b)
 
     def test_links_are_exactly_what_the_programmes_give_and_nothing_is_added(self):
-        """AFFILIATE_RULES.md 3b: Rakuten .../hgc/[id]/?pc=[URL]&m=[URL] (no tracking id), Amazon only k and tag, and the tag only href, target and rel."""
+        """2026-12-01: Rakuten is the code the screen issued, character for character; Amazon only k and tag, and the tag only href, target and rel."""
         import html as htmllib
         import re
         from unittest import mock
         from urllib.parse import parse_qs, urlsplit
+        words = ("年賀状 プリンター用紙", "プリンター インク 純正")
         with mock.patch.dict(build.PR_STORES, {"amazon": build.amazon_box}):
-            html = build.pr_box({**BASE, **IDS}, "年賀状づくりに", [("用紙", "年賀状 プリンター用紙"), ("インク", "プリンター インク")])
-        tags = re.findall(r"<a ([^>]*)>(?:楽天市場|Amazon)で見る</a>", html)
-        self.assertEqual(len(tags), 4)
+            html = build.pr_box({**BASE, **IDS}, "年賀状づくりに", [("用紙", words[0]), ("インク", words[1])])
+        for w in words:
+            self.assertIn(rakutenlinks.search_anchor(w), html)
+        self.assertEqual(rakutenlinks.problems(html), [])
+        tags = re.findall(r"<a ([^>]*)>Amazonで見る</a>", html)
+        self.assertEqual(len(tags), 2)
         for attrs in tags:
             self.assertEqual(sorted(re.findall(r'([a-z-]+)="', attrs)), ["href", "rel", "target"])       # no class, aria-label, data-* ...
             self.assertIn('target="_blank"', attrs)
             self.assertIn('rel="nofollow sponsored noopener"', attrs)
             url = urlsplit(htmllib.unescape(re.search(r'href="([^"]+)"', attrs).group(1)))
             q = parse_qs(url.query)
-            if url.netloc == "hb.afl.rakuten.co.jp":
-                self.assertEqual(url.path, "/hgc/aaaa.bbbb.cccc.dddd/")                                  # nothing after the id
-                self.assertEqual(sorted(q), ["m", "pc"])
-                self.assertEqual(q["pc"], q["m"])
-            else:
-                self.assertEqual(url.netloc, "www.amazon.co.jp")
-                self.assertEqual(sorted(q), ["k", "tag"])                                                # no other parameter
-                self.assertEqual(q["tag"], ["amazonmacs-22"])
+            self.assertEqual(url.netloc, "www.amazon.co.jp")
+            self.assertEqual(sorted(q), ["k", "tag"])                                                    # no other parameter
+            self.assertEqual(q["tag"], ["amazonmacs-22"])
         self.assertNotIn("minna?", html)
 
-    def test_the_rakuten_link_is_the_one_rakuten_gives_in_the_default_build(self):
-        import html as htmllib
-        import re
-        from urllib.parse import parse_qs, urlsplit
+    def test_a_changed_rakuten_code_and_a_word_without_a_code_are_caught(self):
         html = build.pr_box({**BASE, **IDS}, "x", [("インク", "プリンター インク 純正")])
-        href = htmllib.unescape(re.search(r'href="([^"]+)"', html).group(1))
-        url = urlsplit(href)
-        self.assertEqual((url.netloc, url.path), ("hb.afl.rakuten.co.jp", "/hgc/aaaa.bbbb.cccc.dddd/"))
-        q = parse_qs(url.query)
-        self.assertEqual(sorted(q), ["m", "pc"])
-        self.assertEqual(q["pc"][0], "https://search.rakuten.co.jp/search/mall/%E3%83%97%E3%83%AA%E3%83%B3%E3%82%BF%E3%83%BC%20%E3%82%A4%E3%83%B3%E3%82%AF%20%E7%B4%94%E6%AD%A3/")
+        self.assertTrue(rakutenlinks.problems(html.replace(' style="word-wrap:break-word;"', "")))
+        with self.assertRaises(rakutenlinks.NoCode):
+            build.pr_box({**BASE, **IDS}, "x", [("x", "発行していない語")])
 
     def test_amazon_alone_gives_no_box_and_no_empty_frame(self):
         self.assertEqual(build.pr_box({**BASE, "amazon_tracking_id": "amazonmacs-22"}, "x", [("a", "kw")]), "")

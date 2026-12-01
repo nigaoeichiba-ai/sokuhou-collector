@@ -30,7 +30,7 @@ from sites.minna.setguides import set_guide_html  # noqa: E402
 from sites.minna.specials import MIN_ITEMS, SPECIALS  # noqa: E402
 from sites.minna.taxonomy import GENRE_BY_SLUG, GENRES, TOUCH_BY_SLUG, TOUCHES  # noqa: E402
 from sites.yorokobu import content as gift_content  # noqa: E402
-from sokuhou import contactform, rakuten  # noqa: E402
+from sokuhou import contactform, rakutenlinks  # noqa: E402
 from sokuhou.sitekit import BuildError, asset_pages, crumbs, drop_ads_from_noindex, esc, layout, legal_pages, missing_config, standard_files, write_pages  # noqa: E402
 
 PER_PAGE = 60
@@ -817,23 +817,28 @@ def affiliates_on(cfg: dict) -> bool:
 
 # One box per store (2026-11-09): a box never holds links of two stores (AFFILIATE_RULES.md: a Rakuten part gets Rakuten links only).  The box rows are things (paper, ink, pens),
 # never services: a printing service goes in a partner (A8) box after the owner's approval, and none exists yet, so none is rendered (no empty frame).
-def _store_box(cfg: dict, heading: str, rows: list[tuple[str, str]], label: str, link_text: str, url_of, note: str) -> str:
-    items = "".join(f'<li><b>{esc(name)}</b><span><a href="{esc(url_of(kw))}" target="_blank" rel="nofollow sponsored noopener">{link_text}</a></span></li>' for name, kw in rows)
+def _store_box(cfg: dict, heading: str, rows: list[tuple[str, str]], link_of, note: str) -> str:
+    items = "".join(f'<li><b>{esc(name)}</b><span>{link_of(kw)}</span></li>' for name, kw in rows)
     return f'<aside class="pr-box"><h2><span class="pr-note">PR</span>{esc(heading)}</h2><ul>{items}</ul><p class="pr-small">{esc(note)}</p></aside>'
 
 
 def rakuten_box(cfg: dict, heading: str, rows: list[tuple[str, str]]) -> str:
     if not cfg.get("rakuten_affiliate_id") or not rows:
         return ""
-    # Rakuten's own form, nothing added: .../hgc/[affiliate id]/?pc=[URL]&m=[URL] (no tracking id after the id; AFFILIATE_RULES.md 3b)
-    return _store_box(cfg, heading, rows, "rakuten", "楽天市場で見る", lambda kw: rakuten.affiliate_link(cfg["rakuten_affiliate_id"], None, rakuten.search_url(kw)),
+    # The code the Rakuten Affiliate screen issued for each word's search page, as it is; only the words inside are ours (sokuhou/rakutenlinks.py).  A word without an issued code stops the build.
+    return _store_box(cfg, heading, rows, rakutenlinks.search_anchor,
                       "このボックスには、広告(楽天アフィリエイト)のリンクが含まれます。リンク先で購入されると、運営者に報酬が支払われることがあります。")
 
 
 def amazon_box(cfg: dict, heading: str, rows: list[tuple[str, str]]) -> str:
     if not cfg.get("amazon_tracking_id") or not rows:
         return ""
-    return _store_box(cfg, heading, rows, "amazon", "Amazonで見る", lambda kw: f"https://www.amazon.co.jp/s?k={quote(kw, safe='')}&tag={quote(cfg['amazon_tracking_id'], safe='')}",
+
+    def link(kw: str) -> str:
+        url = f"https://www.amazon.co.jp/s?k={quote(kw, safe='')}&tag={quote(cfg['amazon_tracking_id'], safe='')}"
+        return f'<a href="{esc(url)}" target="_blank" rel="nofollow sponsored noopener">Amazonで見る</a>'
+
+    return _store_box(cfg, heading, rows, link,
                       f"このボックスには、広告(Amazonアソシエイト)のリンクが含まれます。リンク先で購入されると、運営者に報酬が支払われることがあります。Amazonのアソシエイトとして、{cfg['site_name']}は適格販売により収入を得ています。")
 
 

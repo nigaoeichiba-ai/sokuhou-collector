@@ -218,13 +218,14 @@ def check_live(base: str, fetch=None) -> tuple[list[str], dict]:
             info["failed"] += 1
             out.append(f"{url}: could not be read ({type(e).__name__})")
             continue
-        info["scripts" if url.endswith(".js") else "pages"] += 1
+        info["scripts" if url.split("?")[0].endswith(".js") else "pages"] += 1
         hits = len(TRACE.findall(text))
         info["links"] += hits
         info["pages_with_links"] += bool(hits)
         info["targets"] |= {t for tag, t in tags.items() if tag in text}
         out += [f"{url}: {p}" for p in problems(text)]
-        for src in re.findall(r'<script[^>]+src="([^"]+)"', text):
+        modules = re.findall(r"""(?:from|import)\s*\(?\s*['"](\.{1,2}/[^'"]+\.js)['"]""", text) if url.split("?")[0].endswith(".js") else []      # an ES module's own imports
+        for src in re.findall(r'<script[^>]+src="([^"]+)"', text) + modules:
             full = urljoin(url, src)
             if full.startswith(base) and full not in seen_js:
                 seen_js.add(full)
