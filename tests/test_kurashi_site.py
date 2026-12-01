@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import re
 import tempfile
 import unittest
@@ -69,8 +70,7 @@ class Content(unittest.TestCase):
         for p in gen.all_pages():
             self.assertTrue(p["sources"], p["path"])
             for sid in p["sources"]:
-                self.assertEqual(spec["sources"][sid]["fetched"], "2026-11-03", sid)
-                self.assertTrue(spec["sources"][sid]["url"].startswith("https://"), sid)
+                self.assertEqual(spec["sources"][sid]["fetched"], "2026-11-03", sid)       # the address is checked by SourceRecords (private folder)
 
     def test_no_mall_data_or_secrets_in_the_public_repository(self):
         blob = "".join(f.read_text(encoding="utf-8") for f in list((SITE / "content").glob("*.json")) + [SITE / "site.json"])
@@ -280,9 +280,8 @@ class StaleFailures(unittest.TestCase):
 
 class RecordsStayPrivate(unittest.TestCase):
     """Owner 2026-12-01 (D41): the log of the fetches and the notes of what was read are not in the public repository, and no new source address is added to it.
-    The addresses that were already there are still needed by two older checks; until the report desk decides how to move them, their number may only go down."""
+    Owner D42: a public source record is an id and the day it was read; who it is, its title and its address are private."""
 
-    MOST = {"sites/kurashi/gen/common.py": 39, "sites/kurashi/site.json": 39, "sites/kurashi/guides/_site.json": 36}
     ADDRESS = re.compile(r"https?://")
 
     @classmethod
@@ -297,23 +296,33 @@ class RecordsStayPrivate(unittest.TestCase):
             out.append("a note beside a checked page")
         return out
 
+    PUBLIC_KEYS = {"site.json": {"fetched"}, "guides/_site.json": {"checkedAt"}}
+
     @classmethod
-    def addresses(cls, text: str) -> int:
-        return len(re.findall(r'"url"\s*:\s*"https?://', text))
+    def record_problems(cls, records: dict, allowed: set) -> list:
+        return [f"{k}: {sorted(set(v) - allowed)}" for k, v in records.items() if set(v) - allowed or cls.ADDRESS.search(json.dumps(v))]
 
     def test_the_ledger_file_holds_no_record(self):
         self.assertEqual(self.ledger_problems((SITE / "gen" / "checks.py").read_text(encoding="utf-8")), [])
 
-    def test_source_addresses_do_not_grow(self):
-        root = SITE.parents[1]
-        for rel, most in self.MOST.items():
-            self.assertLessEqual(self.addresses((root / rel).read_text(encoding="utf-8")), most, rel)
+    def test_public_source_records_hold_only_the_id_and_the_day(self):
+        for rel, allowed in self.PUBLIC_KEYS.items():
+            records = json.loads((SITE / rel).read_text(encoding="utf-8"))["sources"]
+            self.assertTrue(records, rel)
+            self.assertEqual(self.record_problems(records, allowed), [], rel)
+
+    def test_the_generator_holds_ids_only(self):
+        self.assertTrue(all(re.fullmatch(r"[a-z0-9_]+", x) for x in common.SOURCES))
+        self.assertIsNone(self.ADDRESS.search((SITE / "gen" / "common.py").read_text(encoding="utf-8")))
 
     def test_negative_a_record_put_back_is_found(self):
         self.assertEqual(self.ledger_problems('FETCH_LOG = [\n    ("2026-12-02", "x", "y", "ok", "z"),\n]'), ["a fetch log row"])
         self.assertEqual(self.ledger_problems('x = "https://example.test/a"'), ["an address"])
         self.assertEqual(self.ledger_problems('CHECKED_ON = {\n    "2026-12-02": ["/x/",  # read\n    ],\n}'), ["a note beside a checked page"])
-        self.assertEqual(self.addresses('{"url": "https://example.test/a"}, {"url":"http://example.test/b"}'), 2)
+        self.assertTrue(self.record_problems({"a": {"fetched": "2026-11-03", "url": "https://example.test/a"}}, {"fetched"}))
+        self.assertTrue(self.record_problems({"a": {"checkedAt": "2026-11-13", "name": "x"}}, {"checkedAt"}))
+        self.assertTrue(self.record_problems({"a": {"fetched": "http://example.test/b"}}, {"fetched"}))
+        self.assertEqual(self.record_problems({"a": {"fetched": "2026-11-03"}}, {"fetched"}), [])
 
     def test_the_log_is_read_from_the_private_folder_and_is_empty_without_it(self):
         from sites.kurashi.gen import checks
@@ -321,6 +330,30 @@ class RecordsStayPrivate(unittest.TestCase):
             self.assertEqual(checks.load_fetch_log(Path(d)), [])
             (Path(d) / "fetch_log.json").write_text('[["2026-12-02", "A", "x", "failed", "n"]]', encoding="utf-8")
             self.assertEqual(checks.load_fetch_log(Path(d)), [("2026-12-02", "A", "x", "failed", "n")])
+
+
+class SourceRecords(unittest.TestCase):
+    """The address of every source is checked where the private records are (owner D42): on this PC, before a publish. GitHub has no private folder and skips it."""
+
+    @staticmethod
+    def problems(public_ids, records: dict) -> list:
+        return [i for i in public_ids if not str(records.get(i, {}).get("url", "")).startswith("https://")]
+
+    def test_every_source_has_an_https_address(self):
+        from sites.kurashi.gen import checks
+        f = checks.private_dir() / "sources.json"
+        if not f.is_file():
+            if os.environ.get("GITHUB_ACTIONS") == "true":
+                self.skipTest("the private records are not on GitHub")
+            self.fail(f"the private source records were not found: {f}")
+        private = json.loads(f.read_text(encoding="utf-8"))
+        for rel, key in (("site.json", "site"), ("guides/_site.json", "guides")):
+            ids = list(json.loads((SITE / rel).read_text(encoding="utf-8"))["sources"])
+            self.assertEqual(self.problems(ids, private[key]), [], rel)
+
+    def test_negative_a_missing_or_plain_address_is_found(self):
+        records = {"a": {"url": "https://example.test/a"}, "b": {"url": "http://example.test/b"}, "c": {}}
+        self.assertEqual(self.problems(["a", "b", "c", "d"], records), ["b", "c", "d"])
 
 
 class CheckDayInBuiltPages(unittest.TestCase):

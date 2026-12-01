@@ -173,7 +173,7 @@ class Renewal(unittest.TestCase):
             self.assertIn(rel_of(g["path"]), self.pages, g["id"])
             for sid in g["source"]:
                 self.assertIn(sid, site["sources"], (g["id"], sid))
-                self.assertTrue(site["sources"][sid]["url"].startswith("https://"), sid)
+                self.assertRegex(site["sources"][sid]["checkedAt"], r"^\d{4}-\d\d-\d\d$", sid)      # the address is checked by tests/test_kurashi_site.py SourceRecords
             for d in g.get("deadlines", []):
                 self.assertIn(d["source"], g["source"], g["id"])
 

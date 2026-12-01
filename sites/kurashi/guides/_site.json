@@ -2,311 +2,111 @@
  "checkedDate": "2026-11-12",
  "sources": {
   "tax": {
-   "name": "国税庁｜令和8年分 年末調整のしかた",
-   "url": "https://www.nta.go.jp/users/gensen/nencho/index/shikata.htm",
-   "phrases": [
-    "令和8年分",
-    "年末調整のしかた"
-   ],
    "checkedAt": "2026-11-13"
   },
   "medical": {
-   "name": "国税庁｜医療費を支払ったとき（医療費控除）",
-   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1120.htm",
-   "phrases": [
-    "医療費を支払ったとき",
-    "（医療費控除）"
-   ],
    "checkedAt": "2026-11-13"
   },
   "moving": {
-   "name": "デジタル庁｜引越し手続オンラインサービス",
-   "url": "https://www.digital.go.jp/policies/moving_onestop_service",
-   "phrases": [
-    "引越し手続",
-    "オンラインサービス"
-   ],
    "checkedAt": "2026-11-13"
   },
   "onestop": {
-   "name": "北九州市｜ワンストップ特例申請に関するQ&A",
-   "url": "https://www.city.kitakyushu.lg.jp/contents/28500193.html",
    "checkedAt": "2026-11-12"
   },
   "holiday": {
-   "name": "内閣府｜国民の祝日について",
-   "url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
    "checkedAt": "2026-11-12"
   },
   "movingFaq": {
-   "name": "デジタル庁｜転出届・転入予約のよくある質問",
-   "url": "https://www.digital.go.jp/policies/moving_onestop_service/faq-01",
-   "phrases": [
-    "転出届・転入予約の",
-    "よくある質問"
-   ],
    "checkedAt": "2026-11-13"
   },
   "movingList": {
-   "name": "マイナポータル｜引越し関連手続一覧",
-   "url": "https://myna.go.jp/html/moving_oss_procedure_list.html",
-   "phrases": [
-    "引越し関連",
-    "手続一覧"
-   ],
    "checkedAt": "2026-11-13"
   },
   "medicalScope": {
-   "name": "国税庁｜医療費控除の対象となる医療費",
-   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1122.htm",
-   "phrases": [
-    "医療費控除の",
-    "対象となる医療費"
-   ],
    "checkedAt": "2026-11-13"
   },
   "filing": {
-   "name": "国税庁｜確定申告",
-   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2020.htm",
-   "phrases": [
-    "確定申告"
-   ],
    "checkedAt": "2026-11-13"
   },
   "salaryFiling": {
-   "name": "国税庁｜給与所得者で確定申告が必要な人",
-   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm",
-   "phrases": [
-    "給与所得者で",
-    "確定申告が必要な人"
-   ],
    "checkedAt": "2026-11-13"
   },
   "refund": {
-   "name": "国税庁｜還付申告",
-   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2030.htm",
-   "phrases": [
-    "還付申告"
-   ],
    "checkedAt": "2026-11-13"
   },
   "residentTax": {
-   "name": "国税庁｜申告が必要かなどを調べる（令和7年分）",
-   "url": "https://www.nta.go.jp/taxes/shiraberu/shinkoku/tokushu/shinkoku-nagare/shinkoku-nagare.htm",
-   "phrases": [
-    "申告が必要かなどを調べる",
-    "（令和7年分）"
-   ],
    "checkedAt": "2026-11-13"
   },
   "donationFiling": {
-   "name": "国税庁｜ふるさと納税をした場合",
-   "url": "https://www.keisan.nta.go.jp/r3yokuaru/cat2/cat22/cat22d/cid912.html",
-   "phrases": [
-    "ふるさと納税を",
-    "した場合"
-   ],
    "checkedAt": "2026-11-13"
   },
   "donationRule": {
-   "name": "国税庁｜ふるさと納税の申告漏れにご注意ください",
-   "url": "https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2024/pdf/005.pdf",
-   "phrases": [
-    "ふるさと納税の",
-    "申告漏れにご注意ください"
-   ],
    "checkedAt": "2026-11-13"
   },
   "donationDeadline": {
-   "name": "中野区｜ワンストップ特例制度のご利用について",
-   "url": "https://www.city.tokyo-nakano.lg.jp/kanko/city-promotion/furusatonouzei_onestop.html",
-   "phrases": [
-    "ワンストップ特例制度の",
-    "ご利用について"
-   ],
    "checkedAt": "2026-11-13"
   },
   "birthNotice": {
-   "name": "法務省｜出生届",
-   "url": "https://www.moj.go.jp/ONLINE/FAMILYREGISTER/5-1.html",
-   "phrases": [
-    "出生届"
-   ],
    "checkedAt": "2026-11-13"
   },
   "childAllowance": {
-   "name": "こども家庭庁｜児童手当制度のご案内",
-   "url": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai/",
-   "phrases": [
-    "児童手当制度の",
-    "ご案内"
-   ],
    "checkedAt": "2026-11-13"
   },
   "childInsurance": {
-   "name": "府中市｜子どもが生まれたときの健康保険",
-   "url": "https://www.city.fuchu.tokyo.jp/faq/hoken/kokuho/faq27.html",
-   "phrases": [
-    "子どもが生まれたときの",
-    "健康保険"
-   ],
    "checkedAt": "2026-11-13"
   },
   "careFlow": {
-   "name": "厚生労働省｜介護サービス利用までの流れ",
-   "url": "https://www.kaigokensaku.mhlw.go.jp/commentary/flow.html",
-   "phrases": [
-    "介護サービス",
-    "利用までの流れ"
-   ],
    "checkedAt": "2026-11-13"
   },
   "careScope": {
-   "name": "町田市｜介護保険の対象となる方",
-   "url": "https://www.city.machida.tokyo.jp/iryo/kaigo/shikumi/kanyusya.html",
-   "phrases": [
-    "介護保険の",
-    "対象となる方"
-   ],
    "checkedAt": "2026-11-13"
   },
   "careLocal": {
-   "name": "町田市｜認定申請から介護サービス利用まで",
-   "url": "https://www.city.machida.tokyo.jp/iryo/kaigo/nagare/the-step-of-service.html",
-   "phrases": [
-    "認定申請から",
-    "介護サービス利用まで"
-   ],
    "checkedAt": "2026-11-13"
   },
   "retirementHealth": {
-   "name": "協会けんぽ｜退職後の健康保険・任意継続",
-   "url": "https://www.kyoukaikenpo.or.jp/benefit/voluntary_continuation/index.html",
-   "phrases": [
-    "退職後の健康保険・",
-    "任意継続"
-   ],
    "checkedAt": "2026-11-13"
   },
   "retirementConditions": {
-   "name": "協会けんぽ｜任意継続の加入条件について",
-   "url": "https://www.kyoukaikenpo.or.jp/faq/voluntary_continuation/002/",
-   "phrases": [
-    "任意継続の",
-    "加入条件について"
-   ],
    "checkedAt": "2026-11-13"
   },
   "retirementPension": {
-   "name": "日本年金機構｜就職・転職・退職",
-   "url": "https://www.nenkin.go.jp/service/scenebetsu/shushoku.html",
-   "phrases": [
-    "就職・転職・退職"
-   ],
    "checkedAt": "2026-11-13"
   },
   "pensionDeadline": {
-   "name": "マイナポータル｜国民年金の加入",
-   "url": "https://myna.go.jp/pension/application/enrollment-in-national-pension/top",
-   "phrases": [
-    "国民年金の加入"
-   ],
    "checkedAt": "2026-11-13"
   },
   "marriageNotice": {
-   "name": "宇都宮市｜婚姻届の手続方法",
-   "url": "https://www.city.utsunomiya.lg.jp/faq/kurashi/todokede/1000512.html",
-   "phrases": [
-    "婚姻届の",
-    "手続方法"
-   ],
    "checkedAt": "2026-11-13"
   },
   "marriageDocuments": {
-   "name": "国分寺市｜結婚するときは（婚姻届）",
-   "url": "https://www.city.kokubunji.tokyo.jp/kurashi/todoke/1010855/1000821.html",
-   "phrases": [
-    "結婚するときは",
-    "（婚姻届）"
-   ],
    "checkedAt": "2026-11-13"
   },
   "deathNotice": {
-   "name": "法務省｜死亡届",
-   "url": "https://www.moj.go.jp/ONLINE/FAMILYREGISTER/5-4.html",
-   "phrases": [
-    "死亡届"
-   ],
    "checkedAt": "2026-11-13"
   },
   "inheritanceChoice": {
-   "name": "裁判所｜相続の放棄の申述",
-   "url": "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_13/index.html",
-   "phrases": [
-    "相続の放棄の申述"
-   ],
    "checkedAt": "2026-11-13"
   },
   "deathIncomeTax": {
-   "name": "国税庁｜納税者が死亡したときの確定申告",
-   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2022.htm",
-   "phrases": [
-    "納税者が死亡したときの",
-    "確定申告"
-   ],
    "checkedAt": "2026-11-13"
   },
   "inheritanceTax": {
-   "name": "国税庁｜相続税の申告と納税",
-   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
-   "phrases": [
-    "相続税の",
-    "申告と納税"
-   ],
    "checkedAt": "2026-11-13"
   },
   "deathPension": {
-   "name": "日本年金機構｜年金を受けている方が亡くなったとき",
-   "url": "https://www.nenkin.go.jp/service/jukyu/tetsuduki/kyotsu/jukyu/20140731-01.html",
-   "phrases": [
-    "年金を受けている方が",
-    "亡くなったとき"
-   ],
    "checkedAt": "2026-11-13"
   },
   "holidayCity": {
-   "name": "横浜市｜役所の手続き・窓口案内",
-   "url": "https://www.city.yokohama.lg.jp/lang/residents/ej/notifications/",
-   "phrases": [
-    "役所の手続き・",
-    "窓口案内"
-   ],
    "checkedAt": "2026-11-13"
   },
   "holidayBank": {
-   "name": "日本銀行｜本店・支店等の休日",
-   "url": "https://www.boj.or.jp/en/about/outline/holi.htm",
-   "phrases": [
-    "本店・支店等の休日"
-   ],
    "checkedAt": "2026-11-13"
   },
   "holidayDigital": {
-   "name": "横浜市｜来庁せずにできる戸籍関係の手続き",
-   "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/todokede/koseki-juminhyo/oshirase/nonvisit.html",
-   "phrases": [
-    "来庁せずにできる",
-    "戸籍関係の手続き"
-   ],
    "checkedAt": "2026-11-13"
   },
   "careRenewal": {
-   "name": "品川区｜要介護認定申請と更新",
-   "url": "https://www.city.shinagawa.tokyo.jp/kenko/kaigo/1002632/1002634.html",
-   "phrases": [
-    "要介護認定申請と",
-    "更新"
-   ],
    "checkedAt": "2026-11-13"
   }
  },
