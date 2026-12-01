@@ -1,4 +1,9 @@
 {
+"00904b6827e1": {
+"at": "2026-11-30",
+"natural": true,
+"text": "地震"
+},
 "00b3f20977ac": {
 "at": "2026-10-19",
 "better": "シマエナガの表情のイラスト | みんなのイラスト",
@@ -73,6 +78,11 @@
 "natural": true,
 "text": "← しまエナガ ナビゲーター(ジャンプ)"
 },
+"0263dfc420de": {
+"at": "2026-11-30",
+"natural": true,
+"text": "水玉のフレーム"
+},
 "026657df790e": {
 "at": "2026-11-23",
 "better": "鶴",
@@ -111,10 +121,53 @@
 "natural": true,
 "text": "年賀状"
 },
+"03c5a6b6289a": {
+"at": "2026-11-30",
+"natural": true,
+"text": "すべてのイラスト"
+},
+"03dc4e752590": {
+"at": "2026-11-30",
+"better": "4月の桜",
+"candidates": [
+{
+"key": "4月 桜",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "4月の桜"
+},
+{
+"key": "桜 4月",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "桜(4月)"
+},
+{
+"key": "4月・桜",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "4月・桜"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "4月 さくら",
+"why": "助詞を入れ、「さくら」は漢字にします。 / 候補(実物の辞書での根拠): 4月の桜(辞書に根拠なし) / 桜(4月)(辞書に根拠なし) / 4月・桜(辞書に根拠なし)"
+},
 "0411bfc96c48": {
 "at": "2026-11-23",
 "natural": true,
 "text": "お月見"
+},
+"04952bb455c5": {
+"at": "2026-12-01",
+"natural": true,
+"text": "避難訓練をする(保育園の毎日素材)"
 },
 "0513a0e7f2dc": {
 "at": "2026-11-16",
@@ -131,6 +184,47 @@
 "natural": true,
 "text": "よくある質問"
 },
+"06dcc4846c16": {
+"at": "2026-11-30",
+"natural": true,
+"text": "懐中電灯"
+},
+"06e58e633546": {
+"at": "2026-11-30",
+"better": "シマエナガ(青いマフラー) 大喜び",
+"candidates": [
+{
+"key": "シマエナガ 大喜び",
+"problems": [
+"names / quoted words lost: ['エナガ']"
+],
+"text": "シマエナガ(青いマフラー) 大喜び"
+},
+{
+"key": "大喜びする シマエナガ",
+"problems": [
+"names / quoted words lost: ['エナガ']"
+],
+"text": "大喜びするシマエナガ(青いマフラー)"
+},
+{
+"key": "青いマフラー 大喜び",
+"problems": [
+"names / quoted words lost: ['エナガ']"
+],
+"text": "青いマフラーのシマエナガ 大喜び"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"problems": [
+"names / quoted words lost: ['エナガ']"
+],
+"status": "rejected",
+"text": "しまエナガ(青いマフラー) 大よろこび",
+"why": "鳥の名前は片仮名、「喜び」は漢字にします。"
+},
 "07aff3c2822e": {
 "at": "2026-11-23",
 "natural": true,
@@ -146,10 +240,20 @@
 "natural": true,
 "text": "学校"
 },
+"088fe70b9d6e": {
+"at": "2026-11-30",
+"natural": true,
+"text": "ハートを持つ"
+},
 "08b447301dcf": {
 "at": "2026-10-19",
 "natural": true,
 "text": "しまエナガ ソムリエ(くるくる)"
+},
+"090a2613ee3d": {
+"at": "2026-11-30",
+"natural": true,
+"text": "楽天市場で見る"
 },
 "093a6f6e57d0": {
 "at": "2026-11-23",
@@ -212,10 +316,48 @@
 "natural": true,
 "text": "前へ"
 },
+"0a20633d3b3f": {
+"at": "2026-11-30",
+"natural": true,
+"text": "昆虫"
+},
 "0a6897f197ac": {
 "at": "2026-11-23",
 "natural": true,
 "text": "パーティーのふたり"
+},
+"0ad4234dda14": {
+"at": "2026-11-30",
+"better": "スマホの確認(顔なしテレワーク人物)",
+"candidates": [
+{
+"key": "スマホ 確認する",
+"problems": [
+"minna: more hiragana"
+],
+"text": "スマホを確認する(顔なしテレワーク人物)"
+},
+{
+"key": "スマホ 確かめる",
+"problems": [
+"minna: more hiragana"
+],
+"text": "スマホを確かめる(顔なしテレワーク人物)"
+},
+{
+"key": "スマホ 確認",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "スマホの確認(顔なしテレワーク人物)"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "スマホを確認(顔なしテレワーク人物)",
+"why": "動作を表すため「確認する」とします。 / 候補(実物の辞書での根拠): スマホを確認する(顔なしテレワーク人物)(×) / スマホを確かめる(顔なしテレワーク人物)(×) / スマホの確認(顔なしテレワーク人物)(辞書に根拠なし)"
 },
 "0b0406baa713": {
 "at": "2026-11-23",
@@ -258,6 +400,11 @@
 "natural": true,
 "text": "オンラインで塗る"
 },
+"0b4114ffe3ca": {
+"at": "2026-11-30",
+"natural": true,
+"text": "福袋のフレーム"
+},
 "0b545fa15a9b": {
 "at": "2026-11-23",
 "natural": true,
@@ -268,15 +415,91 @@
 "natural": true,
 "text": "他の干支・年賀状のイラスト"
 },
+"0c0addd0b812": {
+"at": "2026-12-01",
+"better": "凧揚げをする羊の塗り絵",
+"candidates": [
+{
+"key": "凧揚げ 羊 塗り絵",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "凧揚げをする羊の塗り絵"
+},
+{
+"key": "凧を揚げる 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "凧を揚げる羊の塗り絵"
+},
+{
+"key": "羊 凧揚げ",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "羊が凧揚げをする塗り絵"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "凧揚げをするひつじの塗り絵",
+"why": "「ひつじ」は一般的な漢字の「羊」にします。 / 候補(実物の辞書での根拠): 凧揚げをする羊の塗り絵(辞書に根拠なし) / 凧を揚げる羊の塗り絵(辞書に根拠なし) / 羊が凧揚げをする塗り絵(辞書に根拠なし)"
+},
+"0c174490e3e3": {
+"at": "2026-11-30",
+"natural": true,
+"text": "バケツと雑巾"
+},
 "0c1cf3085886": {
 "at": "2026-11-02",
 "natural": true,
 "text": "しまエナガ ソムリエ(くるくる)のイラスト。しまエナガの仕事12点のうち4点目です。案内や紹介のページに使えます。無料・商用OK・クレジット不要の透明PNG。"
 },
+"0c42242d6493": {
+"at": "2026-11-30",
+"better": "餅をつく羊",
+"candidates": [
+{
+"key": "餅をつく 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "餅をつく羊"
+},
+{
+"key": "羊 餅つき",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "羊が餅をつく"
+},
+{
+"key": "餅つき 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "餅つきをする羊"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "餅をつくひつじ",
+"why": "「ひつじ」は漢字にし、元の形を残します。 / 候補(実物の辞書での根拠): 餅をつく羊(辞書に根拠なし) / 羊が餅をつく(辞書に根拠なし) / 餅つきをする羊(辞書に根拠なし)"
+},
 "0cdb75709c54": {
 "at": "2026-11-02",
 "natural": true,
 "text": "綱引きをするクマ"
+},
+"0cff8a6481ce": {
+"at": "2026-11-30",
+"natural": true,
+"text": "浴衣で花火を見る(和装と季節行事の人物)"
 },
 "0d198b32039a": {
 "at": "2026-11-02",
@@ -315,6 +538,87 @@
 "at": "2026-11-23",
 "natural": true,
 "text": "取引先にお辞儀をする"
+},
+"0d5d4c1825c4": {
+"at": "2026-11-30",
+"better": "イノシシ(亥年)",
+"candidates": [
+{
+"key": "イノシシ 亥年",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "イノシシ(亥年)"
+},
+{
+"key": "猪 亥年",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "猪(亥年)"
+},
+{
+"key": "いのしし 亥年",
+"problems": [
+"empty or unchanged"
+],
+"text": "いのしし(亥年)"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "いのしし(亥年)",
+"why": "動物名は「イノシシ」の表記が一般的です。 / 候補(実物の辞書での根拠): イノシシ(亥年)(辞書に根拠なし) / 猪(亥年)(辞書に根拠なし) / いのしし(亥年)(×)"
+},
+"0d7a67fad784": {
+"at": "2026-11-30",
+"natural": true,
+"text": "山と湖"
+},
+"0e58d8e3c809": {
+"at": "2026-12-01",
+"natural": true,
+"text": "育児をする人(ジェンダーフリー職業素材)"
+},
+"0e74d99a7f1d": {
+"at": "2026-12-01",
+"better": "羊(未年・和風)",
+"candidates": [
+{
+"key": "羊 未年 和風",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "羊(未年・和風)"
+},
+{
+"key": "和風 羊 未年",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "和風の羊(未年)"
+},
+{
+"key": "未年 羊 和風",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "未年の羊(和風)"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "ひつじ(未年)(和風)",
+"why": "「ひつじ」を「羊」にし、並列する属性を一つの括弧にまとめます。 / 候補(実物の辞書での根拠): 羊(未年・和風)(辞書に根拠なし) / 和風の羊(未年)(辞書に根拠なし) / 未年の羊(和風)(辞書に根拠なし)"
+},
+"0e7a0fa8f4e3": {
+"at": "2026-12-01",
+"natural": true,
+"text": "恵方巻の枠"
 },
 "0eb94b88bbf2": {
 "at": "2026-11-23",
@@ -369,6 +673,39 @@
 "natural": true,
 "text": "きのこの森の図鑑"
 },
+"1007b39e041d": {
+"at": "2026-11-30",
+"better": "パンダの塗り絵",
+"candidates": [
+{
+"key": "パンダ 塗り絵",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "パンダの塗り絵"
+},
+{
+"key": "パンダ 塗り絵",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "パンダ 塗り絵"
+},
+{
+"key": "塗り絵 パンダ",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "塗り絵(パンダ)"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "パンダのぬりえ",
+"why": "「塗り絵」は漢字で書くのが自然です。 / 候補(実物の辞書での根拠): パンダの塗り絵(辞書に根拠なし) / パンダ 塗り絵(辞書に根拠なし) / 塗り絵(パンダ)(辞書に根拠なし)"
+},
 "108b4a38c765": {
 "at": "2026-11-23",
 "natural": true,
@@ -409,15 +746,165 @@
 "text": "線画カラー",
 "why": "色のある線画を表すなら「カラー線画」の語順が自然です。 / 候補(実物の辞書での根拠): カラー線画(辞書に根拠なし) / 色付き線画(×) / 色の付いた線画(×)"
 },
+"125b2d6d1370": {
+"at": "2026-11-30",
+"better": "キリンの塗り絵",
+"candidates": [
+{
+"key": "キリン 塗り絵",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "キリンの塗り絵"
+},
+{
+"key": "キリン ぬりえ",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "キリン 塗り絵"
+},
+{
+"key": "塗り絵 キリン",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "塗り絵(キリン)"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "きりんのぬりえ",
+"why": "動物名は片仮名、「塗り絵」は漢字が自然です。 / 候補(実物の辞書での根拠): キリンの塗り絵(辞書に根拠なし) / キリン 塗り絵(辞書に根拠なし) / 塗り絵(キリン)(辞書に根拠なし)"
+},
 "128c3f22523a": {
 "at": "2026-11-02",
 "natural": true,
 "text": "お正月"
 },
+"12be6f30afb7": {
+"at": "2026-11-30",
+"better": "座ってヨガをする(アクティブシニア運動)",
+"candidates": [
+{
+"key": "座って ヨガ",
+"problems": [
+"minna: more hiragana"
+],
+"text": "座ってヨガをする(アクティブシニア運動)"
+},
+{
+"key": "座ってするヨガ",
+"problems": [
+"minna: more hiragana"
+],
+"text": "座ってするヨガ(アクティブシニア運動)"
+},
+{
+"key": "ヨガ 座ってする",
+"problems": [
+"minna: more hiragana"
+],
+"text": "ヨガを座ってする(アクティブシニア運動)"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"problems": [
+"minna: more hiragana"
+],
+"status": "rejected",
+"text": "ヨガで座る(アクティブシニア運動)",
+"why": "「ヨガで座る」より、何をするかが明確です。"
+},
+"12e582d7bade": {
+"at": "2026-11-30",
+"natural": true,
+"text": "お菓子の詰め合わせ"
+},
+"12fbee7282ee": {
+"at": "2026-11-30",
+"natural": true,
+"text": "鬼の面の枠"
+},
+"13035a844ccc": {
+"at": "2026-12-01",
+"better": "動物",
+"candidates": [
+{
+"key": "動物",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "動物"
+},
+{
+"key": "動物 素材",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "動物の素材"
+},
+{
+"key": "動物から探す",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "動物から探す"
+}
+],
+"confidence": "high",
+"kind": "link",
+"natural": false,
+"status": "proposed",
+"text": "どうぶつ",
+"why": "「どうぶつ」は一般的な漢字の「動物」にします。 / 候補(実物の辞書での根拠): 動物(辞書に根拠なし) / 動物の素材(辞書に根拠なし) / 動物から探す(辞書に根拠なし)"
+},
 "13478372490b": {
 "at": "2026-11-23",
 "natural": true,
 "text": "梅のフレーム"
+},
+"1388d0089024": {
+"at": "2026-11-30",
+"natural": true,
+"text": "育児"
+},
+"13a5b01d1a40": {
+"at": "2026-11-30",
+"better": "掃除ロボット",
+"candidates": [
+{
+"key": "掃除ロボット",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "掃除ロボット"
+},
+{
+"key": "掃除用 ロボット",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "掃除用ロボット"
+},
+{
+"key": "掃除する ロボット",
+"problems": [
+"minna: more hiragana"
+],
+"text": "掃除をするロボット"
+}
+],
+"confidence": "low",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "掃除ロボ",
+"why": "略さない「掃除ロボット」が一般的です。 / 候補(実物の辞書での根拠): 掃除ロボット(辞書に根拠なし) / 掃除用ロボット(辞書に根拠なし) / 掃除をするロボット(×)"
 },
 "143aa27f56f2": {
 "at": "2026-11-23",
@@ -460,6 +947,44 @@
 "at": "2026-11-23",
 "natural": true,
 "text": "きのこの線"
+},
+"14bd969d3c89": {
+"at": "2026-11-30",
+"better": "観察する科学者(ジェンダーフリー職業素材)",
+"candidates": [
+{
+"key": "科学者が観察する",
+"problems": [
+"minna: more hiragana"
+],
+"text": "科学者が観察する(ジェンダーフリー職業素材)"
+},
+{
+"key": "観察する科学者",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "観察する科学者(ジェンダーフリー職業素材)"
+},
+{
+"key": "科学者 観察場面",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "科学者の観察場面(ジェンダーフリー職業素材)"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "科学者の観察(ジェンダーフリー職業素材)",
+"why": "「科学者の観察」より、誰が何をするかが明確です。 / 候補(実物の辞書での根拠): 科学者が観察する(ジェンダーフリー職業素材)(×) / 観察する科学者(ジェンダーフリー職業素材)(辞書に根拠なし) / 科学者の観察場面(ジェンダーフリー職業素材)(辞書に根拠なし)"
+},
+"14c925ce1a18": {
+"at": "2026-12-01",
+"natural": true,
+"text": "ハートを持つパンダ"
 },
 "14cf696d3af2": {
 "at": "2026-11-23",
@@ -565,6 +1090,11 @@
 "natural": true,
 "text": "羽子板と羽根"
 },
+"179c4eb51840": {
+"at": "2026-11-30",
+"natural": true,
+"text": "木の根の精"
+},
 "17d1cd9d2bb3": {
 "at": "2026-11-23",
 "natural": true,
@@ -621,6 +1151,16 @@
 "natural": true,
 "text": "下駄"
 },
+"18d0c6ec3d89": {
+"at": "2026-12-01",
+"natural": true,
+"text": "鏡餅の塗り絵"
+},
+"18ddb2fcf2da": {
+"at": "2026-11-30",
+"natural": true,
+"text": "ハロウィンの塗り絵"
+},
 "19863ce3fefb": {
 "at": "2026-10-19",
 "better": "しまエナガ ソムリエ(味見)のイラスト。「しまエナガの仕事」の1点です。案内や紹介のページに使えます。無料・商用OK・クレジット不要の透明PNG。",
@@ -654,10 +1194,20 @@
 "text": "しまエナガ ソムリエ(味見)のイラスト。しまエナガの仕事の1点です。案内や紹介のページに使えます。無料・商用OK・クレジット不要の透明PNG。",
 "why": "作品群の名前をかぎ括弧で示すと意味が明確になります。 / 候補(実物の辞書での根拠): しまエナガ ソムリエ(味見)のイラスト。「しまエ(辞書に根拠なし) / しまエナガ ソムリエ(味見)のイラスト。「しまエ(辞書に根拠なし) / しまエナガ ソムリエ(味見)のイラスト。「しまエ(辞書に根拠なし)"
 },
+"1a64d3967fb8": {
+"at": "2026-11-30",
+"natural": true,
+"text": "サンタのねこ"
+},
 "1aefcdd3bf7e": {
 "at": "2026-11-16",
 "natural": true,
 "text": "朝ごはん"
+},
+"1b4d6d47f36c": {
+"at": "2026-12-01",
+"natural": true,
+"text": "入学式"
 },
 "1bb5a28b31ca": {
 "at": "2026-10-19",
@@ -901,15 +1451,40 @@
 "natural": true,
 "text": "ハロウィンのフレーム"
 },
+"21dac0842106": {
+"at": "2026-12-01",
+"natural": true,
+"text": "食べる"
+},
 "2219b65b1b17": {
 "at": "2026-11-02",
 "natural": true,
 "text": "彼氏のアイコン"
 },
+"22cd5aa7cb41": {
+"at": "2026-11-30",
+"natural": true,
+"text": "お弁当包み"
+},
+"22d1ecbca027": {
+"at": "2026-11-30",
+"natural": true,
+"text": "おやすみ"
+},
+"22d55eef937e": {
+"at": "2026-11-30",
+"natural": true,
+"text": "防災リュック"
+},
 "2373b9fda788": {
 "at": "2026-11-23",
 "natural": true,
 "text": "目覚まし時計"
+},
+"23f4b6df74e2": {
+"at": "2026-11-30",
+"natural": true,
+"text": "ゆず湯の塗り絵"
 },
 "240e0f5c06ff": {
 "at": "2026-10-19",
@@ -973,6 +1548,11 @@
 "at": "2026-11-23",
 "natural": true,
 "text": "王冠"
+},
+"2722d6328664": {
+"at": "2026-11-30",
+"natural": true,
+"text": "年越し"
 },
 "27968a8009a4": {
 "at": "2026-10-19",
@@ -1063,6 +1643,49 @@
 "natural": true,
 "text": "健康"
 },
+"2998e3ca8b02": {
+"at": "2026-11-30",
+"better": "水仙(1月)",
+"candidates": [
+{
+"key": "1月の水仙",
+"problems": [
+"minna: more hiragana"
+],
+"text": "1月の水仙"
+},
+{
+"key": "水仙 1月",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "水仙(1月)"
+},
+{
+"key": "1月 水仙",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "1月・水仙"
+}
+],
+"confidence": "low",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "1月 水仙",
+"why": "「の」を入れると語の関係が自然に伝わります。 / 候補(実物の辞書での根拠): 1月の水仙(×) / 水仙(1月)(辞書に根拠なし) / 1月・水仙(辞書に根拠なし)"
+},
+"2a7e22ba4c55": {
+"at": "2026-11-30",
+"natural": true,
+"text": "眼鏡のふくろう先生"
+},
+"2afffa52cd9a": {
+"at": "2026-11-30",
+"natural": true,
+"text": "帽子の女の子"
+},
 "2b16751a5876": {
 "at": "2026-10-19",
 "natural": true,
@@ -1072,6 +1695,39 @@
 "at": "2026-11-16",
 "natural": true,
 "text": "提灯"
+},
+"2b5481e17fce": {
+"at": "2026-12-01",
+"better": "ランプとフクロウ",
+"candidates": [
+{
+"key": "ランプ フクロウ",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "ランプとフクロウ"
+},
+{
+"key": "ランプ そば フクロウ",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "ランプのそばのフクロウ"
+},
+{
+"key": "ランプを持つ フクロウ",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "ランプを持つフクロウ"
+}
+],
+"confidence": "low",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "ランプふくろう",
+"why": "名詞をつないだ造語を避け、二つの要素を普通につなぎます。 / 候補(実物の辞書での根拠): ランプとフクロウ(辞書に根拠なし) / ランプのそばのフクロウ(辞書に根拠なし) / ランプを持つフクロウ(辞書に根拠なし)"
 },
 "2b78fab3b035": {
 "at": "2026-11-02",
@@ -1121,10 +1777,56 @@
 "natural": true,
 "text": "黒"
 },
+"2cb5f557fc5c": {
+"at": "2026-11-30",
+"natural": true,
+"text": "花束を持つ(卒業・入学)"
+},
 "2cc4f392f902": {
 "at": "2026-11-23",
 "natural": true,
 "text": "ランドセルの男の子"
+},
+"2d14cd06368d": {
+"at": "2026-11-30",
+"natural": true,
+"text": "掃除する(小学生ふたり)"
+},
+"2d5470cb03be": {
+"at": "2026-12-01",
+"better": "困っている先生",
+"candidates": [
+{
+"key": "困っている 先生",
+"problems": [
+"minna: more hiragana"
+],
+"text": "困っている先生"
+},
+{
+"key": "困惑 先生",
+"problems": [
+"minna: more hiragana"
+],
+"text": "困惑する先生"
+},
+{
+"key": "先生 困る",
+"problems": [
+"minna: more hiragana"
+],
+"text": "先生が困る"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"problems": [
+"minna: more hiragana"
+],
+"status": "rejected",
+"text": "困る(先生)",
+"why": "人物を括弧で補わず、先生の様子として普通に書きます。"
 },
 "2dbd554d26d7": {
 "at": "2026-11-23",
@@ -1136,10 +1838,20 @@
 "natural": true,
 "text": "試験前に読む(学生生活と進路素材)"
 },
+"2fbc52a66969": {
+"at": "2026-12-01",
+"natural": true,
+"text": "オンライン診療(シニアのデジタル生活)"
+},
 "2fcb0d5955f4": {
 "at": "2026-11-23",
 "natural": true,
 "text": "飛び跳ねる鯉"
+},
+"3099fa5ec22e": {
+"at": "2026-11-30",
+"natural": true,
+"text": "筆箱"
 },
 "30be67e60276": {
 "at": "2026-11-16",
@@ -1179,10 +1891,81 @@
 "natural": true,
 "text": "太陽"
 },
+"3151fdf49d76": {
+"at": "2026-11-30",
+"better": "ハートを持つ鹿",
+"candidates": [
+{
+"key": "ハート 持つ 鹿",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "ハートを持つ鹿"
+},
+{
+"key": "ハート 持った 鹿",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "ハートを持った鹿"
+},
+{
+"key": "鹿 ハート",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "鹿がハートを持つ"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "ハートを持つしか",
+"why": "「しか」を一般的な漢字の「鹿」にします。 / 候補(実物の辞書での根拠): ハートを持つ鹿(辞書に根拠なし) / ハートを持った鹿(辞書に根拠なし) / 鹿がハートを持つ(辞書に根拠なし)"
+},
+"31602f7b295a": {
+"at": "2026-11-30",
+"natural": true,
+"text": "ノートを書く(先生と学生の授業場面)"
+},
 "31809ee5677b": {
 "at": "2026-10-19",
 "natural": true,
 "text": "探す"
+},
+"31b7a44701fb": {
+"at": "2026-11-30",
+"better": "しょんぼりする牛",
+"candidates": [
+{
+"key": "しょんぼり 牛",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "しょんぼりする牛"
+},
+{
+"key": "しょんぼりした 牛",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "しょんぼりした牛"
+},
+{
+"key": "落ち込む 牛",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "落ち込む牛"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "しょんぼりするうし",
+"why": "「うし」を一般的な漢字の「牛」にします。 / 候補(実物の辞書での根拠): しょんぼりする牛(辞書に根拠なし) / しょんぼりした牛(辞書に根拠なし) / 落ち込む牛(辞書に根拠なし)"
 },
 "31d028b2b9ad": {
 "at": "2026-11-23",
@@ -1193,6 +1976,21 @@
 "at": "2026-11-02",
 "natural": true,
 "text": "敬老の日のイラスト"
+},
+"3290208dd9ba": {
+"at": "2026-11-30",
+"natural": true,
+"text": "歓迎会"
+},
+"32cac33e2772": {
+"at": "2026-11-30",
+"natural": true,
+"text": "魚"
+},
+"331b093acfda": {
+"at": "2026-12-01",
+"natural": true,
+"text": "紅茶"
 },
 "333b1ec0f8e4": {
 "at": "2026-11-23",
@@ -1256,6 +2054,16 @@
 "at": "2026-10-19",
 "natural": true,
 "text": "飛び跳ねるくま"
+},
+"3572fd05a751": {
+"at": "2026-11-30",
+"natural": true,
+"text": "七草がゆ"
+},
+"359e8fc4fc50": {
+"at": "2026-12-01",
+"natural": true,
+"text": "だるま落とし"
 },
 "35b81ad1f819": {
 "at": "2026-11-02",
@@ -1361,6 +2169,16 @@
 "natural": true,
 "text": "クレヨン・手描き"
 },
+"37849dd94c6a": {
+"at": "2026-11-30",
+"natural": true,
+"text": "柊鰯の枠"
+},
+"37d3f1c1bad8": {
+"at": "2026-11-30",
+"natural": true,
+"text": "筆の妖怪"
+},
 "37ec088e974a": {
 "at": "2026-11-02",
 "natural": true,
@@ -1391,15 +2209,63 @@
 "natural": true,
 "text": "大みそか"
 },
+"39466d7609c6": {
+"at": "2026-11-30",
+"better": "手を振る恐竜",
+"candidates": [
+{
+"key": "手を振る 恐竜",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "手を振る恐竜"
+},
+{
+"key": "手を振る 恐竜 イラスト",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "手を振っている恐竜"
+},
+{
+"key": "恐竜 手を振る",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "恐竜が手を振る"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "手を振るきょうりゅう",
+"why": "「きょうりゅう」を一般的な漢字の「恐竜」にします。 / 候補(実物の辞書での根拠): 手を振る恐竜(辞書に根拠なし) / 手を振っている恐竜(辞書に根拠なし) / 恐竜が手を振る(辞書に根拠なし)"
+},
 "394e06c1269b": {
 "at": "2026-10-19",
 "natural": true,
 "text": "← しまエナガ ソムリエ(トレイで運ぶ)"
 },
+"397304886de3": {
+"at": "2026-11-30",
+"natural": true,
+"text": "家族で避難する(家族の防災行動素材)"
+},
+"3a49c539f1bd": {
+"at": "2026-11-30",
+"natural": true,
+"text": "雨の日の通勤"
+},
 "3ad78db16e5a": {
 "at": "2026-11-23",
 "natural": true,
 "text": "手袋"
+},
+"3b583012a651": {
+"at": "2026-11-30",
+"natural": true,
+"text": "凧揚げをするひつじ"
 },
 "3b6bbd5e773b": {
 "at": "2026-11-23",
@@ -1416,10 +2282,48 @@
 "natural": true,
 "text": "青海波の線"
 },
+"3c7e8fc3cc86": {
+"at": "2026-11-30",
+"natural": true,
+"text": "朝日とひつじ(和風)"
+},
 "3c9edf592af8": {
 "at": "2026-10-19",
 "natural": true,
 "text": "しまエナガ コンシェルジュ(いそぐ)"
+},
+"3ccdcdf8c5a2": {
+"at": "2026-11-30",
+"better": "入浴前の声かけ(在宅介護の場面)",
+"candidates": [
+{
+"key": "入浴前の声かけ",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "入浴前の声かけ(在宅介護の場面)"
+},
+{
+"key": "入浴前 声をかける",
+"problems": [
+"minna: more hiragana"
+],
+"text": "入浴前に声をかける(在宅介護の場面)"
+},
+{
+"key": "入浴前 声かけ",
+"problems": [
+"minna: more hiragana"
+],
+"text": "入浴前の声かけをする(在宅介護の場面)"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "入浴前に声かけ(在宅介護の場面)",
+"why": "名詞として表すなら「入浴前の声かけ」が自然です。 / 候補(実物の辞書での根拠): 入浴前の声かけ(在宅介護の場面)(辞書に根拠なし) / 入浴前に声をかける(在宅介護の場面)(×) / 入浴前の声かけをする(在宅介護の場面)(×)"
 },
 "3cd76cb450f1": {
 "at": "2026-11-23",
@@ -1435,6 +2339,16 @@
 "at": "2026-10-19",
 "natural": true,
 "text": "閉じる"
+},
+"3de7fd8ccc92": {
+"at": "2026-11-30",
+"natural": true,
+"text": "プレゼントいぬ"
+},
+"3e450648252d": {
+"at": "2026-11-30",
+"natural": true,
+"text": "春"
 },
 "3e51bb5fddbc": {
 "at": "2026-10-19",
@@ -1456,10 +2370,20 @@
 "natural": true,
 "text": "うさぎ"
 },
+"4013cd7265b6": {
+"at": "2026-12-01",
+"natural": true,
+"text": "スマホを見る"
+},
 "4069c68df91c": {
 "at": "2026-11-23",
 "natural": true,
 "text": "そばを待つ猫"
+},
+"40fdad9f6e80": {
+"at": "2026-12-01",
+"natural": true,
+"text": "スマホを見る(学生生活と進路素材)"
 },
 "41a4fb94ea38": {
 "at": "2026-10-19",
@@ -1498,6 +2422,11 @@
 "at": "2026-11-23",
 "natural": true,
 "text": "麻の葉のフレーム"
+},
+"4212b2ab47de": {
+"at": "2026-11-30",
+"natural": true,
+"text": "羊(未年)"
 },
 "422694d6b7a1": {
 "at": "2026-11-23",
@@ -1580,6 +2509,82 @@
 "text": "貯金箱に入れる(家計とお金に悩む人)",
 "why": "「入れる」の目的語がなく不自然なため / 候補(実物の辞書での根拠): 貯金箱にお金を入れる(家計とお金に悩む人)(辞書に根拠なし) / 貯金箱へお金を入れる(家計とお金に悩む人)(辞書に根拠なし) / お金を貯金箱に入れる(家計とお金に悩む人)(辞書に根拠なし)"
 },
+"4333da65df11": {
+"at": "2026-11-30",
+"better": "白鳥",
+"candidates": [
+{
+"key": "白鳥",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "白鳥"
+},
+{
+"key": "ハクチョウ",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "ハクチョウ"
+},
+{
+"key": "白鳥 はくちょう",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "白鳥(はくちょう)"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "はくちょう",
+"why": "一般的な漢字で短く表せます。 / 候補(実物の辞書での根拠): 白鳥(辞書に根拠なし) / ハクチョウ(辞書に根拠なし) / 白鳥(はくちょう)(辞書に根拠なし)"
+},
+"43dd029712f8": {
+"at": "2026-11-30",
+"natural": true,
+"text": "名札と雛"
+},
+"44180d9e2486": {
+"at": "2026-11-30",
+"natural": true,
+"text": "怒る"
+},
+"4466c1629401": {
+"at": "2026-11-30",
+"better": "虎(寅年)",
+"candidates": [
+{
+"key": "虎 寅年",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "虎(寅年)"
+},
+{
+"key": "寅年 虎",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "寅年の虎"
+},
+{
+"key": "虎 寅年 イラスト",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "虎（寅年）"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "とら(寅年)",
+"why": "「とら」は一般的な漢字の「虎」にします。 / 候補(実物の辞書での根拠): 虎(寅年)(辞書に根拠なし) / 寅年の虎(辞書に根拠なし) / 虎（寅年）(辞書に根拠なし)"
+},
 "44bb339cab33": {
 "at": "2026-11-23",
 "natural": true,
@@ -1590,6 +2595,16 @@
 "natural": true,
 "text": "お問い合わせ"
 },
+"4652b7f9f73b": {
+"at": "2026-11-30",
+"natural": true,
+"text": "甘酒で一息"
+},
+"46b0e78e1c1b": {
+"at": "2026-11-30",
+"natural": true,
+"text": "お祓い"
+},
 "471af3bf5f31": {
 "at": "2026-11-23",
 "natural": true,
@@ -1599,6 +2614,21 @@
 "at": "2026-11-23",
 "natural": true,
 "text": "女友達のアイコン"
+},
+"478c4199c38f": {
+"at": "2026-11-30",
+"natural": true,
+"text": "受験"
+},
+"481a3bc64841": {
+"at": "2026-12-01",
+"natural": true,
+"text": "紅葉の丸枠"
+},
+"484a1c3e4b80": {
+"at": "2026-11-30",
+"natural": true,
+"text": "うさぎ(卯年)"
 },
 "486361c29476": {
 "at": "2026-11-23",
@@ -1678,6 +2708,11 @@
 "natural": true,
 "text": "家事"
 },
+"4aa29d97207b": {
+"at": "2026-11-30",
+"natural": true,
+"text": "お寿司"
+},
 "4aaf9fc00b74": {
 "at": "2026-11-02",
 "natural": true,
@@ -1688,20 +2723,40 @@
 "natural": true,
 "text": "こたつ"
 },
+"4ae5232687cf": {
+"at": "2026-11-30",
+"natural": true,
+"text": "保育士の見守り(ジェンダーフリー職業素材)"
+},
 "4b5ee43152b8": {
 "at": "2026-11-23",
 "natural": true,
 "text": "ベビーカーを押す(ゆるい親子の日常素材)"
+},
+"4bba575bb61b": {
+"at": "2026-11-30",
+"natural": true,
+"text": "ウォーキングする(アクティブシニア運動)"
 },
 "4c1472935f37": {
 "at": "2026-11-02",
 "natural": true,
 "text": "他のアイコン・マークのイラスト"
 },
+"4c4a6a191cbb": {
+"at": "2026-11-30",
+"natural": true,
+"text": "ちょっとしたお礼のイラスト"
+},
 "4ca9a1dd7884": {
 "at": "2026-11-23",
 "natural": true,
 "text": "お辞儀する案内係"
+},
+"4cad4d859c94": {
+"at": "2026-11-30",
+"natural": true,
+"text": "避難"
 },
 "4cda7dbd7d25": {
 "at": "2026-11-23",
@@ -1718,15 +2773,35 @@
 "natural": true,
 "text": "ドット絵"
 },
+"4d265171ed5e": {
+"at": "2026-12-01",
+"natural": true,
+"text": "雪の結晶のフレーム"
+},
+"4dc17ce559d5": {
+"at": "2026-11-30",
+"natural": true,
+"text": "年賀状を書く羊"
+},
 "4de37f329eec": {
 "at": "2026-11-23",
 "natural": true,
 "text": "高齢者"
 },
+"4e5284680037": {
+"at": "2026-11-30",
+"natural": true,
+"text": "切手"
+},
 "4ea3086794c2": {
 "at": "2026-11-23",
 "natural": true,
 "text": "神社"
+},
+"4f7d25480b46": {
+"at": "2026-11-30",
+"natural": true,
+"text": "ストーブにあたる"
 },
 "5052e6da7a55": {
 "at": "2026-11-23",
@@ -1747,6 +2822,11 @@
 "at": "2026-11-23",
 "natural": true,
 "text": "独楽"
+},
+"511ae2ec186f": {
+"at": "2026-11-30",
+"natural": true,
+"text": "扇"
 },
 "514b303a224f": {
 "at": "2026-10-19",
@@ -1791,6 +2871,16 @@
 "text": "花見だんご",
 "why": "一般的な漢字にする / 候補(実物の辞書での根拠): 花見団子(辞書に根拠なし) / 花見だんご(×) / 花見の団子(辞書に根拠なし)"
 },
+"52794efe8093": {
+"at": "2026-11-30",
+"natural": true,
+"text": "子羊"
+},
+"52dcefdf07df": {
+"at": "2026-11-30",
+"natural": true,
+"text": "月と星"
+},
 "5320ec7111b5": {
 "at": "2026-10-19",
 "natural": true,
@@ -1800,6 +2890,39 @@
 "at": "2026-10-19",
 "natural": true,
 "text": "← しまエナガ ナビゲーター(旗)"
+},
+"54384a82d6c7": {
+"at": "2026-11-30",
+"better": "卵焼き",
+"candidates": [
+{
+"key": "卵焼き",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "卵焼き"
+},
+{
+"key": "玉子焼き",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "玉子焼き"
+},
+{
+"key": "たまご焼き",
+"problems": [
+"empty or unchanged"
+],
+"text": "たまご焼き"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "たまご焼き",
+"why": "一般的な表記の「卵焼き」にします。 / 候補(実物の辞書での根拠): 卵焼き(辞書に根拠なし) / 玉子焼き(辞書に根拠なし) / たまご焼き(×)"
 },
 "547153d66170": {
 "at": "2026-11-23",
@@ -1816,10 +2939,91 @@
 "natural": true,
 "text": "体温計"
 },
+"557537c34195": {
+"at": "2026-11-30",
+"better": "庭の水やり(高齢者向け塗り絵)",
+"candidates": [
+{
+"key": "高齢者向け塗り絵",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "庭の水やり(高齢者向け塗り絵)"
+},
+{
+"key": "庭の水やり 塗り絵",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "庭の水やり(塗り絵・高齢者向け)"
+},
+{
+"key": "高齢者向けの塗り絵",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "庭の水やり(高齢者向けの塗り絵)"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "庭の水やり(高齢者向けぬりえ)",
+"why": "「塗り絵」は漢字で書くのが自然です。 / 候補(実物の辞書での根拠): 庭の水やり(高齢者向け塗り絵)(辞書に根拠なし) / 庭の水やり(塗り絵・高齢者向け)(辞書に根拠なし) / 庭の水やり(高齢者向けの塗り絵)(辞書に根拠なし)"
+},
+"558acb59a3ef": {
+"at": "2026-11-30",
+"better": "海の恐竜風",
+"candidates": [
+{
+"key": "海 恐竜風",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "海の恐竜風"
+},
+{
+"key": "海 恐竜のよう",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "海の恐竜のよう"
+},
+{
+"key": "海 恐竜 姿",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "海の恐竜を思わせる姿"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "海のきょうりゅう風",
+"why": "「きょうりゅう」は漢字にします。 / 候補(実物の辞書での根拠): 海の恐竜風(辞書に根拠なし) / 海の恐竜のよう(辞書に根拠なし) / 海の恐竜を思わせる姿(辞書に根拠なし)"
+},
+"55923e270fe5": {
+"at": "2026-11-30",
+"natural": true,
+"text": "初日の出のフレーム"
+},
 "55f352739960": {
 "at": "2026-11-02",
 "natural": true,
 "text": "しまエナガ ナビゲーター(地図)のイラスト。しまエナガの仕事12点のうち11点目です。案内や紹介のページに使えます。無料・商用OK・クレジット不要の透明PNG。"
+},
+"5641878c4e47": {
+"at": "2026-11-30",
+"natural": true,
+"text": "男の子"
+},
+"5687671c2208": {
+"at": "2026-11-30",
+"natural": true,
+"text": "ラジオ体操をする(アクティブシニア運動)"
 },
 "56a3f83a4317": {
 "at": "2026-11-02",
@@ -1831,10 +3035,79 @@
 "natural": true,
 "text": "お歳暮のお礼状の書き方 | みんなのイラスト"
 },
+"57486fa16245": {
+"at": "2026-12-01",
+"better": "餅をつく羊",
+"candidates": [
+{
+"key": "餅をつく 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "餅をつく羊"
+},
+{
+"key": "餅つき 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "餅つきをする羊"
+},
+{
+"key": "羊 餅つき",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "羊の餅つき"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "餅つきひつじ",
+"why": "名詞を連ねず、羊が何をするかが分かる形にします。 / 候補(実物の辞書での根拠): 餅をつく羊(辞書に根拠なし) / 餅つきをする羊(辞書に根拠なし) / 羊の餅つき(辞書に根拠なし)"
+},
 "577f1a267cf4": {
 "at": "2026-10-19",
 "natural": true,
 "text": "しまエナガ ソムリエ(くるくる) →"
+},
+"57a9dff36352": {
+"at": "2026-12-01",
+"better": "パソコンに入力するお医者さん",
+"candidates": [
+{
+"key": "パソコン 入力 医者",
+"problems": [
+"minna: more hiragana"
+],
+"text": "パソコンに入力するお医者さん"
+},
+{
+"key": "パソコン入力 医者",
+"problems": [
+"minna: more hiragana"
+],
+"text": "パソコン入力をするお医者さん"
+},
+{
+"key": "パソコン 入力 医師",
+"problems": [
+"new claim: 医師"
+],
+"text": "パソコンに入力する医師"
+}
+],
+"confidence": "low",
+"kind": "alt",
+"natural": false,
+"problems": [
+"minna: more hiragana"
+],
+"status": "rejected",
+"text": "パソコン入力(お医者さん)",
+"why": "内輪の分類名のような括弧書きをやめ、誰が何をするかが分かる形にします。"
 },
 "57ed7a08fb61": {
 "at": "2026-10-19",
@@ -1879,6 +3152,39 @@
 "natural": true,
 "text": "卒業"
 },
+"5a0e0f7894bb": {
+"at": "2026-11-30",
+"better": "冷えた脚を温める",
+"candidates": [
+{
+"key": "脚を温める",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "冷えた脚を温める"
+},
+{
+"key": "脚を温かくする",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "冷えた脚を温かくする"
+},
+{
+"key": "脚をあたたかくする",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "冷えた脚をあたたかくする"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "冷えた脚をあたためる",
+"why": "体の一部をあたためる場合は「温める」と書きます。 / 候補(実物の辞書での根拠): 冷えた脚を温める(辞書に根拠なし) / 冷えた脚を温かくする(辞書に根拠なし) / 冷えた脚をあたたかくする(辞書に根拠なし)"
+},
 "5a19184c53af": {
 "at": "2026-11-23",
 "natural": true,
@@ -1904,6 +3210,11 @@
 "natural": true,
 "text": "LINEで送る"
 },
+"5bf1b39c8fef": {
+"at": "2026-11-30",
+"natural": true,
+"text": "買い物アプリ(シニアのデジタル生活)"
+},
 "5bfdada6d092": {
 "at": "2026-11-23",
 "natural": true,
@@ -1928,6 +3239,39 @@
 "at": "2026-11-23",
 "natural": true,
 "text": "ぎんなん"
+},
+"5d05c0093644": {
+"at": "2026-11-30",
+"better": "羽子板を持つ羊",
+"candidates": [
+{
+"key": "羽子板 持つ 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "羽子板を持つ羊"
+},
+{
+"key": "羽子板 持った 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "羽子板を持った羊"
+},
+{
+"key": "羊 羽子板",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "羊が羽子板を持つ"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "羽子板を持つひつじ",
+"why": "「ひつじ」を一般的な漢字の「羊」にします。 / 候補(実物の辞書での根拠): 羽子板を持つ羊(辞書に根拠なし) / 羽子板を持った羊(辞書に根拠なし) / 羊が羽子板を持つ(辞書に根拠なし)"
 },
 "5d4817be2b2d": {
 "at": "2026-11-23",
@@ -1958,6 +3302,44 @@
 "at": "2026-11-23",
 "natural": true,
 "text": "空飛ぶ魚"
+},
+"5e829152a3fb": {
+"at": "2026-11-30",
+"natural": true,
+"text": "風邪でマスクをする"
+},
+"5e967005d2da": {
+"at": "2026-12-01",
+"better": "食べる牛",
+"candidates": [
+{
+"key": "食べる 牛",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "食べる牛"
+},
+{
+"key": "食事 牛",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "食事をする牛"
+},
+{
+"key": "何かを食べる 牛",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "何かを食べる牛"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "食べるうし",
+"why": "「うし」は一般的な漢字の「牛」にします。 / 候補(実物の辞書での根拠): 食べる牛(辞書に根拠なし) / 食事をする牛(辞書に根拠なし) / 何かを食べる牛(辞書に根拠なし)"
 },
 "5f003a7b919c": {
 "at": "2026-11-23",
@@ -2045,6 +3427,16 @@
 "natural": true,
 "text": "枠"
 },
+"6219276b69eb": {
+"at": "2026-11-30",
+"natural": true,
+"text": "ゆるい"
+},
+"62dd77b03a2d": {
+"at": "2026-11-30",
+"natural": true,
+"text": "セットで探す"
+},
 "62f4fe51ebfc": {
 "at": "2026-11-02",
 "better": "羊",
@@ -2102,6 +3494,59 @@
 "at": "2026-11-23",
 "natural": true,
 "text": "手を振る"
+},
+"6584fd96292f": {
+"at": "2026-11-30",
+"better": "料理ロボット",
+"candidates": [
+{
+"key": "料理ロボット",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "料理ロボット"
+},
+{
+"key": "調理ロボット",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "調理ロボット"
+},
+{
+"key": "料理する ロボット",
+"problems": [
+"minna: more hiragana"
+],
+"text": "料理をするロボット"
+}
+],
+"confidence": "low",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "料理ロボ",
+"why": "略さない「料理ロボット」が自然です。 / 候補(実物の辞書での根拠): 料理ロボット(辞書に根拠なし) / 調理ロボット(辞書に根拠なし) / 料理をするロボット(×)"
+},
+"65e7fd1c8798": {
+"at": "2026-12-01",
+"natural": true,
+"text": "天使"
+},
+"675c2298deae": {
+"at": "2026-11-30",
+"natural": true,
+"text": "高校生"
+},
+"67b303c363ea": {
+"at": "2026-11-30",
+"natural": true,
+"text": "掃除をする(紙切り風くらし人物)"
+},
+"67df682a7f08": {
+"at": "2026-11-30",
+"natural": true,
+"text": "手をつなぐ子どもたち"
 },
 "6846a4626881": {
 "at": "2026-11-02",
@@ -2220,6 +3665,16 @@
 "text": "避難して走る(防災・避難)",
 "why": "移動の手段を先に置く「走って避難する」が自然です。"
 },
+"69a67539e69a": {
+"at": "2026-11-30",
+"natural": true,
+"text": "買い物をする(日本で暮らす多様な人々)"
+},
+"6ad8f3f892a1": {
+"at": "2026-12-01",
+"natural": true,
+"text": "ウサギの塗り絵"
+},
 "6af33fa4a65c": {
 "at": "2026-11-23",
 "better": "ウサギの塗り絵",
@@ -2293,6 +3748,39 @@
 "natural": true,
 "text": "七五三の特集"
 },
+"6fdc7b08ce36": {
+"at": "2026-12-01",
+"better": "こたつとみかんと羊",
+"candidates": [
+{
+"key": "こたつ みかん 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "こたつとみかんと羊"
+},
+{
+"key": "こたつでみかん 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "こたつでみかんを食べる羊"
+},
+{
+"key": "こたつ 羊 みかん",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "こたつに入る羊とみかん"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "こたつでみかんひつじ",
+"why": "名詞をつないだ造語を避け、元の要素をそのまま並べます。 / 候補(実物の辞書での根拠): こたつとみかんと羊(辞書に根拠なし) / こたつでみかんを食べる羊(辞書に根拠なし) / こたつに入る羊とみかん(辞書に根拠なし)"
+},
 "70423a1c5b3b": {
 "at": "2026-11-02",
 "natural": true,
@@ -2302,6 +3790,44 @@
 "at": "2026-11-23",
 "natural": true,
 "text": "水筒"
+},
+"70b178c285ba": {
+"at": "2026-11-30",
+"better": "水仙",
+"candidates": [
+{
+"key": "水仙",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "水仙"
+},
+{
+"key": "スイセン",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "スイセン"
+},
+{
+"key": "すいせん",
+"problems": [
+"empty or unchanged"
+],
+"text": "すいせん"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "すいせん",
+"why": "漢字で書ける花の名前です。 / 候補(実物の辞書での根拠): 水仙(辞書に根拠なし) / スイセン(辞書に根拠なし) / すいせん(×)"
+},
+"70b1fe80f269": {
+"at": "2026-11-30",
+"natural": true,
+"text": "とうもろこし"
 },
 "71025a011a7f": {
 "at": "2026-11-23",
@@ -2398,6 +3924,16 @@
 "status": "proposed",
 "text": "いぬ",
 "why": "一般的な漢字にする / 候補(実物の辞書での根拠): 犬(辞書に根拠なし) / イヌ(辞書に根拠なし) / いぬ(×)"
+},
+"7287ef45b290": {
+"at": "2026-11-30",
+"natural": true,
+"text": "歌を教えるうさぎ先生"
+},
+"72f254fd82b0": {
+"at": "2026-12-01",
+"natural": true,
+"text": "非常食を用意(家族の防災行動素材)"
 },
 "732dac729955": {
 "at": "2026-11-23",
@@ -2592,10 +4128,48 @@
 "natural": true,
 "text": "はまぐりのお吸い物"
 },
+"76b8391dbb65": {
+"at": "2026-11-30",
+"natural": true,
+"text": "お団子ヘアの女の子"
+},
 "7720f8ea0aba": {
 "at": "2026-10-19",
 "natural": true,
 "text": "黄"
+},
+"774591bf4d1c": {
+"at": "2026-11-30",
+"better": "茶席に座る(和装と季節行事の人物)",
+"candidates": [
+{
+"key": "茶席 座る",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "茶席に座る(和装と季節行事の人物)"
+},
+{
+"key": "茶道 席 座る",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "茶道の席に座る(和装と季節行事の人物)"
+},
+{
+"key": "茶道 座っている",
+"problems": [
+"minna: more hiragana"
+],
+"text": "茶道で座っている(和装と季節行事の人物)"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "茶道で座る(和装と季節行事の人物)",
+"why": "「茶道で座る」より、場所を示す「茶席に座る」が自然です。 / 候補(実物の辞書での根拠): 茶席に座る(和装と季節行事の人物)(辞書に根拠なし) / 茶道の席に座る(和装と季節行事の人物)(辞書に根拠なし) / 茶道で座っている(和装と季節行事の人物)(×)"
 },
 "78152e9f6f79": {
 "at": "2026-11-02",
@@ -2635,6 +4209,49 @@
 "natural": true,
 "text": "食パン"
 },
+"78670c127799": {
+"at": "2026-11-30",
+"better": "新春を迎える羊(和風)",
+"candidates": [
+{
+"key": "新春 羊 和風",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "新春を迎える羊(和風)"
+},
+{
+"key": "新春を迎えた 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "新春を迎えた羊(和風)"
+},
+{
+"key": "新春を祝う 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "新春を祝う羊(和風)"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "新春を迎えるひつじ(和風)",
+"why": "「ひつじ」は漢字にし、元の意味をそのまま残します。 / 候補(実物の辞書での根拠): 新春を迎える羊(和風)(辞書に根拠なし) / 新春を迎えた羊(和風)(辞書に根拠なし) / 新春を祝う羊(和風)(辞書に根拠なし)"
+},
+"789a6bdabb1a": {
+"at": "2026-11-30",
+"natural": true,
+"text": "眠る"
+},
+"78b94810866b": {
+"at": "2026-12-01",
+"natural": true,
+"text": "2つの吹き出し"
+},
 "7926a26ab69f": {
 "at": "2026-10-19",
 "natural": true,
@@ -2650,6 +4267,11 @@
 "natural": true,
 "text": "しまエナガ コンシェルジュ(ベル) →"
 },
+"7a3f9b8958c4": {
+"at": "2026-11-30",
+"natural": true,
+"text": "ため息をつく(こころの健康と相談)"
+},
 "7a662668cf71": {
 "at": "2026-11-23",
 "natural": true,
@@ -2659,6 +4281,39 @@
 "at": "2026-11-23",
 "natural": true,
 "text": "東洋の龍"
+},
+"7aebd305d61d": {
+"at": "2026-11-30",
+"better": "唐揚げ",
+"candidates": [
+{
+"key": "唐揚げ",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "唐揚げ"
+},
+{
+"key": "鶏 唐揚げ",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "鶏の唐揚げ"
+},
+{
+"key": "から揚げ",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "から揚げ"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "からあげ",
+"why": "一般的な表記は「唐揚げ」です。 / 候補(実物の辞書での根拠): 唐揚げ(辞書に根拠なし) / 鶏の唐揚げ(辞書に根拠なし) / から揚げ(辞書に根拠なし)"
 },
 "7b9a3efdd2f8": {
 "at": "2026-11-16",
@@ -2670,40 +4325,118 @@
 "natural": true,
 "text": "花・自然"
 },
+"7c03535732b2": {
+"at": "2026-11-30",
+"natural": true,
+"text": "ガッツポーズする牛"
+},
 "7c20c6ee9962": {
 "at": "2026-10-19",
 "natural": true,
 "text": "しまエナガ コンシェルジュ(メモ)"
+},
+"7c2173ba0469": {
+"at": "2026-11-30",
+"natural": true,
+"text": "笑顔(立ち絵キャラ)"
 },
 "7c49c8f25a7a": {
 "at": "2026-10-19",
 "natural": true,
 "text": "用途"
 },
+"7c4cfd4cd64a": {
+"at": "2026-11-30",
+"natural": true,
+"text": "跳ぶ羊"
+},
+"7c560fe34199": {
+"at": "2026-11-30",
+"natural": true,
+"text": "和太鼓"
+},
 "7ca448e7caf2": {
 "at": "2026-11-23",
 "natural": true,
 "text": "天ぷら"
+},
+"7cbbab8d9bca": {
+"at": "2026-11-30",
+"natural": true,
+"text": "野球部"
 },
 "7d742a7f9f36": {
 "at": "2026-11-16",
 "natural": true,
 "text": "雪"
 },
+"7d89ca2f7f8d": {
+"at": "2026-11-30",
+"natural": true,
+"text": "ありがとうと言う"
+},
+"7d9e58cab64c": {
+"at": "2026-11-30",
+"natural": true,
+"text": "予防接種へ行く(ゆるい親子の日常素材)"
+},
 "7e775892f38b": {
 "at": "2026-11-02",
 "natural": true,
 "text": "だるま"
+},
+"7eb3ba53c550": {
+"at": "2026-12-01",
+"natural": true,
+"text": "配布プリント"
 },
 "7f1838dec880": {
 "at": "2026-11-16",
 "natural": true,
 "text": "鉛筆"
 },
+"7f87aaa68fa1": {
+"at": "2026-11-30",
+"better": "ありがとうと言う猿",
+"candidates": [
+{
+"key": "ありがとう 猿",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "ありがとうと言う猿"
+},
+{
+"key": "ありがとうと言う 猿",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "「ありがとう」と言う猿"
+},
+{
+"key": "お礼を言う 猿",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "お礼を言う猿"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "ありがとうと言うさる",
+"why": "「さる」は漢字にし、元の言い回しを残します。 / 候補(実物の辞書での根拠): ありがとうと言う猿(辞書に根拠なし) / 「ありがとう」と言う猿(辞書に根拠なし) / お礼を言う猿(辞書に根拠なし)"
+},
 "7f8af51f09b6": {
 "at": "2026-10-19",
 "natural": true,
 "text": "お礼"
+},
+"7fa495cb2e96": {
+"at": "2026-11-30",
+"natural": true,
+"text": "ストレッチする(アクティブシニア運動)"
 },
 "7faa885c85e6": {
 "at": "2026-11-23",
@@ -2715,20 +4448,55 @@
 "natural": true,
 "text": "探す(例: ひつじ、年賀状)"
 },
+"80d7d016bd91": {
+"at": "2026-11-30",
+"natural": true,
+"text": "就職・入社祝いのイラスト"
+},
+"810eecb304b4": {
+"at": "2026-11-30",
+"natural": true,
+"text": "お辞儀(七五三)"
+},
+"811dac7806d6": {
+"at": "2026-11-30",
+"natural": true,
+"text": "リボンの区切り線"
+},
+"816c56118bc0": {
+"at": "2026-11-30",
+"natural": true,
+"text": "竹とひつじ(和風)"
+},
 "816e821618f6": {
 "at": "2026-10-19",
 "natural": true,
 "text": "♡ お気に入り"
+},
+"818c4af3795d": {
+"at": "2026-11-30",
+"natural": true,
+"text": "椿のフレーム"
 },
 "81bbd91320f5": {
 "at": "2026-11-23",
 "natural": true,
 "text": "唐揚げ"
 },
+"821eadaee856": {
+"at": "2026-11-30",
+"natural": true,
+"text": "ティラノサウルス風"
+},
 "8259b1bcb805": {
 "at": "2026-11-23",
 "natural": true,
 "text": "授業"
+},
+"828fc45a0b18": {
+"at": "2026-12-01",
+"natural": true,
+"text": "雪かき"
 },
 "82ca4a6ba635": {
 "at": "2026-10-19",
@@ -2762,6 +4530,11 @@
 "status": "proposed",
 "text": "空",
 "why": "色名としては「空」だけより「空色」が明確です。 / 候補(実物の辞書での根拠): 空色(辞書に根拠なし) / 水色(辞書に根拠なし) / 空(×)"
+},
+"82d74daead21": {
+"at": "2026-11-30",
+"natural": true,
+"text": "眠るたぬき"
 },
 "82fa18410272": {
 "at": "2026-10-19",
@@ -2820,6 +4593,39 @@
 "at": "2026-11-16",
 "natural": true,
 "text": "大掃除"
+},
+"8714d1747a01": {
+"at": "2026-11-30",
+"better": "眠る羊",
+"candidates": [
+{
+"key": "眠る 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "眠る羊"
+},
+{
+"key": "寝ている 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "寝ている羊"
+},
+{
+"key": "眠っている 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "眠っている羊"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "眠るひつじ",
+"why": "「ひつじ」は漢字にし、元の短さを残します。 / 候補(実物の辞書での根拠): 眠る羊(辞書に根拠なし) / 寝ている羊(辞書に根拠なし) / 眠っている羊(辞書に根拠なし)"
 },
 "87168cee2663": {
 "at": "2026-11-23",
@@ -2884,6 +4690,16 @@
 "natural": true,
 "text": "七五三の準備ガイド"
 },
+"88df6e2b7c5f": {
+"at": "2026-11-30",
+"natural": true,
+"text": "買い物に行く(ゆるい親子の日常素材)"
+},
+"88f853afb5bc": {
+"at": "2026-11-30",
+"natural": true,
+"text": "成功を喜ぶ(AI・DXを使う仕事の人)"
+},
 "897acf20c5ef": {
 "at": "2026-10-19",
 "natural": true,
@@ -2940,6 +4756,16 @@
 "natural": true,
 "text": "名札を持つ熊"
 },
+"8c3259aed01f": {
+"at": "2026-11-30",
+"natural": true,
+"text": "クリスマスのフレーム"
+},
+"8c770504666f": {
+"at": "2026-11-30",
+"natural": true,
+"text": "土鍋"
+},
 "8c7a10e708a3": {
 "at": "2026-10-19",
 "natural": true,
@@ -2960,6 +4786,11 @@
 "natural": true,
 "text": "秋"
 },
+"8dcfa510c003": {
+"at": "2026-11-30",
+"natural": true,
+"text": "右向きの矢印"
+},
 "8dfa09ec0e3e": {
 "at": "2026-10-19",
 "natural": true,
@@ -2969,6 +4800,39 @@
 "at": "2026-10-19",
 "natural": true,
 "text": "しまエナガ ナビゲーター(ジャンプ)"
+},
+"8e48fa6c55a5": {
+"at": "2026-11-30",
+"better": "ありがとうと言う猫",
+"candidates": [
+{
+"key": "ありがとう 猫",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "ありがとうと言う猫"
+},
+{
+"key": "ありがとうと言う 猫",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "「ありがとう」と言う猫"
+},
+{
+"key": "お礼を言う 猫",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "お礼を言う猫"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "ありがとうと言うねこ",
+"why": "「ねこ」は漢字にし、元の言い回しを残します。 / 候補(実物の辞書での根拠): ありがとうと言う猫(辞書に根拠なし) / 「ありがとう」と言う猫(辞書に根拠なし) / お礼を言う猫(辞書に根拠なし)"
 },
 "8e850752dcc5": {
 "at": "2026-11-02",
@@ -2985,6 +4849,47 @@
 "natural": true,
 "text": "扇子を持つ(和装と季節行事の人物)"
 },
+"8f9e06f0a3d7": {
+"at": "2026-12-01",
+"natural": true,
+"text": "300dpiで印刷すると"
+},
+"8fd366de9952": {
+"at": "2026-11-30",
+"better": "シマエナガ(赤いマフラー) きらきらの目",
+"candidates": [
+{
+"key": "シマエナガ 赤いマフラー",
+"problems": [
+"names / quoted words lost: ['エナガ']"
+],
+"text": "シマエナガ(赤いマフラー) きらきらの目"
+},
+{
+"key": "シマエナガ きらきらの目",
+"problems": [
+"names / quoted words lost: ['エナガ']"
+],
+"text": "目がきらきらのシマエナガ(赤いマフラー)"
+},
+{
+"key": "赤いマフラー シマエナガ",
+"problems": [
+"names / quoted words lost: ['エナガ']"
+],
+"text": "赤いマフラーのシマエナガ きらきらの目"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"problems": [
+"names / quoted words lost: ['エナガ']"
+],
+"status": "rejected",
+"text": "しまエナガ(赤いマフラー) きらきらの目",
+"why": "鳥の名前は「シマエナガ」と片仮名で書きます。"
+},
 "90a7081f2f2e": {
 "at": "2026-11-16",
 "natural": true,
@@ -3000,10 +4905,20 @@
 "natural": true,
 "text": "他の仕事・ビジネスのイラスト"
 },
+"919ee1b1dfee": {
+"at": "2026-12-01",
+"natural": true,
+"text": "すごろく"
+},
 "91a0d212d964": {
 "at": "2026-11-02",
 "natural": true,
 "text": "61〜120点目(全238点)。ごはん・おやつ・果物・飲み物など、食に関するイラスト。無料・商用OK・登録不要の透明PNG。"
+},
+"91c39dbd7d10": {
+"at": "2026-11-30",
+"natural": true,
+"text": "驚く"
 },
 "91d1703fcbcd": {
 "at": "2026-11-23",
@@ -3029,6 +4944,11 @@
 "at": "2026-11-02",
 "natural": true,
 "text": "お辞儀"
+},
+"93735d196f32": {
+"at": "2026-11-30",
+"natural": true,
+"text": "怒るライオン"
 },
 "93f616b89be4": {
 "at": "2026-10-19",
@@ -3078,6 +4998,11 @@
 "natural": true,
 "text": "フレーム・飾り"
 },
+"962affb516c1": {
+"at": "2026-12-01",
+"natural": true,
+"text": "見張りの目"
+},
 "966634b95fe3": {
 "at": "2026-11-16",
 "natural": true,
@@ -3092,6 +5017,16 @@
 "at": "2026-11-23",
 "natural": true,
 "text": "森のドラゴン"
+},
+"970fcc7fe529": {
+"at": "2026-11-30",
+"natural": true,
+"text": "長い夜"
+},
+"97a161a55113": {
+"at": "2026-11-30",
+"natural": true,
+"text": "カメラの男の子"
 },
 "97dedcb1a983": {
 "at": "2026-11-23",
@@ -3133,6 +5068,49 @@
 "natural": true,
 "text": "ゆるかわ"
 },
+"999332bc858b": {
+"at": "2026-11-30",
+"better": "チューリップ(3月)",
+"candidates": [
+{
+"key": "3月 チューリップ",
+"problems": [
+"minna: more hiragana"
+],
+"text": "3月のチューリップ"
+},
+{
+"key": "チューリップ 3月",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "チューリップ(3月)"
+},
+{
+"key": "3月・チューリップ",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "3月・チューリップ"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "3月 チューリップ",
+"why": "助詞を入れると二つの語の関係が自然に伝わります。 / 候補(実物の辞書での根拠): 3月のチューリップ(×) / チューリップ(3月)(辞書に根拠なし) / 3月・チューリップ(辞書に根拠なし)"
+},
+"99b86df24127": {
+"at": "2026-11-30",
+"natural": true,
+"text": "寝かしつける(ゆるい親子の日常素材)"
+},
+"99c712705874": {
+"at": "2026-11-30",
+"natural": true,
+"text": "餅つきのフレーム"
+},
 "99daad67e73e": {
 "at": "2026-11-23",
 "natural": true,
@@ -3142,6 +5120,49 @@
 "at": "2026-10-19",
 "natural": true,
 "text": "しまエナガ ナビゲーター(ジャンプ) →"
+},
+"9a5cfe4c4c4a": {
+"at": "2026-11-30",
+"natural": true,
+"text": "眠るりす"
+},
+"9a83719a4f3c": {
+"at": "2026-11-30",
+"natural": true,
+"text": "花の区切り線"
+},
+"9b18633d8f8d": {
+"at": "2026-12-01",
+"better": "傘を差す羊",
+"candidates": [
+{
+"key": "傘を差す 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "傘を差す羊"
+},
+{
+"key": "羊 傘",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "羊が傘を差す"
+},
+{
+"key": "傘 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "傘を差している羊"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "傘を差すひつじ",
+"why": "「ひつじ」は一般的な漢字の「羊」にします。 / 候補(実物の辞書での根拠): 傘を差す羊(辞書に根拠なし) / 羊が傘を差す(辞書に根拠なし) / 傘を差している羊(辞書に根拠なし)"
 },
 "9be4611e164b": {
 "at": "2026-11-16",
@@ -3162,6 +5183,11 @@
 "at": "2026-11-16",
 "natural": true,
 "text": "読書の秋のフレーム"
+},
+"9cdde73df35c": {
+"at": "2026-12-01",
+"natural": true,
+"text": "給食"
 },
 "9d15366810e7": {
 "at": "2026-11-23",
@@ -3201,6 +5227,26 @@
 "text": "つばき",
 "why": "一般的な植物名なので漢字の「椿」にします。 / 候補(実物の辞書での根拠): 椿(辞書に根拠なし) / ツバキ(辞書に根拠なし) / つばき(×)"
 },
+"9d3c1d8674ec": {
+"at": "2026-11-30",
+"natural": true,
+"text": "お月見のすすきの線"
+},
+"9d57b52378ee": {
+"at": "2026-11-30",
+"natural": true,
+"text": "三角おにぎり"
+},
+"9db00e1b7139": {
+"at": "2026-12-01",
+"natural": true,
+"text": "ドラゴンの卵"
+},
+"9dd2e3d28d42": {
+"at": "2026-11-30",
+"natural": true,
+"text": "おせちとひつじ(和風)"
+},
 "9e315c93c61b": {
 "at": "2026-10-19",
 "natural": true,
@@ -3216,10 +5262,53 @@
 "natural": true,
 "text": "いちょう"
 },
+"9e8e5d5ca917": {
+"at": "2026-12-01",
+"natural": true,
+"text": "南天の実"
+},
 "9ea29696e421": {
 "at": "2026-11-16",
 "natural": true,
 "text": "鶴のフレーム"
+},
+"9eb9527c9430": {
+"at": "2026-11-30",
+"natural": true,
+"text": "赤ちゃんのアイコン"
+},
+"9ee3292e5f03": {
+"at": "2026-11-30",
+"better": "だるまを持つ羊",
+"candidates": [
+{
+"key": "だるま 持つ 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "だるまを持つ羊"
+},
+{
+"key": "だるま 持った 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "だるまを持った羊"
+},
+{
+"key": "羊 だるま",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "羊がだるまを持つ"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "だるまを持つひつじ",
+"why": "「ひつじ」を一般的な漢字の「羊」にします。 / 候補(実物の辞書での根拠): だるまを持つ羊(辞書に根拠なし) / だるまを持った羊(辞書に根拠なし) / 羊がだるまを持つ(辞書に根拠なし)"
 },
 "9f227eeafe36": {
 "at": "2026-10-19",
@@ -3254,6 +5343,16 @@
 "text": "しまエナガ コンシェルジュ(おじぎ)のイラスト。しまエナガの仕事の1点です。案内や紹介のページに使えます。無料・商用OK・クレジット不要の透明PNG。",
 "why": "作品群の名前をかぎ括弧で示すと意味が明確になります。 / 候補(実物の辞書での根拠): しまエナガ コンシェルジュ(おじぎ)のイラスト。(辞書に根拠なし) / しまエナガ コンシェルジュ(おじぎ)のイラスト。(辞書に根拠なし) / しまエナガ コンシェルジュ(おじぎ)のイラスト。(辞書に根拠なし)"
 },
+"9f2cee38ea3c": {
+"at": "2026-11-30",
+"natural": true,
+"text": "ぼんぼり"
+},
+"9f763277de3d": {
+"at": "2026-12-01",
+"natural": true,
+"text": "ふくろうの塗り絵"
+},
 "9f85b1ece417": {
 "at": "2026-10-19",
 "natural": true,
@@ -3268,6 +5367,16 @@
 "at": "2026-11-02",
 "natural": true,
 "text": "餅つき"
+},
+"a07e505cc5a5": {
+"at": "2026-11-30",
+"natural": true,
+"text": "跳ぶ(卒業・入学)"
+},
+"a08817571116": {
+"at": "2026-12-01",
+"natural": true,
+"text": "食べるハムスター"
 },
 "a0b2f84d0e7e": {
 "at": "2026-11-23",
@@ -3301,6 +5410,39 @@
 "status": "accepted",
 "text": "ふくろうのぬりえ",
 "why": "「塗り絵」は漢字で書けるため / 候補(実物の辞書での根拠): ふくろうの塗り絵(辞書に根拠なし) / ふくろうを描いた塗り絵(辞書に根拠なし) / 塗り絵（ふくろう）(辞書に根拠なし)"
+},
+"a0b6dd086751": {
+"at": "2026-11-30",
+"better": "鶏(酉年)(和風)",
+"candidates": [
+{
+"key": "鶏 酉年 和風",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "鶏(酉年)(和風)"
+},
+{
+"key": "酉年 鶏 和風",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "酉年の鶏(和風)"
+},
+{
+"key": "和風 鶏 酉年",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "和風の鶏(酉年)"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "にわとり(酉年)(和風)",
+"why": "「にわとり」は一般的な漢字の「鶏」にします。 / 候補(実物の辞書での根拠): 鶏(酉年)(和風)(辞書に根拠なし) / 酉年の鶏(和風)(辞書に根拠なし) / 和風の鶏(酉年)(辞書に根拠なし)"
 },
 "a0d9e6235153": {
 "at": "2026-10-19",
@@ -3350,6 +5492,11 @@
 "natural": true,
 "text": "ヘルメットを被る(防災・避難)"
 },
+"a1adb5cc03b9": {
+"at": "2026-11-30",
+"natural": true,
+"text": "さくらんぼ"
+},
 "a216050dd0db": {
 "at": "2026-11-23",
 "natural": true,
@@ -3396,6 +5543,11 @@
 "natural": true,
 "text": "年末年始休業のお知らせの作り方 | みんなのイラスト"
 },
+"a31030a293d5": {
+"at": "2026-11-30",
+"natural": true,
+"text": "ウインクする"
+},
 "a417c40626e5": {
 "at": "2026-11-16",
 "natural": true,
@@ -3415,6 +5567,26 @@
 "at": "2026-11-02",
 "natural": true,
 "text": "雪の結晶"
+},
+"a46bcf4231ba": {
+"at": "2026-11-30",
+"natural": true,
+"text": "靴下"
+},
+"a482708fff91": {
+"at": "2026-11-30",
+"natural": true,
+"text": "足跡の区切り線"
+},
+"a4f2858922c0": {
+"at": "2026-11-30",
+"natural": true,
+"text": "丸い枠"
+},
+"a55cf796cca1": {
+"at": "2026-11-30",
+"natural": true,
+"text": "水族館"
 },
 "a569d9d0ac29": {
 "at": "2026-11-23",
@@ -3458,6 +5630,16 @@
 "at": "2026-11-02",
 "natural": true,
 "text": "他の人物のイラスト"
+},
+"a5c6e9ec8432": {
+"at": "2026-11-30",
+"natural": true,
+"text": "乾杯"
+},
+"a5d2f113370f": {
+"at": "2026-11-30",
+"natural": true,
+"text": "ガッツポーズする"
 },
 "a65fc25f1868": {
 "at": "2026-11-23",
@@ -3512,6 +5694,39 @@
 "natural": true,
 "text": "勉強"
 },
+"a72eefa89d8f": {
+"at": "2026-11-30",
+"better": "サンタの熊",
+"candidates": [
+{
+"key": "サンタ 熊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "サンタの熊"
+},
+{
+"key": "サンタ姿 熊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "サンタ姿の熊"
+},
+{
+"key": "熊 サンタ",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "熊のサンタ"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "サンタのくま",
+"why": "「くま」を一般的な漢字の「熊」にします。 / 候補(実物の辞書での根拠): サンタの熊(辞書に根拠なし) / サンタ姿の熊(辞書に根拠なし) / 熊のサンタ(辞書に根拠なし)"
+},
 "a7732577c338": {
 "at": "2026-10-19",
 "natural": true,
@@ -3555,10 +5770,20 @@
 "natural": true,
 "text": "彼女のアイコン"
 },
+"a7fdffd439c9": {
+"at": "2026-11-30",
+"natural": true,
+"text": "予防接種"
+},
 "a874b9d09208": {
 "at": "2026-11-02",
 "natural": true,
 "text": "他の季節・行事のイラスト"
+},
+"a91529f12cc0": {
+"at": "2026-12-01",
+"natural": true,
+"text": "だるまの塗り絵"
 },
 "a9ee3cfbe3c5": {
 "at": "2026-10-19",
@@ -3575,10 +5800,56 @@
 "natural": true,
 "text": "しまエナガ ソムリエ(トレイで運ぶ) →"
 },
+"abf2559fc168": {
+"at": "2026-11-30",
+"natural": true,
+"text": "提灯の枠"
+},
+"ac1cf2ac6be4": {
+"at": "2026-12-01",
+"natural": true,
+"text": "音楽ロボ"
+},
 "ac8446e04a3d": {
 "at": "2026-10-19",
 "natural": true,
 "text": "しまエナガ ナビゲーター(地図) →"
+},
+"ad234b332bb0": {
+"at": "2026-11-30",
+"better": "シマエナガ(青いマフラー) きらきらの目",
+"candidates": [
+{
+"key": "シマエナガ 青いマフラー",
+"problems": [
+"names / quoted words lost: ['エナガ']"
+],
+"text": "シマエナガ(青いマフラー) きらきらの目"
+},
+{
+"key": "シマエナガ きらきらの目",
+"problems": [
+"names / quoted words lost: ['エナガ']"
+],
+"text": "目がきらきらのシマエナガ(青いマフラー)"
+},
+{
+"key": "青いマフラー シマエナガ",
+"problems": [
+"names / quoted words lost: ['エナガ']"
+],
+"text": "青いマフラーのシマエナガ きらきらの目"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"problems": [
+"names / quoted words lost: ['エナガ']"
+],
+"status": "rejected",
+"text": "しまエナガ(青いマフラー) きらきらの目",
+"why": "鳥の名前は「シマエナガ」と片仮名で書きます。"
 },
 "adda6c80e1c9": {
 "at": "2026-11-02",
@@ -3589,6 +5860,21 @@
 "at": "2026-11-23",
 "natural": true,
 "text": "寄せ鍋"
+},
+"aee4b8d93603": {
+"at": "2026-12-01",
+"natural": true,
+"text": "亥（いのしし）"
+},
+"af447e65a925": {
+"at": "2026-12-01",
+"natural": true,
+"text": "大きさ(px)"
+},
+"af620971a1ba": {
+"at": "2026-11-30",
+"natural": true,
+"text": "職業"
 },
 "af79a3cae584": {
 "at": "2026-11-23",
@@ -3627,6 +5913,39 @@
 "at": "2026-11-23",
 "natural": true,
 "text": "おせち"
+},
+"b0f70a6b417f": {
+"at": "2026-11-30",
+"better": "ライオンの塗り絵",
+"candidates": [
+{
+"key": "ライオン 塗り絵",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "ライオンの塗り絵"
+},
+{
+"key": "ライオン ぬりえ",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "ライオン 塗り絵"
+},
+{
+"key": "塗り絵 ライオン",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "塗り絵(ライオン)"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "ライオンのぬりえ",
+"why": "「塗り絵」は漢字にします。 / 候補(実物の辞書での根拠): ライオンの塗り絵(辞書に根拠なし) / ライオン 塗り絵(辞書に根拠なし) / 塗り絵(ライオン)(辞書に根拠なし)"
 },
 "b10bf3e909d1": {
 "at": "2026-11-23",
@@ -3671,6 +5990,11 @@
 "natural": true,
 "text": "海"
 },
+"b19e92785841": {
+"at": "2026-11-30",
+"natural": true,
+"text": "バレンタインのイラスト"
+},
 "b1a302e2c2b0": {
 "at": "2026-10-19",
 "natural": true,
@@ -3686,10 +6010,25 @@
 "natural": true,
 "text": "他の季節・行事のセット"
 },
+"b23111f6721d": {
+"at": "2026-11-30",
+"natural": true,
+"text": "いちょうの木"
+},
 "b242f222724f": {
 "at": "2026-11-23",
 "natural": true,
 "text": "浴衣"
+},
+"b24c2aefbe34": {
+"at": "2026-12-01",
+"natural": true,
+"text": "落ち込むかえる"
+},
+"b3017b3deb9c": {
+"at": "2026-11-30",
+"natural": true,
+"text": "煮物"
 },
 "b317cd074892": {
 "at": "2026-11-16",
@@ -3725,6 +6064,11 @@
 "at": "2026-10-19",
 "natural": true,
 "text": "← しまエナガ ナビゲーター(地図)"
+},
+"b5ccb69e01bd": {
+"at": "2026-12-01",
+"natural": true,
+"text": "パン屋"
 },
 "b5ed99e7d3a6": {
 "at": "2026-11-23",
@@ -3794,6 +6138,31 @@
 "natural": true,
 "text": "雲のフレーム"
 },
+"b76783d38c00": {
+"at": "2026-11-30",
+"natural": true,
+"text": "学生"
+},
+"b797e440904a": {
+"at": "2026-11-30",
+"natural": true,
+"text": "立春の朝"
+},
+"b79c61919121": {
+"at": "2026-11-30",
+"natural": true,
+"text": "給水を受ける(家族の防災行動素材)"
+},
+"b90d1b8c0c97": {
+"at": "2026-11-30",
+"natural": true,
+"text": "ありがとうと言うかわうそ"
+},
+"b92211dedb05": {
+"at": "2026-11-30",
+"natural": true,
+"text": "3月のカット(卒園・ひな祭り)"
+},
 "b94b3d90a95b": {
 "at": "2026-11-02",
 "natural": true,
@@ -3803,6 +6172,11 @@
 "at": "2026-10-19",
 "natural": true,
 "text": "しまエナガ ナビゲーター(望遠鏡) →"
+},
+"b982d5601d0e": {
+"at": "2026-12-01",
+"natural": true,
+"text": "冬の小鳥"
 },
 "b9882b071585": {
 "at": "2026-11-23",
@@ -3841,6 +6215,16 @@
 "at": "2026-11-23",
 "natural": true,
 "text": "読書"
+},
+"ba2478700895": {
+"at": "2026-11-30",
+"natural": true,
+"text": "頑張る"
+},
+"ba293fe90dbc": {
+"at": "2026-11-30",
+"natural": true,
+"text": "照れて頭をかく(デートの二人)"
 },
 "baf4ba9619cb": {
 "at": "2026-10-19",
@@ -3961,6 +6345,11 @@
 "natural": true,
 "text": "背景色を確認する"
 },
+"bd64c5e550dd": {
+"at": "2026-11-30",
+"natural": true,
+"text": "防災ラジオ"
+},
 "bd6691181693": {
 "at": "2026-11-23",
 "natural": true,
@@ -4008,6 +6397,72 @@
 "status": "proposed",
 "text": "あじさい",
 "why": "一般的な漢字で表せます。 / 候補(実物の辞書での根拠): 紫陽花(辞書に根拠なし) / アジサイ(辞書に根拠なし) / あじさい(×)"
+},
+"be1802878735": {
+"at": "2026-12-01",
+"better": "年越しそばを食べる羊",
+"candidates": [
+{
+"key": "年越しそば 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "年越しそばを食べる羊"
+},
+{
+"key": "羊 年越しそば",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "羊が年越しそばを食べる"
+},
+{
+"key": "年越しそば 食べる 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "年越しそばを食べている羊"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "年越しそばを食べるひつじ",
+"why": "「ひつじ」は一般的な漢字の「羊」にします。 / 候補(実物の辞書での根拠): 年越しそばを食べる羊(辞書に根拠なし) / 羊が年越しそばを食べる(辞書に根拠なし) / 年越しそばを食べている羊(辞書に根拠なし)"
+},
+"be30488cf598": {
+"at": "2026-12-01",
+"better": "扇を持つ羊(和風)",
+"candidates": [
+{
+"key": "扇を持つ 羊 和風",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "扇を持つ羊(和風)"
+},
+{
+"key": "和風 扇 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "和風の扇を持つ羊"
+},
+{
+"key": "扇 手にした 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "扇を手にした羊(和風)"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "扇を持つひつじ(和風)",
+"why": "「ひつじ」は一般的な漢字の「羊」にします。 / 候補(実物の辞書での根拠): 扇を持つ羊(和風)(辞書に根拠なし) / 和風の扇を持つ羊(辞書に根拠なし) / 扇を手にした羊(和風)(辞書に根拠なし)"
 },
 "be91a551d09a": {
 "at": "2026-10-19",
@@ -4085,6 +6540,42 @@
 "text": "同じセットの前後",
 "why": "「前後」だけで終えず、何の前後かを明確にします。 / 候補(実物の辞書での根拠): 同じセットの前後のイラスト(辞書に根拠なし) / 同じセットの前後を見る(×) / 同じセット内の前後へ(辞書に根拠なし)"
 },
+"bf83e2a52d50": {
+"at": "2026-11-30",
+"better": "指差しで案内する(若手会社員)",
+"candidates": [
+{
+"key": "指差しで案内",
+"problems": [
+"minna: more hiragana"
+],
+"text": "指差しで案内する(若手会社員)"
+},
+{
+"key": "指を差して 案内",
+"problems": [
+"minna: more hiragana"
+],
+"text": "指を差して案内する(若手会社員)"
+},
+{
+"key": "指差しながら 案内",
+"problems": [
+"minna: more hiragana"
+],
+"text": "指差しながら案内する(若手会社員)"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"problems": [
+"minna: more hiragana"
+],
+"status": "rejected",
+"text": "指差し案内する(若手会社員)",
+"why": "「指差し案内する」は名詞と動詞のつながりが不自然です。"
+},
 "bfeb316fc5dc": {
 "at": "2026-11-02",
 "better": "自動化を設定する（AI・DXを仕事で使う人）",
@@ -4118,6 +6609,39 @@
 "text": "自動化を設定する(AI・DXを使う仕事の人)",
 "why": "「AI・DXを仕事で使う人」がふつうの語順です。 / 候補(実物の辞書での根拠): 自動化を設定する（AI・DXを仕事で使う人）(辞書に根拠なし) / AI・DXを仕事で使う人が自動化を設定する(辞書に根拠なし) / 自動化を設定する（仕事でAI・DXを使う人）(辞書に根拠なし)"
 },
+"c006bc97b7c1": {
+"at": "2026-11-30",
+"better": "福袋を持つ羊",
+"candidates": [
+{
+"key": "福袋 持つ 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "福袋を持つ羊"
+},
+{
+"key": "福袋 抱える 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "福袋を抱える羊"
+},
+{
+"key": "福袋 手にした 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "福袋を手にした羊"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "福袋を持つひつじ",
+"why": "「ひつじ」は漢字にし、元の言い回しを残します。 / 候補(実物の辞書での根拠): 福袋を持つ羊(辞書に根拠なし) / 福袋を抱える羊(辞書に根拠なし) / 福袋を手にした羊(辞書に根拠なし)"
+},
 "c0838a3c7401": {
 "at": "2026-10-19",
 "better": "イラストを探す",
@@ -4150,6 +6674,44 @@
 "status": "proposed",
 "text": "探しものの案内",
 "why": "何をするボタンかが短く直接伝わります。 / 候補(実物の辞書での根拠): イラストを探す(辞書に根拠なし) / イラスト探し(辞書に根拠なし) / イラスト探しのお手伝い(辞書に根拠なし)"
+},
+"c0a99f2ebfc4": {
+"at": "2026-11-30",
+"natural": true,
+"text": "剣道部"
+},
+"c0f5e506702f": {
+"at": "2026-11-30",
+"better": "初日の出を見る羊",
+"candidates": [
+{
+"key": "初日の出 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "初日の出を見る羊"
+},
+{
+"key": "初日の出 眺める 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "初日の出を眺める羊"
+},
+{
+"key": "初日の出 見ている 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "初日の出を見ている羊"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "初日の出を見るひつじ",
+"why": "「ひつじ」は漢字にし、元の短さを残します。 / 候補(実物の辞書での根拠): 初日の出を見る羊(辞書に根拠なし) / 初日の出を眺める羊(辞書に根拠なし) / 初日の出を見ている羊(辞書に根拠なし)"
 },
 "c12296e28747": {
 "at": "2026-11-23",
@@ -4194,10 +6756,86 @@
 "natural": true,
 "text": "鶴"
 },
+"c1f0bdc2f82e": {
+"at": "2026-11-30",
+"natural": true,
+"text": "温かいお茶"
+},
 "c1f16353822c": {
 "at": "2026-10-19",
 "natural": true,
 "text": "きのこ・秋の味覚のフレーム"
+},
+"c23156f62d6a": {
+"at": "2026-11-30",
+"better": "鶴と羊(和風)",
+"candidates": [
+{
+"key": "鶴 羊 和風",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "鶴と羊(和風)"
+},
+{
+"key": "和風 鶴 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "和風の鶴と羊"
+},
+{
+"key": "鶴 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "鶴・羊(和風)"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "鶴とひつじ(和風)",
+"why": "「ひつじ」を一般的な漢字の「羊」にします。 / 候補(実物の辞書での根拠): 鶴と羊(和風)(辞書に根拠なし) / 和風の鶴と羊(辞書に根拠なし) / 鶴・羊(和風)(辞書に根拠なし)"
+},
+"c24bd29b314b": {
+"at": "2026-11-30",
+"better": "馬(午年)",
+"candidates": [
+{
+"key": "馬 午年",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "馬(午年)"
+},
+{
+"key": "午年 馬",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "午年の馬"
+},
+{
+"key": "馬 午年 イラスト",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "馬（午年）"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "うま(午年)",
+"why": "「うま」は一般的な漢字の「馬」にします。 / 候補(実物の辞書での根拠): 馬(午年)(辞書に根拠なし) / 午年の馬(辞書に根拠なし) / 馬（午年）(辞書に根拠なし)"
+},
+"c24bf90b394b": {
+"at": "2026-11-30",
+"natural": true,
+"text": "落ち込むくじら"
 },
 "c31c4469d2c8": {
 "at": "2026-11-23",
@@ -4234,20 +6872,121 @@
 "natural": true,
 "text": "しまエナガ ソムリエ(プレゼントを持つ)"
 },
+"c5f4bced25f5": {
+"at": "2026-11-30",
+"natural": true,
+"text": "子うさぎのお手伝い"
+},
+"c740038aae78": {
+"at": "2026-12-01",
+"better": "ハートを持つ羊",
+"candidates": [
+{
+"key": "ハートを持つ 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "ハートを持つ羊"
+},
+{
+"key": "羊 ハート",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "羊がハートを持つ"
+},
+{
+"key": "ハート 手にした 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "ハートを手にした羊"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "ハートを持つひつじ",
+"why": "「ひつじ」は一般的な漢字の「羊」にします。 / 候補(実物の辞書での根拠): ハートを持つ羊(辞書に根拠なし) / 羊がハートを持つ(辞書に根拠なし) / ハートを手にした羊(辞書に根拠なし)"
+},
+"c749539a8c57": {
+"at": "2026-12-01",
+"natural": true,
+"text": "仕事納め"
+},
 "c76a8418dcf8": {
 "at": "2026-11-16",
 "natural": true,
 "text": "梨"
+},
+"c79bfdf8ffb1": {
+"at": "2026-11-30",
+"natural": true,
+"text": "チラシを読む(日本で暮らす多様な人々)"
+},
+"c7a5f88b5620": {
+"at": "2026-11-30",
+"natural": true,
+"text": "防災ヘルメット"
+},
+"c7d4ce82e194": {
+"at": "2026-11-30",
+"natural": true,
+"text": "焼き芋の塗り絵"
 },
 "c7e23c08e9aa": {
 "at": "2026-10-19",
 "natural": true,
 "text": "PNG(透明)をダウンロード"
 },
+"c7eb02197414": {
+"at": "2026-11-30",
+"natural": true,
+"text": "体温を測る(医療チーム男女差分)"
+},
 "c80f9cf87e34": {
 "at": "2026-10-19",
 "natural": true,
 "text": "← しまエナガ ソムリエ(プレゼントを持つ)"
+},
+"c86f1c51c9d8": {
+"at": "2026-11-30",
+"better": "門松の塗り絵",
+"candidates": [
+{
+"key": "門松 塗り絵",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "門松の塗り絵"
+},
+{
+"key": "門松 塗り絵",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "門松 塗り絵"
+},
+{
+"key": "塗り絵 門松",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "塗り絵(門松)"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "門松のぬりえ",
+"why": "「塗り絵」は漢字で書くのが自然です。 / 候補(実物の辞書での根拠): 門松の塗り絵(辞書に根拠なし) / 門松 塗り絵(辞書に根拠なし) / 塗り絵(門松)(辞書に根拠なし)"
+},
+"c903089bfbfe": {
+"at": "2026-11-30",
+"natural": true,
+"text": "星の区切り線"
 },
 "c9249a1d881e": {
 "at": "2026-11-02",
@@ -4258,6 +6997,11 @@
 "at": "2026-11-02",
 "natural": true,
 "text": "行政機関の休日に関する法律｜e-Gov法令検索"
+},
+"c9a792daa799": {
+"at": "2026-11-30",
+"natural": true,
+"text": "消防車"
 },
 "c9c9b8c69368": {
 "at": "2026-11-23",
@@ -4292,25 +7036,215 @@
 "text": "車いすを押す(在宅介護の場面)",
 "why": "場面を括弧に分けず、動作とつなげると自然です。 / 候補(実物の辞書での根拠): 在宅介護で車いすを押す(×) / 車いすを押す在宅介護の場面(辞書に根拠なし) / 車いすを押す(在宅介護)(辞書に根拠なし)"
 },
+"c9d58df2f01b": {
+"at": "2026-11-30",
+"better": "お内裏様",
+"candidates": [
+{
+"key": "お内裏様",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "お内裏様"
+},
+{
+"key": "おだいり様",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "おだいり様"
+},
+{
+"key": "男雛 ひな祭り",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "男雛"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "おだいりさま",
+"why": "漢字にできる部分を漢字にした一般的な表記です。 / 候補(実物の辞書での根拠): お内裏様(辞書に根拠なし) / おだいり様(辞書に根拠なし) / 男雛(辞書に根拠なし)"
+},
+"c9f6690e4a98": {
+"at": "2026-11-30",
+"natural": true,
+"text": "眠るひよこ"
+},
+"ca35e7d8160c": {
+"at": "2026-11-30",
+"better": "説明して指し示す(医療チーム男女差分)",
+"candidates": [
+{
+"key": "説明しながら 示す",
+"problems": [
+"minna: more hiragana"
+],
+"text": "説明しながら示す(医療チーム男女差分)"
+},
+{
+"key": "示しながら 説明",
+"problems": [
+"minna: more hiragana"
+],
+"text": "示しながら説明する(医療チーム男女差分)"
+},
+{
+"key": "説明 指し示す",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "説明して指し示す(医療チーム男女差分)"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "説明して示す(医療チーム男女差分)",
+"why": "「説明して示す」は動作のつながりが不自然です。 / 候補(実物の辞書での根拠): 説明しながら示す(医療チーム男女差分)(×) / 示しながら説明する(医療チーム男女差分)(×) / 説明して指し示す(医療チーム男女差分)(辞書に根拠なし)"
+},
 "caf1f189d706": {
 "at": "2026-11-02",
 "natural": true,
 "text": "食べ物"
+},
+"cb151fa3d15e": {
+"at": "2026-11-30",
+"natural": true,
+"text": "バス遠足の枠"
 },
 "cb6c1dbd5cda": {
 "at": "2026-11-23",
 "natural": true,
 "text": "お雑煮"
 },
+"cbdb1e2d187a": {
+"at": "2026-11-30",
+"natural": true,
+"text": "黒板に書くねこ先生"
+},
 "cc21d71b279a": {
 "at": "2026-11-23",
 "natural": true,
 "text": "お弁当の時間"
 },
+"cc63c6cc606f": {
+"at": "2026-11-30",
+"better": "猿(申年)",
+"candidates": [
+{
+"key": "猿 申年",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "猿(申年)"
+},
+{
+"key": "申年 猿",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "申年の猿"
+},
+{
+"key": "猿 申年 イラスト",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "猿（申年）"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "さる(申年)",
+"why": "「さる」は一般的な漢字の「猿」にします。 / 候補(実物の辞書での根拠): 猿(申年)(辞書に根拠なし) / 申年の猿(辞書に根拠なし) / 猿（申年）(辞書に根拠なし)"
+},
+"ccba7316d0fb": {
+"at": "2026-11-30",
+"better": "センリョウ",
+"candidates": [
+{
+"key": "千両",
+"problems": [
+"numbers differ: [] -> ['千']"
+],
+"text": "千両"
+},
+{
+"key": "センリョウ 植物",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "センリョウ"
+},
+{
+"key": "千両 せんりょう",
+"problems": [
+"numbers differ: [] -> ['千']"
+],
+"text": "千両(せんりょう)"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "せんりょう",
+"why": "植物名として一般的な漢字を使います。 / 候補(実物の辞書での根拠): 千両(×) / センリョウ(辞書に根拠なし) / 千両(せんりょう)(×)"
+},
+"ccbbc90e5ea9": {
+"at": "2026-11-30",
+"natural": true,
+"text": "冬の月"
+},
 "ccfb53ed9a39": {
 "at": "2026-11-02",
 "natural": true,
 "text": "初日の出"
+},
+"cd61ca481e32": {
+"at": "2026-11-30",
+"better": "梅(2月)",
+"candidates": [
+{
+"key": "2月 梅",
+"problems": [
+"minna: more hiragana"
+],
+"text": "2月の梅"
+},
+{
+"key": "梅 2月",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "梅(2月)"
+},
+{
+"key": "2月 梅 イラスト",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "2月・梅"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "2月 梅",
+"why": "助詞の「の」を入れると関係が自然に伝わります。 / 候補(実物の辞書での根拠): 2月の梅(×) / 梅(2月)(辞書に根拠なし) / 2月・梅(辞書に根拠なし)"
+},
+"cd70a624cabe": {
+"at": "2026-11-30",
+"natural": true,
+"text": "ねずみ(子年)"
 },
 "cdb0de589eb1": {
 "at": "2026-11-16",
@@ -4412,6 +7346,39 @@
 "status": "proposed",
 "text": "会社員(中高年の男性)の仕事の場面",
 "why": "「仕事の場面」より「仕事風景」が見出しとして自然です。 / 候補(実物の辞書での根拠): 会社員(中高年の男性)の仕事風景(辞書に根拠なし) / 仕事中の会社員(中高年の男性)(辞書に根拠なし) / 働く会社員(中高年の男性)(辞書に根拠なし)"
+},
+"d04684cc3cd2": {
+"at": "2026-11-30",
+"better": "松と羊(和風)",
+"candidates": [
+{
+"key": "松 羊 和風",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "松と羊(和風)"
+},
+{
+"key": "和風 松 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "和風の松と羊"
+},
+{
+"key": "松 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "松・羊(和風)"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "松とひつじ(和風)",
+"why": "「ひつじ」を一般的な漢字の「羊」にします。 / 候補(実物の辞書での根拠): 松と羊(和風)(辞書に根拠なし) / 和風の松と羊(辞書に根拠なし) / 松・羊(和風)(辞書に根拠なし)"
 },
 "d095a7425b8d": {
 "at": "2026-11-02",
@@ -4610,10 +7577,152 @@
 "text": "ゆるい手書き",
 "why": "絵の描き方には「手描き」を使います。 / 候補(実物の辞書での根拠): ゆるい手描き(辞書に根拠なし) / ゆるい手描き風(辞書に根拠なし) / ゆるい手描きタッチ(辞書に根拠なし)"
 },
+"d6d834b3d423": {
+"at": "2026-12-01",
+"better": "手を振る羊の塗り絵",
+"candidates": [
+{
+"key": "手を振る 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "手を振る羊の塗り絵"
+},
+{
+"key": "羊 手を振る",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "羊が手を振る塗り絵"
+},
+{
+"key": "手を振っている 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "手を振っている羊の塗り絵"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "手を振るひつじの塗り絵",
+"why": "「ひつじ」は一般的な漢字の「羊」にします。 / 候補(実物の辞書での根拠): 手を振る羊の塗り絵(辞書に根拠なし) / 羊が手を振る塗り絵(辞書に根拠なし) / 手を振っている羊の塗り絵(辞書に根拠なし)"
+},
+"d6e77df446da": {
+"at": "2026-12-01",
+"better": "大好きな羊",
+"candidates": [
+{
+"key": "大好きな 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "大好きな羊"
+},
+{
+"key": "大好き 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "「大好き」の羊"
+},
+{
+"key": "大好き 伝える 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "大好きを伝える羊"
+}
+],
+"confidence": "low",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "大好きひつじ",
+"why": "名詞をつないだ造語を避け、「大好きな」と羊にかかる形にします。 / 候補(実物の辞書での根拠): 大好きな羊(辞書に根拠なし) / 「大好き」の羊(辞書に根拠なし) / 大好きを伝える羊(辞書に根拠なし)"
+},
+"d7003541677e": {
+"at": "2026-11-30",
+"better": "相談に乗る(在宅介護の場面)",
+"candidates": [
+{
+"key": "相談を受ける 在宅介護",
+"problems": [
+"minna: more hiragana"
+],
+"text": "相談を受ける(在宅介護の場面)"
+},
+{
+"key": "相談に乗る 在宅介護",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "相談に乗る(在宅介護の場面)"
+},
+{
+"key": "相談者 話を聞く",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "相談者の話を聞く(在宅介護の場面)"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "相談を聞く(在宅介護の場面)",
+"why": "相談は「聞く」より「受ける」が自然です。 / 候補(実物の辞書での根拠): 相談を受ける(在宅介護の場面)(×) / 相談に乗る(在宅介護の場面)(辞書に根拠なし) / 相談者の話を聞く(在宅介護の場面)(辞書に根拠なし)"
+},
 "d773847ca8c3": {
 "at": "2026-11-02",
 "natural": true,
 "text": "名札を持つ猫"
+},
+"d77eedd65754": {
+"at": "2026-12-01",
+"better": "松茸",
+"candidates": [
+{
+"key": "松茸",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "松茸"
+},
+{
+"key": "マツタケ",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "マツタケ"
+},
+{
+"key": "松茸 素材",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "松茸の素材"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "まつたけ",
+"why": "一般的な漢字表記の「松茸」にします。 / 候補(実物の辞書での根拠): 松茸(辞書に根拠なし) / マツタケ(辞書に根拠なし) / 松茸の素材(辞書に根拠なし)"
+},
+"d7889ed56a96": {
+"at": "2026-11-30",
+"natural": true,
+"text": "そりの塗り絵"
+},
+"d78c645164c7": {
+"at": "2026-11-30",
+"natural": true,
+"text": "記録を書き込む(在宅介護の場面)"
 },
 "d79c9fd708d8": {
 "at": "2026-10-19",
@@ -4691,6 +7800,11 @@
 "natural": true,
 "text": "走る"
 },
+"d98dbc8bacf8": {
+"at": "2026-11-30",
+"natural": true,
+"text": "牡蠣鍋"
+},
 "d9d6e2e27fe4": {
 "at": "2026-10-19",
 "natural": true,
@@ -4701,15 +7815,35 @@
 "natural": true,
 "text": "そり"
 },
+"da53437b1ff6": {
+"at": "2026-11-30",
+"natural": true,
+"text": "年末"
+},
+"da9c8de129b7": {
+"at": "2026-11-30",
+"natural": true,
+"text": "総合学習"
+},
 "db1feea80fa3": {
 "at": "2026-11-16",
 "natural": true,
 "text": "切り絵・ペーパークラフト"
 },
+"dc483c0b7fc5": {
+"at": "2026-11-30",
+"natural": true,
+"text": "疑問符"
+},
 "dc502de97b4d": {
 "at": "2026-11-23",
 "natural": true,
 "text": "おでん"
+},
+"dc5983cca5fd": {
+"at": "2026-11-30",
+"natural": true,
+"text": "琴を弾くひつじ(和風)"
 },
 "dc6e45a9ff20": {
 "at": "2026-11-23",
@@ -4720,6 +7854,11 @@
 "at": "2026-11-23",
 "natural": true,
 "text": "いちょうの線"
+},
+"dca0551a88ad": {
+"at": "2026-11-30",
+"natural": true,
+"text": "お辞儀するおじいちゃん・おばあちゃん"
 },
 "dd3eaa519634": {
 "at": "2026-11-02",
@@ -4769,6 +7908,44 @@
 "natural": true,
 "text": "羊"
 },
+"de4b69da0c2a": {
+"at": "2026-11-30",
+"better": "「あけましておめでとう」の羊",
+"candidates": [
+{
+"key": "あけましておめでとう 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "「あけましておめでとう」の羊"
+},
+{
+"key": "新年 挨拶 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "あけましておめでとうと伝える羊"
+},
+{
+"key": "新年 祝う 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "新年を祝う羊"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "あけましておめでとうひつじ",
+"why": "挨拶と「羊」を続けず、両者の関係が分かる形にします。 / 候補(実物の辞書での根拠): 「あけましておめでとう」の羊(辞書に根拠なし) / あけましておめでとうと伝える羊(辞書に根拠なし) / 新年を祝う羊(辞書に根拠なし)"
+},
+"de94dfb562a9": {
+"at": "2026-12-01",
+"natural": true,
+"text": "遠足の枠"
+},
 "defc3e2f52e2": {
 "at": "2026-11-02",
 "natural": true,
@@ -4794,6 +7971,16 @@
 "natural": true,
 "text": "雪だるま"
 },
+"e0ef3414a245": {
+"at": "2026-11-30",
+"natural": true,
+"text": "研修を受ける"
+},
+"e12a8872ed0b": {
+"at": "2026-12-01",
+"natural": true,
+"text": "使いどころ"
+},
 "e177c1626cec": {
 "at": "2026-11-02",
 "natural": true,
@@ -4803,6 +7990,11 @@
 "at": "2026-11-23",
 "natural": true,
 "text": "星のフレーム"
+},
+"e211b716376f": {
+"at": "2026-11-30",
+"natural": true,
+"text": "車掌"
 },
 "e214ad01ef67": {
 "at": "2026-10-19",
@@ -4819,6 +8011,44 @@
 "natural": true,
 "text": "しまエナガ ナビゲーター(旗)"
 },
+"e35e19f7c58a": {
+"at": "2026-11-30",
+"better": "年賀状を見せる羊",
+"candidates": [
+{
+"key": "年賀状 見せる 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "年賀状を見せる羊"
+},
+{
+"key": "年賀状 披露 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "年賀状を披露する羊"
+},
+{
+"key": "年賀状 見せている 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "年賀状を見せている羊"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "年賀状を見せるひつじ",
+"why": "「ひつじ」は漢字にし、元の言い回しを残します。 / 候補(実物の辞書での根拠): 年賀状を見せる羊(辞書に根拠なし) / 年賀状を披露する羊(辞書に根拠なし) / 年賀状を見せている羊(辞書に根拠なし)"
+},
+"e3e71cf601e9": {
+"at": "2026-11-30",
+"natural": true,
+"text": "夜の窓"
+},
 "e4a2a320ab74": {
 "at": "2026-11-23",
 "natural": true,
@@ -4834,6 +8064,39 @@
 "natural": true,
 "text": "セットをまとめて保存(ZIP)"
 },
+"e4fedd71082f": {
+"at": "2026-11-30",
+"better": "鏡餅を抱える羊",
+"candidates": [
+{
+"key": "鏡餅 抱える 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "鏡餅を抱える羊"
+},
+{
+"key": "鏡餅 抱く 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "鏡餅を抱く羊"
+},
+{
+"key": "鏡餅 持つ 羊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "鏡餅を持つ羊"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "鏡もちを抱えるひつじ",
+"why": "「鏡もち」と「ひつじ」は漢字にします。 / 候補(実物の辞書での根拠): 鏡餅を抱える羊(辞書に根拠なし) / 鏡餅を抱く羊(辞書に根拠なし) / 鏡餅を持つ羊(辞書に根拠なし)"
+},
 "e540f97fb162": {
 "at": "2026-11-23",
 "natural": true,
@@ -4843,6 +8106,11 @@
 "at": "2026-11-02",
 "natural": true,
 "text": "次へ"
+},
+"e5a41466c2ca": {
+"at": "2026-11-30",
+"natural": true,
+"text": "登校する(学生生活と進路素材)"
 },
 "e63833ac3dc3": {
 "at": "2026-10-19",
@@ -4896,15 +8164,91 @@
 "natural": true,
 "text": "土星"
 },
+"e708634441d7": {
+"at": "2026-11-30",
+"better": "2027年の節分案内の書き方",
+"candidates": [
+{
+"key": "節分 案内 書き方",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "2027年の節分案内の書き方"
+},
+{
+"key": "2027年 節分 案内",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "2027年 節分の案内の書き方"
+},
+{
+"key": "節分 案内文",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "2027年の節分 案内の書き方"
+}
+],
+"confidence": "high",
+"kind": "link",
+"natural": false,
+"status": "proposed",
+"text": "2027年の節分の案内の書き方",
+"why": "「の」が続くため一つ取ります。 / 候補(実物の辞書での根拠): 2027年の節分案内の書き方(辞書に根拠なし) / 2027年 節分の案内の書き方(辞書に根拠なし) / 2027年の節分 案内の書き方(辞書に根拠なし)"
+},
 "e71b376d6d73": {
 "at": "2026-11-23",
 "natural": true,
 "text": "お化け屋敷"
 },
+"e7c5321c5ef7": {
+"at": "2026-11-30",
+"natural": true,
+"text": "天ぷらの盛り合わせ"
+},
+"e7cc3a37eca0": {
+"at": "2026-11-30",
+"better": "冬ごもりの熊",
+"candidates": [
+{
+"key": "冬ごもり 熊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "冬ごもりの熊"
+},
+{
+"key": "冬ごもりする 熊",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "冬ごもりする熊"
+},
+{
+"key": "熊 冬ごもり",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "熊の冬ごもり"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "冬ごもりのくま",
+"why": "「くま」を一般的な漢字の「熊」にします。 / 候補(実物の辞書での根拠): 冬ごもりの熊(辞書に根拠なし) / 冬ごもりする熊(辞書に根拠なし) / 熊の冬ごもり(辞書に根拠なし)"
+},
 "e7ffb53d0cc0": {
 "at": "2026-11-23",
 "natural": true,
 "text": "花のフレーム"
+},
+"e8285ad38c97": {
+"at": "2026-12-01",
+"natural": true,
+"text": "他のフレーム・飾りのセット"
 },
 "e848a5df52f2": {
 "at": "2026-11-23",
@@ -4915,6 +8259,16 @@
 "at": "2026-11-23",
 "natural": true,
 "text": "暮らし"
+},
+"e8c2c4de74cc": {
+"at": "2026-11-30",
+"natural": true,
+"text": "多様性"
+},
+"e8dca800cc97": {
+"at": "2026-11-30",
+"natural": true,
+"text": "窓口で相談する(車いすバリアフリー行動)"
 },
 "e904e95c84e3": {
 "at": "2026-11-02",
@@ -4949,6 +8303,11 @@
 "text": "やわらか水彩",
 "why": "名詞を連ねず「な」でつなぐと自然です。 / 候補(実物の辞書での根拠): やわらかな水彩(辞書に根拠なし) / やわらかい水彩(辞書に根拠なし) / やわらかい水彩画(辞書に根拠なし)"
 },
+"e946702c98b1": {
+"at": "2026-12-01",
+"natural": true,
+"text": "走るあひる"
+},
 "e965423faaea": {
 "at": "2026-10-19",
 "better": "ご飯・おやつ・果物・飲み物など、食に関するイラスト。無料・商用OK・登録不要の透明PNG。",
@@ -4981,6 +8340,42 @@
 "status": "proposed",
 "text": "ごはん・おやつ・果物・飲み物など、食に関するイラスト。無料・商用OK・登録不要の透明PNG。",
 "why": "「ごはん」を漢字にするだけの最小限の直しです。 / 候補(実物の辞書での根拠): ご飯・おやつ・果物・飲み物など、食に関するイラス(辞書+2) / ご飯やおやつ、果物、飲み物など、食に関するイラス(×) / ご飯やおやつ、果物、飲み物などの食に関するイラス(辞書+2)"
+},
+"ea7978a21699": {
+"at": "2026-11-30",
+"better": "登校する(小学生二人)",
+"candidates": [
+{
+"key": "登校する 小学生二人",
+"problems": [
+"numbers differ: [] -> ['二']"
+],
+"text": "登校する(小学生二人)"
+},
+{
+"key": "登校中 小学生二人",
+"problems": [
+"numbers differ: [] -> ['二']"
+],
+"text": "登校中の小学生二人"
+},
+{
+"key": "小学生二人 登校",
+"problems": [
+"numbers differ: [] -> ['二']"
+],
+"text": "小学生二人が登校する"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"problems": [
+"numbers differ: [] -> ['二']"
+],
+"status": "rejected",
+"text": "登校する(小学生ふたり)",
+"why": "「ふたり」は漢字にし、元の形を残します。"
 },
 "ea8a7710e1c8": {
 "at": "2026-11-02",
@@ -5020,6 +8415,16 @@
 "natural": true,
 "text": "紅葉の線"
 },
+"eb0c06bb88dc": {
+"at": "2026-11-30",
+"natural": true,
+"text": "川の小さな妖怪"
+},
+"eb1da89ce568": {
+"at": "2026-11-30",
+"natural": true,
+"text": "千歳飴"
+},
 "eba54c6dd700": {
 "at": "2026-10-19",
 "better": "しまエナガ コンシェルジュ(いそぐ)のイラスト。「しまエナガの仕事」の1点です。案内や紹介のページに使えます。無料・商用OK・クレジット不要の透明PNG。",
@@ -5053,10 +8458,53 @@
 "text": "しまエナガ コンシェルジュ(いそぐ)のイラスト。しまエナガの仕事の1点です。案内や紹介のページに使えます。無料・商用OK・クレジット不要の透明PNG。",
 "why": "作品群の名前をかぎ括弧で示すと意味が明確になります。 / 候補(実物の辞書での根拠): しまエナガ コンシェルジュ(いそぐ)のイラスト。(辞書に根拠なし) / しまエナガ コンシェルジュ(いそぐ)のイラスト。(辞書に根拠なし) / しまエナガ コンシェルジュ(いそぐ)のイラスト。(辞書に根拠なし)"
 },
+"ebb33593638f": {
+"at": "2026-12-01",
+"natural": true,
+"text": "DIYをする人(ジェンダーフリー職業素材)"
+},
+"ec6391542a2f": {
+"at": "2026-11-30",
+"natural": true,
+"text": "怒るふくろう"
+},
 "ec9ca48f06b2": {
 "at": "2026-11-16",
 "natural": true,
 "text": "雪の家"
+},
+"ecb3ad2f57ee": {
+"at": "2026-11-30",
+"better": "柿",
+"candidates": [
+{
+"key": "柿 果物",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "柿"
+},
+{
+"key": "かき 果物",
+"problems": [
+"empty or unchanged"
+],
+"text": "かき"
+},
+{
+"key": "カキ 果物",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "カキ"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "かき",
+"why": "果物の「かき」は漢字の「柿」が明確です。 / 候補(実物の辞書での根拠): 柿(辞書に根拠なし) / かき(×) / カキ(辞書に根拠なし)"
 },
 "ed0da70bacb4": {
 "at": "2026-11-16",
@@ -5073,6 +8521,11 @@
 "natural": true,
 "text": "しまエナガ ソムリエ(味見) →"
 },
+"eda9dcc5477a": {
+"at": "2026-11-30",
+"natural": true,
+"text": "いか"
+},
 "edab320c573e": {
 "at": "2026-10-19",
 "natural": true,
@@ -5088,15 +8541,68 @@
 "natural": true,
 "text": "名札を持つ兎"
 },
+"ee9b54442e12": {
+"at": "2026-11-30",
+"natural": true,
+"text": "勉強机"
+},
 "ef416d2e9b03": {
 "at": "2026-11-23",
 "natural": true,
 "text": "自転車"
 },
+"efc15493c1a0": {
+"at": "2026-11-30",
+"better": "サンタの犬",
+"candidates": [
+{
+"key": "サンタ 犬",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "サンタの犬"
+},
+{
+"key": "サンタ姿 犬",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "サンタ姿の犬"
+},
+{
+"key": "犬 サンタ",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "犬のサンタ"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "サンタのいぬ",
+"why": "「いぬ」を一般的な漢字の「犬」にします。 / 候補(実物の辞書での根拠): サンタの犬(辞書に根拠なし) / サンタ姿の犬(辞書に根拠なし) / 犬のサンタ(辞書に根拠なし)"
+},
+"f01e2418af7f": {
+"at": "2026-11-30",
+"natural": true,
+"text": "初出社"
+},
 "f027aabe6b0f": {
 "at": "2026-11-23",
 "natural": true,
 "text": "どら焼き"
+},
+"f0971d56daae": {
+"at": "2026-11-30",
+"natural": true,
+"text": "リュックの準備"
+},
+"f0f18802102a": {
+"at": "2026-11-30",
+"natural": true,
+"text": "こどもの日のフレーム"
 },
 "f10f37f7f154": {
 "at": "2026-11-23",
@@ -5146,10 +8652,40 @@
 "natural": true,
 "text": "花束を喜ぶ(デートの二人)"
 },
+"f2319a3c7020": {
+"at": "2026-12-01",
+"natural": true,
+"text": "のどかな畑"
+},
+"f252f7bc4d1a": {
+"at": "2026-11-30",
+"natural": true,
+"text": "歩いて避難する(家族の防災行動素材)"
+},
+"f2588e18a263": {
+"at": "2026-11-30",
+"natural": true,
+"text": "タオルとあひる"
+},
+"f335be3efdf5": {
+"at": "2026-11-30",
+"natural": true,
+"text": "菱餅"
+},
 "f3a897156767": {
 "at": "2026-11-16",
 "natural": true,
 "text": "図鑑"
+},
+"f47a50b8701f": {
+"at": "2026-11-30",
+"natural": true,
+"text": "袴の男性"
+},
+"f4a8b3b22359": {
+"at": "2026-11-30",
+"natural": true,
+"text": "綱引き"
 },
 "f4d7572c9dc0": {
 "at": "2026-11-16",
@@ -5199,6 +8735,52 @@
 "natural": true,
 "text": "妻のアイコン"
 },
+"f5ed161a1577": {
+"at": "2026-12-01",
+"better": "七五三で手を振る",
+"candidates": [
+{
+"key": "七五三 手を振る",
+"problems": [
+"minna: more hiragana"
+],
+"text": "七五三で手を振る"
+},
+{
+"key": "手を振る 子ども 七五三",
+"problems": [
+"minna: more hiragana"
+],
+"text": "手を振る子ども(七五三)"
+},
+{
+"key": "七五三 子ども 手を振る",
+"problems": [
+"minna: more hiragana"
+],
+"text": "七五三で手を振る子ども"
+}
+],
+"confidence": "low",
+"kind": "alt",
+"natural": false,
+"problems": [
+"minna: more hiragana"
+],
+"status": "rejected",
+"text": "手を振る(七五三)",
+"why": "場面を括弧で付け足さず、動作につながる形にします。"
+},
+"f60e94c15837": {
+"at": "2026-12-01",
+"natural": true,
+"text": "獅子舞の塗り絵"
+},
+"f6542ed607a7": {
+"at": "2026-11-30",
+"natural": true,
+"text": "ウインクするひよこ"
+},
 "f68b3f8627c7": {
 "at": "2026-10-19",
 "natural": true,
@@ -5243,6 +8825,47 @@
 "at": "2026-10-19",
 "natural": true,
 "text": "お気に入りに入れる"
+},
+"f7be372803bb": {
+"at": "2026-11-30",
+"better": "正座して三つ指をつく(旅館の女将)",
+"candidates": [
+{
+"key": "正座 三つ指をつく",
+"problems": [
+"minna: more hiragana"
+],
+"text": "正座して三つ指をつく(旅館の女将)"
+},
+{
+"key": "三つ指で礼をする",
+"problems": [
+"minna: more hiragana"
+],
+"text": "正座して三つ指で礼をする(旅館の女将)"
+},
+{
+"key": "三つ指をついて礼",
+"problems": [
+"minna: more hiragana"
+],
+"text": "正座して三つ指をついて礼をする(旅館の女将)"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"problems": [
+"minna: more hiragana"
+],
+"status": "rejected",
+"text": "正座で三つ指の礼(旅館の女将)",
+"why": "一般には「三つ指をつく」と言います。"
+},
+"f803ea7b0b63": {
+"at": "2026-11-30",
+"natural": true,
+"text": "布団で眠る"
 },
 "f8863514b48c": {
 "at": "2026-10-19",
@@ -5302,6 +8925,39 @@
 "natural": true,
 "text": "和柄"
 },
+"f9d8ebecb02f": {
+"at": "2026-11-30",
+"better": "下校中に歩く(先生と学生の授業場面)",
+"candidates": [
+{
+"key": "歩いて下校する",
+"problems": [
+"minna: more hiragana"
+],
+"text": "歩いて下校する(先生と学生の授業場面)"
+},
+{
+"key": "下校中 歩く",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "下校中に歩く(先生と学生の授業場面)"
+},
+{
+"key": "歩いて帰る 学生",
+"problems": [
+"minna: more hiragana"
+],
+"text": "歩いて帰る(先生と学生の授業場面)"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "下校で歩く(先生と学生の授業場面)",
+"why": "「下校で歩く」は助詞の使い方が不自然です。 / 候補(実物の辞書での根拠): 歩いて下校する(先生と学生の授業場面)(×) / 下校中に歩く(先生と学生の授業場面)(辞書に根拠なし) / 歩いて帰る(先生と学生の授業場面)(×)"
+},
 "fa20b3085caa": {
 "at": "2026-11-23",
 "natural": true,
@@ -5317,10 +8973,68 @@
 "natural": true,
 "text": "お正月のフレーム"
 },
+"fa921d81005c": {
+"at": "2026-11-30",
+"natural": true,
+"text": "千歳飴を持つ(七五三)"
+},
+"fbf7336b2e38": {
+"at": "2026-11-30",
+"better": "ランプの下で読むうさぎ",
+"candidates": [
+{
+"key": "ランプ 明かり 読む うさぎ",
+"problems": [
+"minna: more hiragana"
+],
+"text": "ランプの明かりで読むうさぎ"
+},
+{
+"key": "ランプ 下 読む うさぎ",
+"lex": 0,
+"problems": [],
+"score": null,
+"text": "ランプの下で読むうさぎ"
+},
+{
+"key": "ランプ ともす うさぎ",
+"problems": [
+"minna: more hiragana"
+],
+"text": "ランプをともして読むうさぎ"
+}
+],
+"confidence": "high",
+"kind": "alt",
+"natural": false,
+"status": "proposed",
+"text": "ランプで読むうさぎ",
+"why": "「ランプで読む」より、明かりを使うことが自然に伝わります。 / 候補(実物の辞書での根拠): ランプの明かりで読むうさぎ(×) / ランプの下で読むうさぎ(辞書に根拠なし) / ランプをともして読むうさぎ(×)"
+},
 "fcc0b585db4c": {
 "at": "2026-11-02",
 "natural": true,
 "text": "誕生日のイラスト"
+},
+"fcfb9221f174": {
+"at": "2026-11-30",
+"natural": true,
+"text": "地図を確認する(家族の防災行動素材)"
+},
+"ff6d0453fb1b": {
+"at": "2026-11-30",
+"natural": true,
+"text": "観光"
+},
+"ff9f892a080a": {
+"at": "2026-11-30",
+"natural": true,
+"text": "保育園"
+},
+"ffe44defb10c": {
+"at": "2026-11-30",
+"natural": true,
+"text": "跳びはねるハムスター"
 },
 "fff23d6b0444": {
 "at": "2026-11-02",
