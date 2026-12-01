@@ -214,14 +214,19 @@ class TestNengajoSimPage(unittest.TestCase):
     def test_on_links_affiliate_rules_and_no_url_text(self):
         t = self.page["on"]
         block = t[t.index('<div class="nsim">'):t.index("割引率だけ見ると損するワケ")]
-        self.assertNotIn("a8.net", block)          # no obtained original of the print service for this medium (2026-12-01)
-        self.assertNotIn("【PR】", block)
+        from sokuhou import adcodes
+        a8 = re.findall(r'<a [^>]*px\.a8\.net[^>]*>', block)
+        self.assertEqual(len(a8), 1)
+        self.assertIn("a8mat=4BGH3G+CRMT6Y+33J0+15OK2A", a8[0])
+        self.assertEqual(adcodes.problems(block), [])          # the obtained code as it is (2026-12-01): nothing of ours added to it
+        self.assertIn("【PR】", block)
+        self.assertIn("a8.net/0.gif?a8mat=4BGH3G+CRMT6Y+33J0+15OK2A", block)
         for text in re.findall(r"<a [^>]*>([^<]*)</a>", block):
             self.assertFalse(re.match(r"\s*(https?:|www\.)", text), f"link text is a URL: {text}")
         for name in ("ラクスル", "郵便局"):
             self.assertIn(name, block)
-        # no link to a company's price page (owner 2026-11-15, D26): no link leaves the block
-        self.assertEqual(re.findall(r'<a [^>]*href="https?://([^/"]+)', block), [])
+        # no link to a company's price page (owner 2026-11-15, D26): the only link out of the block is the ad
+        self.assertEqual(re.findall(r'<a [^>]*href="https?://([^/"]+)', block), ["px.a8.net"])
         self.assertIn("2026年11月24日", block)
         self.assertNotRegex(block, r"<ol[^>]*>\s*</ol>")     # sitecheck refuses an empty list
 

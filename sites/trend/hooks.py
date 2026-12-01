@@ -286,6 +286,24 @@ def add_nengajo_sim(pages: dict) -> None:
     pages[NENGAJO_SIM_PAGE] = t
 
 
+# 年賀状スクエア(A8 提携済み)の名前が、カテゴリの一覧表の「3行まとめ」の列に出る(記事の3行まとめがそのまま入る)。名前の最初の1回の欄の末尾に、取得した発行コードをそのまま足す
+# (2026-12-01: 名前を自作のリンクで包まない。足さない・引かない。sokuhou/adcodes.py)。記事の本文は変えない
+NENGAJO_CODE = '<a href="https://px.a8.net/svt/ejp?a8mat=4BGH3G+CRMT6Y+33J0+15OK2A" rel="nofollow">当日出荷☆喪中・年賀状印刷は年賀状スクウェアで</a>\n<img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BGH3G+CRMT6Y+33J0+15OK2A" alt="">'
+
+
+def link_nengajo_in_cells(t: str) -> str:
+    """The first table cell or one-line card summary that names the service gets the obtained ad after its text."""
+    done = []
+
+    def cell(m):
+        open_tag, inner, close_tag = m.group(1), m.group(2), m.group(3)
+        if done or "年賀状スクエア" not in inner or "<a " in inner.split("年賀状スクエア")[0][-40:]:
+            return m.group(0)
+        done.append(1)
+        return f"{open_tag}{inner}<br>（PR）{NENGAJO_CODE}{close_tag}"
+    return re.sub(r'(<td>|<p class="card-sum">)((?:(?!</td>|</p>).)*?)(</td>|</p>)', cell, t, flags=re.S)
+
+
 def post(pages: dict, content: list[dict], cfg: dict, spec: dict, site_dir: Path) -> dict:
     problems = deep_problems(pages, content)
     if problems:
@@ -315,6 +333,8 @@ def post(pages: dict, content: list[dict], cfg: dict, spec: dict, site_dir: Path
             t = t.replace(f"<title>{esc(exact)} | {esc(name)}</title>", f"<title>{esc(exact)}</title>", 1)
             t = t.replace(f'<meta property="og:title" content="{esc(exact)} | {esc(name)}">', f'<meta property="og:title" content="{esc(exact)}">', 1)
         t = _swap_icons(t)
+        if rel.startswith("cat/"):
+            t = link_nengajo_in_cells(t)
         # ヘッダー・フッター(オーナー指示 2026-11-10。ロゴ画像に名前の文字が入っているため、テキストの名前は並べない=二重表示にしない)
         t = t.replace('<a class="brand" href="/"><span class="logo" aria-hidden="true">', '<a class="brand" href="/" aria-label="今日の話題 速報×深掘り"><span class="logo">', 1)
         t = t.replace("</span>今日の話題</a>\n<nav", "</span></a>\n<nav", 1)

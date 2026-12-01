@@ -707,6 +707,16 @@
    "sites": [
     "yorokobu"
    ]
+  },
+  {
+   "id": "accesstrade-009",
+   "advertiser": "cakejp",
+   "len": 234,
+   "lead": 17,
+   "sha256": "4a2213e51910f8f0515e01f66fec9a8953ab9f074eec8118c4956ab0d11c6a95",
+   "sites": [
+    "trend"
+   ]
   }
  ]
 }

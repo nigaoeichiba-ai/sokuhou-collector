@@ -45,7 +45,7 @@ class Original(unittest.TestCase):
         self.assertTrue(linkage.link_wanted({"id": "his"}))                        # an obtained code is registered
         self.assertFalse(linkage.link_wanted({"id": "no-such-advertiser"}))
         self.assertTrue(linkage.link_wanted({"id": "nengajo-square"}, "minna"))     # the obtained code is for that site's medium only
-        self.assertFalse(linkage.link_wanted({"id": "nengajo-square"}, "trend"))
+        self.assertFalse(linkage.link_wanted({"id": "nengajo-square"}, "atomou"))
 
 
 if __name__ == "__main__":
