@@ -75,8 +75,22 @@ export function mountExam(id,params,c){
  const word=e=>e.edition.replace('実施回','');
  // the prefecture pages (2026-11-27): people search '◯◯県公立高校入試日程 2027', so the title says those words and names only the kinds of dates the page has
  const kokoTitle=()=>{if(!id.startsWith('koko-'))return '';const kinds=[['deadline','出願締切'],['exam','試験日'],['result','合格発表']].filter(([t])=>ownEvents.some(e=>e.type===t)).map(([,w])=>w);return exam.name.replace(/\s+/g,'')+'日程 '+exam.edition+(kinds.length?'｜'+kinds.join('・'):'')+'｜資格・試験への道';};
- document.title=(sid===id?meta.seoTitle:meta.seoTitle?.replace(word(base),word(exam)))||kokoTitle()||exam.name+'｜'+exam.edition+'の日程・受験準備｜資格・試験への道';
+ const md=d=>Number(d.slice(5,7))+'月'+Number(d.slice(8,10))+'日';
+ // several days: the month is written once while it stays the same ('2月25日・26日')
+ const mdList=es=>es.map((e,i)=>i&&es[i-1].date.slice(0,7)===e.date.slice(0,7)?Number(e.date.slice(8,10))+'日':md(e.date)).join('・');
+ // the Kanken round pages (2026-12-01): people search '漢検 第三回' and '漢検 日程 申し込み 個人', so the title gives the round, the exam day and the individual application period (dates from the registry)
+ const kankenTitle=()=>{if(!id.startsWith('kanken-'))return '';const day=ownEvents.find(e=>e.type==='exam'),dl=ownEvents.find(e=>e.type==='deadline');if(!day||!dl)return '';
+  const from=(scheduleMeta[sid]?.application||[]).map(a=>a.start).filter(Boolean).sort()[0];
+  const apply=dl.date<todayJ?'個人受検の申込は締め切り済み':from&&from>todayJ?'個人の申込は'+md(from)+'〜'+md(dl.date):'個人の申込は'+md(dl.date)+'まで';
+  return '漢検'+exam.edition.replace(/\s+/g,'')+'の日程｜検定日'+day.date.slice(0,4)+'年'+md(day.date)+'、'+apply+'｜資格・試験への道';};
+ // the Kyoto University page (2026-12-01): its searches ask for the announcement day ('京大 合格発表 2027'), so the title leads with it
+ const kyodaiTitle=()=>{if(id!=='kyodai-2027')return '';const exams2=ownEvents.filter(e=>e.type==='exam'&&!e.label.includes('医学科のみ')),last=[...ownEvents].reverse().find(e=>e.type==='result');if(!exams2.length||!last)return '';
+  return exam.short+' '+exam.edition.split(' ')[0]+'の合格発表は'+md(last.date)+'｜前期日程の第2次試験は'+mdList(exams2)+'｜資格・試験への道';};
+ document.title=(sid===id?meta.seoTitle:meta.seoTitle?.replace(word(base),word(exam)))||kokoTitle()||kankenTitle()||kyodaiTitle()||exam.name+'｜'+exam.edition+'の日程・受験準備｜資格・試験への道';
  const upcoming=t=>ownEvents.filter(e=>e.type===t&&e.date>=todayJ).sort((x,y)=>x.date.localeCompare(y.date))[0];
  const dlE=upcoming('deadline'),exE=upcoming('exam'),reE=upcoming('result'),rolling=scheduleMeta[sid]?.fields?.deadline==='rolling',bits=[dlE?'申込の締切は'+formatDate(dlE.date,true)+(dlE.time?' '+dlE.time+'まで':''):'',exE?'試験日は'+formatDate(exE.date,true):'',reE?'合格発表は'+formatDate(reE.date,true):''].filter(Boolean);
- document.querySelector('meta[name="description"]').content=meta.seoDesc||(bits.length?(sid===id?exam.name+'（'+exam.edition+'）の':exam.name+'で次に申し込めるのは'+exam.edition+'です。')+bits.join('、')+'。申し込みから当日までの流れと持ち物を、確認日つきでまとめています。':rolling?exam.name+'（'+exam.edition+'）は、受ける日と会場を選んで予約する試験です。申し込みから当日までの流れと、受けられない期間を、確認日つきでまとめています。':(exam.name+'（'+exam.edition+'）の日程と申し込みから当日までの準備をご案内します。確認日と、公表状況を分けて掲載しています。'));
+ // Kyoto University has two result days (first screening, final): the generic sentence would call the first one the announcement
+ const kyodaiDesc=()=>{if(!kyodaiTitle())return '';const results=ownEvents.filter(e=>e.type==='result'),exams2=ownEvents.filter(e=>e.type==='exam'&&!e.label.includes('医学科のみ')),dl=ownEvents.find(e=>e.type==='deadline');
+  return exam.short+'の'+exam.edition.split(' ')[0]+'一般選抜（前期日程）は、'+(dl?'出願の最終日が'+md(dl.date)+'、':'')+'第2次学力試験が'+mdList(exams2)+'、合格者の発表が'+md(results.at(-1).date)+'です。'+(results.length>1?'第1段階選抜の合格者発表は'+md(results[0].date)+'です。':'')+'出願から当日までの流れと持ち物もまとめています。';};
+ document.querySelector('meta[name="description"]').content=meta.seoDesc||kyodaiDesc()||(bits.length?(sid===id?exam.name+'（'+exam.edition+'）の':exam.name+'で次に申し込めるのは'+exam.edition+'です。')+bits.join('、')+'。申し込みから当日までの流れと持ち物を、確認日つきでまとめています。':rolling?exam.name+'（'+exam.edition+'）は、受ける日と会場を選んで予約する試験です。申し込みから当日までの流れと、受けられない期間を、確認日つきでまとめています。':(exam.name+'（'+exam.edition+'）の日程と申し込みから当日までの準備をご案内します。確認日と、公表状況を分けて掲載しています。'));
 }

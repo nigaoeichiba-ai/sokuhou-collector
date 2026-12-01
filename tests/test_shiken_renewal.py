@@ -437,6 +437,27 @@ class Renewal(unittest.TestCase):
         # negative case: a page without the sentence is recognised
         self.assertNotIn('class="ed-own-dates"', self.pages["about/index.html"])
 
+    def test_kanken_round_and_kyodai_titles_carry_the_dates_from_the_registry(self):
+        # Search Console (11/23-29): the Kanken round pages had 661 impressions and 1 click under a title without any date
+        rows = json.loads((TEMPLATE / "schedule" / "registry.json").read_text(encoding="utf-8"))["rows"]
+        day = lambda ex, ty, pick=0: [r["date"] for r in sorted(rows, key=lambda r: r["date"]) if r["exam"] == ex and r["type"] == ty][pick]
+        md = lambda d: f"{int(d[5:7])}月{int(d[8:10])}日"
+        title = lambda ex: re.search(r"<title>(.*?)</title>", self.pages[f"exams/{ex}/index.html"], re.S).group(1)
+        generic = "の日程・受験準備"
+        for ex in ("kanken-2027-02-14", "kanken-2027-06-20", "kanken-2027-10-17", "kanken-2028-02-13"):
+            t = title(ex)
+            exam_day = day(ex, "exam")
+            self.assertTrue(t.startswith("漢検20"), t)
+            self.assertIn("検定日" + exam_day[:4] + "年" + md(exam_day), t)
+            self.assertRegex(t, r"申込")
+            self.assertNotIn(generic, t)
+        k = title("kyodai-2027")
+        self.assertIn("合格発表は" + md(day("kyodai-2027", "result", -1)), k)
+        desc = re.search(r'name="description" content="([^"]*)"', self.pages["exams/kyodai-2027/index.html"]).group(1)
+        self.assertIn("合格者の発表が" + md(day("kyodai-2027", "result", -1)), desc)
+        # negative case: the title as it was is recognised
+        self.assertIn(generic, "日本漢字能力検定（漢検）｜2026年度 第3回の日程・受験準備｜資格・試験への道")
+
     def test_round_pages_are_noindex_unless_they_already_show_in_google_and_the_parent_lists_them(self):
         # Search Console (2026-11-20): 80 pages crawled-not-indexed; the round pages share the parent's copy (build rule ROUND_RE, kept ones from schedule/search-keep.json)
         sm = re.findall(r"<loc>(.*?)</loc>", (self.out / "sitemap.xml").read_text(encoding="utf-8"))
