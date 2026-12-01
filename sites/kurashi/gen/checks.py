@@ -12,11 +12,18 @@ from datetime import date
 
 FIRST = "2026-11-03"
 
-# the last day the National Tax Agency's special page for the 令和8年分 return was seen as not yet published (the page says so with this day)
-TOKUSHU_NOT_YET = "2026-11-28"
+# the day the filing period of the 令和8年分 return was confirmed after the special page for that year was published (the pages say so with this day)
+TOKUSHU_SEEN = "2026-12-01"
 
 # day -> the pages whose dates were compared with the sources that day
 CHECKED_ON = {
+    "2026-12-01": [
+        "/kakutei-shinkoku/",                                 # 令和8年分の期間・会場の予約・消費税の期限
+        "/nenmatsu-chosei/",                                  # 令和8年分の変更点4項目
+        "/nengajo/",                                          # 引受開始と差し出しの目安
+        "/moving/", "/moving/tenshutsu/",                     # オンラインの引越し手続
+        "/life/birth/", "/life/kekkon/",                      # 出生届・婚姻届
+    ],
     "2026-11-30": [
         "/nengajo/",                                          # 日本郵便 question/140 の本文(引受12/20・差出目安12/27)
         "/moving/", "/moving/tenshutsu/",                     # マイナポータル moving_oss.html の本文

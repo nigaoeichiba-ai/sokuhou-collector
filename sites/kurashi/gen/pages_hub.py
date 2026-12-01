@@ -15,6 +15,8 @@ ONESTOP_PAPER_LATE = d(2027, 1, 12)     # some municipalities accept the paper a
 CLOSED_FROM, CLOSED_TO = d(2026, 12, 29), d(2027, 1, 3)
 ONESTOP_CHANGE = d(2027, 1, 10)
 KAKUTEI_START, KAKUTEI_END = d(2027, 2, 16), d(2027, 3, 15)
+KAKUTEI_PHONE_SUNDAY = d(2027, 2, 28)      # the one Sunday in the filing period with telephone consultation (令和8年分)
+SHOHIZEI_END = d(2027, 3, 31)              # consumption tax of individual businesses (令和8年分)
 KAKUTEI_PREV_END = d(2026, 3, 16)          # reiwa 7 filing: the 15th was a Sunday (the NTA page shows 3/16 (Mon))
 KYOTSU = (d(2027, 1, 16), d(2027, 1, 17))
 KYOTSU_RETEST = (d(2027, 1, 23), d(2027, 1, 24))
@@ -48,7 +50,7 @@ def home() -> dict:
             {"h2": "今日から近い期限", "paras": [
                 "年末までの期限を、日付の順にまとめました。日付と曜日は、年ごとに計算して出しています。"],
              "table": {"caption": f"{TODAY_YMD}時点で近い期限", "cols": ["日付", f"{TODAY_MD}から", "内容", "詳しい記事"], "num_cols": [1], "rows": rows,
-                       "note": "令和8年分の確定申告の特集ページは、まだ出ていません。ここに書いた日付は、原則の期間です。"}},
+                       "note": f"確定申告の期間は{jp(KAKUTEI_START)}から{md(KAKUTEI_END)}までです({checks.label(checks.TOKUSHU_SEEN)}確認)。"}},
             {"h2": "月から探す", "html": para_html(
                 "期限が集まる11月から3月までを、月ごとにまとめています。", a("/month/11/", "11月"), "、", a("/month/12/", "12月"), "、", a("/month/1/", "1月"), "、",
                 a("/month/2/", "2月"), "、", a("/month/3/", "3月"), "の順です。一覧は", a("/month/", "月別のやること"), "にあります。会社に出す年末調整の書類は、", a("/nenmatsu-chosei/", "年末調整の提出日と、期限を過ぎたとき"), "にまとめました。春に向けた準備は、", a("/kafun/", "花粉症の薬を準備する時期"), "にあります。")},

@@ -3,8 +3,8 @@ from __future__ import annotations
 
 from . import checks
 from .common import CHECKED, TODAY_MD, TODAY_YMD, a, d, days, jp, md, page, para_html, plus, rel, row_link, weeks, wd
-from .pages_hub import (CLOSED_FROM, CLOSED_TO, KAKUTEI_END, KAKUTEI_PREV_END, KAKUTEI_START, NENGA_NEW_YEAR, NENGA_OLD_END, NENGA_OLD_START, NENGA_SALE,
-                        NENGA_SALE_END, NENGA_START, ONESTOP_CHANGE, ONESTOP_PAPER_LATE, REFUND_START, YEAR_END)
+from .pages_hub import (CLOSED_FROM, CLOSED_TO, KAKUTEI_END, KAKUTEI_PHONE_SUNDAY, KAKUTEI_PREV_END, KAKUTEI_START, NENGA_NEW_YEAR, NENGA_OLD_END, NENGA_OLD_START, NENGA_SALE,
+                        NENGA_SALE_END, NENGA_START, ONESTOP_CHANGE, ONESTOP_PAPER_LATE, REFUND_START, SHOHIZEI_END, YEAR_END)
 
 
 def nenmatsu_chosei() -> dict:
@@ -285,7 +285,7 @@ def nenmatsu_nenshi() -> dict:
 def kakutei() -> dict:
     prev = [
         ["令和7年分(2026年に申告)", f"{jp(d(2026, 2, 16))}〜{jp(KAKUTEI_PREV_END)}", "3月15日が日曜のため、期限は3月16日(月)"],
-        ["令和8年分(2027年に申告)", f"{jp(KAKUTEI_START)}〜{jp(KAKUTEI_END)}", f"法律上の原則の期間。令和8年分の確定申告の特集ページは、{checks.label(checks.TOKUSHU_NOT_YET)}時点で未掲載"],
+        ["令和8年分(2027年に申告)", f"{jp(KAKUTEI_START)}〜{jp(KAKUTEI_END)}", f"法律上の原則と同じ期間({checks.label(checks.TOKUSHU_SEEN)}確認)"],
     ]
     return page(
         "/kakutei-shinkoku/", "article", "/",
@@ -299,6 +299,11 @@ def kakutei() -> dict:
                 "所得税の確定申告は、その年の1月1日から12月31日までの所得を計算して、翌年の2月16日から3月15日までに申告し、納税するのが原則です。",
                 f"曜日は年ごとに変わります。令和7年分は、3月15日が日曜日に当たったため、期限は3月16日(月)になりました。令和8年分の期限の{jp(KAKUTEI_END)}は平日なので、ずれません。"],
              "table": {"caption": "確定申告の期間(原則)", "cols": ["年分", "期間", "ひとこと"], "rows": prev}},
+            {"h2": "確定申告会場で相談するなら予約してから", "paras": [
+                f"確定申告会場での相談と申告書の受付は、{jp(KAKUTEI_START)}から{md(KAKUTEI_END)}までです。土曜日・日曜日・祝日は、相談と受付がありません。",
+                "会場で相談したいときは、LINEのオンライン事前予約を先に取ります。申告書を出すだけなら、予約はいりません。会場の場所は国税局ごとに分かれているので、住んでいる地域の会場を確かめておきましょう。",
+                f"期限が近づくほど会場は混みます。電話の相談は、{md(KAKUTEI_PHONE_SUNDAY)}も受け付けがあります。",
+                f"個人事業者の消費税は、所得税と期限が違います。申告と納税の期限は{jp(SHOHIZEI_END)}です。"]},
             {"h2": "申告期間の前でも出せる人", "html": para_html(
                 "還付申告は、確定申告の期間とは関係なく、翌年の1月1日から5年間出せます。給与が1か所の会社員が医療費控除で出す場合が典型です。",
                 "令和8年分の還付申告は、", jp(REFUND_START), "から出せます。詳しくは", a("/kakutei-shinkoku/kanpu/", "還付申告のしくみ"), "にあります。")},

@@ -188,26 +188,26 @@ class CheckLedger(unittest.TestCase):
             checks.FETCH_LOG = old
 
 
-class TokushuNotYet(unittest.TestCase):
-    """The 'not yet published as of <day>' note on /kakutei-shinkoku/ follows the ledger; it is not a typed date."""
+class TokushuPublished(unittest.TestCase):
+    """The special page for the 令和8年分 return is out: no page may still say it is not, and the day it was confirmed comes from the ledger."""
 
     @staticmethod
-    def problem(page_text, day, log):
+    def problem(page_text, day):
         from sites.kurashi.gen import checks
-        read = max((d for d, w, _h, r, _n in log if w == "国税庁 確定申告特集" and r == "ok"), default="")
-        if day != read:
-            return f"the note day {day} is not the last read day {read}"
-        return "" if f"{checks.label(day)}時点で未掲載" in page_text else "the page does not show the ledger day"
+        if "特集ページは、まだ" in page_text or "時点で未掲載" in page_text:
+            return "the page still says the special page is not published"
+        return "" if f"{checks.label(day)}確認" in page_text else "the page does not show the ledger day"
 
-    def test_note_follows_the_ledger(self):
+    def test_pages_follow_the_ledger(self):
         from sites.kurashi.gen import checks
-        text = (SITE / "content" / "kakutei-shinkoku.json").read_text(encoding="utf-8")
-        self.assertEqual(self.problem(text, checks.TOKUSHU_NOT_YET, checks.FETCH_LOG), "")
+        for name in ("kakutei-shinkoku.json", "home.json"):
+            text = (SITE / "content" / name).read_text(encoding="utf-8")
+            self.assertEqual(self.problem(text, checks.TOKUSHU_SEEN), "", name)
 
-    def test_negative_a_stale_note_is_caught(self):
-        log = [("2026-11-25", "国税庁 確定申告特集", "x", "ok", "n")]
-        self.assertTrue(self.problem("2026年11月3日時点で未掲載", "2026-11-03", log))
-        self.assertTrue(self.problem("2026年11月3日時点で未掲載", "2026-11-25", log))
+    def test_negative_the_old_note_is_caught(self):
+        self.assertTrue(self.problem("2026年11月28日時点で未掲載(2026年12月1日確認)", "2026-12-01"))
+        self.assertTrue(self.problem("特集ページは、まだ出ていません。2026年12月1日確認", "2026-12-01"))
+        self.assertTrue(self.problem("2026年11月3日確認", "2026-12-01"))
 
 
 class DeathReportStartDay(unittest.TestCase):
