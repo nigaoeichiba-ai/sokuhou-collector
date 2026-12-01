@@ -74,7 +74,7 @@ SHELF_AFTER = {
 
 
 def add_shelves(secs: list[dict], key: str) -> list[dict]:
-    labels = {s["id"]: s["label"] for s in mallstore.load_shelves(HERE)}
+    shelves = {s["id"]: s for s in mallstore.load_shelves(HERE)}
     wants = SHELF_AFTER.get(key, [])
     if not wants:
         return secs
@@ -83,7 +83,7 @@ def add_shelves(secs: list[dict], key: str) -> list[dict]:
     def flush():
         for w, sid in wants:
             if cur and cur.startswith(w):
-                out.append({"html": mallstore.shelf_html(sid, labels[sid])})
+                out.append({"html": mallstore.shelf_html(shelves[sid])})
 
     for x in secs:
         if x.get("h2"):
