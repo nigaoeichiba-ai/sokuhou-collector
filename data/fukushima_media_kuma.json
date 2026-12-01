@@ -1,6 +1,27 @@
 {
- "as_of": "2026-12-01",
+ "as_of": "2026-12-02",
  "corroborated": [
+  {
+   "city": "福島市",
+   "count": null,
+   "kind": "目撃",
+   "observed_at": "2026-12-01",
+   "place": "町庭坂字原田地内"
+  },
+  {
+   "city": "福島市",
+   "count": null,
+   "kind": "目撃",
+   "observed_at": "2026-12-01",
+   "place": "松川町関谷字神之前地内"
+  },
+  {
+   "city": "福島市",
+   "count": null,
+   "kind": "目撃",
+   "observed_at": "2026-12-01",
+   "place": "土湯温泉町字文治新田地内"
+  },
   {
    "city": "福島市",
    "count": null,
@@ -31,25 +52,27 @@
   }
  ],
  "corroborated_on": {
-  "福島市": "2026-12-01"
+  "福島市": "2026-12-02"
  },
  "credit": "複数の公開情報で一致を確認できた目撃を、公開されている情報から、当サイトが集計して作成(福島県・福島市・福島テレビが作成したものではありません)",
- "fetched_at": "2026-12-01T06:19:02.085583+09:00",
+ "fetched_at": "2026-12-02T06:19:45.979103+09:00",
  "fy_current": "R08",
  "mode": "counts",
  "monthly": {
   "R08": {
    "10": 3,
-   "11": 1
+   "11": 1,
+   "12": 3
   }
  },
  "municipalities": {
   "福島市": {
-   "latest": "2026-11-23",
+   "latest": "2026-12-01",
    "monthly": {
     "R08": {
      "10": 3,
-     "11": 1
+     "11": 1,
+     "12": 3
     }
    }
   }
@@ -57,7 +80,7 @@
  "source": "fukushima_media",
  "source_file": "https://www.city.fukushima.fukushima.jp/soshiki/6/1025/3/17619.html",
  "source_page": "https://www.city.fukushima.fukushima.jp/soshiki/6/1025/3/17619.html",
- "total_fy": 4,
+ "total_fy": 7,
  "unparsed": 0,
  "update_note": "週1回更新します。最新の記録は、更新時点から遅れます。件数は、複数の公開情報で一致を確認できた目撃だけで、福島県内の目撃の全体の件数ではありません。目撃のほか、痕跡の報告を含みます"
 }

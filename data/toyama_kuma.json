@@ -1,8 +1,8 @@
 {
- "as_of": "2026-11-30",
+ "as_of": "2026-12-01",
  "bad_coords": 0,
  "credit": "出典: 富山県「富山県ツキノワグマ出没情報地図【クマっぷ】」(https://www.pref.toyama.jp/1709/kurashi/kankyoushizen/shizen/yaseiseibutsu/kumap.html)の公開データを、富山県自然保護課の許可を得て、加工して作成(富山県が作成したものではありません)",
- "fetched_at": "2026-12-01T06:17:46.538202+09:00",
+ "fetched_at": "2026-12-02T06:18:30.250297+09:00",
  "fy_current": "R08",
  "monthly": {
   "R01": {
@@ -100,6 +100,7 @@
   "R08": {
    "10": 22,
    "11": 11,
+   "12": 2,
    "4": 19,
    "5": 40,
    "6": 97,
@@ -113,6 +114,22 @@
    "city": "富山市",
    "count": 1,
    "kind": "目撃",
+   "observed_at": "2026-12-01",
+   "place": "婦中町新町",
+   "species": "ツキノワグマ"
+  },
+  {
+   "city": "富山市",
+   "count": 1,
+   "kind": "目撃",
+   "observed_at": "2026-12-01",
+   "place": "城村",
+   "species": "ツキノワグマ"
+  },
+  {
+   "city": "富山市",
+   "count": 1,
+   "kind": "目撃",
    "observed_at": "2026-11-30",
    "place": "婦中町羽根",
    "species": "ツキノワグマ"
@@ -122,7 +139,7 @@
    "count": 1,
    "kind": "目撃",
    "observed_at": "2026-11-23",
-   "place": "富山市亀谷",
+   "place": "亀谷",
    "species": "ツキノワグマ"
   },
   {
@@ -266,7 +283,7 @@
    "count": 1,
    "kind": "目撃",
    "observed_at": "2026-10-17",
-   "place": "富山市庵谷",
+   "place": "庵谷",
    "species": "ツキノワグマ"
   },
   {
@@ -274,7 +291,7 @@
    "count": 1,
    "kind": "目撃",
    "observed_at": "2026-10-17",
-   "place": "富山市八木山",
+   "place": "八木山",
    "species": "ツキノワグマ"
   },
   {
@@ -2046,19 +2063,19 @@
    "species": "ツキノワグマ"
   },
   {
-   "city": "砺波市",
-   "count": 1,
-   "kind": "痕跡",
-   "observed_at": "2026-06-05",
-   "place": "砺波市東別所",
-   "species": "ツキノワグマ"
-  },
-  {
    "city": "黒部市",
    "count": 1,
    "kind": "目撃",
    "observed_at": "2026-06-05",
    "place": "田家地区阿窪地内",
+   "species": "ツキノワグマ"
+  },
+  {
+   "city": "砺波市",
+   "count": 1,
+   "kind": "痕跡",
+   "observed_at": "2026-06-05",
+   "place": "東別所",
    "species": "ツキノワグマ"
   },
   {
@@ -2270,19 +2287,19 @@
    "species": "ツキノワグマ"
   },
   {
+   "city": "上市町",
+   "count": 2,
+   "kind": "目撃",
+   "observed_at": "2026-05-21",
+   "place": "舘",
+   "species": "ツキノワグマ"
+  },
+  {
    "city": "富山市",
    "count": 1,
    "kind": "目撃",
    "observed_at": "2026-05-21",
    "place": "婦中町新町",
-   "species": "ツキノワグマ"
-  },
-  {
-   "city": "上市町",
-   "count": 2,
-   "kind": "目撃",
-   "observed_at": "2026-05-21",
-   "place": "上市町舘",
    "species": "ツキノワグマ"
   },
   {
@@ -2462,6 +2479,14 @@
    "species": "ツキノワグマ"
   },
   {
+   "city": "上市町",
+   "count": 1,
+   "kind": "痕跡",
+   "observed_at": "2026-04-30",
+   "place": "放士ケ瀬",
+   "species": "ツキノワグマ"
+  },
+  {
    "city": "小矢部市",
    "count": 1,
    "kind": "目撃",
@@ -2475,14 +2500,6 @@
    "kind": "目撃",
    "observed_at": "2026-04-30",
    "place": "利賀村",
-   "species": "ツキノワグマ"
-  },
-  {
-   "city": "上市町",
-   "count": 1,
-   "kind": "痕跡",
-   "observed_at": "2026-04-30",
-   "place": "上市町放士ケ瀬",
    "species": "ツキノワグマ"
   },
   {
@@ -2682,7 +2699,7 @@
    "count": 1,
    "kind": "目撃",
    "observed_at": "2026-01-20",
-   "place": "黒部市宇奈月温泉",
+   "place": "宇奈月温泉",
    "species": "ツキノワグマ"
   },
   {
@@ -2690,7 +2707,7 @@
    "count": 1,
    "kind": "目撃",
    "observed_at": "2026-01-19",
-   "place": "黒部市宇奈月温泉",
+   "place": "宇奈月温泉",
    "species": "ツキノワグマ"
   },
   {
@@ -2698,11 +2715,11 @@
    "count": 1,
    "kind": "痕跡",
    "observed_at": "2026-01-10",
-   "place": "富山市万願寺",
+   "place": "万願寺",
    "species": "ツキノワグマ"
   }
  ],
- "sightings_in_window": 4300,
+ "sightings_in_window": 4302,
  "source": "toyama",
  "source_file": "https://services7.arcgis.com/pUdPpUsq83Kw8pWi/arcgis/rest/services/survey123_3f07f1f9864d43368d48b5f373d6cd68_results/FeatureServer/0",
  "source_page": "https://www.pref.toyama.jp/1709/kurashi/kankyoushizen/shizen/yaseiseibutsu/kumap.html",
