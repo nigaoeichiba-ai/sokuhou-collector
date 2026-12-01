@@ -46,3 +46,5 @@
   .tablewrap { overflow: visible; border: 0; }
   .legacy-section th, .legacy-section td { border: 1px solid #999; color: #000; background: none; white-space: normal; }
 }
+/* the page heading breaks only between its phrases on a phone too (a phrase longer than the line still wraps, so nothing overflows) */
+@media (max-width: 760px) { .article-hero h1 .heading-phrase { display: inline-block !important; max-width: 100%; } }

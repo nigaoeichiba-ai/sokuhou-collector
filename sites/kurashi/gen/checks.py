@@ -23,6 +23,8 @@ CHECKED_ON = {
         "/nengajo/",                                          # 引受開始と差し出しの目安
         "/moving/", "/moving/tenshutsu/",                     # オンラインの引越し手続
         "/life/birth/", "/life/kekkon/",                      # 出生届・婚姻届
+        "/month/12/",                                         # 表の全行(年賀・休みの条文・年内の締め・還付の5年・e-Tax・年金の支払日と精算)
+        "/kakutei-shinkoku/kanpu/",                           # 翌年1月1日から5年間とe-Taxの休止日
     ],
     "2026-11-30": [
         "/nengajo/",                                          # 日本郵便 question/140 の本文(引受12/20・差出目安12/27)

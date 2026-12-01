@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from . import checks
 from .common import CHECKED, TODAY_MD, TODAY_YMD, a, d, days, jp, md, page, para_html, plus, rel, row_link, weeks, wd
-from .pages_hub import (CLOSED_FROM, CLOSED_TO, KAKUTEI_END, KAKUTEI_PHONE_SUNDAY, KAKUTEI_PREV_END, KAKUTEI_START, NENGA_NEW_YEAR, NENGA_OLD_END, NENGA_OLD_START, NENGA_SALE,
+from .pages_hub import (CLOSED_FROM, CLOSED_TO, ETAX_LAST_DAY, ETAX_RESUME, ETAX_STOP_FROM, ETAX_STOP_TO, ETAX_YEAR_LAST_STOP, KAKUTEI_END, KAKUTEI_PHONE_SUNDAY, KAKUTEI_PREV_END, KAKUTEI_START, NENGA_NEW_YEAR, NENGA_OLD_END, NENGA_OLD_START, NENGA_SALE,
                         NENGA_SALE_END, NENGA_START, ONESTOP_CHANGE, ONESTOP_PAPER_LATE, REFUND_START, SHOHIZEI_END, YEAR_END)
 
 
@@ -55,6 +55,17 @@ def nenmatsu_chosei() -> dict:
     )
 
 
+def deadline_later() -> dict:
+    """what the furusato deadline page says from 1/1: the donations of 令和8年分 are closed"""
+    from_now = f"今からの寄附は令和9年分です。寄附の前に、令和9年に確定申告をする見込みかを考えます。医療費控除を受ける年や、副収入が20万円を超える年は、ふるさと納税も確定申告に入れるので、ワンストップの申請書は意味を持ちません。"
+    return {"from": "2027-01-01",
+            "answer": f"令和8年分の寄附は{md(YEAR_END)}で締め切りました。ワンストップの変更届は{md(ONESTOP_CHANGE)}、確定申告は{md(KAKUTEI_END)}が期限です。",
+            "paras": {
+                "締切は3つに分かれる": ["ふるさと納税には、寄附の締切と、控除を受ける手続きの締切があります。寄附は12月31日まで、手続きは翌年です。",
+                              f"{TODAY_YMD}の時点で、令和8年分の寄附の締切は過ぎています。これからの寄附は令和9年分です。"],
+                "寄附先を選ぶ前に決めておくこと": [from_now, "ワンストップを使う人は、寄附先の数を5団体以内に数えながら選びます。6つ目に寄附した時点で、すべての寄附が特例の対象外になります。"]}}
+
+
 def furusato_deadline() -> dict:
     rows = [
         ["寄附", f"{jp(YEAR_END)}までの寄附が令和8年分", f"{TODAY_MD}から{rel(YEAR_END)}", "何日の寄附がその年に数えられるかは、支払い方法で変わることがある。寄附先の案内で確認"],
@@ -62,7 +73,7 @@ def furusato_deadline() -> dict:
         ["ワンストップ特例の変更届", f"{jp(ONESTOP_CHANGE)}まで", f"{TODAY_MD}から{rel(ONESTOP_CHANGE)}", "申請後に住所などが変わった人だけ"],
         ["確定申告", f"{jp(KAKUTEI_START)}〜{md(KAKUTEI_END)}(原則)", f"{rel(KAKUTEI_END)}が期限", "ワンストップを使わない人、6団体以上に寄附した人"],
     ]
-    return page(
+    p = page(
         "/furusato/deadline/", "article", "/",
         "ふるさと納税はいつまで?寄附・ワンストップ・確定申告の期限",
         "ふるさと納税はいつまで。寄附・ワンストップ・確定申告の期限を日付で",
@@ -90,6 +101,8 @@ def furusato_deadline() -> dict:
         ["nta_1155", "soumu_deduction", "soumu_onestop"],
         secondary=["ふるさと納税 12月31日"],
     )
+    p["later"] = deadline_later()
+    return p
 
 
 def furusato_onestop() -> dict:
@@ -242,7 +255,7 @@ def nenmatsu_nenshi() -> dict:
                 "2026年末に窓口へ行く予定があるなら、行き先ごとに休みの日と、年内の最後の日を表で引けます。閉まっている間に出せる方法があるものは、右の列で引けます。"],
              "table": {"caption": "年末年始の窓口とサービス(2026年12月〜2027年1月)", "cols": ["窓口・サービス", "年末年始の扱い", "年内の最後の日・閉まっている間の方法"], "rows": [
                  ["税務署", "土曜・日曜・祝日と、12月29日から1月3日は閉庁", f"窓口は{md(d(2026, 12, 28))}まで。閉庁中も、時間外収受箱への投函や、郵便・信書便での送付ができる。e-Taxは次の行の休止日に注意"],
-                 ["e-Tax(国税の電子申告)", "12月29日から1月3日は休止の予定", f"年内は{md(d(2026, 12, 28))}の24時まで。{md(d(2027, 1, 4))}は8時30分から使える予定"],
+                 ["e-Tax(国税の電子申告)", f"{ETAX_STOP_FROM.month}月{ETAX_STOP_FROM.day}日から{ETAX_STOP_TO.month}月{ETAX_STOP_TO.day}日は休止の予定", f"年内は{md(ETAX_LAST_DAY)}の24時まで。{md(ETAX_RESUME)}は8時30分から使える予定"],
                  ["年金事務所", "土曜・日曜・祝日と、12月29日から1月3日は休業", f"窓口は{md(d(2026, 12, 28))}まで(平日の受付は午前8時30分から午後5時15分)"],
                  ["法務局", "国の行政機関で、12月29日から1月3日は休み", f"窓口は{md(d(2026, 12, 28))}まで"],
                  ["市役所・区役所", "自治体の条例で決まる", "住んでいる自治体の年末年始の案内で確認する"],
@@ -253,7 +266,7 @@ def nenmatsu_nenshi() -> dict:
             {"h2": "12月28日までに済ませること", "paras": [
                 f"窓口で出すものは、{md(d(2026, 12, 28))}が年内の最後の日です。それより後の締切が別にあるものは、下の表の日付で見分けます。"],
              "table": {"caption": "年内の締めに合わせる日", "cols": ["やること", "この日まで", "ひとこと"], "rows": [
-                 ["税務署・年金事務所・法務局の窓口に出す書類", md(d(2026, 12, 28)), "税務署は郵送なら閉庁中も出せる。e-Taxは29日から休止の予定"],
+                 ["税務署・年金事務所・法務局の窓口に出す書類", md(d(2026, 12, 28)), f"税務署は郵送なら閉庁中も出せる。e-Taxは{ETAX_STOP_FROM.day}日から休止の予定"],
                  ["年賀状を元日に届けるために出す", md(NENGA_NEW_YEAR), "目安。できるだけこの日までに出す"],
                  ["銀行の窓口で現金や新札を用意する", md(d(2026, 12, 30)), "12月31日は銀行の休日"],
                  [row_link("ふるさと納税の寄附", "/furusato/deadline/"), md(YEAR_END), "この日までの寄附が令和8年分"]]}},
@@ -395,6 +408,14 @@ def hitsuyo() -> dict:
     )
 
 
+def kanpu_later() -> dict:
+    """what the refund page says from 1/1: the 令和3年分 return is over, the next one to run out is 令和4年分"""
+    same = "医療費控除やふるさと納税を出し忘れていた年があるときは、この表で期限が残っているかを確認します。"
+    return {"from": "2027-01-01", "answer": f"還付申告は、翌年1月1日から5年間出せます。令和8年分の最初の日は{jp(REFUND_START)}で、期限は2031年12月31日です。",
+            "paras": {f"年分ごとの期限({TODAY_YMD}時点)": [
+                f"還付申告の期限は、年分ごとに5年先の12月31日です。令和2年分と令和3年分は、期限が過ぎました。令和4年分の期限は{jp(d(2027, 12, 31))}で、あと{days(d(2027, 12, 31))}日です。", same]}}
+
+
 def kanpu() -> dict:
     ex = [
         ["年の途中で退職し、年末調整を受けていない", "源泉徴収税額が納め過ぎになっているとき"],
@@ -403,7 +424,7 @@ def kanpu() -> dict:
         ["特定の寄附をした", "寄附金控除(ふるさと納税など)"],
         ["災害や盗難で資産に損害を受けた", "雑損控除"],
     ]
-    return page(
+    p = page(
         "/kakutei-shinkoku/kanpu/", "article", "/kakutei-shinkoku/",
         "還付申告はいつまで出せる?翌年1月1日から5年間・令和8年分の始まり",
         "還付申告はいつまで出せるか。翌年1月1日から5年間と、令和8年分の開始日",
@@ -414,10 +435,10 @@ def kanpu() -> dict:
             {"h2": "出せる期間", "paras": [
                 "確定申告の義務がなくても、源泉徴収や予定納税で納めた税金が計算上の税額より多いときは、還付申告で戻せます。",
                 f"還付申告書は、確定申告の期間とは関係なく、その年の翌年1月1日から5年間出せます。令和8年分の期間は{jp(REFUND_START)}から、{jp(d(2031, 12, 31))}までです。",
-                f"{md(REFUND_START)}は期間が始まる日です。国の窓口は{md(d(2027, 1, 3))}まで休みなので、窓口に出せるのは{md(d(2027, 1, 4))}からです。e-Taxも{md(d(2027, 1, 3))}までは休止の予定で、{md(d(2027, 1, 4))}は8時30分から使えます。令和8年分の作成コーナーを使い始められる日は、お知らせで確かめておきましょう。"],
+                f"{md(REFUND_START)}は期間が始まる日です。国の窓口は{md(d(2027, 1, 3))}まで休みなので、窓口に出せるのは{md(d(2027, 1, 4))}からです。e-Taxも{md(ETAX_STOP_TO)}までは休止の予定で、{md(ETAX_RESUME)}は8時30分から使えます。令和8年分の作成コーナーを使い始められる日は、お知らせで確かめておきましょう。"],
              "table": {"caption": "還付申告の対象になる主な場合(給与所得者)", "cols": ["場合", "適用する制度"], "rows": ex}},
             {"h2": f"年分ごとの期限({TODAY_YMD}時点)", "paras": [
-                f"還付申告の期限は、年分ごとに5年先の12月31日です。令和2年分は、2025年12月31日で期限が過ぎました。令和3年分の期限は{jp(d(2026, 12, 31))}で、あと{days(d(2026, 12, 31))}日です。e-Taxは12月29日から31日まで休止の予定なので、電子で送るなら{md(d(2026, 12, 28))}の24時までです。",
+                f"還付申告の期限は、年分ごとに5年先の12月31日です。令和2年分は、2025年12月31日で期限が過ぎました。令和3年分の期限は{jp(d(2026, 12, 31))}で、あと{days(d(2026, 12, 31))}日です。e-Taxは{ETAX_STOP_FROM.month}月{ETAX_STOP_FROM.day}日から{ETAX_YEAR_LAST_STOP.day}日まで休止の予定なので、電子で送るなら{md(ETAX_LAST_DAY)}の24時までです。",
                 "医療費控除やふるさと納税を出し忘れていた年があるときは、この表で期限が残っているかを確認します。"],
              "table": {"caption": "還付申告の期限(年分ごと)", "cols": ["年分", "出せる最初の日", "出せる最後の日", f"{TODAY_MD}から"], "num_cols": [3],
                        "rows": [[f"令和{n}年分", jp(d(2018 + n + 1, 1, 1)), jp(d(2018 + n + 5, 12, 31)), rel(d(2018 + n + 5, 12, 31), "期限が過ぎた")] for n in range(2, 9)]}},
@@ -436,6 +457,17 @@ def kanpu() -> dict:
         [("/iryouhi-koujo/", "医療費控除の計算と準備"), ("/kakutei-shinkoku/", "確定申告はいつまで"), ("/month/12/", "12月のやること"), ("/month/1/", "1月のやること")],
         ["nta_2030", "etax_hours"],
     )
+    p["later"] = kanpu_later()
+    return p
+
+
+def iryouhi_later() -> dict:
+    """what the medical expense page says from 1/1"""
+    return {"from": "2027-01-01",
+            "answer": "医療費控除の額は、支払った医療費から補てん分を引き、さらに10万円(総所得金額等が200万円未満はその5%)を引いた金額です。上限は200万円です。",
+            "paras": {"対象になる支払い": [
+                "対象は、自分と、生計を一にする配偶者やその他の親族のために支払った医療費です。その年の1月1日から12月31日までに支払った分で、未払いの医療費は、実際に支払った年の分になります。",
+                f"令和8年分の締めは{jp(YEAR_END)}で、過ぎました。2027年1月1日以降に支払う医療費は、令和9年分です。"]}}
 
 
 def iryouhi() -> dict:
@@ -445,7 +477,7 @@ def iryouhi() -> dict:
         ["差し引く基準額", "C", "10万円。総所得金額等が200万円未満の人は、その5%"],
         ["医療費控除の額", "A-B-C", "最高200万円"],
     ]
-    return page(
+    p = page(
         "/iryouhi-koujo/", "article", "/kakutei-shinkoku/",
         "医療費控除 いくらから?計算式・領収書の保管・出す時期(令和8年分)",
         "医療費控除はいくらから。計算式と、領収書の保管期間・出す時期",
@@ -474,6 +506,8 @@ def iryouhi() -> dict:
         ["nta_1120", "nta_2030"],
         secondary=["医療費控除 10万円"],
     )
+    p["later"] = iryouhi_later()
+    return p
 
 
 def pages() -> list[dict]:

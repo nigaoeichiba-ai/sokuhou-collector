@@ -57,6 +57,62 @@ def visible(html: str) -> str:
     return re.sub(r"<[^>]+>", "", html)
 
 
+class AfterTheYearEnd(unittest.TestCase):
+    """After 12/31 no page may count down to it or ask to act before it: the stages from 1/1 replace those blocks."""
+
+    def test_no_stale_count_in_january(self):
+        tmp, out = build("2027-01-02")
+        with tmp:
+            for rel, gone in (("furusato/deadline/index.html", "寄附の前に、確定申告をする年かどうか"), ("month/11/index.html", "年末まであと"),
+                              ("iryouhi-koujo/index.html", "年内に支払った領収書が対象になります"), ("kakutei-shinkoku/kanpu/index.html", "あと"),
+                              ("month/index.html", "年末まで")):
+                page = visible(text(out, rel))
+                if rel.startswith("kakutei"):
+                    self.assertIn("令和2年分と令和3年分は、期限が過ぎました", page)
+                    continue
+                self.assertNotIn(gone, page, rel)
+            left = [str(f.relative_to(out)) for f in out.rglob("*.html") if re.search(r'data-k="(?:days|weeks)" data-d="2026-12-31"', f.read_text(encoding="utf-8"))]
+            self.assertEqual(left, [])
+
+    def test_negative_a_page_without_its_stage_is_reported(self):
+        H.STALE.clear()
+        H.resolve("{days:2026-12-31}", date(2027, 1, 2))
+        self.assertEqual(H.STALE, ["days:2026-12-31"])
+        H.STALE.clear()
+
+    def test_the_newest_stage_wins_and_an_earlier_day_keeps_the_page(self):
+        def answer(day):
+            pages = [{"path": "/x/", "answer": "now", "sections": [], "later": [{"from": "2027-01-01", "answer": "second", "paras": {}}, {"from": "2026-12-01", "answer": "first", "paras": {}}]}]
+            os.environ["KURASHI_TODAY"] = day
+            try:
+                return H.prepare({}, {}, pages, SITE)[0]["answer"]
+            finally:
+                os.environ.pop("KURASHI_TODAY")
+        self.assertEqual([answer(d) for d in ("2026-11-30", "2026-12-01", "2027-01-01")], ["now", "first", "second"])
+
+
+class EtaxLedger(unittest.TestCase):
+    """Every sentence about e-Tax stopping names only days of the ledger (gen/pages_hub.py)."""
+
+    @staticmethod
+    def strange_days(sentence: str) -> set:
+        from sites.kurashi.gen import pages_hub as hub
+        known = {(x.month, x.day) for x in (*hub.ETAX_DEC_STOPS, hub.ETAX_LAST_DAY, hub.ETAX_STOP_FROM, hub.ETAX_YEAR_LAST_STOP, hub.ETAX_STOP_TO, hub.ETAX_RESUME)} | {(1, 1)}
+        return {(int(m), int(d)) for m, d in re.findall(r"(\d{1,2})月(\d{1,2})日", sentence)} - known
+
+    def test_pages(self):
+        checked = 0
+        for p in gen.all_pages():
+            for s in re.split(r"(?<=。)", " ".join(t for sec in p["sections"] for t in sec.get("paras", []))):
+                if "e-Tax" in s and "休止" in s:
+                    checked += 1
+                    self.assertEqual(self.strange_days(s), set(), (p["path"], s))
+        self.assertTrue(checked)
+
+    def test_negative_a_wrong_day_is_found(self):
+        self.assertEqual(self.strange_days("e-Taxは12月27日から休止の予定です。"), {(12, 27)})
+
+
 class DayCounts(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -107,7 +163,9 @@ class DayCounts(unittest.TestCase):
         self.assertTrue(found)
         for p in found:
             headings = {s.get("h2") for s in p["sections"]}
-            self.assertLessEqual(set(p["later"]["paras"]), headings, p["path"])      # a renamed heading would leave the old text up
+            stages = [p["later"]] if isinstance(p["later"], dict) else p["later"]
+            for stage in stages:
+                self.assertLessEqual(set(stage["paras"]), headings, p["path"])      # a renamed heading would leave the old text up
 
     def test_home_lists_only_deadlines_that_have_not_passed(self):
         before = visible(text(self.a, "index.html"))
@@ -183,10 +241,10 @@ class CalendarFiles(unittest.TestCase):
 
     def test_month_file_has_all_the_deadlines_of_the_month(self):
         s = self.ics("month-12.ics")
-        self.assertEqual(s.count("BEGIN:VEVENT"), 6)
-        self.assertEqual(s.count("BEGIN:VALARM"), 6)
-        self.assertEqual(s.count("END:VEVENT"), 6)
-        for d in ("20261220", "20261227", "20261228", "20261229", "20261231"):
+        self.assertEqual(s.count("BEGIN:VEVENT"), 8)
+        self.assertEqual(s.count("BEGIN:VALARM"), 8)
+        self.assertEqual(s.count("END:VEVENT"), 8)
+        for d in ("20261215", "20261220", "20261227", "20261228", "20261229", "20261231"):
             self.assertIn(f"DTSTART;VALUE=DATE:{d}", s)
         self.assertEqual(self.ics("month-1.ics").count("BEGIN:VEVENT"), 4)
 
@@ -221,7 +279,7 @@ class CalendarFiles(unittest.TestCase):
             self.assertIn("nenmatsu-shime.ics", html)
             self.assertIn("kanpu-r3-end.ics", html)
             self.assertFalse((out / "calendar" / "nengajo-hikiuke.ics").exists())
-            self.assertEqual((out / "calendar" / "month-12.ics").read_bytes().decode().count("BEGIN:VEVENT"), 5)
+            self.assertEqual((out / "calendar" / "month-12.ics").read_bytes().decode().count("BEGIN:VEVENT"), 6)
         finally:
             tmp.cleanup()
 

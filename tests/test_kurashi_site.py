@@ -5,6 +5,7 @@ the thin-page bar published as indexable, a main search term missing from the ti
 """
 from __future__ import annotations
 
+import importlib.util
 import json
 import re
 import tempfile
@@ -208,6 +209,33 @@ class TokushuPublished(unittest.TestCase):
         self.assertTrue(self.problem("2026年11月28日時点で未掲載(2026年12月1日確認)", "2026-12-01"))
         self.assertTrue(self.problem("特集ページは、まだ出ていません。2026年12月1日確認", "2026-12-01"))
         self.assertTrue(self.problem("2026年11月3日確認", "2026-12-01"))
+
+
+class HeadingBreaks(unittest.TestCase):
+    """Every article heading lists where it may break on a phone (shell.H1_BREAKS); a new or changed heading without it would be cut inside a word."""
+
+    @staticmethod
+    def load():
+        spec = importlib.util.spec_from_file_location("_kurashi_shell_test", SITE / "shell.py")
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        return m
+
+    def missing(self, headings):
+        known = self.load().H1_BREAKS
+        return [h for h in headings if h not in known or any(len(x.strip()) > 13 for x in known[h])]
+
+    def test_every_heading_is_listed(self):
+        pages = [json.loads(f.read_text(encoding="utf-8")) for f in (SITE / "content").glob("*.json")]
+        self.assertEqual(self.missing([p["h1"] for p in pages if p["path"] != "/"]), [])
+
+    def test_negative_a_new_heading_is_found(self):
+        self.assertEqual(self.missing(["まだ区切りのない新しい見出し"]), ["まだ区切りのない新しい見出し"])
+
+    def test_the_space_stays_outside_the_box(self):
+        got = self.load().phrases("確定申告 いつまで。令和8年分の期間は2027年2月16日から3月15日")
+        self.assertIn('<span class="heading-phrase">確定申告</span> <span class="heading-phrase">いつまで。</span>', got)
+        self.assertIn('<span class="heading-phrase">2月16日から</span>', got)
 
 
 class DeathReportStartDay(unittest.TestCase):

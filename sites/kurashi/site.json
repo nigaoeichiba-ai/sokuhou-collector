@@ -323,6 +323,20 @@
  },
  "deadlines": [
   {
+   "id": "nenkin-12",
+   "date": "2026-12-15",
+   "name": "公的年金の12月の支払い(所得税の精算)",
+   "lead": "",
+   "url": "/month/12/"
+  },
+  {
+   "id": "etax-nennai",
+   "date": "2026-12-28",
+   "name": "e-Taxで年内に送れる最後の日(24時まで)",
+   "lead": "",
+   "url": "/month/12/"
+  },
+  {
    "id": "nengajo-hikiuke",
    "date": "2026-12-20",
    "name": "年賀状の引受開始",

@@ -89,8 +89,11 @@ def prepare(cfg, spec, pages, site_dir):
     today = today_jst()
     cat = spec.get("deadlines", [])
     for p in pages:         # a page may carry what it says from a later day on (a month that has ended)
-        later = p.pop("later", None)
-        if later and today >= date.fromisoformat(later["from"]):
+        stages = p.pop("later", None) or []
+        stages = [stages] if isinstance(stages, dict) else stages
+        for later in sorted(stages, key=lambda x: x["from"]):       # the newest stage that has started wins
+            if today < date.fromisoformat(later["from"]):
+                continue
             p["answer"] = later["answer"]
             for s in p["sections"]:
                 if s.get("h2") in later["paras"]:

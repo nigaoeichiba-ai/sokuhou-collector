@@ -36,10 +36,12 @@ MONTH_ART = ("calendar", "cream", "月ごとの準備")
 # the catalog event -> the guide whose dialog the calendar opens, and the kind the calendar shows it as (prep / deadline / boundary = the year's end)
 EVENT_GUIDE = {"nengajo-hikiuke": "nengajo", "nengajo-motojitsu": "nengajo", "nengajo-hanbai-end": "nengajo", "gyosei-saigo-heijitsu": "holiday", "gyosei-yasumi": "holiday",
                "nenmatsu-shime": "furusato-deadline", "kanpu-start": "kanpu", "kanpu-r3-end": "kanpu", "onestop-henko": "donation", "kyotsu-honshiken": "kyotsu", "shinkoku-start": "kakutei-shinkoku",
-               "shinkoku-end": "kakutei-shinkoku"}
+               "shinkoku-end": "kakutei-shinkoku", "nenkin-12": "kakutei-shinkoku", "etax-nennai": "kanpu"}
 EVENT_KIND = {"kanpu-r3-end": "deadline", "onestop-henko": "deadline", "shinkoku-end": "deadline", "nengajo-hanbai-end": "deadline", "nenmatsu-shime": "boundary", "gyosei-saigo-heijitsu": "boundary",
-              "gyosei-yasumi": "boundary"}
+              "gyosei-yasumi": "boundary", "etax-nennai": "boundary"}
 EVENT_DESC = {
+    "nenkin-12": "公的年金の12月の支払い日です。この支払いで1年分の所得税を精算します。",
+    "etax-nennai": "e-Taxで年内に送るなら、この日の24時までです。29日から31日は休止の予定です。",
     "nengajo-hikiuke": "2027年用の年賀状の引き受けが始まります。この日より前に出した分は、通常の郵便として扱われます。",
     "nengajo-motojitsu": "元日に届けるための差し出し日の目安です。この日までに出しても、元日の到着が保証されるわけではありません。",
     "nengajo-hanbai-end": "年賀はがきの販売の最終日です。販売は2026年11月2日から2027年1月15日までです。",
@@ -110,12 +112,48 @@ def short(t: str, n: int = 22) -> str:
     return t if len(t) <= n else t[:n - 1] + "…"
 
 
+# where each <h1> may break: "/" marks a boundary. A phone cuts a long Japanese heading inside a word otherwise (word-break:auto-phrase is not in every browser).
+# A heading that is not listed here falls back to the punctuation rule below; tests/test_kurashi_site.py fails for a page heading that is missing.
+H1_BREAKS = {s.replace("/", ""): s.split("/") for s in (
+    "ふるさと納税 /いつまで。/寄附・/ワンストップ・/確定申告の/期限を/日付で",
+    "ふるさと納税 /ワンストップ /期限。/5団体の/条件と、/変更届は/翌年1月10日",
+    "医療費控除 /領収書は/5年間保管。/いくらから/控除されるかの/計算式",
+    "花粉症 /薬 /いつから/飲むか。/飛散開始の/1週間前までの/準備",
+    "ふるさと納税 /確定申告で/受けるとき。/控除額の/計算と/申告書の/書き方",
+    "確定申告 /必要な人 /会社員の/条件。/副収入/20万円を含む/7つのケース",
+    "確定申告 /準備。/いつから/何を/集めるかと、/書類の/一覧",
+    "還付申告 /いつまで/出せるか。/翌年1月1日から/5年間と、/令和8年分の/開始日",
+    "確定申告 /いつまで。/令和8年分の/期間は/2027年/2月16日から/3月15日",
+    "出生届 /いつまで。/14日以内の/数え方は/生まれた日が/1日目、/児童手当の/請求の/時期も",
+    "要介護認定 /申請 /流れ。/窓口と、/申請から/30日以内の/処分の/決まり",
+    "結婚 /手続き /一覧。/婚姻届の/決まりと、/住所・世帯の/14日の期限",
+    "死亡 /手続き /期限。/死亡届7日から/相続税/10か月までを/日付で計算",
+    "国民年金 /退職 /手続き。/会社を/辞めたときの/14日と/20日の/日付の計算",
+    "人生の節目の/手続き。/引越し・出生・/退職・結婚・/死亡・介護の/期限と/提出先",
+    "初日不算入/とは。/手続きの/期限の/数え方と、/このサイトの/確認の/しかた",
+    "1月 /やること。/ワンストップの/変更届・/還付申告・/共通テストの/日付",
+    "11月 /やること。/年末調整・/ふるさと納税・/医療費・/年賀状の/準備",
+    "12月 /やること。/年賀状・/年末の休み・/年内の締めを/日付で",
+    "2月 /やること。/確定申告の/開始日と/医療費控除・/花粉の準備",
+    "3月 /やること。/確定申告の/期限と、/引越し・退職の/期限の/数え方",
+    "月別 /やること。/11月から/3月までの/手続きと/準備を/期限の順に",
+    "車検証 /住所変更 /引っ越しは/15日以内。/運転免許証は/マイナ免許証/かで変わる",
+    "引っ越し /転出届 /いつまで。/引っ越す/前に出し、/転入届は/14日以内。/最終日の/計算",
+    "引っ越し/手続き一覧。/期限と/提出先を、/一つの表に",
+    "年賀状 /いつまでに/出すか。/2027年用は/12月20日に/引受開始、/元日に/届けるための/差し出しの/目安は/12月27日",
+    "年末調整 /いつまで。/書類の/提出日は/会社が/決めます。/出す書類の/種類と/令和8年分の/変更点",
+    "役所の/年末年始休みは/いつから/いつまで。/国は/12月29日から/1月3日、/市区町村は/条例で/決まる",
+    "新生活 /手続き。/4月1日に/入居した場合の/期限を、/日付で/並べた/カレンダー",
+)}
+
+
 def phrases(text: str) -> str:
     """a title in phrases that do not break in the middle (the template's heading-phrase): cut after 。 、 and spaces; a phrase of more than 13 characters is left to wrap"""
-    parts = [x for x in re.split(r"(?<=[。、！？ 　])", text) if x]
+    parts = H1_BREAKS.get(text) or [x for x in re.split(r"(?<=[。、！？ 　])", text) if x]
     out = []
     for x in parts:
-        out.append(f'<span class="heading-phrase">{e(x)}</span>' if len(x.strip()) <= 13 else e(x))
+        core = x.rstrip()
+        out.append((f'<span class="heading-phrase">{e(core)}</span>' if len(core) <= 13 else e(core)) + x[len(core):])      # the space stays outside the box
     return "".join(out)
 
 

@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-30",
- "data_basis": "2026年11月28日確認",
+ "updated": "2026-12-01",
+ "data_basis": "2026年12月1日確認",
  "sources": [
   "post_nenga",
   "egov_kyujitsu",
@@ -31,7 +31,7 @@
     "役所の窓口が必要な手続きは、12月28日までに済ませるか、年明けの1月4日以降に回します。"
    ],
    "table": {
-    "caption": "12月の項目(確認日 2026年11月28日)",
+    "caption": "12月の項目(確認日 2026年12月1日)",
     "cols": [
      "日付",
      "{today}から",
@@ -42,6 +42,15 @@
      1
     ],
     "rows": [
+     [
+      "2026年12月15日(火)",
+      "{rel:2026-12-15}",
+      "公的年金の12月の支払い。この支払いで1年分の所得税を精算する",
+      {
+       "text": "確定申告",
+       "href": "/kakutei-shinkoku/"
+      }
+     ],
      [
       "2026年12月20日(日)",
       "{rel:2026-12-20}",
@@ -67,6 +76,15 @@
       {
        "text": "年末年始の休み",
        "href": "/nenmatsu-nenshi/"
+      }
+     ],
+     [
+      "2026年12月28日(月)",
+      "{rel:2026-12-28}",
+      "e-Taxで年内に送るならこの日の24時まで(29日から31日は休止の予定)",
+      {
+       "text": "還付申告",
+       "href": "/kakutei-shinkoku/kanpu/"
       }
      ],
      [
@@ -179,6 +197,8 @@
   }
  ],
  "deadline_ids": [
+  "nenkin-12",
+  "etax-nennai",
   "nengajo-hikiuke",
   "nengajo-motojitsu",
   "gyosei-saigo-heijitsu",
