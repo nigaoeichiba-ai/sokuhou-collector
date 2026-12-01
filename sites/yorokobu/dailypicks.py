@@ -25,7 +25,7 @@ KIND_KEY = {"実用品": "practical", "食べもの・飲みもの": "food", "�
 MOOD_VARIANTS = 2
 MALL_URL = re.compile(r"item\.rakuten\.co\.jp/[A-Za-z0-9_.-]+/[A-Za-z0-9_.%-]+|thumbnail\.image\.rakuten\.co\.jp/@0_mall/|item-shopping\.c\.yimg\.jp/"
                       r"|store\.shopping\.yahoo\.co\.jp/[A-Za-z0-9_-]+/[A-Za-z0-9_.-]+|amazon\.co\.jp/(?:dp|gp/product)/B0[A-Z0-9]{8}")   # a shop's product or picture URL
-MALL_FIELDS = ("name", "url", "img", "image", "price", "shop", "shop_code", "reviews", "rating")   # what the shop's API gives: never stored in a public file (only the item code is)
+MALL_FIELDS = ("name", "url", "img", "image", "price", "shop", "shop_code", "reviews", "rating", "aff", "affiliateUrl")   # what the shop's API gives: never stored in a public file (only the item code is)
 COPY_RUN = 14          # a stretch of this many characters shared with the shop's page counts as copied
 # claims a shop may make and an editor may not: absolute words, medical effects, "the most", and the hype of an advertisement
 BANNED = ["絶対", "必ず", "No.1", "No１", "ナンバーワン", "最安", "日本一", "世界一", "最高", "完璧", "全員", "誰でも", "間違いなく", "大人気", "爆売れ", "話題の",

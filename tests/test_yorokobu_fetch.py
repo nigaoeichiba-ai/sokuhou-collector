@@ -1,7 +1,9 @@
 import json
+import re
 import unittest
 import urllib.error
 from datetime import datetime
+from pathlib import Path
 
 from sites.yorokobu import fetch, picking
 from sites.yorokobu.content import pair_key
@@ -79,12 +81,21 @@ class UrlAndTitleTest(unittest.TestCase):
     WRAPPED = ("https://hb.afl.rakuten.co.jp/hgc/DUMMYID1.DUMMYID2.DUMMYID1.DUMMYID3/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdemo-shop%2Fdemo-item-a%2F"
                "&m=http%3A%2F%2Fm.rakuten.co.jp%2Fdemo-shop%2Fi%2F10000001%2F&rafcid=wsc_i_is_APP")
 
-    def test_the_item_url_is_kept_exactly_as_given_and_no_affiliate_link_is_stored(self):
+    def test_the_apis_affiliate_url_is_kept_exactly_as_given_and_the_page_is_kept_apart(self):
         url = "https://item.rakuten.co.jp/s/x/?rafcid=wsc_i_ra_0123"
         n = rakuten.normalize({**raw_item("a1", 2000), "itemUrl": url, "affiliateUrl": self.WRAPPED})
         self.assertEqual(n["url"], url)                              # not cleaned of its tracking
-        self.assertNotIn("aff", n)
-        self.assertFalse(hasattr(rakuten, "clean_item_url") or hasattr(rakuten, "sized_image") or hasattr(rakuten, "page_url"))
+        self.assertEqual(n["aff"], self.WRAPPED)                     # not one character changed
+        self.assertFalse(hasattr(rakuten, "clean_item_url") or hasattr(rakuten, "sized_image"))
+
+    def test_asked_with_an_affiliate_id_the_item_url_is_a_redirect_and_the_page_is_cut_out_of_it(self):
+        n = rakuten.normalize({**raw_item("a1", 2000), "itemUrl": self.WRAPPED, "affiliateUrl": self.WRAPPED})
+        self.assertEqual(n["url"], "https://item.rakuten.co.jp/demo-shop/demo-item-a/")
+        self.assertEqual(n["aff"], self.WRAPPED)
+
+    def test_without_an_affiliate_url_none_is_stored_and_none_is_made_up(self):
+        for given in ({}, {"affiliateUrl": ""}, {"affiliateUrl": None}):
+            self.assertNotIn("aff", rakuten.normalize({**raw_item("a1", 2000), **given}))
 
     def test_promotions_are_dropped_from_titles(self):
         raw = "クーポン有10/4/20時〜10/9/1:59 名入れ ギフト 財布 ベルト 【送料無料】 ≪540円で世界に一つ≫ 刻印"
@@ -101,6 +112,26 @@ class UrlAndTitleTest(unittest.TestCase):
         self.assertNotIn("&amp;m=", card)                                      # no m=: there is no mobile URL to give
         self.assertNotIn("trk", card)
         self.assertEqual(build.search_link(cfg, "ギフト"), "https://hb.afl.rakuten.co.jp/hgc/OUR.ID/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25AE%25E3%2583%2595%25E3%2583%2588%2F")
+
+
+class FetchersAskWithOurIdTest(unittest.TestCase):
+    """Every fetch of yorokobu's Rakuten products sends the site's affiliate ID: without it the API gives no affiliateUrl (owner, 2026-12-01: the links are the API's URLs)."""
+
+    FETCHERS = ("fetch.py", "refresh.py", "items_fresh.py", "compare_fetch.py", "ranking.py")
+
+    @staticmethod
+    def asks_with_the_id(source: str) -> bool:
+        calls = re.findall(r"rakuten\.Client\((.*)\)", source)
+        return bool(calls) and all('affiliate_id=cfg["rakuten_affiliate_id"]' in c for c in calls)
+
+    def test_the_five_fetchers(self):
+        folder = Path(__file__).resolve().parents[1] / "sites" / "yorokobu"
+        for name in self.FETCHERS:
+            self.assertTrue(self.asks_with_the_id((folder / name).read_text(encoding="utf-8")), name)
+
+    def test_a_fetcher_without_the_id_is_found(self):
+        for bad in ('client = rakuten.Client(a, k, referer=r, affiliate_id=None)', 'client = rakuten.Client(a, k, referer=r)', ''):
+            self.assertFalse(self.asks_with_the_id(bad), bad)
 
 
 class ClientTest(unittest.TestCase):

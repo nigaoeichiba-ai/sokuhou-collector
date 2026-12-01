@@ -154,7 +154,7 @@ def _client() -> rakuten.Client | None:
     if not (app_id and key):
         return None
     cfg = json.loads((ROOT / "sites" / "yorokobu" / "config.json").read_text(encoding="utf-8"))
-    return rakuten.Client(app_id, key, referer=cfg["site_url"].rstrip("/") + "/", affiliate_id=None)
+    return rakuten.Client(app_id, key, referer=cfg["site_url"].rstrip("/") + "/", affiliate_id=cfg["rakuten_affiliate_id"])
 
 
 def main(argv: list[str] | None = None) -> int:

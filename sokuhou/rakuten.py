@@ -106,6 +106,18 @@ def _first_image(item: dict) -> str:
     return ""
 
 
+def page_url(item_url: str) -> str:
+    """The Ichiba page of a product, for the places that need the page itself (the ♡ keeps it).  Asked with an affiliate ID, the API's `itemUrl` is a redirect
+    (hb.afl.rakuten.co.jp/...?pc=<the page>&...): then the page is its `pc` value, cut out and not changed.  Any other URL is returned as it is.  Never used to make a link of a product
+    the API gave a link for: that link is `affiliateUrl`, as it is."""
+    parts = urllib.parse.urlsplit(item_url)
+    if parts.netloc == "hb.afl.rakuten.co.jp":
+        pc = urllib.parse.parse_qs(parts.query).get("pc", [""])[0]
+        if pc.startswith("https://"):
+            return pc
+    return item_url
+
+
 def _num(v, default=0.0) -> float:
     try:
         return float(v)
@@ -143,7 +155,8 @@ def normalize(item: dict) -> dict | None:
     """The few fields the site needs; None when the item cannot be shown (no price, link or image)."""
     item = item.get("Item", item)  # formatVersion 1 wraps each item
     name = clean_title((item.get("itemName") or "").strip())
-    url = item.get("itemUrl") or ""                                 # as the API gave it (asked without our affiliate ID, it is the product's own page); never changed
+    url = page_url(item.get("itemUrl") or "")                       # the product's own page
+    aff = item.get("affiliateUrl") or ""                            # the affiliate link the API made for the affiliate ID it was asked with (empty without one): kept as it is, not one character changed
     price = int(_num(item.get("itemPrice")))
     image = _first_image(item)
     if not (name and url.startswith("https://") and price > 0 and image):
@@ -153,6 +166,7 @@ def normalize(item: dict) -> dict | None:
         "name": name,
         "price": price,
         "url": url,
+        **({"aff": aff} if aff.startswith("https://") else {}),
         "image": image,
         "shop": (item.get("shopName") or "").strip(),
         "shop_code": item.get("shopCode") or "",
