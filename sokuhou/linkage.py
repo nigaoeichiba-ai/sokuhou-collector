@@ -16,6 +16,7 @@ Two halves, one file:
      url-as-anchor   the visible text of a link is a URL or a bare domain (owner rule 2026-11-13: a link is worded, never an address)
      affiliate-missing  a page names an affiliated advertiser (data/linkage/advertisers.json) but has no affiliate link for it (asked only where a link may be placed: a mall, or an advertiser whose obtained code is registered)
      affiliate-original an A8 / AccessTrade / ValueCommerce ad that is not the obtained code, character for character (sokuhou/adcodes.py; Yahoo! formula links are not judged)
+     rakuten-original  on a site listed in data/rakuten_link_codes.json "enforced": a Rakuten address that is not a code the affiliate screen issued, or whose words do not say the destination (sokuhou/rakutenlinks.py)
      site rules      sites/<site>/linkcheck.py check(root, base, pages) -> [key, ...] for what only that site knows (trend: the flash list; kaidoki: the home's schedule vs /calendar/)
    Modes (data/sites.json "linkage", default "shadow"): stop = any finding stops; ratchet = a finding that is not in data/linkage/baseline_<site>.json stops
    (what existed when the gate was introduced is listed there and shrinks; never grows by hand); shadow = printed only.
@@ -29,7 +30,7 @@ import sys
 from pathlib import Path
 from urllib.parse import urlparse
 
-from sokuhou import adcodes
+from sokuhou import adcodes, rakutenlinks
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "linkage"
@@ -225,8 +226,14 @@ def _originals(pages: dict[str, Info]) -> list[str]:
     return [f"affiliate-original|{p}|an ad that is not the obtained code: {bad[0]}" for p, i in sorted(pages.items()) for bad in [adcodes.problems(i.html, rows)] if bad]
 
 
+def _rakuten(pages: dict[str, Info], site: str) -> list[str]:
+    if site not in rakutenlinks.load().get("enforced", []):
+        return []
+    return [f"rakuten-original|{p}|{bad[0]}" for p, i in sorted(pages.items()) for bad in [rakutenlinks.problems(i.html)] if bad]
+
+
 def _affiliate(pages: dict[str, Info], site: str) -> list[str]:
-    out = _originals(pages)
+    out = _originals(pages) + _rakuten(pages, site)
     ads = [ad for ad in load_advertisers(site) if link_wanted(ad, site)]
     if not ads:
         return out

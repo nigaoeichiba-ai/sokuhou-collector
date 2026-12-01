@@ -35,6 +35,7 @@ from sites.kuma import rankfacts as rankfacts_mod  # noqa: E402
 from sites.kuma import originnames as originnames_mod  # noqa: E402
 from sites.kuma import sourcetext as sourcetext_mod  # noqa: E402
 from sites.kuma import rakuten_widget as rakuten_widget_mod  # noqa: E402
+from sokuhou import rakutenlinks  # noqa: E402
 from sites.kuma import research as research_mod  # noqa: E402
 from sites.kuma import retired as retired_mod  # noqa: E402
 from sites.kuma import season as season_mod  # noqa: E402
@@ -821,10 +822,10 @@ GOODS = [
 ]
 
 
-def rakuten_url(cfg: dict, target: str) -> str:
-    """Rakuten Affiliate link to a Rakuten Ichiba page (here: a search results page, so it never goes stale)."""
-    enc = quote(target, safe="")
-    return f"https://hb.afl.rakuten.co.jp/hgc/{cfg['rakuten_affiliate_id']}/?pc={enc}&m={enc}"      # the formula of the Rakuten Web Service spec: nothing after the ID, no tracking ID
+def rakuten_link(query: str) -> str:
+    """The Rakuten link to the search results of a word: the code the affiliate screen issued, as it is; only the words are ours (sokuhou/rakutenlinks.py).
+    A word without an issued code stops the build."""
+    return rakutenlinks.search_anchor(query)
 
 
 def amazon_url(cfg: dict, query: str) -> str:
@@ -875,9 +876,7 @@ def guide_goods_box(slug: str, cfg: dict) -> str:
         return ""
     rows_r, rows_a = "", ""
     for g in items:
-        target = "https://search.rakuten.co.jp/search/mall/" + quote(g["query"], safe="") + "/"
-        rows_r += (f'<li><a href="{esc(rakuten_url(cfg, target))}" target="_blank" rel="nofollow sponsored noopener">'
-                   f'<span class="pr-note">PR</span>{esc(g["title"])}を楽天市場で探す</a></li>')
+        rows_r += f'<li><span class="pr-note">PR</span>{rakuten_link(g["query"])}</li>'
         if cfg.get("amazon_tracking_id"):
             rows_a += (f'<li><a href="{esc(amazon_url(cfg, g["query"]))}" target="_blank" rel="nofollow sponsored noopener">'
                        f'<span class="pr-note">PR</span>{esc(g["title"])}をAmazonで探す</a></li>')
@@ -898,9 +897,7 @@ def next_action_box(cfg: dict, reason: str, *, with_a8: bool = False) -> str:
         return ""
     rows_r, rows_a = "", ""
     for g in (x for x in GOODS if x["title"] in NEXT_ACTION_ITEMS):
-        target = "https://search.rakuten.co.jp/search/mall/" + quote(g["query"], safe="") + "/"
-        rows_r += (f'<li><a href="{esc(rakuten_url(cfg, target))}" target="_blank" rel="nofollow sponsored noopener">'
-                   f'<span class="pr-note">PR</span>{esc(g["title"])}を楽天市場で探す</a></li>')
+        rows_r += f'<li><span class="pr-note">PR</span>{rakuten_link(g["query"])}</li>'
         if cfg.get("amazon_tracking_id"):
             rows_a += (f'<li><a href="{esc(amazon_url(cfg, g["query"]))}" target="_blank" rel="nofollow sponsored noopener">'
                        f'<span class="pr-note">PR</span>{esc(g["title"])}をAmazonで探す</a></li>')
@@ -941,12 +938,10 @@ def a8_goods_sections() -> str:
 def goods_page(d: dict, cfg: dict, preview: bool) -> str:
     cards = ""
     for g in GOODS:
-        target = "https://search.rakuten.co.jp/search/mall/" + quote(g["query"], safe="") + "/"
         pts = "".join(f"<li>{esc(p)}</li>" for p in g["points"])
         cards += (f'<div class="goods-card"><h3>{esc(g["title"])}</h3><ul>{pts}</ul>'
                   f'<p style="margin:0;font-size:.88rem"><a href="/guide/{g["guide"][0]}/">{esc(g["guide"][1])}</a>を読む</p>'
-                  f'<div class="goods-cta"><a href="{esc(rakuten_url(cfg, target))}" target="_blank" rel="nofollow sponsored noopener">'
-                  f'<span class="pr-note">PR</span>楽天市場で探す</a></div>'
+                  f'<div class="goods-cta goods-cta-rakuten"><span class="pr-note">PR</span>{rakuten_link(g["query"])}</div>'
                   + (f'<div class="goods-cta goods-cta-amazon"><a href="{esc(amazon_url(cfg, g["query"]))}" target="_blank" rel="nofollow sponsored noopener">'
                      f'<span class="pr-note">PR</span>Amazonで探す</a></div>' if cfg.get("amazon_tracking_id") else "")
                   + '</div>')

@@ -9,6 +9,7 @@ import unittest
 
 from sites.kuma import build as kuma_build
 from sites.kuma import content as kuma_content
+from sokuhou import rakutenlinks
 
 URL_TEXT = re.compile(r"^(https?://|www\.)\S+$|^[\w-]+(\.[\w-]+)*\.(com|jp|net|org)(/\S*)?$")
 
@@ -44,7 +45,9 @@ class KumaGuideBoxTest(unittest.TestCase):
         for slug in kuma_build.GUIDE_GOODS_SLUGS:
             html = self.guide(slug)
             box = html.split('<aside class="pr-guide-box">', 1)[1].split("</aside>", 1)[0]
-            rk = re.findall(r'<a href="https://hb\.afl\.rakuten\.co\.jp/hgc/aaaa\.bbbb\.cccc\.dddd/\?pc=[^"]+" target="_blank" rel="nofollow sponsored noopener"><span class="pr-note">PR</span>[^<]+</a>', box)
+            # the Rakuten link is the code the affiliate screen issued, with the PR mark in front of it (not inside: only the words may change)
+            rk = re.findall(r'<li><span class="pr-note">PR</span><a href="https://hb\.afl\.rakuten\.co\.jp/[^>]+>[^<]+</a></li>', box)
+            self.assertEqual(rakutenlinks.problems(box), [], slug)
             am = re.findall(r'<a href="https://www\.amazon\.co\.jp/s\?k=[^"]+&amp;tag=amazonmacs-22" target="_blank" rel="nofollow sponsored noopener"><span class="pr-note">PR</span>[^<]+</a>', box)
             self.assertTrue(rk and am, slug)
             self.assertEqual(len(rk), box.count("hb.afl.rakuten"), slug)

@@ -19,7 +19,7 @@ except ImportError:
 
 from sites.kuma import build, charts, content, indexing
 from sites.kuma import live as live_mod
-from sokuhou import sitecheck
+from sokuhou import rakutenlinks, sitecheck
 from sokuhou.sitekit import BuildError
 from sokuhou.sources import env_kuma
 
@@ -570,10 +570,12 @@ class GoodsTest(unittest.TestCase):
 
     def test_links_carry_the_ids_and_are_marked_sponsored(self):
         html = self.read("goods/index.html")
-        self.assertIn("https://hb.afl.rakuten.co.jp/hgc/aaaa1111.bbbb2222.cccc3333.dddd4444/?pc=", html)
+        self.assertEqual(rakutenlinks.problems(html), [])          # every Rakuten link is a code the affiliate screen issued, character for character
+        for g in build.GOODS:
+            self.assertIn(rakutenlinks.search_anchor(g["query"]), html)
         self.assertIn("https://www.amazon.co.jp/s?k=%E3%82%AF%E3%83%9E%E9%88%B4&amp;tag=amazonmacs-22", html)
-        self.assertEqual(html.count('target="_blank" rel="nofollow sponsored noopener">'), 16)  # eight goods x two shops (the links the site puts together)
-        self.assertEqual(html.count("楽天市場で探す"), 8)
+        self.assertEqual(html.count('target="_blank" rel="nofollow sponsored noopener">'), 8)  # the Amazon links (the ones the site puts together)
+        self.assertEqual(html.count("の検索結果</a>"), 8)
         self.assertEqual(html.count("Amazonで探す"), 8)
 
     def test_no_a8_link_and_no_empty_a8_section_without_an_obtained_original(self):
