@@ -304,9 +304,10 @@ def check_rewrite(old: str, new: str, site: str | None = None, kind: str = "head
     if is_search_text(site or "", old):
         return ["a search phrase, title or name of a theme: not reworded (SEO, owner policy: no change without evidence)"]
     # a description the build cut to length ends mid-sentence; finishing it guesses words the source does not have
-    # (2026-11-04: 70 such rows, e.g. source 「決めてもらえます。」 completed as 「決められます。」)
+    # (2026-11-04: 70 such rows, e.g. source 「決めてもらえます。」 completed as 「決められます。」; a SHORTER whole sentence is the same guess, and
+    # putting it in place of the cut text left the rest of the sentence behind it, found 2026-12-01: 「…選べます。だ大きさを決められます。」)
     if kind == "description" and len(old) > 20 and not re.search(r"[。．！？!?」』)）]$", old.rstrip()) \
-            and re.search(r"[。．！？!?」』)）]$", new) and len(new) > len(old) - 2:
+            and re.search(r"[。．！？!?」』)）]$", new):
         return ["completes a description that the build cut to length (the ending would be a guess)"]
     if re.search(r"[<>\n]|https?:|\*\*", new):
         bad.append("markup, newline or a URL in the new text")
@@ -498,8 +499,24 @@ def add_entry(site: str, old: str, new: str, by: str = "codex", why: str = "", k
     return True, []
 
 
+SENTENCE_ENDS = "。．！？!?"
+# what may follow an original inside a longer text: the end of a value, a line or a tag, a bracket, a separator - not a letter of the same sentence
+PIECE_ENDS = set(" \t\r\n　\"'<>|｜[]{}()（）「」『』\\")
+
+
+def whole_piece(text: str, end: int, old: str, new: str) -> bool:
+    """True when `old`, found inside a longer text and stopping at `end`, may be replaced there.  An original that stops in the middle of a sentence (a text the build cut to
+    length) is not: the replacement would leave the rest of the sentence behind the new wording (2026-12-01, about 50 broken descriptions on yorokobu)."""
+    if end >= len(text) or old[-1] in SENTENCE_ENDS:
+        return True
+    if text[end] in SENTENCE_ENDS:                           # the sentence ends right after it; but never 「。。」
+        return new[-1:] not in SENTENCE_ENDS
+    return text[end] in PIECE_ENDS
+
+
 class Rewriter:
-    """Applies the dictionary to a page's HTML: whole text nodes and attribute values by exact match; a long original (12+ characters) also inside a longer text."""
+    """Applies the dictionary to a page's HTML: whole text nodes and attribute values by exact match; a long original (12+ characters) also inside a longer text, but never
+    one that stops in the middle of a sentence there (whole_piece)."""
 
     def __init__(self, entries: list[dict]):
         self.exact = {norm(e["from"]): e["to"] for e in entries}
@@ -523,7 +540,7 @@ class Rewriter:
             out, i, changed = [], 0, False
             while i < len(plain):
                 for k in self.index.get(plain[i:i + 8], ()) if i + 8 <= len(plain) else ():
-                    if plain.startswith(k, i):
+                    if plain.startswith(k, i) and whole_piece(plain, i + len(k), k, self.long[k]):
                         self.hits[k] += 1
                         out.append(self.long[k])
                         i += len(k)
@@ -1028,17 +1045,17 @@ def _short_pattern(old: str, is_json: bool) -> re.Pattern:
     return re.compile(rf'(?<![^\s>"\'「])({o})(?![^\s<"\'」])')
 
 
-def _count(raw: str, old: str, is_json: bool) -> int:
+def _count(raw: str, old: str, is_json: bool, new: str = "") -> int:
     if is_json and _under_denied_key(raw, old):
         return 0
-    if len(old) >= 12:
-        return raw.count(old)
+    if len(old) >= 12:                                        # only the places _replace would change
+        return sum(whole_piece(raw, m.end(), old, new) for m in re.finditer(re.escape(old), raw))
     return len(_short_pattern(old, is_json).findall(raw)) if is_json else sum(raw.count(f"{q}{old}{r}") for q, r in (('"', '"'), ("'", "'"), (">", "<")))
 
 
 def _replace(raw: str, old: str, new: str, is_json: bool) -> str:
     if len(old) >= 12:
-        return raw.replace(old, new)
+        return re.sub(re.escape(old), lambda m: new if whole_piece(raw, m.end(), old, new) else old, raw)
     if is_json:
         return _short_pattern(old, is_json).sub(lambda m: m.group(0).replace(f'"{old}"', f'"{new}"'), raw)
     for q, r in (('"', '"'), ("'", "'"), (">", "<")):
@@ -1055,7 +1072,7 @@ def source_plan(site: str) -> list[tuple[Path, str, str, int]]:
         except (OSError, UnicodeDecodeError):
             continue
         for e in entries:
-            n = _count(raw, e["from"], p.suffix.lower() == ".json")
+            n = _count(raw, e["from"], p.suffix.lower() == ".json", e["to"])
             if n:
                 plan.append((p, e["from"], e["to"], n))
     return plan

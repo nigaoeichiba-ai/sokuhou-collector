@@ -796,6 +796,40 @@ class CutDescriptionTest(unittest.TestCase):
         self.assertFalse(any("cut to length" in b for b in sl.check_rewrite(whole, whole + "持ち帰り袋も用意します。", "yorokobu", "description")))
 
 
+class CutLineTest(unittest.TestCase):
+    """2026-12-01: a dictionary line whose original stops mid-sentence replaced the first part of a longer text and left the rest behind it
+    (live: 「…大きさを選べます。だ大きさを決められます。」)."""
+
+    CUT = "徒歩、自転車、車のどれで通うかを聞けば、持ち手の長さと畳んだ時の大きさを選べます"
+    NEW = "徒歩、自転車、車のどれで通うかを聞けば、持ち手の長さと畳んだときの大きさを選べます。"
+    FULL = "徒歩、自転車、車のどれで通うかを聞けば、持ち手の長さと畳んだ時の大きさを選べますし、畳んだ大きさを決められます。"
+
+    def test_a_shorter_whole_sentence_for_a_cut_description_is_refused(self):
+        bad = sl.check_rewrite(self.CUT, self.NEW[:-12] + "。", "yorokobu", "description")
+        self.assertTrue(any("cut to length" in b for b in bad), bad)
+
+    def test_the_page_is_not_changed_in_the_middle_of_a_sentence(self):
+        rw = sl.Rewriter([{"from": self.CUT, "to": self.NEW}])
+        page = f"<p>{self.FULL}</p>"
+        self.assertEqual(rw.page(page), page)
+        self.assertEqual(rw.page(f"<p>{self.CUT}</p>"), f"<p>{self.NEW}</p>")                 # the whole text is still replaced
+
+    def test_the_source_is_not_changed_in_the_middle_of_a_sentence(self):
+        raw = json.dumps({"lead": self.FULL, "other": self.CUT}, ensure_ascii=False)
+        self.assertEqual(sl._count(raw, self.CUT, True), 1)
+        data = json.loads(sl._replace(raw, self.CUT, self.NEW, True))
+        self.assertEqual(data["lead"], self.FULL)
+        self.assertEqual(data["other"], self.NEW)
+
+    def test_whole_sentences_and_headings_inside_longer_text_are_still_replaced(self):
+        first, second = "包装をほどく前に一言を添えます。", "包装を開ける前に一言を添えます。"
+        self.assertEqual(sl._replace(f'"{first}次に品を見ます。"', first, second, True), f'"{second}次に品を見ます。"')
+        head = "贈り物を選ぶ前に確かめること"
+        self.assertEqual(sl._replace(f"<h2>{head}</h2> {head} | サイト", head, "贈る前の確認", False).count("贈る前の確認"), 2)
+        self.assertEqual(sl._replace(f'"{head}。"', head, "贈る前に確かめること", True), '"贈る前に確かめること。"')
+        self.assertEqual(sl._replace(f'"{head}。"', head, "贈る前に確かめます。", True), f'"{head}。"')                # never 「。。」
+
+
 class LearnedRuleTest(unittest.TestCase):
     def test_the_vague_question_heading_rule_is_learned(self):
         ids = lambda t: {r for r, _ in sl.short_flags(sl.Unit("heading", t), "yorokobu")}
