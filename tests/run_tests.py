@@ -57,7 +57,7 @@ def owned_patterns() -> tuple[dict[str, list[str]], set[str]]:
 
 OWNED, IN_CORE = owned_patterns()
 # the only skips CI accepts: the browser tests that are run on the owner's PC (CI measures the real build with sokuhou.layoutcheck instead)
-ALLOWED_SKIPS = ("browser checks run locally", "the private content is not here")   # the second: yorokobu's product content exists on the owner's PC and in the yorokobu jobs only (sites/yorokobu/privatecontent.py)
+ALLOWED_SKIPS = ("browser checks run locally", "the private content is not here", "kurashi source addresses are checked on the owner's PC")   # the third: one kurashi test, source addresses are private (owner D42/D43). the second: yorokobu's product content exists on the owner's PC and in the yorokobu jobs only (sites/yorokobu/privatecontent.py)
 
 
 def flatten(suite):

@@ -335,6 +335,13 @@ class RecordsStayPrivate(unittest.TestCase):
 class SourceRecords(unittest.TestCase):
     """The address of every source is checked where the private records are (owner D42): on this PC, before a publish. GitHub has no private folder and skips it."""
 
+    ON_GITHUB = "kurashi source addresses are checked on the owner's PC"   # listed in tests/run_tests.py ALLOWED_SKIPS (owner D43)
+
+    def test_the_skip_on_github_is_the_one_the_gate_allows(self):
+        from tests import run_tests
+        self.assertIn(self.ON_GITHUB, run_tests.ALLOWED_SKIPS)
+        self.assertFalse(any(k in "the private records are not on GitHub" for k in run_tests.ALLOWED_SKIPS))
+
     @staticmethod
     def problems(public_ids, records: dict) -> list:
         return [i for i in public_ids if not str(records.get(i, {}).get("url", "")).startswith("https://")]
@@ -344,7 +351,7 @@ class SourceRecords(unittest.TestCase):
         f = checks.private_dir() / "sources.json"
         if not f.is_file():
             if os.environ.get("GITHUB_ACTIONS") == "true":
-                self.skipTest("the private records are not on GitHub")
+                self.skipTest(self.ON_GITHUB)
             self.fail(f"the private source records were not found: {f}")
         private = json.loads(f.read_text(encoding="utf-8"))
         for rel, key in (("site.json", "site"), ("guides/_site.json", "guides")):
