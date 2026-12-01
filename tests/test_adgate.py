@@ -106,6 +106,17 @@ class Refused(unittest.TestCase):
         self.stops('<a href="https://www.amazon.co.jp/primeday?tag=test-22">x</a>', "amazon")
         self.stops(BAD_AMAZON, "amazon")
 
+    def test_a_finished_address_in_a_table_passes_but_one_put_together_does_not(self):
+        ok = 'const T={"防災":"https://www.amazon.co.jp/s?k=%E9%98%B2%E7%81%BD&tag=test-22"};'
+        self.assertEqual(adgate.judge(ok, "a.js", CTX)[0], [])
+        self.assertEqual(adgate.judge(ok.replace('"https', "`https").replace('-22"', "-22`"), "a.js", CTX)[0], [])
+        escaped = '{"u":"https:\\/\\/www.amazon.co.jp\\/s?k=x\\u0026tag=test-22"}'
+        self.assertEqual(adgate.judge(escaped, "a.json", CTX)[0], [])
+        for bad in ('const u=`https://www.amazon.co.jp/s?k=${w}&tag=test-22`;', 'const u="https://www.amazon.co.jp/s?k="+w+"&tag=test-22";',
+                    'const T={"x":"https://www.amazon.co.jp/s?k=x&tag=other-22"};', 'const T={"x":"https://www.amazon.co.jp/primeday?tag=test-22"};',
+                    'const T={"x":"https://www.amazon.co.jp/s?k=x&low-price=1&tag=test-22"};'):
+            self.assertTrue(adgate.judge(bad, "a.js", CTX)[0], bad)
+
     def test_built_by_a_script_or_a_template(self):
         self.stops('<script>var u="https://hb.afl.rakuten.co.jp/hgc/"+id+"/?pc="+x;</script>', "rakuten")
         self.stops('<div data-aff="00000000.11111111.22222222.33333333"></div>', "rakuten")

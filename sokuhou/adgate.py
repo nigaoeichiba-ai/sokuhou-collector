@@ -59,7 +59,7 @@ TRACES: tuple[tuple[str, re.Pattern], ...] = tuple((k, re.compile(p, re.I)) for 
 ))
 TAG_RE = re.compile(r"<([a-zA-Z][a-zA-Z0-9]*)\b((?:[^<>\"']|\"[^\"]*\"|'[^']*')*)>")
 AMAZON_DP = re.compile(r"^https://www\.amazon\.co\.jp/dp/[A-Z0-9]{10}/ref=nosim\?tag=(?P<tag>[a-z0-9-]+)$")
-AMAZON_SEARCH = re.compile(r"^https://www\.amazon\.co\.jp/s\?k=[^&#\"'<> ]+&tag=(?P<tag>[a-z0-9-]+)$")
+AMAZON_SEARCH = re.compile(r"^https://www\.amazon\.co\.jp/s\?k=[A-Za-z0-9%._~+-]+&tag=(?P<tag>[a-z0-9-]+)$")
 
 
 def traces(text: str) -> list[tuple[int, str]]:
@@ -120,6 +120,18 @@ def _element(text: str, pos: int) -> tuple[int, int] | None:
         if 0 <= close - m.end() < 2000:
             return start, close + 4
     return start, m.end()
+
+
+def _literal(text: str, pos: int) -> tuple[tuple[int, int], str] | None:
+    """The whole quoted string (a script's or a data file's string literal, on one line) a trace sits in: ((start, end), its text).  None when there is none."""
+    line_start = text.rfind("\n", 0, pos) + 1
+    best = None
+    for q in ('"', "'", "`"):
+        left = text.rfind(q, line_start, pos)
+        right = text.find(q, pos)
+        if left >= 0 and right > left and "\n" not in text[pos:right] and (best is None or left > best[0]):
+            best = (left, right)
+    return ((best[0], best[1] + 1), text[best[0] + 1:best[1]]) if best else None
 
 
 def _href(text: str, span: tuple[int, int]) -> str:
@@ -184,6 +196,15 @@ def judge(text: str, page: str, ctx: Ctx | None = None) -> tuple[list[Problem], 
                 ctx.held.append(f"{page}:{line(pos)}")
                 spans.append(span)
                 continue
+        # 5b an Amazon address that is a COMPLETE string of a script or a data file, in an allowed form (a table of finished addresses; not one put together by the script)
+        if kind == "amazon" and (span is None or not text.startswith("<a", span[0])):
+            lit = _literal(text, pos)
+            if lit:
+                address = lit[1].replace("&amp;", "&").replace("\\u0026", "&").replace("\\/", "/")
+                m = AMAZON_DP.match(address) or AMAZON_SEARCH.match(address)
+                if m and m.group("tag") in ctx.amazon_ids:
+                    spans.append(lit[0])
+                    continue
         # 5 an Amazon address in the form of Amazon's help, with a site's own configured id
         if span and kind == "amazon":
             href = _href(text, span)

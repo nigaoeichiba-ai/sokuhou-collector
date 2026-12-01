@@ -1,4 +1,4 @@
 {
  "_about": "Sites the affiliate-link gate does not stop yet (sokuhou/adgate.py).  A site not named here - every new site - is stopped.  The list can only shrink: a name that is not in every earlier version of this file stops every publish.  Changing this file changes the seal.",
- "pending": ["atomou", "kaidoki", "shiken", "trend", "yorokobu"]
+ "pending": ["atomou", "kaidoki", "trend", "yorokobu"]
 }

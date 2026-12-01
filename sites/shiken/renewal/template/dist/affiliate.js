@@ -4,23 +4,68 @@
 // Rules (sokuhou-sites/docs/AFFILIATE_RULES.md, the CLAUDE.md of the 副業 folder): "PR" is shown, rel="nofollow sponsored noopener" target="_blank", the link text is words (never a URL),
 // the Rakuten part and the Amazon part are separate paragraphs.
 import {RAKUTEN_LINKS} from './rakuten-codes.js';
-export const AMAZON_TAG='amazonmacs-22';
 // 2026-12-01(オーナー指示「発行のままに戻す」): A8 の広告は、広告リンク作成画面(試験日程カレンダーの掲載サイト)で取り直したコードを、そのまま出す。
 // 足さない・引かない(rel・target・文言も)。変えるときは画面で取り直して data/ad_code_hashes.json にも登録する(sokuhou/adcodes.py)。
 export const A8={
- 'sq-takken':"<a href=\"https://px.a8.net/svt/ejp?a8mat=4BGJFS+FXCMIA+373C+7CX1E\" rel=\"nofollow\">宅建士試験の合格を目指すなら資格スクエアのオンライン講座</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www16.a8.net/0.gif?a8mat=4BGJFS+FXCMIA+373C+7CX1E\" alt=\"\">",
- 'sq-gyosei':"<a href=\"https://px.a8.net/svt/ejp?a8mat=4BGJFS+FXCMIA+373C+7CPBM\" rel=\"nofollow\">行政書士講座　| 資格スクエア</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www18.a8.net/0.gif?a8mat=4BGJFS+FXCMIA+373C+7CPBM\" alt=\"\">",
- 'ag-sogo':"<a href=\"https://px.a8.net/svt/ejp?a8mat=4BGJFS+GCTW8I+44M0+5YJRM\" rel=\"nofollow\">難関資格試験の通信講座ならアガルートアカデミー</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www16.a8.net/0.gif?a8mat=4BGJFS+GCTW8I+44M0+5YJRM\" alt=\"\">",
- 'ag-gyosei':"<a href=\"https://px.a8.net/svt/ejp?a8mat=4BGJFS+GCTW8I+44M0+609HU\" rel=\"nofollow\">フルカラーテキストの行政書士講座</a> \n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www11.a8.net/0.gif?a8mat=4BGJFS+GCTW8I+44M0+609HU\" alt=\"\">",
- 'ag-takken':"<a href=\"https://px.a8.net/svt/ejp?a8mat=4BGJFS+GCTW8I+44M0+61Z82\" rel=\"nofollow\">宅建士講座・ゼロから始めて1年合格！</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www12.a8.net/0.gif?a8mat=4BGJFS+GCTW8I+44M0+61Z82\" alt=\"\">",
- 'ag-sharoshi':"<a href=\"https://px.a8.net/svt/ejp?a8mat=4BGJFS+GCTW8I+44M0+60H7M\" rel=\"nofollow\">フルカラーテキストの社労士講座</a> \n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www14.a8.net/0.gif?a8mat=4BGJFS+GCTW8I+44M0+60H7M\" alt=\"\">",
- 'ito-sogo':"<a href=\"https://px.a8.net/svt/ejp?a8mat=4BGJFT+ZQ78Y+2GHA+5YJRM\" rel=\"nofollow\">法律資格・公務員試験のスクール【伊藤塾】</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www17.a8.net/0.gif?a8mat=4BGJFT+ZQ78Y+2GHA+5YJRM\" alt=\"\">",
- 'ito-gyosei':"<a href=\"https://px.a8.net/svt/ejp?a8mat=4BGJFT+ZQ78Y+2GHA+60H7M\" rel=\"nofollow\">『行政書士』になるなら法律資格専門の受験指導校・伊藤塾！</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www12.a8.net/0.gif?a8mat=4BGJFT+ZQ78Y+2GHA+60H7M\" alt=\"\">",
- 'ito-komuin':"<a href=\"https://px.a8.net/svt/ejp?a8mat=4BGJFT+ZQ78Y+2GHA+5ZEMQ\" rel=\"nofollow\">『公務員試験』対策なら法律資格・公務員試験専門の受験指導校・伊藤塾！</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www12.a8.net/0.gif?a8mat=4BGJFT+ZQ78Y+2GHA+5ZEMQ\" alt=\"\">",
+ 'sq-takken':`<a href="https://px.a8.net/svt/ejp?a8mat=4BGJFS+FXCMIA+373C+7CX1E" rel="nofollow">宅建士試験の合格を目指すなら資格スクエアのオンライン講座</a>
+<img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BGJFS+FXCMIA+373C+7CX1E" alt="">`,
+ 'sq-gyosei':`<a href="https://px.a8.net/svt/ejp?a8mat=4BGJFS+FXCMIA+373C+7CPBM" rel="nofollow">行政書士講座　| 資格スクエア</a>
+<img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BGJFS+FXCMIA+373C+7CPBM" alt="">`,
+ 'ag-sogo':`<a href="https://px.a8.net/svt/ejp?a8mat=4BGJFS+GCTW8I+44M0+5YJRM" rel="nofollow">難関資格試験の通信講座ならアガルートアカデミー</a>
+<img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BGJFS+GCTW8I+44M0+5YJRM" alt="">`,
+ 'ag-gyosei':`<a href="https://px.a8.net/svt/ejp?a8mat=4BGJFS+GCTW8I+44M0+609HU" rel="nofollow">フルカラーテキストの行政書士講座</a> 
+<img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4BGJFS+GCTW8I+44M0+609HU" alt="">`,
+ 'ag-takken':`<a href="https://px.a8.net/svt/ejp?a8mat=4BGJFS+GCTW8I+44M0+61Z82" rel="nofollow">宅建士講座・ゼロから始めて1年合格！</a>
+<img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BGJFS+GCTW8I+44M0+61Z82" alt="">`,
+ 'ag-sharoshi':`<a href="https://px.a8.net/svt/ejp?a8mat=4BGJFS+GCTW8I+44M0+60H7M" rel="nofollow">フルカラーテキストの社労士講座</a> 
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BGJFS+GCTW8I+44M0+60H7M" alt="">`,
+ 'ito-sogo':`<a href="https://px.a8.net/svt/ejp?a8mat=4BGJFT+ZQ78Y+2GHA+5YJRM" rel="nofollow">法律資格・公務員試験のスクール【伊藤塾】</a>
+<img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BGJFT+ZQ78Y+2GHA+5YJRM" alt="">`,
+ 'ito-gyosei':`<a href="https://px.a8.net/svt/ejp?a8mat=4BGJFT+ZQ78Y+2GHA+60H7M" rel="nofollow">『行政書士』になるなら法律資格専門の受験指導校・伊藤塾！</a>
+<img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BGJFT+ZQ78Y+2GHA+60H7M" alt="">`,
+ 'ito-komuin':`<a href="https://px.a8.net/svt/ejp?a8mat=4BGJFT+ZQ78Y+2GHA+5ZEMQ" rel="nofollow">『公務員試験』対策なら法律資格・公務員試験専門の受験指導校・伊藤塾！</a>
+<img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BGJFT+ZQ78Y+2GHA+5ZEMQ" alt="">`,
 };
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const rakutenLink=word=>{const a=RAKUTEN_LINKS[word];if(!a)throw new Error('no issued Rakuten code for: '+word);return a;};
-export const amazonUrl=word=>`https://www.amazon.co.jp/s?k=${encodeURIComponent(word)}&tag=${AMAZON_TAG}`;
+// Amazon search addresses, finished (the form of Amazon's help: /s?k=<words>&tag=<the site's tracking ID>); a word with no entry is an error, no address is put together here.
+// To add a word: add its address here (sokuhou/adgate.py checks every address of this table).
+const AMAZON_LINKS={
+ '宅建 参考書':'https://www.amazon.co.jp/s?k=%E5%AE%85%E5%BB%BA%20%E5%8F%82%E8%80%83%E6%9B%B8&tag=amazonmacs-22',
+ '行政書士 参考書':'https://www.amazon.co.jp/s?k=%E8%A1%8C%E6%94%BF%E6%9B%B8%E5%A3%AB%20%E5%8F%82%E8%80%83%E6%9B%B8&tag=amazonmacs-22',
+ '社会保険労務士 テキスト':'https://www.amazon.co.jp/s?k=%E7%A4%BE%E4%BC%9A%E4%BF%9D%E9%99%BA%E5%8A%B4%E5%8B%99%E5%A3%AB%20%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22',
+ '中小企業診断士 テキスト':'https://www.amazon.co.jp/s?k=%E4%B8%AD%E5%B0%8F%E4%BC%81%E6%A5%AD%E8%A8%BA%E6%96%AD%E5%A3%AB%20%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22',
+ '司法書士 テキスト':'https://www.amazon.co.jp/s?k=%E5%8F%B8%E6%B3%95%E6%9B%B8%E5%A3%AB%20%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22',
+ '介護福祉士 参考書':'https://www.amazon.co.jp/s?k=%E4%BB%8B%E8%AD%B7%E7%A6%8F%E7%A5%89%E5%A3%AB%20%E5%8F%82%E8%80%83%E6%9B%B8&tag=amazonmacs-22',
+ '看護師国家試験 参考書':'https://www.amazon.co.jp/s?k=%E7%9C%8B%E8%AD%B7%E5%B8%AB%E5%9B%BD%E5%AE%B6%E8%A9%A6%E9%A8%93%20%E5%8F%82%E8%80%83%E6%9B%B8&tag=amazonmacs-22',
+ '管理業務主任者 テキスト':'https://www.amazon.co.jp/s?k=%E7%AE%A1%E7%90%86%E6%A5%AD%E5%8B%99%E4%B8%BB%E4%BB%BB%E8%80%85%20%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22',
+ '日商簿記 テキスト':'https://www.amazon.co.jp/s?k=%E6%97%A5%E5%95%86%E7%B0%BF%E8%A8%98%20%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22',
+ '簿記 ネット試験 問題集':'https://www.amazon.co.jp/s?k=%E7%B0%BF%E8%A8%98%20%E3%83%8D%E3%83%83%E3%83%88%E8%A9%A6%E9%A8%93%20%E5%95%8F%E9%A1%8C%E9%9B%86&tag=amazonmacs-22',
+ 'FP技能検定 テキスト':'https://www.amazon.co.jp/s?k=FP%E6%8A%80%E8%83%BD%E6%A4%9C%E5%AE%9A%20%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22',
+ '英検 過去問':'https://www.amazon.co.jp/s?k=%E8%8B%B1%E6%A4%9C%20%E9%81%8E%E5%8E%BB%E5%95%8F&tag=amazonmacs-22',
+ 'TOEIC 公式問題集':'https://www.amazon.co.jp/s?k=TOEIC%20%E5%85%AC%E5%BC%8F%E5%95%8F%E9%A1%8C%E9%9B%86&tag=amazonmacs-22',
+ '漢検 問題集':'https://www.amazon.co.jp/s?k=%E6%BC%A2%E6%A4%9C%20%E5%95%8F%E9%A1%8C%E9%9B%86&tag=amazonmacs-22',
+ '公務員試験 参考書':'https://www.amazon.co.jp/s?k=%E5%85%AC%E5%8B%99%E5%93%A1%E8%A9%A6%E9%A8%93%20%E5%8F%82%E8%80%83%E6%9B%B8&tag=amazonmacs-22',
+ '共通テスト 過去問':'https://www.amazon.co.jp/s?k=%E5%85%B1%E9%80%9A%E3%83%86%E3%82%B9%E3%83%88%20%E9%81%8E%E5%8E%BB%E5%95%8F&tag=amazonmacs-22',
+ 'ITパスポート 参考書':'https://www.amazon.co.jp/s?k=IT%E3%83%91%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%88%20%E5%8F%82%E8%80%83%E6%9B%B8&tag=amazonmacs-22',
+ '基本情報技術者 参考書':'https://www.amazon.co.jp/s?k=%E5%9F%BA%E6%9C%AC%E6%83%85%E5%A0%B1%E6%8A%80%E8%A1%93%E8%80%85%20%E5%8F%82%E8%80%83%E6%9B%B8&tag=amazonmacs-22',
+ '登録販売者 テキスト':'https://www.amazon.co.jp/s?k=%E7%99%BB%E9%8C%B2%E8%B2%A9%E5%A3%B2%E8%80%85%20%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22',
+ '高校入試 過去問':'https://www.amazon.co.jp/s?k=%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%20%E9%81%8E%E5%8E%BB%E5%95%8F&tag=amazonmacs-22',
+ '東京大学 過去問':'https://www.amazon.co.jp/s?k=%E6%9D%B1%E4%BA%AC%E5%A4%A7%E5%AD%A6%20%E9%81%8E%E5%8E%BB%E5%95%8F&tag=amazonmacs-22',
+ '京都大学 過去問':'https://www.amazon.co.jp/s?k=%E4%BA%AC%E9%83%BD%E5%A4%A7%E5%AD%A6%20%E9%81%8E%E5%8E%BB%E5%95%8F&tag=amazonmacs-22',
+ '北海道大学 過去問':'https://www.amazon.co.jp/s?k=%E5%8C%97%E6%B5%B7%E9%81%93%E5%A4%A7%E5%AD%A6%20%E9%81%8E%E5%8E%BB%E5%95%8F&tag=amazonmacs-22',
+ '国公立大学 過去問':'https://www.amazon.co.jp/s?k=%E5%9B%BD%E5%85%AC%E7%AB%8B%E5%A4%A7%E5%AD%A6%20%E9%81%8E%E5%8E%BB%E5%95%8F&tag=amazonmacs-22',
+ 'キャリアコンサルタント 試験 テキスト':'https://www.amazon.co.jp/s?k=%E3%82%AD%E3%83%A3%E3%83%AA%E3%82%A2%E3%82%B3%E3%83%B3%E3%82%B5%E3%83%AB%E3%82%BF%E3%83%B3%E3%83%88%20%E8%A9%A6%E9%A8%93%20%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22',
+ '電験三種 参考書':'https://www.amazon.co.jp/s?k=%E9%9B%BB%E9%A8%93%E4%B8%89%E7%A8%AE%20%E5%8F%82%E8%80%83%E6%9B%B8&tag=amazonmacs-22',
+ '第二種電気工事士 テキスト':'https://www.amazon.co.jp/s?k=%E7%AC%AC%E4%BA%8C%E7%A8%AE%E9%9B%BB%E6%B0%97%E5%B7%A5%E4%BA%8B%E5%A3%AB%20%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22',
+ '第二種電気工事士 技能試験 工具セット':'https://www.amazon.co.jp/s?k=%E7%AC%AC%E4%BA%8C%E7%A8%AE%E9%9B%BB%E6%B0%97%E5%B7%A5%E4%BA%8B%E5%A3%AB%20%E6%8A%80%E8%83%BD%E8%A9%A6%E9%A8%93%20%E5%B7%A5%E5%85%B7%E3%82%BB%E3%83%83%E3%83%88&tag=amazonmacs-22',
+ '保育士試験 テキスト':'https://www.amazon.co.jp/s?k=%E4%BF%9D%E8%82%B2%E5%A3%AB%E8%A9%A6%E9%A8%93%20%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22',
+ 'マークシート 鉛筆 HB 試験用':'https://www.amazon.co.jp/s?k=%E3%83%9E%E3%83%BC%E3%82%AF%E3%82%B7%E3%83%BC%E3%83%88%20%E9%89%9B%E7%AD%86%20HB%20%E8%A9%A6%E9%A8%93%E7%94%A8&tag=amazonmacs-22',
+ 'アナログ 腕時計 試験用':'https://www.amazon.co.jp/s?k=%E3%82%A2%E3%83%8A%E3%83%AD%E3%82%B0%20%E8%85%95%E6%99%82%E8%A8%88%20%E8%A9%A6%E9%A8%93%E7%94%A8&tag=amazonmacs-22',
+ '角形2号 封筒':'https://www.amazon.co.jp/s?k=%E8%A7%92%E5%BD%A22%E5%8F%B7%20%E5%B0%81%E7%AD%92&tag=amazonmacs-22',
+ '資格試験 テキスト':'https://www.amazon.co.jp/s?k=%E8%B3%87%E6%A0%BC%E8%A9%A6%E9%A8%93%20%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22'
+};
+export const amazonUrl=word=>{const a=AMAZON_LINKS[word];if(!a)throw new Error('no Amazon address for: '+word);return a;};
 const REL='rel="nofollow sponsored noopener" target="_blank"';
 // group -> {name (in the heading), word (the search words), course / agaroot / ito (the key in A8 of that partner's ad; only for the exams it has an ad for)}
 export const GROUPS={
