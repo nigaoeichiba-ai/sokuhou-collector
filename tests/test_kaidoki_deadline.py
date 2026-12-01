@@ -142,8 +142,9 @@ class DeadlinePageTest(unittest.TestCase):
         """2026-11-27: the 年賀状スクエア row stood on /deadline/ with no link (the group's link is shown only on /deadline/december/)."""
         h = self.page("/deadline/")
         item = h.split("<h3>年賀状スクエアの期間限定セール</h3>", 1)[1].split('<div class="dl-item"', 1)[0]
-        self.assertNotIn("px.a8.net", item)          # 2026-12-01: no obtained original for this medium, so no link and no PR chip
-        self.assertNotIn('class="pr-chip"', item)
+        from sites.kaidoki.redesign import affiliate as AFF
+        self.assertIn('class="pr-chip"', item)
+        self.assertEqual(item.count(AFF.ISSUED["nenga"]), 1)
 
     def test_a_passed_row_moves_to_the_passed_table_on_a_later_day(self):
         code = ("import os;os.environ['KAIDOKI_TODAY']='2026-12-22';from sites.kaidoki import gen;gen.write();"

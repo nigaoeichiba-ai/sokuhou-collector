@@ -287,6 +287,136 @@
    "sites": [
     "saichin"
    ]
+  },
+  {
+   "id": "a8-028",
+   "advertiser": "xdomain",
+   "len": 206,
+   "lead": 17,
+   "sha256": "211f47c3690a98fe015a67190a3c8727c8f9716558bbfa6e62c1068acf40966b",
+   "sites": [
+    "kaidoki"
+   ]
+  },
+  {
+   "id": "a8-029",
+   "advertiser": "xserver",
+   "len": 201,
+   "lead": 17,
+   "sha256": "6419c67ea69628bea87b1f09cc7986829b814fc288a1f61fd56d00609e831785",
+   "sites": [
+    "kaidoki"
+   ]
+  },
+  {
+   "id": "a8-030",
+   "advertiser": "xbiz",
+   "len": 206,
+   "lead": 17,
+   "sha256": "d71c7a8792a06d6c11acc17ad485f17f09891c211fbe43f1f4501bfce58be785",
+   "sites": [
+    "kaidoki"
+   ]
+  },
+  {
+   "id": "a8-031",
+   "advertiser": "muumuu",
+   "len": 209,
+   "lead": 17,
+   "sha256": "1ebb7c4cdfccb14a8d67ec5b0c9feb6da0e06410d7b766175865437b8ad2ec41",
+   "sites": [
+    "kaidoki"
+   ]
+  },
+  {
+   "id": "a8-032",
+   "advertiser": "lolipop",
+   "len": 199,
+   "lead": 17,
+   "sha256": "041a979f5c2cda9cad602366c8c24ea9fb753a9d991e362b7ca149a59d5d93ed",
+   "sites": [
+    "kaidoki"
+   ]
+  },
+  {
+   "id": "a8-033",
+   "advertiser": "sakura",
+   "len": 204,
+   "lead": 17,
+   "sha256": "092270c5eaa3e49ca692e6f90f41169dd3b5061151c5dc9e02126e658af09e8b",
+   "sites": [
+    "kaidoki"
+   ]
+  },
+  {
+   "id": "a8-034",
+   "advertiser": "mixhost",
+   "len": 202,
+   "lead": 17,
+   "sha256": "a78859dbc49056781afe8f7fa54ca071772fd04e798108c2cb80d8432d2312e1",
+   "sites": [
+    "kaidoki"
+   ]
+  },
+  {
+   "id": "a8-035",
+   "advertiser": "stardomain",
+   "len": 202,
+   "lead": 17,
+   "sha256": "b091836a5eb3271c20af92d3d83cd5cbe26d0147bd5ffd9f441c2e666f37918c",
+   "sites": [
+    "kaidoki"
+   ]
+  },
+  {
+   "id": "a8-036",
+   "advertiser": "nengajo-square",
+   "len": 220,
+   "lead": 17,
+   "sha256": "3fc3364800abb2444aaece750198b7281aafc2b77430cf3ddae34050a6e7bc36",
+   "sites": [
+    "kaidoki"
+   ]
+  },
+  {
+   "id": "a8-037",
+   "advertiser": "onamae",
+   "len": 200,
+   "lead": 17,
+   "sha256": "a7dabf020614be8199e2024bbdab4da6fce2ddc2fad949a6791875d2a6c9698e",
+   "sites": [
+    "kaidoki"
+   ]
+  },
+  {
+   "id": "a8-038",
+   "advertiser": "colorfulbox",
+   "len": 206,
+   "lead": 17,
+   "sha256": "63a091ced7cb9ad47439058a2d0181a0856ca24dfc4793c068cc56277cc81431",
+   "sites": [
+    "kaidoki"
+   ]
+  },
+  {
+   "id": "a8-039",
+   "advertiser": "alpen",
+   "len": 220,
+   "lead": 17,
+   "sha256": "713f99faf32ced7f4be10096e2a1179b36a0214727119bde876f7b4f88a77c54",
+   "sites": [
+    "kaidoki"
+   ]
+  },
+  {
+   "id": "a8-040",
+   "advertiser": "oisix",
+   "len": 208,
+   "lead": 17,
+   "sha256": "18bb53d46777b74694802733c733f145d1902a47a33cfc68253084ea3037595f",
+   "sites": [
+    "kaidoki"
+   ]
   }
  ]
 }

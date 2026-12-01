@@ -227,7 +227,7 @@ class CoverageTest(unittest.TestCase):
         self.assertNotRegex(text, r"クーポン|ポイントバック|還元")      # DHC: no coupon is introduced; only the dates stand on the page
 
 
-NAMED = (("fashion/sale-coupons/index.html", "ZOZOTOWN"),)      # the A8 shops have no link until their obtained codes are on record; a text ad carries the advertiser's own words
+NAMED = (("index.html", "スタードメイン"), ("fashion/sale-coupons/index.html", "ZOZOTOWN"))      # a text ad carries the advertiser's own words
 ANCHOR = re.compile(r'<a [^>]*href="([^"]+)"[^>]*rel="([^"]*)"[^>]*>([^<]*)', re.S)
 
 
@@ -292,6 +292,21 @@ class IssuedTest(unittest.TestCase):
         self.assertTrue(any(AFF.ISSUED["his"] in v for v in text.values()))
         changed = AFF.ISSUED["his"].replace('rel="nofollow"', 'rel="nofollow sponsored"')
         self.assertTrue(adcodes.problems(changed))
+        a8 = AFF.ISSUED["colorfulbox"]
+        self.assertTrue(any(a8 in v for v in text.values()))
+        self.assertEqual(adcodes.problems(a8), [])
+        self.assertTrue(adcodes.problems(a8.replace('rel="nofollow"', 'rel="nofollow" target="_blank"')))
+
+    def test_the_days_detail_takes_the_obtained_code_from_a_template(self):
+        """2026-12-01: the code is not copied into the calendar's data (an escaped, cut copy); it stands whole in a <template> the script reads."""
+        pages = build({"KAIDOKI_REDESIGN": "1"})
+        cal = pages["calendar/index.html"]
+        keys = set(re.findall(r'\{"t":"([a-z]+)"\}', cal))
+        self.assertTrue(keys)
+        for k in keys:
+            self.assertEqual(cal.count(f'<template class="cal-ad" data-ad="{k}">{AFF.ISSUED[k]}</template>'), 1, k)
+        data = "".join(re.findall(r'<script type="application/json" class="cal-data">(.*?)</script>', cal, re.S))
+        self.assertNotRegex(data, r"a8\.net")
 
 
 if __name__ == "__main__":
@@ -321,7 +336,7 @@ class NewProgrammeTest(unittest.TestCase):
     def test_the_codes_are_the_issued_ones(self):
         by = {it["id"]: S.item_li(it) for it in S.all_items()}
         self.assertEqual(by["c-his-bf"].count(AFF.ISSUED["his"]), 1)
-        self.assertNotIn("px.a8.net", by["c-colorfulbox-bf"])                       # no obtained original on record
+        self.assertEqual(by["c-colorfulbox-bf"].count(AFF.ISSUED["colorfulbox"]), 1)
         self.assertEqual(SPONSORED.findall(by["c-greenbeans-bf"]), [])
 
     def test_negative_a_dropped_programme_is_caught(self):

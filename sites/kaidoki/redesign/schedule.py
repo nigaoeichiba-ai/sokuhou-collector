@@ -553,7 +553,12 @@ def payload(items: list[dict]) -> str:
     rows = []
     for it in items:
         row = {"id": it["id"], "k": it["kind"], "m": it["mall"], "g": ENT[it["mall"]][2], "t": it["title"], "w": it["when"], "h": it["href"]}
-        shown = [a for a in (AFF.anchor(l, False) for l in AFF.links_for(it)) if a]
+        shown = []
+        for l in AFF.links_for(it):
+            if AFF.publishable(l) and l["key"] in AFF.ISSUED:
+                shown.append({"t": l["key"]})      # an obtained code: not copied into the data; calendar.js takes it from the page's <template> (ad_templates)
+            elif AFF.anchor(l, False):
+                shown.append(AFF.anchor(l, False))
         if shown:
             row["a"] = shown          # the affiliate links (each already with its PR rel); calendar.js writes them under the day's entry
         if it.get("days") is not None:
@@ -564,6 +569,12 @@ def payload(items: list[dict]) -> str:
             row["e"] = it["s"]                          # an expected entry marks its first day only
         rows.append(row)
     return json.dumps({"items": rows, "min": MIN_YM, "max": MAX_YM, "ent": {k: [v[0], v[1]] for k, v in ENT.items()}, "seg": SEGMENTS}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
+def ad_templates(items: list[dict]) -> str:
+    """The obtained codes the day's detail may show, each once and whole, in an inert <template> (nothing loads until the script puts it on the page)."""
+    keys = sorted({l["key"] for it in items for l in AFF.links_for(it) if AFF.publishable(l) and l["key"] in AFF.ISSUED})
+    return "".join(f'<template class="cal-ad" data-ad="{k}">{AFF.ISSUED[k]}</template>' for k in keys)
 
 
 # ------------------------------------------------------------------ html
@@ -675,7 +686,7 @@ def calendar_block(items: list[dict], mall: str | None, today: date) -> str:
             f'<div class="cal-detail" aria-live="polite" hidden></div>'
             f'<div class="cal-lists"><p class="cal-listlead">下の一覧は、カレンダーの月に合わせて切り替わります。スクリプトが動かないときは、すべての月の予定が日付順に続きます。</p>'
             f'<p class="cal-all" hidden><button type="button" class="small-btn cal-showall">すべての月を表示する</button></p>{secs}</div>'
-            f'<script type="application/json" class="cal-data">{payload(its)}</script></div>')
+            f'<script type="application/json" class="cal-data">{payload(its)}</script>{ad_templates(its)}</div>')
 
 
 def upcoming_rows(items: list[dict], mall: str | None, today: date) -> list[dict]:

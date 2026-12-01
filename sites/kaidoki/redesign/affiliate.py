@@ -21,14 +21,12 @@ REL = "nofollow sponsored noopener"
 VC_SID = "3787704"
 VC_PID = {"his": "892757627", "yahoo": "892746613", "nta": "892749530", "dhc": "892746566", "yamada": "892746569", "lenovo": "892748202", "minisforum": "892748204", "orbis": "892748240", "daimaru": "892748241", "belluna": "892748242", "ablenet": "892748243", "expedia": "892749934", "jalan": "892753320"}               # ValueCommerce MyLink ad of each programme (Yahoo!ショッピング / DHCオンラインショップ)
 A8_MAT = {"xdomain": ("4BGJFW+4W8GGY+CO4+15ORS2", "www15"), "xserver": ("4BEHX9+1F7FFM+CO4+6AZAQ", "www16"), "xbiz": ("4BEHX9+1GEAN6+CO4+3SZMKY", "www14"),
-          # approved 2026-11-13, link codes read from the A8 tool (media 007 = this calendar).  Not yet in ASP: the calendar has no dated sale of these shops to attach them to
-          # (a shop is listed only when a sale is confirmed; Alpen's Black Friday 2026 days were not published when read).  To switch on: add the shop to schedule.ENT with a confirmed entry and to ASP below.
-          # Oisix has no text material at A8: the code of its mail material 046 is used (A8 allows it), the words of the link are ours.  The pixel host (www15) is the one the other 007 codes use.
-          "alpen": ("4BGJFW+4V1L9E+3OSK+5YJRM", "www15"), "oisix": ("4BGJFW+6PQ50I+3RK+2THJS3", "www15"),
+          # approved 2026-11-13, link codes read from the A8 tool (media 007 = this calendar).
+          "alpen": ("4BGJFW+4V1L9E+3OSK+5YJRM", "www15"), "oisix": ("4BGJFW+6PQ50I+3RK+2T8BZM", "www13"),
           # read from the A8 tool (media 007, text materials) on 2026-11-15
           "muumuu": ("4BGJFW+5U65YA+348+1BNJ9E", "www16"), "mixhost": ("4BGJFW+6FLRQA+3JTE+5YJRM", "www10"), "lolipop": ("4BGJFW+30D1IA+348+5YZ76", "www14"),
-          "sakura": ("4BGJFW+30YH42+D8Y+62U36", "www15"), "happy": ("4BGOWL+1PBVSY+5MMG+5YZ76", "www13"), "stardomain": ("4BGJFW+5CWLEQ+1WTI+C0B9U", "www16"), "nenga": ("4BGH3G+CRMSF6+33J0+15OK2A", "www15"), "onamae": ("4BECH2+C50BFM+50+2HHVNM", "www12"),
-          "colorfulbox": ("4BGTLP+F5D7J6+42SG+61Z82", "www19")}      # approved 2026-11-25 (free text material); listing ads on the company name and marks are not allowed
+          "sakura": ("4BGJFW+30YH42+D8Y+67RK2", "www12"), "happy": ("4BGOWL+1PBVSY+5MMG+5YZ76", "www13"), "stardomain": ("4BGJFW+5CWLEQ+1WTI+C0B9U", "www16"), "nenga": ("4BGH3G+CRMSF6+33J0+15OK2A", "www15"), "onamae": ("4BECH2+C50BFM+50+2HHVNM", "www12"),
+          "colorfulbox": ("4BGTLP+F5D7J6+42SG+5YRHE", "www10")}      # approved 2026-11-25
 
 YAHOO_GUIDE = "https://shopping.yahoo.co.jp/promotion/campaign/guide/"
 RAKUTEN_EVENT = {"/rakuten/super-sale/": "https://event.rakuten.co.jp/campaign/supersale/", "/rakuten/marathon/": "https://event.rakuten.co.jp/campaign/point-up/marathon/",
@@ -191,12 +189,27 @@ def a8_pixel(key: str) -> str:
 
 
 # 取得した原本がある広告主は、発行されたままのコードを出す(一字も足さず引かず。オーナー 2026-12-01)。A8 は原本が無いものを出さない。
+# 変えるときは画面で取り直して data/ad_code_hashes.json にも登録する(sokuhou/adcodes.py)。
 # 原本の無いバリューコマースの掲載は、窓口の返事があるまでそのまま(2026-12-01)。楽天・Amazon は返事待ち。
 ISSUED: dict[str, str] = {
     'his': '<a href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3787704&pid=892757627&vc_url=https%3A%2F%2Fwww.his-j.com%2F" rel="nofollow"><img src="//ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=3787704&pid=892757627" height="1" width="0" border="0">H.I.S.で旅行を探す</a>',
     'ablenet': '<a href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3787704&pid=892748243" rel="nofollow"><img src="//ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=3787704&pid=892748243" height="1" width="1" border="0">ABLENET VPS 選べるOS WindowsServerオプション</a>',
     'belluna': '<a href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3787704&pid=892748242" rel="nofollow"><img src="//ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=3787704&pid=892748242" height="1" width="1" border="0">ベルーナグルメ</a>',
     'lenovo': '<a href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3787704&pid=892748202" rel="nofollow"><img src="//ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=3787704&pid=892748202" height="1" width="1" border="0">Lenovo</a>',
+    # A8.net: obtained again from the link creation screen on 2026-12-01 (media of this calendar)
+    'xdomain': '<a href="https://px.a8.net/svt/ejp?a8mat=4BGJFW+4W8GGY+CO4+15ORS2" rel="nofollow">XServerドメイン</a>\n<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BGJFW+4W8GGY+CO4+15ORS2" alt="">',
+    'xserver': '<a href="https://px.a8.net/svt/ejp?a8mat=4BEHX9+1F7FFM+CO4+6AZAQ" rel="nofollow">エックスサーバー</a>\n<img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BEHX9+1F7FFM+CO4+6AZAQ" alt="">',
+    'xbiz': '<a href="https://px.a8.net/svt/ejp?a8mat=4BEHX9+1GEAN6+CO4+3SZMKY" rel="nofollow">XServerビジネス</a>\n<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BEHX9+1GEAN6+CO4+3SZMKY" alt="">',
+    'muumuu': '<a href="https://px.a8.net/svt/ejp?a8mat=4BGJFW+5U65YA+348+1BNJ9E" rel="nofollow">MuuMuu Domain!</a>\n<img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4BGJFW+5U65YA+348+1BNJ9E" alt="">',
+    'lolipop': '<A HREF="https://px.a8.net/svt/ejp?a8mat=4BGJFW+30D1IA+348+5YZ76" rel="nofollow">ロリポップ！</A>\n<img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BGJFW+30D1IA+348+5YZ76" alt="">',
+    'sakura': '<a href="https://px.a8.net/svt/ejp?a8mat=4BGJFW+30YH42+D8Y+67RK2" rel="nofollow">さくらのレンタルサーバ</a>\n<img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BGJFW+30YH42+D8Y+67RK2" alt="">',
+    'mixhost': '<a href="https://px.a8.net/svt/ejp?a8mat=4BGJFW+6FLRQA+3JTE+5YJRM" rel="nofollow">mixhost</a>\n<img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BGJFW+6FLRQA+3JTE+5YJRM" alt="">',
+    'stardomain': '<a href="https://px.a8.net/svt/ejp?a8mat=4BGJFW+5CWLEQ+1WTI+C0B9U" rel="nofollow">スタードメイン</a>\n<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BGJFW+5CWLEQ+1WTI+C0B9U" alt="">',
+    'nenga': '<a href="https://px.a8.net/svt/ejp?a8mat=4BGH3G+CRMSF6+33J0+15OK2A" rel="nofollow">当日出荷☆喪中・年賀状印刷は年賀状スクウェアで</a>\n<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BGH3G+CRMSF6+33J0+15OK2A" alt="">',
+    'onamae': '<a href="https://px.a8.net/svt/ejp?a8mat=4BECH2+C50BFM+50+2HHVNM" rel="nofollow">お名前.com</a>\n<img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BECH2+C50BFM+50+2HHVNM" alt="">',
+    'colorfulbox': '<a href="https://px.a8.net/svt/ejp?a8mat=4BGTLP+F5D7J6+42SG+5YRHE" rel="nofollow">ColorfulBox</a>\n<img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BGTLP+F5D7J6+42SG+5YRHE" alt="">',
+    'alpen': '<a href="https://px.a8.net/svt/ejp?a8mat=4BGJFW+4V1L9E+3OSK+5YJRM" rel="nofollow">【最短翌日配送】スポーツデポの公式オンラインストア</a>\n<img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BGJFW+4V1L9E+3OSK+5YJRM" alt="">',
+    'oisix': '<A HREF="https://px.a8.net/svt/ejp?a8mat=4BGJFW+6PQ50I+3RK+2T8BZM" rel="nofollow">Ｏｉｓｉｘ（おいしっくす）</a>\n<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BGJFW+6PQ50I+3RK+2T8BZM" alt="">',
 }
 
 
@@ -266,7 +279,7 @@ def lines(links: list[dict], cls: str = "aff-lines") -> str:
 def disclosure(links_present: set[str] | None = None) -> str:
     """The sentence near a heading: these links are advertisements."""
     amazon = f"Amazonのアソシエイトとして、{CFG.get('amazon_disclosure_name') or SITE_NAME}は適格販売により収入を得ています。"
-    return (f'<p class="aff-disclose"><span class="pr-chip">PR</span>「PR」の付いたリンクは広告です(楽天アフィリエイト・Amazonアソシエイト・バリューコマース)。'
+    return (f'<p class="aff-disclose"><span class="pr-chip">PR</span>「PR」の付いたリンクは広告です(楽天アフィリエイト・Amazonアソシエイト・バリューコマース・A8.net)。'
             f'リンク先で購入や申し込みがあると、運営者に報酬が支払われることがあります。リンクの有無や報酬で、日程の内容を変えることはありません。{amazon}</p>')
 
 
