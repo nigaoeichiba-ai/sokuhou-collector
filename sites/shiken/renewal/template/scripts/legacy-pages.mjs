@@ -76,6 +76,9 @@ export const config={
  'toeic-nittei-2027nendo':{parent:'/yomimono/',art:'decided',related:['ids:toeic,toeic-20270124,toeic-20270214,toeic-20270314,eiken'],pr:'toeic',prAfter:'申込の案内が出るまでにしておくこと'},
  'boki-nittei-2027':{parent:'/yomimono/',art:'decided',related:['ids:boki,boki-175,boki-net-2026'],pr:'boki',prAfter:'次に決めること'},
  'denken3-nittei-2027':{parent:'/yomimono/',art:'decided',related:['ids:denken3-r8-2'],pr:'denken',prAfter:'今から決めておくこと'},
+ 'denko2-nittei-2027':{parent:'/yomimono/',art:'decided',related:['ids:denken3-r8-2'],pr:'denko',prAfter:'今から決めておくこと'},
+ 'hoikushi-moshikomi-2027':{parent:'/yomimono/',art:'prepared',related:['ids:kaigo'],pr:'hoikushi',prAfter:'12月のうちにしておくこと'},
+ 'it-passport-kyushi-2027':{parent:'/yomimono/',art:'decided',related:['ids:itpassport-cbt,fe-cbt'],pr:'itpassport',prAfter:'今日決めておくこと'},
  'todai-nyushi-2027':{parent:'/nyushi/',art:'family',related:['ids:todai-2027,kyotsu'],live:{scope:'ids:todai-2027',types:['deadline','exam','result'],limit:8,heading:'東京大学のこれからの日程'},pr:'todai',prAfter:'出願の前に済ませる準備'},
  'kaigo-jukenhyo-2027':{parent:'/yomimono/',art:'prepared',related:['ids:kaigo'],live:{scope:'ids:kaigo',types:['exam','result'],limit:6,heading:'第39回のこれからの日程'},pr:'kaigo',prAfter:'試験日までの準備'},
  'kanken-goukaku-happyo-2026':{parent:'/yomimono/',art:'decided',related:['ids:kanken-2027-02-14,kanken-2027-06-20'],live:{scope:'fam:kanken',types:['deadline','exam'],limit:6,heading:'漢検のこれからの日程'},pr:'kanken',prAfter:'申込までに決めること'},
@@ -88,10 +91,10 @@ export const config={
  'nyushi':{parent:'/',art:'family',children:'/nyushi/',childrenHeading:'入試のくわしい解説',related:['ids:kyotsu,kyotsu-tsuishi-2027,todai-2027,kyodai-2027,hokudai-zenki-2027'],live:{scope:['cat:university','cat:school'],types:['deadline','exam','result'],limit:24,heading:'これから先の入試の日程'},pr:'kyotsu'},
  'postmark':{parent:'/yomimono/',art:'decided',related:['ids:takken,gyosei,sharoshi,kangoshi,nurse,kaigo'],pr:'postmark'},
  'results':{parent:'/schedule/',art:'prepared',today:true,related:[],live:{scope:'all',types:['result'],limit:30,heading:'これから先の合格発表・結果の日'},pr:'shikaku'},
- 'schedule':{parent:'/',art:'discover',related:[],list:'all',children:'/schedule/',childrenHeading:'試験ごとのまとめと、日付の一覧'},
+ 'schedule':{parent:'/',art:'discover',related:[],list:'all',children:'/schedule/',childrenHeading:'試験ごとのまとめと、日付の一覧',pr:'shikaku'},
  'takken-junbi':{parent:'/yomimono/',art:'decided',related:['ids:takken'],pr:'takken'},
  'yama':{parent:'/schedule/',art:'compare',related:[FEATURED],live:{scope:'all',types:['exam'],limit:30,heading:'これから先の試験日'},pr:'shikaku'},
- 'yomimono':{parent:'/',art:'discover',related:[],children:'/yomimono/',childrenHeading:'特集の一覧'},
+ 'yomimono':{parent:'/',art:'discover',related:[],children:'/yomimono/',childrenHeading:'特集の一覧',pr:'shikaku'},
  'zenki-koki':{parent:'/nyushi/',art:'family',related:['ids:todai-2027,kyodai-2027,hokudai-zenki-2027,hokudai-koki-2027,national-zenki-2027,national-koki-2027'],pr:'daigaku'}
 };
 const PARENT_TITLE={'/schedule/':'資格試験日程一覧','/yomimono/':'特集','/nyushi/':'入試カレンダー','/':null};

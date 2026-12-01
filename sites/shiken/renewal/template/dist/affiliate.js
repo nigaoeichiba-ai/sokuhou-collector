@@ -56,6 +56,8 @@ export const GROUPS={
  daigaku:{name:'国公立大学の入試',word:'国公立大学 過去問'},
  careercon:{name:'キャリアコンサルタント',word:'キャリアコンサルタント 試験 テキスト'},
  denken:{name:'電験三種',word:'電験三種 参考書'},
+ denko:{name:'第二種電気工事士',word:'第二種電気工事士 テキスト',also:'第二種電気工事士 技能試験 工具セット'},
+ hoikushi:{name:'保育士試験',word:'保育士試験 テキスト'},
  // supplies for the day of the common test (2026-11-28)
  kyotsugoods:{name:'共通テスト',word:'マークシート 鉛筆 HB 試験用',also:'アナログ 腕時計 試験用',goods:'当日の鉛筆と時計を探すなら',note:'鉛筆はH・F・HBで、和歌や格言の印刷がないものを選びます。時計は、時刻表示だけのものを選びましょう。'},
  // supplies for sending an application by post (the page about postmark rules)
