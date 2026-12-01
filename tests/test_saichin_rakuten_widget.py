@@ -7,7 +7,7 @@ import re
 import unittest
 
 from sites.saichin import build, content, rakuten_widget as rw, work_pages
-from sokuhou.rakutenwidget import CODE
+from sokuhou.rakutenwidget import CODES, TALL, WIDE
 from tests.test_rakutenwidget import code_problems
 from tests.test_saichin_pages import SiteFixture
 
@@ -26,7 +26,7 @@ def widget_problems(rel: str, t: str) -> list[str]:
             out.append(f"{rel}: 楽天の部品に他モールのリンクが混ざっている")
         if re.search(r"position:\s*(fixed|sticky)|popup|modal", b, re.I):
             out.append(f"{rel}: 固定・ポップアップの表示がある")
-    if code_problems(t) or any(b.count(CODE) != 1 or b.count("<script") != 2 for b in blocks):
+    if code_problems(t) or any(sum(b.count(c) for c in CODES) != 1 or b.count("<script") != 2 for b in blocks):
         out.append(f"{rel}: 取得したコードのままでない")
     return out
 
@@ -58,12 +58,12 @@ class WidgetTemplate(unittest.TestCase):
         self.assertTrue(widget_problems("x", ARTICLE + rw.block() * 4))
         self.assertTrue(widget_problems("x", rw.block().replace('<p class="rk-pr">PR</p>', "")))
         self.assertTrue(widget_problems("x", rw.block().replace('<p class="rk-pr">', '<a href="https://www.amazon.co.jp/">a</a><p class="rk-pr">')))
-        self.assertTrue(widget_problems("x", rw.block().replace('<div class="rk-box">', '<div class="rk-box" style="position:fixed">')))
+        self.assertTrue(widget_problems("x", rw.block().replace('class="rk-ad"', 'class="rk-ad" style="position:fixed"', 1)))
 
     def test_each_block_is_the_obtained_code_and_a_change_is_detected(self):
         t = rw.add("/x/", ARTICLE, set())
-        self.assertEqual(t.count(CODE), 3)
-        self.assertTrue(widget_problems("x", t.replace("300x250", "728x200")))
+        self.assertEqual(t.count(WIDE) + t.count(TALL), 3)
+        self.assertTrue(widget_problems("x", t.replace("728x200", "468x160")))
 
 
 class WidgetOnTheSite(SiteFixture):

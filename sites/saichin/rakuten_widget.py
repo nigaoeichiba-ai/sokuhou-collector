@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import re
 
-from sokuhou.rakutenwidget import CODE
+from sokuhou.rakutenwidget import slot_box
 
 MARK = 'class="rk-ad"'
 MAX_PER_PAGE = 3
@@ -16,8 +16,8 @@ MIDDLE_MIN_H2 = 6
 EXTRA_SKIP = {"/about/", "/privacy/"}
 
 
-def block() -> str:
-    return f'<aside {MARK} aria-label="広告"><p class="rk-pr">PR</p><div class="rk-box">' + CODE + '</div></aside>\n'
+def block(i: int = 0, n: int = 1) -> str:
+    return f'<aside {MARK} aria-label="広告"><p class="rk-pr">PR</p>' + slot_box(i, n) + '</aside>\n'
 
 
 def _slots(t: str) -> list[int]:
@@ -54,5 +54,5 @@ def add(path: str, body: str, no_ads: set[str]) -> str:
         return body
     slots = _slots(body)
     for i in range(len(slots) - 1, -1, -1):           # from the back, so earlier offsets stay valid
-        body = body[:slots[i]] + block() + body[slots[i]:]
+        body = body[:slots[i]] + block(i, len(slots)) + body[slots[i]:]
     return body
