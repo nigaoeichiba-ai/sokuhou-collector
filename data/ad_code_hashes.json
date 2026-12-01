@@ -637,6 +637,66 @@
    "sites": [
     "moneyinfo"
    ]
+  },
+  {
+   "id": "a8-058",
+   "advertiser": "akamaru-bousai-trend",
+   "len": 212,
+   "lead": 17,
+   "sha256": "e017cc6ecfe3f833617300fbe36f225d8ce77333ac9397110148a7422f97f537",
+   "sites": [
+    "trend"
+   ]
+  },
+  {
+   "id": "a8-059",
+   "advertiser": "suturre",
+   "len": 201,
+   "lead": 17,
+   "sha256": "ebc0ff49496ce8c4b99790e28dbb0f7a39e6cc2e7036a70d6250d7368acc483a",
+   "sites": [
+    "trend"
+   ]
+  },
+  {
+   "id": "a8-060",
+   "advertiser": "nengajo-square",
+   "len": 220,
+   "lead": 17,
+   "sha256": "a8511e3dd5db128d584e9344b8102c6860be05e34c3a90a53f29bf457c178504",
+   "sites": [
+    "trend"
+   ]
+  },
+  {
+   "id": "a8-061",
+   "advertiser": "aisatsujo",
+   "len": 207,
+   "lead": 17,
+   "sha256": "79d9e81d84d40cbf4aba3536361a57f196cd0b39b129e96257582b97123958ba",
+   "sites": [
+    "trend"
+   ]
+  },
+  {
+   "id": "a8-062",
+   "advertiser": "oisix",
+   "len": 208,
+   "lead": 17,
+   "sha256": "436e4d7fee0c7388346978fbb9a6c100c9b823c8c04580aa77bacc09ba14556f",
+   "sites": [
+    "trend"
+   ]
+  },
+  {
+   "id": "accesstrade-008",
+   "advertiser": "cakejp",
+   "len": 230,
+   "lead": 17,
+   "sha256": "88cfa3cf6dba374d4e67c3437e9874807a47c98a96b1723a481100cc9b7fac11",
+   "sites": [
+    "trend"
+   ]
   }
  ]
 }

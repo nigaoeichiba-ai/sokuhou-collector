@@ -225,15 +225,23 @@ def ad_html(slug):
 AT_ADS = {
     "case-year-end-expenses": (
         # CFOne (approved 2026-11-25). Forbidden by the advertiser: anything that reads as "leave it all to us" or a promised saving.
-        ("年内に買う物を絞る", "0100q8lb00p3as",
+        ("年内に買う物を絞る", "0100q8ny00p3as",
          "申告を自分で進めるときの相談先の一つに、会計事務所の無料相談があります。対象は、法人なら役員のみで年商1億円未満・国内取引が中心の場合、個人事業主なら所得が事業・給与・退職のみの場合です。"),
+    ),
+    "case-first-living": (
+        ("これから必要になるお金と時期", "0100q8vc00p3as",
+         "引っ越しの費用は、荷物の量と時期で変わります。物件が決まったら、早めに手配の方法と料金を確認してください。"),
+        ("ご提案2", "0100q7ix00p3as",
+         "毎月の通信費には自宅のネット回線も入ります。光回線を引くときは、税込の月額総額と開通までの日数を、申し込みの前に確認してください。"),
     ),
 }
 
 
 # The codes as the programmes' own tools gave them, character for character (owner 2026-12-01).  Never edited.
 ISSUED = {
-    "0100q8lb00p3as": '<a href="https://h.accesstrade.net/sp/cc?rk=0100q8lb00p3as" rel="nofollow" referrerpolicy="no-referrer-when-downgrade">税務が、気づいたら終わってる。<img src="https://h.accesstrade.net/sp/rr?rk=0100q8lb00p3as" width="1" height="1" border="0" alt=""></a>',
+    "0100q8vc00p3as": '<a href="https://h.accesstrade.net/sp/cc?rk=0100q8vc00p3as" rel="nofollow" referrerpolicy="no-referrer-when-downgrade">引っ越しポルタ<img src="https://h.accesstrade.net/sp/rr?rk=0100q8vc00p3as" width="1" height="1" border="0" alt=""></a>',
+    "0100q7ix00p3as": '<a href="https://h.accesstrade.net/sp/cc?rk=0100q7ix00p3as" rel="nofollow" referrerpolicy="no-referrer-when-downgrade">【公式】BIGLOBE光プラス by auひかりプラス<img src="https://h.accesstrade.net/sp/rr?rk=0100q7ix00p3as" width="1" height="1" border="0" alt=""></a>',
+    "0100q8ny00p3as": '<a href="https://h.accesstrade.net/sp/cc?rk=0100q8ny00p3as" rel="nofollow" referrerpolicy="no-referrer-when-downgrade"><img src="https://h.accesstrade.net/sp/rr?rk=0100q8ny00p3as" alt="CFOne｜セルフ申告専門の会計事務所 無料相談" border="0" width="120" height="60"></a>',
     "4BGSTF+247PXE+4JGQ+BZ8OY": '<a href="https://px.a8.net/svt/ejp?a8mat=4BGSTF+247PXE+4JGQ+BZ8OY" rel="nofollow">はじめてでも安心のサポート体制 マネーフォワード クラウド確定申告</a><img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BGSTF+247PXE+4JGQ+BZ8OY" alt="">',
     "4BGSTF+201OOY+35XE+5YJRM": '<a href="https://px.a8.net/svt/ejp?a8mat=4BGSTF+201OOY+35XE+5YJRM" rel="nofollow">やよいの青色申告オンライン</a><img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BGSTF+201OOY+35XE+5YJRM" alt="">',
 }

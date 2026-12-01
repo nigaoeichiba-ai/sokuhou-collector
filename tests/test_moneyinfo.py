@@ -134,13 +134,19 @@ class MoneyinfoBuildTest(unittest.TestCase):
     def test_the_a8_and_accesstrade_ads_are_the_obtained_codes_as_they_are(self):
         from sokuhou import adcodes
         import case_articles
-        page = (self.rel / "case-year-end-expenses.html").read_text(encoding="utf-8")
-        for code in case_articles.ISSUED.values():
-            self.assertEqual(page.count(code), 1, code[:60])
+        where = {"0100q8ny00p3as": "case-year-end-expenses", "4BGSTF+247PXE+4JGQ+BZ8OY": "case-year-end-expenses", "4BGSTF+201OOY+35XE+5YJRM": "case-year-end-expenses",
+                 "0100q8vc00p3as": "case-first-living", "0100q7ix00p3as": "case-first-living"}
+        self.assertEqual(set(case_articles.ISSUED), set(where))
+        for key, slug in where.items():
+            for p in self.rel.rglob("*.html"):
+                self.assertEqual(p.read_text(encoding="utf-8").count(case_articles.ISSUED[key]), 1 if p.name == slug + ".html" else 0, (key, p.name))
         for p in self.rel.rglob("*.html"):
             self.assertEqual(adcodes.problems(p.read_text(encoding="utf-8")), [], p.name)
+        page = (self.rel / "case-year-end-expenses.html").read_text(encoding="utf-8")
         self.assertTrue(adcodes.problems(page.replace('rel="nofollow"', 'rel="nofollow sponsored"')))
-        self.assertNotIn("h.accesstrade.net", (self.rel / "case-first-living.html").read_text(encoding="utf-8"))      # no obtained original
+        self.assertEqual((self.rel / "case-first-living.html").read_text(encoding="utf-8").count("PR（広告）"), 2)
+        for forbidden in ("気づいたら終わってる", "丸投げでOK", "全自動", "承認するだけ"):          # the advertiser (CFOne) forbids words that read as "no work of yours"
+            self.assertNotIn(forbidden, page)
 
     def test_the_year_end_page_has_the_table_the_schedule_the_boundaries_and_no_editing_mark_or_forbidden_claim(self):
         page = (self.rel / "case-year-end-expenses.html").read_text(encoding="utf-8")
