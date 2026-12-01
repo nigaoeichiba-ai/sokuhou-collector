@@ -298,7 +298,7 @@ _LINKED_IMG = re.compile(r"<a\b[^>]*>\s*(<img\b[^>]*>)\s*</a>", re.S)
 
 
 # The ValueCommerce 1x1 impression counter is used exactly as the programme gave it (src, height, width, border; no alt: docs/AFFILIATE_RULES.md 3b); nothing else is exempt.
-_VC_COUNTER = re.compile(r'^<img src="//ad\.jp\.ap\.valuecommerce\.com/servlet/gifbanner\?sid=\d+&amp;pid=\d+" height="1" width="[01]" border="0">$')
+_VC_COUNTER = re.compile(r'^<img src="//ad\.jp\.ap\.valuecommerce\.com/servlet/gifbanner\?sid=\d+&(?:amp;)?pid=\d+" height="1" width="[01]" border="0">$')
 
 
 def alt_problems(pages: dict) -> list[str]:

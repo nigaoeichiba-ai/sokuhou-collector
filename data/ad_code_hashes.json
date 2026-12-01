@@ -1,0 +1,232 @@
+{
+ "_about": "Hashes of the ad codes obtained from the programmes' tools (sokuhou/adcodes.py). No code and no address is written here.",
+ "originals": [
+  {
+   "id": "a8-001",
+   "advertiser": "",
+   "len": 227,
+   "lead": 17,
+   "sha256": "966d2a869437f4c0769a27937ac0ed4514f54a108fca62642fb40fcdd65c3658"
+  },
+  {
+   "id": "a8-002",
+   "advertiser": "",
+   "len": 207,
+   "lead": 17,
+   "sha256": "2b257d34776b251c10ea28e8228a925b2d6f3d5f70b6639877aa0c8b44a075d6"
+  },
+  {
+   "id": "a8-003",
+   "advertiser": "",
+   "len": 214,
+   "lead": 17,
+   "sha256": "9b8b9c2637313e4c44dcd239cb9e267a7eded32322f4c7e12bd2df094d2dfbad"
+  },
+  {
+   "id": "a8-004",
+   "advertiser": "",
+   "len": 201,
+   "lead": 17,
+   "sha256": "14fe5df55aaa1cdb5fe17310ff76f1a9cfa01d5b74b9a4f4335e0d815b2a3ff8"
+  },
+  {
+   "id": "a8-005",
+   "advertiser": "",
+   "len": 207,
+   "lead": 17,
+   "sha256": "68cedb8adc9edb1fefab0d3dffce579c5f6556f63af76ccfb5b9a93a06bf995c"
+  },
+  {
+   "id": "a8-006",
+   "advertiser": "",
+   "len": 211,
+   "lead": 17,
+   "sha256": "370ca9bee2ee35f8621fae00337c71b5f60c37502be88c5d2cda1d231b0080cf"
+  },
+  {
+   "id": "a8-007",
+   "advertiser": "",
+   "len": 204,
+   "lead": 17,
+   "sha256": "1f4cbc83c3c54915e425822304863dd71edaa628fbda493a830ef5bc9ca0db51"
+  },
+  {
+   "id": "a8-008",
+   "advertiser": "",
+   "len": 204,
+   "lead": 17,
+   "sha256": "7aa531e020a2eb622561f22855945d063831562acb464a9074dc0170a4aaa550"
+  },
+  {
+   "id": "a8-009",
+   "advertiser": "",
+   "len": 203,
+   "lead": 17,
+   "sha256": "2ebedfc253d0cc52efd00a312ffd9ea01379f57d8624b2ffe272a34ab19dc564"
+  },
+  {
+   "id": "a8-010",
+   "advertiser": "",
+   "len": 223,
+   "lead": 17,
+   "sha256": "ece362f1b271857590c7046fd098410fbe3c53d118e1fd6159af1dc6558e34ce"
+  },
+  {
+   "id": "a8-011",
+   "advertiser": "",
+   "len": 227,
+   "lead": 17,
+   "sha256": "a734f25a18684e8cda3f28e563b5073d7953fd8fd9a24d0864a7eddeba98c98d"
+  },
+  {
+   "id": "a8-012",
+   "advertiser": "",
+   "len": 217,
+   "lead": 17,
+   "sha256": "e22aac7842d8fbf731a7da185178a1b70b0f16e52e4f6208aedd72d93a89e177"
+  },
+  {
+   "id": "a8-013",
+   "advertiser": "",
+   "len": 203,
+   "lead": 17,
+   "sha256": "ff9783cef840a3d9cecb5411cf7bdfc23bfcad99e41f66dd5908ac430aad77dd"
+  },
+  {
+   "id": "a8-014",
+   "advertiser": "",
+   "len": 205,
+   "lead": 17,
+   "sha256": "8a9b16828a3d5ad63327e05c672e8a39afc3ee2a750f3f94f6d9ec9f41a13d19"
+  },
+  {
+   "id": "a8-015",
+   "advertiser": "",
+   "len": 207,
+   "lead": 17,
+   "sha256": "17a2ee33d2a904bc4a86d97647434518383909d67e98a2b4e875a12cb6cce923"
+  },
+  {
+   "id": "a8-016",
+   "advertiser": "",
+   "len": 198,
+   "lead": 17,
+   "sha256": "a5344606455607c9f1f4f03ed07467dfe21c390bc7f6174efb4f75faac6037ff"
+  },
+  {
+   "id": "a8-017",
+   "advertiser": "",
+   "len": 219,
+   "lead": 17,
+   "sha256": "9b995ffc239e152da6fe72db57838d1aa2bd9b9fc78f28bd5f48ababbc103d32"
+  },
+  {
+   "id": "a8-018",
+   "advertiser": "",
+   "len": 226,
+   "lead": 17,
+   "sha256": "114dd06e9934bee54bf89a504d4a943704742191b983cfdae629a6567a5f435c"
+  },
+  {
+   "id": "a8-019",
+   "advertiser": "",
+   "len": 199,
+   "lead": 17,
+   "sha256": "bd432be66e78d07215f36a0cb458adb4f1b1804846f9cc7df62037c6fa5ecd96"
+  },
+  {
+   "id": "a8-020",
+   "advertiser": "",
+   "len": 264,
+   "lead": 36,
+   "sha256": "7bca6f0bd11f66fe98521f5de8563de7da149a42cc1902c9b13b49eaf990d1f0"
+  },
+  {
+   "id": "a8-021",
+   "advertiser": "",
+   "len": 219,
+   "lead": 17,
+   "sha256": "80fa77edcdd170e5858c44d67834ec6e11aa51f8e90eefbc1196c30bcd80b74d"
+  },
+  {
+   "id": "accesstrade-001",
+   "advertiser": "",
+   "len": 238,
+   "lead": 17,
+   "sha256": "cd5bc384c38c9b9214bccbd49db7f8b36416440157ef5dd725ec00660782d29e"
+  },
+  {
+   "id": "accesstrade-002",
+   "advertiser": "",
+   "len": 230,
+   "lead": 17,
+   "sha256": "b26e7a648ea79a6a3390bc23f3d258dd82a608062318da71d14590376d30fdef"
+  },
+  {
+   "id": "valuecommerce-001",
+   "advertiser": "jalan-trend",
+   "len": 267,
+   "lead": 11,
+   "sha256": "59a058e772326a3d06279912d2c1ce9995a47d3e1b88a01903c087ea8a0b0d9e",
+   "space_sha256": "7c4a22a725df4f77c509a7ffb2152a1cc25095f3c2040d752df8e2089d71fa34"
+  },
+  {
+   "id": "valuecommerce-002",
+   "advertiser": "expedia-trend",
+   "len": 338,
+   "lead": 11,
+   "sha256": "711a746211620715cebbef6622acaed1ebe52504822ff293b4fba3128c21a915",
+   "space_sha256": "85570205b35eb471bdd22fac8f94fe6e380e65f67a0fd8ccdc6cec23b645ee9e"
+  },
+  {
+   "id": "valuecommerce-003",
+   "advertiser": "his",
+   "len": 267,
+   "lead": 11,
+   "sha256": "c835f16f891fda94f9d177eda4da260f0c2b579580a56b69e5ff2ffc5cc02951",
+   "space_sha256": "1792ddd86a6eeb53e120038368231a886eb744de1d9033d68813206b82e9c2cd"
+  },
+  {
+   "id": "valuecommerce-004",
+   "advertiser": "ablenet",
+   "len": 253,
+   "lead": 11,
+   "sha256": "3f18b16edb489f7ca9c21f8a92806576ea6d5883252b9d8c99b27b6507c59372",
+   "space_sha256": "a4008b985db2271193baebffae237917d24d7b50297e602206f8fbe6b666951f"
+  },
+  {
+   "id": "valuecommerce-005",
+   "advertiser": "belluna",
+   "len": 224,
+   "lead": 11,
+   "sha256": "97cbcfc2ba456f6bd7c21a0c98fed4c7c426215aead212458a7db8d1616b0e73",
+   "space_sha256": "ca878e15e9ff55d7b1b6face9d0fc6268a479ecfd2840a9cfa59d192fa959d05"
+  },
+  {
+   "id": "valuecommerce-006",
+   "advertiser": "lenovo",
+   "len": 223,
+   "lead": 11,
+   "sha256": "4000dd78020d748f1c59bbd24ec4967e9d41ed8318144617392f1833af345376",
+   "space_sha256": "c6fc8cbc5cfa402f5cfdaf35028dba2c68987e482fd3c008b575fa21d75ac560"
+  },
+  {
+   "id": "valuecommerce-recochoku",
+   "advertiser": "",
+   "len": 222,
+   "lead": 11,
+   "sha256": "b384ecca1aaab35a94c3978a961cb14be0ea59ca371a000572f89041f065b28a",
+   "space_sha256": "d25401563e0c1fdb1fecceaebf293627bb19bcc11735b9ab586303bb849075f2"
+  },
+  {
+   "id": "a8-minna-nenga",
+   "advertiser": "nengajo-square",
+   "len": 215,
+   "lead": 17,
+   "sha256": "7acc729703141ef3e4742828d8314ddca0a827bc40440de93534b060ae61aa19",
+   "sites": [
+    "minna"
+   ]
+  }
+ ]
+}

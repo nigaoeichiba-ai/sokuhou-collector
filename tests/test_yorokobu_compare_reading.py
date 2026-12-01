@@ -146,18 +146,10 @@ class PagesTest(unittest.TestCase):
             build.render_site(self.c, items, cfg, Path(tmp), release=True, today=date(2026, 10, 14))
             self.assertFalse((Path(tmp) / "compare" / "amazon").exists())
 
-    def test_the_gift_mall_link_is_an_a8_affiliate_link_on_the_hub_and_on_gift_kinds_only(self):
-        link = (f'<a href="https://px.a8.net/svt/ejp?a8mat={A8}" target="_blank" rel="nofollow sponsored noopener">【シャディ公式】内祝や、お返しも！ギフト専門店【シャディギフトモール】</a>'      # A8's own code: its words, href and rel only
-                f'<img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat={A8}" alt="">')
-        self.assertIn(link, self.read("compare/index.html"))
-        self.assertIn(link, self.read("compare/catalog-gift/index.html"))
-        self.assertNotIn("px.a8.net", self.read("compare/tumbler/index.html"))          # a tumbler is not what the gift mall is for
-        self.assertIn("この表に入っていません", self.read("compare/catalog-gift/index.html"))
-        self.assertNotIn("px.a8.net", self.read("compare/index.html", self.bare.name))   # no id in the config, no link
-
-    def test_the_real_config_has_the_gift_mall_id_in_the_a8_form(self):
-        cfg = json.loads((Path(build.__file__).parent / "config.json").read_text(encoding="utf-8"))
-        self.assertRegex(cfg["shaddy_a8mat"], r"^[0-9A-Z]{6}\+[0-9A-Z]{5}\+[0-9A-Z]{4}\+[0-9A-Z]{5}$")
+    def test_no_a8_link_without_an_obtained_original_even_with_an_id_in_the_config(self):
+        # 2026-12-01: the gift mall's A8 code as obtained is not on record, so the site writes no A8 link (the class config still carries an id)
+        for rel in ("compare/index.html", "compare/catalog-gift/index.html", "compare/tumbler/index.html"):
+            self.assertNotIn("px.a8.net", self.read(rel), rel)
 
 
 if __name__ == "__main__":

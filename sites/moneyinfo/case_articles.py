@@ -220,34 +220,31 @@ def ad_html(slug):
     return f'<aside class="ad-box" aria-label="広告"><p class="ad-label">PR（広告）</p><p>{lead}</p><ul>{items}</ul></aside>'
 
 
-# AccessTrade (media 1170676). The issued href, rk and measurement image are never changed (the ASP forbids editing the code).
-# {slug: ((heading of the section the box closes, rk, reason sentence, link words), ...)}
+# AccessTrade (media 1170676).
+# {slug: ((heading of the section the box closes, key of ISSUED, reason sentence), ...)}
 AT_ADS = {
     "case-year-end-expenses": (
         # CFOne (approved 2026-11-25). Forbidden by the advertiser: anything that reads as "leave it all to us" or a promised saving.
         ("年内に買う物を絞る", "0100q8lb00p3as",
-         "申告を自分で進めるときの相談先の一つに、会計事務所の無料相談があります。対象は、法人なら役員のみで年商1億円未満・国内取引が中心の場合、個人事業主なら所得が事業・給与・退職のみの場合です。",
-         "申告の無料相談の対象と内容を確認する"),
-    ),
-    "case-first-living": (
-        ("これから必要になるお金と時期", "0100q8vc00p3as",
-         "引っ越しの費用は、荷物の量と時期で変わります。物件が決まったら、早めに手配の方法と料金を確認してください。", "引っ越しポルタで引っ越しの手配を調べる"),
-        ("ご提案2", "0100q7ix00p3as",
-         "毎月の通信費には自宅のネット回線も入ります。光回線を引くときは、税込の月額総額と開通までの日数を、申し込みの前に確認してください。", "BIGLOBE光プラスの条件を確認する"),
+         "申告を自分で進めるときの相談先の一つに、会計事務所の無料相談があります。対象は、法人なら役員のみで年商1億円未満・国内取引が中心の場合、個人事業主なら所得が事業・給与・退職のみの場合です。"),
     ),
 }
 
 
-def at_box(rk, lead, text):
-    return (f'<aside class="ad-box" aria-label="広告"><p class="ad-label">PR（広告）</p><p>{escape(lead)}</p><p>'
-            f'<a href="https://h.accesstrade.net/sp/cc?rk={rk}" rel="nofollow sponsored noopener" referrerpolicy="no-referrer-when-downgrade" target="_blank">'
-            f'{escape(text)}<img src="https://h.accesstrade.net/sp/rr?rk={rk}" width="1" height="1" border="0" alt=""></a></p></aside>')
+# The codes as the programmes' own tools gave them, character for character (owner 2026-12-01).  Never edited.
+ISSUED = {
+    "0100q8lb00p3as": '<a href="https://h.accesstrade.net/sp/cc?rk=0100q8lb00p3as" rel="nofollow" referrerpolicy="no-referrer-when-downgrade">税務が、気づいたら終わってる。<img src="https://h.accesstrade.net/sp/rr?rk=0100q8lb00p3as" width="1" height="1" border="0" alt=""></a>',
+    "4BGSTF+247PXE+4JGQ+BZ8OY": '<a href="https://px.a8.net/svt/ejp?a8mat=4BGSTF+247PXE+4JGQ+BZ8OY" rel="nofollow">はじめてでも安心のサポート体制 マネーフォワード クラウド確定申告</a><img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BGSTF+247PXE+4JGQ+BZ8OY" alt="">',
+    "4BGSTF+201OOY+35XE+5YJRM": '<a href="https://px.a8.net/svt/ejp?a8mat=4BGSTF+201OOY+35XE+5YJRM" rel="nofollow">やよいの青色申告オンライン</a><img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BGSTF+201OOY+35XE+5YJRM" alt="">',
+}
 
 
-def a8_link(mat, server, text):
-    """A8.net as issued (the link words and the 1x1 picture are not changed); only rel and target are added."""
-    return (f'<a href="https://px.a8.net/svt/ejp?a8mat={mat}" rel="nofollow sponsored noopener" target="_blank">{escape(text)}</a>'
-            f'<img border="0" width="1" height="1" src="https://{server}.a8.net/0.gif?a8mat={mat}" alt="">')
+def at_box(key, lead):
+    return f'<aside class="ad-box" aria-label="広告"><p class="ad-label">PR（広告）</p><p>{escape(lead)}</p><p>{ISSUED[key]}</p></aside>'
+
+
+def a8_link(key):
+    return ISSUED[key]
 
 
 def yahoo_link(text):
@@ -262,8 +259,8 @@ LINK_ADS = {
     "case-year-end-expenses": (
         ("取得価額で経費への入れ方を確認する",
          "取得価額と使い始めた日は、帳簿に残しておきます。会計ソフトで記帳する場合は、料金と対応する申告の区分を申し込みの前に比べてください。",
-         (a8_link("4BGSTF+247PXE+4JGQ+BZ8OY", "www15", "はじめてでも安心のサポート体制 マネーフォワード クラウド確定申告"),
-          a8_link("4BGSTF+201OOY+35XE+5YJRM", "www14", "やよいの青色申告オンライン"))),
+         (a8_link("4BGSTF+247PXE+4JGQ+BZ8OY"),
+          a8_link("4BGSTF+201OOY+35XE+5YJRM"))),
         ("仕事で使う日から納品と注文を逆算する",
          "注文する前に、在庫と届け先を入れて到着予定日を確認します。年内に使い始められる日に届くかどうかを基準に選んでください。",
          (yahoo_link("仕事用の備品をYahoo!ショッピングで探す"),)),
@@ -279,7 +276,7 @@ def link_box(lead, links):
 def with_ads(slug, body):
     """Close the designed section with its advertisement box; a missing section stops the build."""
     boxes = [(heading, link_box(lead, links)) for heading, lead, links in LINK_ADS.get(slug, ())]
-    boxes += [(heading, at_box(rk, lead, text)) for heading, rk, lead, text in AT_ADS.get(slug, ())]
+    boxes += [(heading, at_box(rk, lead)) for heading, rk, lead in AT_ADS.get(slug, ())]
     for heading, box in boxes:
         start = body.find(f"<h2>{heading}")
         end = body.find("</section>", start)

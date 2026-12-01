@@ -553,8 +553,9 @@ def payload(items: list[dict]) -> str:
     rows = []
     for it in items:
         row = {"id": it["id"], "k": it["kind"], "m": it["mall"], "g": ENT[it["mall"]][2], "t": it["title"], "w": it["when"], "h": it["href"]}
-        if AFF.links_for(it):
-            row["a"] = [AFF.anchor(l, False) for l in AFF.links_for(it)]          # the affiliate links (each already with its PR rel); calendar.js writes them under the day's entry
+        shown = [a for a in (AFF.anchor(l, False) for l in AFF.links_for(it)) if a]
+        if shown:
+            row["a"] = shown          # the affiliate links (each already with its PR rel); calendar.js writes them under the day's entry
         if it.get("days") is not None:
             row["d"] = it["days"]
         elif it.get("s"):

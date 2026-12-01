@@ -131,24 +131,16 @@ class MoneyinfoBuildTest(unittest.TestCase):
             self.assertNotIn("JTB", text)                # the advertiser's condition: no JTB wording of our own
         self.assertIn("PR（広告）", (self.rel / "case-family-trip.html").read_text(encoding="utf-8"))
 
-    def test_the_accesstrade_ads_keep_the_issued_code_and_carry_pr_rel_target_and_the_pixel(self):
-        page = (self.rel / "case-first-living.html").read_text(encoding="utf-8")
-        found = []
+    def test_the_a8_and_accesstrade_ads_are_the_obtained_codes_as_they_are(self):
+        from sokuhou import adcodes
+        import case_articles
+        page = (self.rel / "case-year-end-expenses.html").read_text(encoding="utf-8")
+        for code in case_articles.ISSUED.values():
+            self.assertEqual(page.count(code), 1, code[:60])
         for p in self.rel.rglob("*.html"):
-            found += [(p.name, m) for m in re.findall(r'<a [^>]*href="' + re.escape(AT_PREFIX) + r'[^"]*"[^>]*>.*?</a>', p.read_text(encoding="utf-8"))]
-        self.assertEqual(sorted(n for n, _ in found), ["case-first-living.html"] * 2 + ["case-year-end-expenses.html"], found)
-        expected = {"0100q8vc00p3as": "case-first-living.html", "0100q7ix00p3as": "case-first-living.html", "0100q8lb00p3as": "case-year-end-expenses.html"}
-        for name, tag in found:
-            rk = re.search(r"rk=([0-9a-z]+)", tag)[1]
-            self.assertEqual(expected.pop(rk), name)
-            self.assertIn(f'href="{AT_PREFIX}{rk}"', tag)
-            self.assertIn(f'<img src="https://h.accesstrade.net/sp/rr?rk={rk}" width="1" height="1" border="0" alt="">', tag)
-            for needle in ('rel="nofollow sponsored noopener"', 'target="_blank"', 'referrerpolicy="no-referrer-when-downgrade"'):
-                self.assertIn(needle, tag)
-            words = re.sub(r"<[^>]+>", "", tag)
-            self.assertNotIn("http", words)
-            self.assertNotIn("公式", words)            # the advertiser forbids looking official
-        self.assertEqual(page.count("PR（広告）"), 2)
+            self.assertEqual(adcodes.problems(p.read_text(encoding="utf-8")), [], p.name)
+        self.assertTrue(adcodes.problems(page.replace('rel="nofollow"', 'rel="nofollow sponsored"')))
+        self.assertNotIn("h.accesstrade.net", (self.rel / "case-first-living.html").read_text(encoding="utf-8"))      # no obtained original
 
     def test_the_year_end_page_has_the_table_the_schedule_the_boundaries_and_no_editing_mark_or_forbidden_claim(self):
         page = (self.rel / "case-year-end-expenses.html").read_text(encoding="utf-8")
@@ -160,17 +152,12 @@ class MoneyinfoBuildTest(unittest.TestCase):
         self.assertIn('href="case-year-end-expenses.html"', (self.rel / "index.html").read_text(encoding="utf-8"))
         self.assertIn('href="case-year-end-expenses.html"', (self.rel / "cases.html").read_text(encoding="utf-8"))
 
-    def test_the_year_end_page_carries_the_three_approved_shop_and_software_links_with_pr_and_rel(self):
+    def test_the_year_end_page_carries_the_shop_link_and_the_pr_labels(self):
         page = (self.rel / "case-year-end-expenses.html").read_text(encoding="utf-8")
-        for href in ("https://px.a8.net/svt/ejp?a8mat=4BGSTF+247PXE+4JGQ+BZ8OY", "https://px.a8.net/svt/ejp?a8mat=4BGSTF+201OOY+35XE+5YJRM",
-                     "//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3788870&pid=892757587"):
-            tags = re.findall(r'<a href="' + re.escape(href) + r'"[^>]*>', page)
-            self.assertEqual(len(tags), 1, href)
-            self.assertIn('rel="nofollow sponsored noopener"', tags[0])
-            self.assertIn('target="_blank"', tags[0])
-        for pixel in ("www15.a8.net/0.gif?a8mat=4BGSTF+247PXE+4JGQ+BZ8OY", "www14.a8.net/0.gif?a8mat=4BGSTF+201OOY+35XE+5YJRM",
-                      "ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=3788870&pid=892757587"):
-            self.assertIn(pixel, page)
+        href = "//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3788870&pid=892757587"          # the Yahoo! link the site puts together: unchanged
+        tags = re.findall(r'<a href="' + re.escape(href) + r'"[^>]*>', page)
+        self.assertEqual(len(tags), 1)
+        self.assertIn('rel="nofollow sponsored noopener"', tags[0])
         self.assertEqual(page.count("PR（広告）"), 3)
         others = [p.name for p in self.rel.rglob("*.html") if p.name != "case-year-end-expenses.html" and "a8mat=" in p.read_text(encoding="utf-8")]
         self.assertEqual(others, [])

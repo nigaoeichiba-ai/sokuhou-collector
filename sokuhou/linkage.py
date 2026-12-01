@@ -14,7 +14,8 @@ Two halves, one file:
      related-oneway  A's 「関連するページ」 lists B, they share a parent, but B does not list A
      home-newest     the newest `home_newest` articles (JSON-LD datePublished) are not all linked from the home page (data/linkage/config.json)
      url-as-anchor   the visible text of a link is a URL or a bare domain (owner rule 2026-11-13: a link is worded, never an address)
-     affiliate-missing  a page names an affiliated advertiser (data/linkage/advertisers.json) but has no affiliate link for it, or the link is not marked PR / sponsored
+     affiliate-missing  a page names an affiliated advertiser (data/linkage/advertisers.json) but has no affiliate link for it (asked only where a link may be placed: a mall, or an advertiser whose obtained code is registered)
+     affiliate-original an A8 / AccessTrade / ValueCommerce ad that is not the obtained code, character for character (sokuhou/adcodes.py; Yahoo! formula links are not judged)
      site rules      sites/<site>/linkcheck.py check(root, base, pages) -> [key, ...] for what only that site knows (trend: the flash list; kaidoki: the home's schedule vs /calendar/)
    Modes (data/sites.json "linkage", default "shadow"): stop = any finding stops; ratchet = a finding that is not in data/linkage/baseline_<site>.json stops
    (what existed when the gate was introduced is listed there and shrinks; never grows by hand); shadow = printed only.
@@ -27,6 +28,8 @@ import re
 import sys
 from pathlib import Path
 from urllib.parse import urlparse
+
+from sokuhou import adcodes
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "linkage"
@@ -211,9 +214,20 @@ def _is_affiliate(href: str) -> bool:
     return AMAZON_TAG in href
 
 
+def link_wanted(ad: dict, site: str | None = None) -> bool:
+    """A page that names the advertiser must link to it - when a link may be placed at all: a mall's own formula link, or an A8 / AccessTrade / ValueCommerce programme
+    whose obtained code is registered (sokuhou/adcodes.py).  Without the obtained code no link is published (owner 2026-12-01)."""
+    return ad.get("via") == "mall" or adcodes.has_original(ad["id"], site=site)
+
+
+def _originals(pages: dict[str, Info]) -> list[str]:
+    rows = adcodes.load()
+    return [f"affiliate-original|{p}|an ad that is not the obtained code: {bad[0]}" for p, i in sorted(pages.items()) for bad in [adcodes.problems(i.html, rows)] if bad]
+
+
 def _affiliate(pages: dict[str, Info], site: str) -> list[str]:
-    out = []
-    ads = load_advertisers(site)
+    out = _originals(pages)
+    ads = [ad for ad in load_advertisers(site) if link_wanted(ad, site)]
     if not ads:
         return out
     for p, i in sorted(pages.items()):
@@ -230,14 +244,6 @@ def _affiliate(pages: dict[str, Info], site: str) -> list[str]:
                 ok = bool(re.search(r'<a[^>]+href="[^"]*(?:' + "|".join(re.escape(h) for h in AFFILIATE_HOSTS) + r')[^"]*"[^>]*>[^<]*<img[^>]+alt="[^"]*(?:' + "|".join(map(re.escape, names)) + ')', i.html))
             if not ok:
                 out.append(f"affiliate-missing|{p}|{ad['id']}: the page names {names[0]} but has no affiliate link for it")
-        for m in re.finditer(r"<a\b([^>]*)>", i.html):
-            a = m.group(1)
-            hm = re.search(r'href="([^"]+)"', a)
-            if hm and _is_affiliate(hm.group(1)) and "valuecommerce.com/servlet/gifbanner" not in hm.group(1):
-                rel = (re.search(r'rel="([^"]*)"', a) or [None, ""])[1]
-                if "sponsored" not in rel or "nofollow" not in rel:
-                    out.append(f"affiliate-rel|{p}|an affiliate link without rel=\"nofollow sponsored\": {hm.group(1)[:60]}")
-                    break
     return out
 
 

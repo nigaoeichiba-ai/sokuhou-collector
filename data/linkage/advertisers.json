@@ -2,7 +2,7 @@
  "_about": "Affiliated advertisers whose name on a page needs an affiliate link for it (sokuhou/linkage.py rule affiliate-missing). names: how the page writes it; href_has: a code inside the affiliate URL that proves the link is this advertiser's (optional). Public facts only: no reward, no terms.",
  "advertisers": [
   {
-   "id": "rakuten",
+   "id": "rakuten", "via": "mall",
    "names": [
     "楽天市場",
     "楽天ブックス",
@@ -20,7 +20,7 @@
    ]
   },
   {
-   "id": "amazon",
+   "id": "amazon", "via": "mall",
    "names": [
     "Amazon"
    ],
@@ -35,7 +35,7 @@
    ]
   },
   {
-   "id": "yahoo-shopping",
+   "id": "yahoo-shopping", "via": "mall",
    "names": [
     "Yahoo!ショッピング"
    ],
@@ -165,7 +165,7 @@
    ]
   },
   {
-   "id": "zozo",
+   "id": "zozo", "via": "mall",
    "names": [
     "ZOZOTOWN"
    ],
@@ -174,7 +174,7 @@
    ]
   },
   {
-   "id": "lohaco",
+   "id": "lohaco", "via": "mall",
    "names": [
     "LOHACO"
    ],
@@ -183,7 +183,7 @@
    ]
   },
   {
-   "id": "yamada",
+   "id": "yamada", "via": "mall",
    "names": [
     "ヤマダデンキ"
    ],
@@ -404,7 +404,7 @@
    ]
   },
   {
-   "id": "yahoo-shopping-trend",
+   "id": "yahoo-shopping-trend", "via": "mall",
    "names": [
     "Yahoo!ショッピング"
    ],

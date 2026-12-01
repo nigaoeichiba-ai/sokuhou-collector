@@ -138,7 +138,8 @@ class RedesignTest(unittest.TestCase):
 
     def test_outside_links_only_in_the_affiliate_box_and_the_product_page(self):
         for rel, h in self.html(self.live).items():
-            body = PR_LINK.sub("", AFF_BOX.sub("", h.split("<main", 1)[-1]))
+            from tests.kaidoki_issued import marked
+            body = PR_LINK.sub("", AFF_BOX.sub("", marked(h).split("<main", 1)[-1]))
             body = re.sub(r'<section class="content-block shops-box".*?</section>', "", body, flags=re.S)      # the shops box of /yahoo/: the Yahoo! credit link is required (test_kaidoki_yahoo_shops.py)
             if rel.startswith(("kaden/test-phone/", "food/", "daily/", "fashion/", "beauty/", "home/", "hobby/", "service/", "rakuten/index", "yahoo/", "amazon/sale-calendar/")) or rel == "kaden/index.html":
                 self.assertNotRegex(body, self.SOURCE_SHOWN, rel)          # 2026-11-15 (owner): no source link, no source button, no source line on a shop, genre or product page
@@ -215,14 +216,16 @@ class RedesignTest(unittest.TestCase):
         cats = json.loads((SITE / "redesign" / "categories.json").read_text(encoding="utf-8"))
         self.assertEqual({c["id"] for c in cats}, set(genres.GENRES))
         for gid, listed in genres.PARTNERS.items():
-            items = [x for x in listed if x[1] not in affiliate.PAUSED]          # an advertiser who asked us to stop
-            html = render.genre_partners(gid)
+            from tests.kaidoki_issued import marked
+            items = [x for x in listed if affiliate.publishable({"kind": "vc" if x[0].startswith("vc") else x[0], "key": x[1]})]
+            html = marked(render.genre_partners(gid))
             self.assertEqual(html.count('rel="nofollow sponsored noopener"'), len(items), gid)
             self.assertEqual(html.count('target="_blank"'), len(items), gid)
             self.assertEqual(html.count('class="pr-chip"'), len(items), gid)
             self.assertNotRegex(html, self.BARE_URL_TEXT)
             for kind, key, label in items:
-                self.assertIn(label, html)
+                if key not in affiliate.ISSUED:          # a text ad carries the advertiser's own words
+                    self.assertIn(label, html)
                 self.assertTrue(key in affiliate.A8_MAT or key in affiliate.VC_PID, key)
 
     def test_no_page_carries_an_ad_of_a_paused_advertiser(self):

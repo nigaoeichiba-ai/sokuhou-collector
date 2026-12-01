@@ -84,7 +84,7 @@ class PagesTest(unittest.TestCase):
     def test_the_notice_at_the_foot_names_each_programme_the_page_really_links_to(self):
         foot = re.search(r'<aside class="pr-foot">.*?</aside>', self.read("compare/catalog-gift/index.html"), re.S).group(0)
         self.assertIn("バリューコマース(Yahoo!ショッピング)", foot)
-        self.assertIn("A8.net", foot)
+        self.assertNotIn("A8.net", foot)                                               # no A8 link without an obtained original (2026-12-01)
         self.assertIn("楽天アフィリエイト", foot)
         plain = re.search(r'<aside class="pr-foot">.*?</aside>', self.read("compare/tumbler/index.html"), re.S).group(0)
         self.assertNotIn("A8.net", plain)                                              # the tumbler page has no gift-mall link

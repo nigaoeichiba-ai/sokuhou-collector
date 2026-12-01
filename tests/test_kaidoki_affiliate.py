@@ -16,6 +16,7 @@ from sites.kaidoki.redesign import affiliate as AFF  # noqa: E402
 from sites.kaidoki.redesign import schedule as S  # noqa: E402
 from tests.test_kaidoki_redesign import build  # noqa: E402
 
+from tests.kaidoki_issued import marked
 SPONSORED = re.compile(r'<a href="[^"]+" target="_blank" rel="nofollow sponsored noopener">.*?</a>', re.S)
 LINKED = set(AFF.MALLS) | set(AFF.ASP) | set(AFF.STORES) | {"rtravel"}
 
@@ -24,8 +25,8 @@ def uncovered(items, render=S.item_li) -> list[str]:
     """The entries that should carry a link and whose rendered html has fewer sponsored anchors than links."""
     bad = []
     for it in items:
-        want = len(AFF.links_for(it)) if it["mall"] in LINKED else 0
-        if len(SPONSORED.findall(render(it))) < want:
+        want = len([l for l in AFF.links_for(it) if AFF.publishable(l)]) if it["mall"] in LINKED else 0
+        if len(SPONSORED.findall(marked(render(it)))) < want:
             bad.append(it["id"])
     return bad
 
@@ -67,7 +68,8 @@ class CoverageTest(unittest.TestCase):
         self.assertEqual(uncovered(self.items), [])
 
     def test_negative_a_missing_link_is_caught(self):
-        self.assertEqual(uncovered(self.items, lambda it: SPONSORED.sub("", S.item_li(it))), sorted({i["id"] for i in self.items if i["mall"] in LINKED}, key=[x["id"] for x in self.items].index))
+        self.assertEqual(uncovered(self.items, lambda it: SPONSORED.sub("", marked(S.item_li(it)))),
+                         sorted({i["id"] for i in self.items if i["mall"] in LINKED and any(AFF.publishable(l) for l in AFF.links_for(i))}, key=[x["id"] for x in self.items].index))
         # a linked shop whose links were dropped from the table is found by the coverage rule of test_every_entry_of_a_linked_shop_has_a_link_and_the_others_have_none
         saved = AFF.STORES["nitori"]
         AFF.STORES["nitori"] = []
@@ -94,7 +96,7 @@ class CoverageTest(unittest.TestCase):
     def test_the_forms_of_the_programmes(self):
         cfg = AFF.CFG
         for it in self.items:
-            lines = AFF.links_for(it)
+            lines = [l for l in AFF.links_for(it) if AFF.publishable(l)]
             for l in lines:
                 self.assertTrue(l["label"] and not re.search(r"最安|おすすめ|ランキング|人気|お得|今すぐ|クリック|こちら", l["label"]), l)
                 if l["kind"] == "rakuten":
@@ -113,7 +115,10 @@ class CoverageTest(unittest.TestCase):
                 else:
                     self.fail(l)
                 html = AFF.anchor(l)
-                self.assertIn('target="_blank" rel="nofollow sponsored noopener">', html)
+                if l["key"] in AFF.ISSUED:
+                    self.assertEqual(html, AFF.ISSUED[l["key"]])
+                else:
+                    self.assertIn('target="_blank" rel="nofollow sponsored noopener">', html)
 
     def test_every_a8_code_is_in_the_form_given_and_named(self):
         for key, (mat, host) in AFF.A8_MAT.items():
@@ -222,7 +227,7 @@ class CoverageTest(unittest.TestCase):
         self.assertNotRegex(text, r"クーポン|ポイントバック|還元")      # DHC: no coupon is introduced; only the dates stand on the page
 
 
-NAMED = (("index.html", "スタードメイン"), ("fashion/sale-coupons/index.html", "ZOZOTOWN"), ("food/lohaco-food/index.html", "ベルーナ"), ("hobby/mall-hobby/index.html", "アルペン"))
+NAMED = (("fashion/sale-coupons/index.html", "ZOZOTOWN"),)      # the A8 shops have no link until their obtained codes are on record; a text ad carries the advertiser's own words
 ANCHOR = re.compile(r'<a [^>]*href="([^"]+)"[^>]*rel="([^"]*)"[^>]*>([^<]*)', re.S)
 
 
@@ -230,7 +235,7 @@ def unlinked_names(pages: dict) -> list[str]:
     """The (page, advertiser) pairs where the page names an affiliated advertiser and no sponsored affiliate anchor carries that name (2026-11-16 audit: four such pairs)."""
     bad = []
     for path, name in NAMED:
-        html = pages[path]
+        html = marked(pages[path])
         links = [(h, t) for h, rel, t in ANCHOR.findall(html) if "sponsored" in rel and re.search(r"a8\.net|valuecommerce|hb\.afl\.rakuten|tag=", h)]
         if name in html and not any(name in t for _, t in links):
             bad.append(f"{path}: {name}")
@@ -276,6 +281,19 @@ class NamedAdvertiserTest(unittest.TestCase):
             self.assertEqual(unlinked_names(stripped), [f"{path}: {name}"], path)
 
 
+class IssuedTest(unittest.TestCase):
+    """2026-12-01: every A8 / ValueCommerce ad with an obtained original is on the page as that code, character for character."""
+
+    def test_pages_hold_the_obtained_codes_whole(self):
+        from sokuhou import adcodes
+        pages = build({"KAIDOKI_REDESIGN": "1"})
+        text = {k: v for k, v in pages.items() if isinstance(v, str) and k.endswith(".html")}
+        self.assertEqual({k: b for k, v in text.items() for b in [adcodes.problems(v)] if b}, {})
+        self.assertTrue(any(AFF.ISSUED["his"] in v for v in text.values()))
+        changed = AFF.ISSUED["his"].replace('rel="nofollow"', 'rel="nofollow sponsored"')
+        self.assertTrue(adcodes.problems(changed))
+
+
 if __name__ == "__main__":
     unittest.main()
 
@@ -286,12 +304,12 @@ def unlinked_rows(page: str, items) -> list[str]:
     for table in re.findall(r"<table\b.*?</table>", page, flags=re.S):
         for tr in re.findall(r"<tr\b[^>]*>.*?</tr>", table, flags=re.S):
             cells = re.findall(r"<t[hd]\b[^>]*>(.*?)</t[hd]>", tr, flags=re.S)
-            if len(cells) < 2 or SPONSORED.search(tr):
+            if len(cells) < 2 or SPONSORED.search(marked(tr)):
                 continue
             # the upcoming table starts with the kind badge, the two week table with the shop: look at the first two cells, without the shop line under a name
             for cell in cells[:2]:
                 name = re.sub(r"<[^>]+>", "", re.sub(r"<br><small>.*?</small>", "", cell, flags=re.S)).strip()
-                if S.row_links(name, items):
+                if any(AFF.publishable(l) for l in S.row_links(name, items)):
                     bad.append(name)
                     break
     return bad
@@ -302,11 +320,8 @@ class NewProgrammeTest(unittest.TestCase):
 
     def test_the_codes_are_the_issued_ones(self):
         by = {it["id"]: S.item_li(it) for it in S.all_items()}
-        self.assertIn("sid=3787704&amp;pid=892757627&amp;vc_url=https%3A%2F%2Fwww.his-j.com%2F", by["c-his-bf"])
-        self.assertIn("https://px.a8.net/svt/ejp?a8mat=4BGTLP+F5D7J6+42SG+61Z82", by["c-colorfulbox-bf"])
-        self.assertIn("https://www19.a8.net/0.gif?a8mat=4BGTLP+F5D7J6+42SG+61Z82", by["c-colorfulbox-bf"])
-        for iid in ("c-his-bf", "c-colorfulbox-bf"):
-            self.assertEqual(len(SPONSORED.findall(by[iid])), 1, iid)
+        self.assertEqual(by["c-his-bf"].count(AFF.ISSUED["his"]), 1)
+        self.assertNotIn("px.a8.net", by["c-colorfulbox-bf"])                       # no obtained original on record
         self.assertEqual(SPONSORED.findall(by["c-greenbeans-bf"]), [])
 
     def test_negative_a_dropped_programme_is_caught(self):

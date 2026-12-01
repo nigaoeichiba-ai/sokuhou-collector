@@ -9,7 +9,7 @@ Checks per page (a failed one is written as 「要修正」 and the exit status 
   parent    the page above it (the breadcrumb) lists it
   home      the home page links to it when it is among the newest `home_newest` articles (data/linkage/config.json); otherwise only reported
   related   every page it lists under 「関連するページ」 answers 200 and links back
-  affiliate the affiliate links on it (host, count, PR mark, rel="nofollow sponsored"); no link worded as a URL; every affiliated advertiser it names has a link
+  affiliate the affiliate links on it (host, count, PR mark; each A8 / AccessTrade / ValueCommerce ad is the obtained code: sokuhou/adcodes.py); no link worded as a URL; every affiliated advertiser it names has a link
             (data/linkage/advertisers.json).  A page with no affiliate link at all is reported as 「貼らない理由を書く」: the writer must say why (owner 2026-11-13).
 """
 from __future__ import annotations
@@ -22,7 +22,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
-from sokuhou import linkage
+from sokuhou import adcodes, linkage
 from sokuhou import sitecheck as sc
 
 OUTBOX = Path("H:/マイドライブ/sokuhou/outbox")
@@ -135,24 +135,18 @@ def verify(site: str, base: str, pages: list[str], fetch=None) -> list[dict]:
             add(path, "related", qc == 200 and back, f"{q} HTTP {qc}, " + ("links back" if back else "does NOT link back"))
         # affiliate
         text_plain = " ".join(pg.text)
-        links = []
-        for m in re.finditer(r"<a\b([^>]*)>", text):
-            a = m.group(1)
-            hm = re.search(r'href="([^"]+)"', a)
-            if hm and linkage._is_affiliate(hm.group(1)) and "gifbanner" not in hm.group(1):
-                rel_attr = (re.search(r'rel="([^"]*)"', a) or [None, ""])[1]
-                links.append((hm.group(1), rel_attr))
-        hosts = sorted({(urlparse(h).netloc or "amazon-tag") for h, _ in links})
-        bad_rel = [h for h, r in links if "sponsored" not in r or "nofollow" not in r]
+        links =[h for h in re.findall(r'<a\b[^>]*?href="([^"]+)"', text) if linkage._is_affiliate(h) and "gifbanner" not in h]
+        hosts = sorted({(urlparse(h).netloc or "amazon-tag") for h in links})
+        changed = adcodes.problems(text)
         has_pr = "PR" in text_plain or "広告" in text_plain
-        if links:
-            add(path, "affiliate", not bad_rel and has_pr, f"{len(links)} affiliate link(s) to {', '.join(hosts)}; " + ("all rel=nofollow sponsored" if not bad_rel else f"{len(bad_rel)} WITHOUT rel=nofollow sponsored") + "; " + ("PR mark present" if has_pr else "NO PR mark"))
+        if links or changed:
+            add(path, "affiliate", not changed and has_pr, f"{len(links)} affiliate link(s) to {', '.join(hosts)}; " + ("every A8 / AccessTrade / ValueCommerce ad is the obtained code" if not changed else f"{len(changed)} ad(s) NOT the obtained code: {changed[0]}") + "; " + ("PR mark present" if has_pr else "NO PR mark"))
         else:
             add(path, "affiliate", None, "no affiliate link on this page: write why none could be placed (the owner's rule: look for a natural place yourself)")
         urls = [t for h, t in pg.anchor_text if t and linkage.URL_TEXT.match(t.strip())]
         add(path, "link-text", not urls, "no link is worded as a URL" if not urls else "links worded as a URL: " + ", ".join(urls[:3]))
         for ad in (ads if art and path not in linkage.LEGAL else []):       # the content pages only (the gate's own scope: a category names a mall in passing)
-            if any(n in text_plain for n in ad["names"]):
+            if linkage.link_wanted(ad, site) and any(n in text_plain for n in ad["names"]):
                 ok = any(any(n in t for n in ad["names"]) or any(tok in h for tok in ad.get("href_has", [])) for h, t in pg.anchor_text if linkage._is_affiliate(h))
                 add(path, "advertiser", ok, f"{ad['names'][0]} is named: " + ("its affiliate link is there" if ok else "NO affiliate link for it"))
     return rows

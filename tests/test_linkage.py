@@ -113,16 +113,22 @@ class Rules(unittest.TestCase):
             linkage.load_config = orig
 
 
+AD = '<a href="https://px.a8.net/svt/ejp?a8mat=X" rel="nofollow">アクメの公式ショップを見る</a>'
+
+
 class Affiliate(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
         good_site(self.root)
         self.orig = linkage.load_advertisers
-        linkage.load_advertisers = lambda site: [{"id": "acme", "names": ["アクメ"], "sites": ["t"]}] if site == "t" else []
+        linkage.load_advertisers = lambda site: [{"id": "acme", "names": ["アクメ"], "sites": ["t"], "via": "mall"}] if site == "t" else []
+        self.rows = linkage.adcodes.load
+        linkage.adcodes.load = lambda path=None: [linkage.adcodes.entry_of(AD, "t-1", "acme")]
 
     def tearDown(self):
         linkage.load_advertisers = self.orig
+        linkage.adcodes.load = self.rows
         self.tmp.cleanup()
 
     def page(self, body):
@@ -134,13 +140,13 @@ class Affiliate(unittest.TestCase):
         self.page("<p>アクメのセールが始まりました。</p>")
         self.assertTrue(any(k.startswith("affiliate-missing|/a/") for k in keys(self.root, "t")))
 
-    def test_advertiser_with_its_link_is_fine(self):
-        self.page('<p>アクメのセール</p><p><a href="https://px.a8.net/svt/ejp?a8mat=X" rel="nofollow sponsored noopener" target="_blank">アクメの公式ショップを見る</a></p>')
+    def test_advertiser_with_the_obtained_code_is_fine_and_no_attribute_is_asked(self):      # owner 2026-12-01: the code is published as it was given
+        self.page("<p>アクメのセール</p><p>PR " + AD + "</p>")
         self.assertEqual([k for k in keys(self.root, "t") if k.startswith("affiliate")], [])
 
-    def test_affiliate_link_without_sponsored_rel_is_found(self):
-        self.page('<p>アクメ</p><p><a href="https://px.a8.net/svt/ejp?a8mat=X" target="_blank">アクメの公式ショップを見る</a></p>')
-        self.assertTrue(any(k.startswith("affiliate-rel|/a/") for k in keys(self.root, "t")))
+    def test_an_attribute_added_to_the_code_is_found(self):
+        self.page("<p>アクメ</p><p>" + AD.replace('rel="nofollow"', 'rel="nofollow sponsored" target="_blank"') + "</p>")
+        self.assertTrue(any(k.startswith("affiliate-original|/a/") for k in keys(self.root, "t")))
 
     def test_other_site_is_not_checked(self):
         self.page("<p>アクメのセールが始まりました。</p>")

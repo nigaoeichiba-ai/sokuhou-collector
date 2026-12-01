@@ -190,6 +190,20 @@ def a8_pixel(key: str) -> str:
     return f'<img border="0" width="1" height="1" src="https://{host}.a8.net/0.gif?a8mat={mat}" alt="">'
 
 
+# 取得した原本がある広告主は、発行されたままのコードを出す(一字も足さず引かず。オーナー 2026-12-01)。A8 は原本が無いものを出さない。
+# 原本の無いバリューコマースの掲載は、窓口の返事があるまでそのまま(2026-12-01)。楽天・Amazon は返事待ち。
+ISSUED: dict[str, str] = {
+    'his': '<a href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3787704&pid=892757627&vc_url=https%3A%2F%2Fwww.his-j.com%2F" rel="nofollow"><img src="//ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=3787704&pid=892757627" height="1" width="0" border="0">H.I.S.で旅行を探す</a>',
+    'ablenet': '<a href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3787704&pid=892748243" rel="nofollow"><img src="//ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=3787704&pid=892748243" height="1" width="1" border="0">ABLENET VPS 選べるOS WindowsServerオプション</a>',
+    'belluna': '<a href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3787704&pid=892748242" rel="nofollow"><img src="//ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=3787704&pid=892748242" height="1" width="1" border="0">ベルーナグルメ</a>',
+    'lenovo': '<a href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3787704&pid=892748202" rel="nofollow"><img src="//ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=3787704&pid=892748202" height="1" width="1" border="0">Lenovo</a>',
+}
+
+
+def publishable(l: dict) -> bool:
+    return l["key"] not in PAUSED and (l["kind"] != "a8" or l["key"] in ISSUED)
+
+
 def _link(kind: str, href: str, label: str, key: str = "") -> dict:
     return {"kind": kind, "href": href, "label": label, "key": key}
 
@@ -233,16 +247,17 @@ ENT_NAME: dict[str, str] = {}      # filled by schedule.py (id -> name) so the l
 
 def anchor(l: dict, pixels: bool = True) -> str:
     """The link with its programme's 1x1 counter / pixel as given (the copy inside calendar.js's JSON, written into a day's detail by the script, has none: the lists in the page carry them)."""
-    if l["key"] in PAUSED:
+    if not publishable(l):
         return ""
+    if l["key"] in ISSUED:       # the whole obtained code or nothing: the copy for the script's JSON (pixels=False) carries none
+        return ISSUED[l["key"]] if pixels else ""
     counter = vc_counter(VC_PID[l["key"]]) if l["kind"] == "vc" and pixels else ""
-    pixel = a8_pixel(l["key"]) if l["kind"] == "a8" and pixels else ""
-    return f'<a href="{escape(l["href"], quote=True)}" target="_blank" rel="{REL}">{escape(l["label"])}{counter}</a>{pixel}'
+    return f'<a href="{escape(l["href"], quote=True)}" target="_blank" rel="{REL}">{escape(l["label"])}{counter}</a>'
 
 
 def lines(links: list[dict], cls: str = "aff-lines") -> str:
     """Each link on its own line with the PR mark (a mall's link never shares a line with another mall's)."""
-    links = [l for l in links if l["key"] not in PAUSED]
+    links = [l for l in links if publishable(l)]
     if not links:
         return ""
     return f'<div class="{cls}">' + "".join(f'<p class="aff-line"><span class="pr-chip">PR</span>{anchor(l)}</p>' for l in links) + "</div>"
@@ -251,7 +266,7 @@ def lines(links: list[dict], cls: str = "aff-lines") -> str:
 def disclosure(links_present: set[str] | None = None) -> str:
     """The sentence near a heading: these links are advertisements."""
     amazon = f"Amazonのアソシエイトとして、{CFG.get('amazon_disclosure_name') or SITE_NAME}は適格販売により収入を得ています。"
-    return (f'<p class="aff-disclose"><span class="pr-chip">PR</span>「PR」の付いたリンクは広告です(楽天アフィリエイト・Amazonアソシエイト・バリューコマース・A8.net)。'
+    return (f'<p class="aff-disclose"><span class="pr-chip">PR</span>「PR」の付いたリンクは広告です(楽天アフィリエイト・Amazonアソシエイト・バリューコマース)。'
             f'リンク先で購入や申し込みがあると、運営者に報酬が支払われることがあります。リンクの有無や報酬で、日程の内容を変えることはありません。{amazon}</p>')
 
 

@@ -1,5 +1,5 @@
 """sokuhou/postcheck.py: the live check after a deploy, on a fake site (no network).  Each failure that really happened is reproduced: the category lacks the page, a related
-page does not link back, the page is not in the sitemap, an affiliate link without rel=sponsored, a link worded as a URL, an advertiser named without its link."""
+page does not link back, the page is not in the sitemap, an ad that is not the obtained code, a link worded as a URL, an advertiser named without its link."""
 from __future__ import annotations
 
 import json
@@ -9,6 +9,7 @@ from datetime import datetime
 from sokuhou import linkage, postcheck
 
 BASE = "https://example.test"
+AD = '<a href="https://px.a8.net/x" rel="nofollow">公式を見る</a>'
 
 
 def crumb(parent, me):
@@ -29,7 +30,7 @@ def site(**over):
         "/sitemap.xml": "<urlset><url><loc>%s/a/</loc></url><url><loc>%s/b/</loc></url></urlset>" % (BASE, BASE),
         "/": html('<a href="/cat/">c</a><a href="/a/">a</a>'),
         "/cat/": html('<a href="/a/">a</a><a href="/b/">b</a>'),
-        "/a/": html('<p>PR</p><a href="https://px.a8.net/x" rel="nofollow sponsored noopener">公式を見る</a>' + rel("/b/"), [crumb("/cat/", "/a/"), {"@type": "Article", "datePublished": "2026-11-15"}]),
+        "/a/": html('<p>PR</p>' + AD + '' + rel("/b/"), [crumb("/cat/", "/a/"), {"@type": "Article", "datePublished": "2026-11-15"}]),
         "/b/": html(rel("/a/"), [crumb("/cat/", "/b/"), {"@type": "Article", "datePublished": "2026-11-14"}]),
     }
     pages.update(over)
@@ -38,12 +39,14 @@ def site(**over):
 
 class Post(unittest.TestCase):
     def setUp(self):
-        self.cfg, self.ads = linkage.load_config, linkage.load_advertisers
+        self.cfg, self.ads, self.rows = linkage.load_config, linkage.load_advertisers, postcheck.adcodes.load
+        postcheck.adcodes.load = lambda path=None: [postcheck.adcodes.entry_of(AD, "t-1", "acme")]
         linkage.load_config = lambda: {"s": {"home_newest": 1}}
         linkage.load_advertisers = lambda site: [{"id": "acme", "names": ["アクメ"], "sites": ["s"]}]
 
     def tearDown(self):
         linkage.load_config, linkage.load_advertisers = self.cfg, self.ads
+        postcheck.adcodes.load = self.rows
 
     def bad(self, fetch):
         return sorted({(r["page"], r["check"]) for r in postcheck.verify("s", BASE, ["/a/"], fetch) if r["ok"] is False})
@@ -63,7 +66,11 @@ class Post(unittest.TestCase):
     def test_newest_article_missing_on_home(self):
         self.assertIn(("/a/", "home"), self.bad(site(**{"/": html('<a href="/cat/">c</a>')})))
 
-    def test_affiliate_without_rel_and_url_text_and_missing_advertiser(self):
+    def test_an_attribute_added_to_the_code(self):
+        a = html('<p>PR</p>' + AD.replace('rel="nofollow"', 'rel="nofollow sponsored"') + rel("/b/"), [crumb("/cat/", "/a/"), {"@type": "Article", "datePublished": "2026-11-15"}])
+        self.assertIn(("/a/", "affiliate"), self.bad(site(**{"/a/": a})))
+
+    def test_changed_code_and_url_text_and_missing_advertiser(self):
         a = html('<p>アクメのセール</p><a href="https://px.a8.net/x">https://www.acme.example/</a>' + rel("/b/"), [crumb("/cat/", "/a/"), {"@type": "Article", "datePublished": "2026-11-15"}])
         got = self.bad(site(**{"/a/": a}))
         self.assertIn(("/a/", "affiliate"), got)

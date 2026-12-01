@@ -85,7 +85,7 @@ class TrendSite(unittest.TestCase):
         for name, page in _pages().items():
             html = "".join(s.get("html", "") for s in page["sections"])
             html = re.sub(r'<img [^>]*src="https://www\d*\.a8\.net/0\.gif[^>]*>', "", html)
-            html = re.sub(r'<img [^>]*src="https://ad\.jp\.ap\.valuecommerce\.com/servlet/gifbanner[^>]*>', "", html)   # バリューコマースの1x1の計測画像(同上)
+            html = re.sub(r'<img [^>]*src="(?:https:)?//ad\.jp\.ap\.valuecommerce\.com/servlet/gifbanner[^>]*>', "", html)   # バリューコマースの1x1の計測画像(同上)
             html = re.sub(r'<img [^>]*src="https://h\.accesstrade\.net/sp/rr\?[^>]*>', "", html)   # アクセストレードの1x1の計測画像(同上)   # the ASP's 1x1 counter pixel (alt="" by design, code used as provided)
             for src in re.findall(r'<img src="/assets/img/([^"]+)"', html):
                 self.assertTrue((SITE / "assets" / "img" / src).exists(), f"{name}: {src}")
@@ -98,7 +98,7 @@ class TrendSite(unittest.TestCase):
         for child in ("/bousai-mizu-shokuryo/", "/bousai-keitai-toilet/", "/bousai-light/", "/bousai-denchi-juden/"):
             self.assertIn(f'href="{child}"', html)
         for page in pages.values():
-            for href in re.findall(r'href="(/[^"#]*)"', "".join(s.get("html", "") for s in page["sections"])):
+            for href in re.findall(r'href="(/(?!/)[^"#]*)"', "".join(s.get("html", "") for s in page["sections"])):
                 self.assertIn(href, paths, f"{page['path']} links to {href}")
 
     def test_no_mark_of_the_writing_stage_is_left_in_a_page(self):

@@ -30,7 +30,8 @@ class KaidokiTest(unittest.TestCase):
     def setUpClass(cls):
         gen.write()
         cls.pages, cls.report = newsite.build_pages(SITE, release=True, strict_seo=True)
-        cls.html = {k: v for k, v in cls.pages.items() if isinstance(v, str) and k.endswith(".html")}
+        from tests.kaidoki_issued import marked
+        cls.html = {k: marked(v) for k, v in cls.pages.items() if isinstance(v, str) and k.endswith(".html")}
 
     def test_thirty_pages_with_the_designed_mix(self):
         kinds = [json.loads(p.read_text(encoding="utf-8"))["kind"] for p in sorted((SITE / "content").glob("*.json")) if not p.name.startswith(("deadline", "yahoo-black-friday"))]      # the 締切カレンダー corner (2 pages) was added later on top of the first thirty
