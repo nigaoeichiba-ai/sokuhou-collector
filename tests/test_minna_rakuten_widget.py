@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 from sites.minna import rakutenwidget as rw
-from sokuhou.rakutenwidget import CODE
+from sokuhou.rakutenwidget import CODES, TALL, WIDE
 from tests.test_rakutenwidget import code_problems
 
 ILLUST = """<nav class="crumbs">x</nav>
@@ -28,7 +28,7 @@ class Widget(unittest.TestCase):
         out = rw.add_widgets(page(ILLUST))
         self.assertEqual(out.count('class="rk-ad"'), 3)
         self.assertEqual(out.count("rakuten_widget.js"), 3)
-        self.assertEqual(out.count(CODE), 3)
+        self.assertEqual(out.count(WIDE) + out.count(TALL), 3)
         self.assertEqual(code_problems(out), [])
         self.assertEqual(out.count("<b>PR</b>"), 3)
         illust = re.search(r'<div class="illust">.*?</div></div>\n', out, re.S).group(0)
@@ -49,10 +49,10 @@ class Widget(unittest.TestCase):
 
     def test_the_code_is_the_one_given_and_nothing_else_is_stored(self):
         b = rw.widget_block(0)
-        self.assertEqual(b.count(CODE), 1)
+        self.assertEqual(sum(b.count(c) for c in CODES), 1)
         self.assertEqual(b.count("<script"), 2)
         self.assertNotIn("<a ", b)                                                  # no text link of ours in the part
-        self.assertTrue(code_problems(b.replace("300x250", "200x600")))             # a resized code is found
+        self.assertTrue(code_problems(b.replace("728x200", "468x160")))             # a resized code is found
 
     def test_the_box_is_not_clipped_or_scaled(self):
         css = (Path(__file__).resolve().parents[1] / "sites/minna/assets/style.css").read_text(encoding="utf-8")

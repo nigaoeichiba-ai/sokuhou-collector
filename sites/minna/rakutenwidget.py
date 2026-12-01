@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import re
 
-from sokuhou.rakutenwidget import CODE
+from sokuhou.rakutenwidget import slot_box
 
 MAX_PER_PAGE = 3
 SKIP = {"404.html", "contact/thanks.html"}      # nothing to read there
@@ -20,11 +20,11 @@ SKIP = {"404.html", "contact/thanks.html"}      # nothing to read there
 MARK = 'class="rk-ad"'
 
 
-def widget_block(n: int) -> str:
-    """n = position on the page (0 first)."""
+def widget_block(n: int, total: int = 1) -> str:
+    """n = position on the page (0 first), total = the number of places on the page."""
     label = "楽天市場のおすすめ" if n == 0 else "楽天市場でさがす"
     return (f'<aside class="rk-ad" aria-label="広告(楽天市場)"><p class="rk-pr"><b>PR</b><span>{label}</span></p>'
-            f'<div class="rk-box">{CODE}</div></aside>' + chr(10))
+            f'{slot_box(n, total)}</aside>' + chr(10))
 
 
 _TAG = re.compile(r"<!--.*?-->|<(/?)([a-zA-Z][a-zA-Z0-9]*)\b[^>]*>", re.S)
@@ -105,7 +105,7 @@ def add_widgets(html: str) -> str:
     out, last = [], 0
     for n, p in enumerate(pts):
         out.append(inner[last:p])
-        out.append(("\n" if inner[p - 1:p] != "\n" else "") + widget_block(n))
+        out.append(("\n" if inner[p - 1:p] != "\n" else "") + widget_block(n, len(pts)))
         last = p
     out.append(inner[last:])
     return html[:m.start(2)] + "".join(out) + html[m.end(2):]
