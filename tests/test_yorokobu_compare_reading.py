@@ -146,10 +146,22 @@ class PagesTest(unittest.TestCase):
             build.render_site(self.c, items, cfg, Path(tmp), release=True, today=date(2026, 10, 14))
             self.assertFalse((Path(tmp) / "compare" / "amazon").exists())
 
-    def test_no_a8_link_without_an_obtained_original_even_with_an_id_in_the_config(self):
-        # 2026-12-01: the gift mall's A8 code as obtained is not on record, so the site writes no A8 link (the class config still carries an id)
-        for rel in ("compare/index.html", "compare/catalog-gift/index.html", "compare/tumbler/index.html"):
-            self.assertNotIn("px.a8.net", self.read(rel), rel)
+    def test_the_gift_mall_ad_is_the_obtained_code_on_the_hub_and_on_gift_kinds_only(self):
+        from sites.yorokobu import compare
+        from sokuhou import adcodes
+        for rel in ("compare/index.html", "compare/catalog-gift/index.html"):
+            page = self.read(rel)
+            self.assertEqual(page.count(f'<span class="a8-link">{compare.SHADDY_CODE}</span>'), 1, rel)
+        self.assertNotIn("px.a8.net", self.read("compare/tumbler/index.html"))          # a tumbler is not what the gift mall is for
+        self.assertIn("この表に入っていません", self.read("compare/catalog-gift/index.html"))
+        self.assertNotIn("px.a8.net", self.read("compare/index.html", self.bare.name))   # no id in the config, no link
+        self.assertEqual(adcodes.problems(compare.SHADDY_CODE), [])
+        self.assertTrue(adcodes.problems(compare.SHADDY_CODE.replace('rel="nofollow"', 'rel="nofollow sponsored" target="_blank"')))
+
+    def test_the_real_config_has_the_id_of_the_obtained_code(self):
+        from sites.yorokobu import compare
+        cfg = json.loads((Path(build.__file__).parent / "config.json").read_text(encoding="utf-8"))
+        self.assertIn(f'a8mat={cfg["shaddy_a8mat"]}"', compare.SHADDY_CODE)
 
 
 if __name__ == "__main__":

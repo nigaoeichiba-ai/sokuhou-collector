@@ -178,6 +178,16 @@ def view(raw: dict | None, filters: dict, cfg_groups: list[dict] | None = None, 
 
 # ---------------------------------------------------------------- pages
 
+# シャディギフトモール(A8.net、このサイトの掲載サイト): 広告リンク作成画面で 2026-12-01 に取り直した発行コード。そのまま出す(足さない・引かない。sokuhou/adcodes.py)
+SHADDY_CODE = '<a href="https://px.a8.net/svt/ejp?a8mat=4BEGD8+UYL0A+4DMG+5YJRM" rel="nofollow">【シャディ公式】内祝や、お返しも！ギフト専門店【シャディギフトモール】</a>\n\n<img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BEGD8+UYL0A+4DMG+5YJRM" alt="">'
+
+
+def shaddy_a(cfg: dict) -> str:
+    """The gift mall's A8 text ad as it was given; empty when the site has no id for it (or an id that is not this code's)."""
+    m = cfg.get("shaddy_a8mat")
+    return f'<span class="a8-link">{SHADDY_CODE}</span>' if m and f"a8mat={m}\"" in SHADDY_CODE else ""
+
+
 def path(slug: str | None = None) -> str:
     return "/compare/" if slug is None else f"/compare/{slug}/"
 
@@ -322,6 +332,8 @@ def group_page(d: dict, cfg: dict, preview: bool, g: dict) -> str:
         az = (f'<p class="cmp-az">Amazonの価格はこの表には入っていません(Amazonの規約で価格を表示できるのは、Amazon自身が提供する方法に限られるためです)。'
               f'同じ種類は<a href="{esc(B.amazon_url(cfg, g["label"] + " ギフト"))}" target="_blank" rel="nofollow sponsored noopener">Amazonで{esc(g["label"])}を探す</a>から確かめられます。'
               f'Amazonの商品は、価格のない<a href="{amazonrank.PATH}">編集部の採点ページ</a>に分けています。</p>')
+    if "shaddy" in g.get("mall", []) and shaddy_a(cfg):
+        az += f'<p class="cmp-az">{shaddy_a(cfg)} この表に入っていません。</p>'
     if B.yahoo_url(cfg, g["label"]):
         if g.get("yahoo"):
             az += f'<p class="cmp-az">Yahoo!ショッピングの商品は、この表には混ぜず、<a href="#yahoo">下の別の表</a>に載せています。ほかの商品は{B.yahoo_btn(cfg, g["label"] + " ギフト", "Yahoo!ショッピングで" + g["label"] + "を探す", "")}から探せます。</p>'
@@ -360,6 +372,8 @@ def hub_page(d: dict, cfg: dict, preview: bool) -> str:
         mall_items += f'<li><a href="{amazonrank.PATH}">Amazonで選ぶ贈り物</a> 価格とレビューは載せられないため、当サイトの4項目の採点順に並べています。</li>'
     if B.yahoo_url(cfg, "ギフト"):
         mall_items += f'<li>{B.yahoo_btn(cfg, "ギフト", "Yahoo!ショッピング", "")} ' + ("種類ごとのページに、別の表で載せています。" if any(g.get("yahoo") for g in cv["groups"]) else "価格はこの比較に入っていません。同じ種類の商品を、リンク先で探せます。") + '</li>'
+    if shaddy_a(cfg):
+        mall_items += f'<li>{shaddy_a(cfg)} 価格はこの比較に入っていません。</li>'
     malls = f'<section class="block"><div class="sec-head"><h2>ほかのモールで探す</h2></div><ul class="plain">{mall_items}</ul></section>' if mall_items else ""
     body = f"""{B.head_band("sky", "", "商品比較", lead, single=True)}
 <div class="crumbs-wrap">{crumbs([("トップ", "/"), ("商品比較", None)])}</div>

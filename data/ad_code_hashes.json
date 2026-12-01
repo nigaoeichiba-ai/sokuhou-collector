@@ -697,6 +697,16 @@
    "sites": [
     "trend"
    ]
+  },
+  {
+   "id": "a8-063",
+   "advertiser": "shaddy",
+   "len": 229,
+   "lead": 17,
+   "sha256": "e5b2243dfe8209400fae9e407cbd90c187c1b4a57235c5dd0f8bd84d6cc4998d",
+   "sites": [
+    "yorokobu"
+   ]
   }
  ]
 }
