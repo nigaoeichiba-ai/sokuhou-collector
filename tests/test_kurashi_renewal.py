@@ -14,6 +14,7 @@ import unittest
 from pathlib import Path
 
 from sokuhou import newsite
+from sokuhou import rakutenlinks
 from sites.kurashi.gen.shop_links import A8_SECTIONS, SHOP_PAGES
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -198,7 +199,9 @@ class Renewal(unittest.TestCase):
     def test_every_topic_page_has_its_search_links_with_pr_rel_and_target(self):
         for path, (_h2, _intro, rk, am) in SHOP_PAGES.items():
             html = self.page(path)
-            self.assertIn("hb.afl.rakuten.co.jp/hgc/583f273a.77c989b6.583f273b.0a6a5fff/", html, path)
+            for word in rk:
+                self.assertIn(rakutenlinks.search_anchor(word), html, path)       # the code the affiliate screen issued, as it is
+            self.assertEqual(rakutenlinks.problems(html), [], path)
             self.assertIn("（PR）", html, path)
             if am:
                 self.assertIn("tag=amazonmacs-22", html, path)

@@ -2,7 +2,8 @@
 No product names, prices or images.  Used by gen/__init__.py (all_pages) and by tests/test_kurashi_affiliate.py."""
 from urllib.parse import quote
 
-RID = "583f273a.77c989b6.583f273b.0a6a5fff"
+from sokuhou import rakutenlinks
+
 TAG = "amazonmacs-22"
 REL = 'rel="nofollow sponsored noopener" target="_blank"'
 
@@ -37,8 +38,9 @@ SHOP_PAGES = {
 
 
 def rakuten(kw: str) -> str:
-    inner = quote("https://search.rakuten.co.jp/search/mall/" + quote(kw) + "/", safe="")
-    return f'<a href="https://hb.afl.rakuten.co.jp/hgc/{RID}/?pc={inner}" {REL}>楽天市場で「{kw}」を探す</a>（PR）'
+    """The Rakuten link to the search results of a word: the code the affiliate screen issued, as it is; only the words are ours (sokuhou/rakutenlinks.py).
+    A word without an issued code stops the generator."""
+    return rakutenlinks.search_anchor(kw) + "（PR）"
 
 
 def amazon(kw: str) -> str:
