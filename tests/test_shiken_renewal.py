@@ -35,6 +35,8 @@ def load(path: Path, name: str):
 
 
 BUILD = load(SITE / "build.py", "shiken_build_r")
+from sokuhou import rakutenlinks  # noqa: E402
+
 AFF = load(ROOT / "tests" / "test_trend_affiliate.py", "trend_aff_r")
 
 
@@ -530,11 +532,14 @@ class Renewal(unittest.TestCase):
     def test_exam_pages_carry_the_pr_section_with_both_malls(self):
         sys_path = str(TEMPLATE / "dist")
         text = (TEMPLATE / "dist" / "affiliate.js").read_text(encoding="utf-8")
-        self.assertIn("583f273a.77c989b6.583f273b.0a6a5fff", text)
+        made = load(ROOT / "sites" / "shiken" / "tools" / "rakuten_codes.py", "shiken_rakuten_codes")
+        self.assertEqual((TEMPLATE / "dist" / "rakuten-codes.js").read_text(encoding="utf-8"), made.module())     # the file is what the register makes
+        self.assertNotIn("hb.afl.rakuten.co.jp", text)                                                            # no address is put together by the template
         n = 0
         for e in REGISTRY["exams"]:
             h = self.pages[f"exams/{e['id']}/index.html"]
-            self.assertIn("hb.afl.rakuten.co.jp/hgc/583f273a.77c989b6.583f273b.0a6a5fff/", h, e["id"])
+            self.assertIn("hb.afl.rakuten.co.jp/hgc/", h, e["id"])
+            self.assertEqual(rakutenlinks.problems(h), [], e["id"])                                               # every Rakuten link is an issued code, as it is
             self.assertIn("amazon.co.jp/s?k=", h, e["id"])
             self.assertIn("tag=amazonmacs-22", h, e["id"])
             self.assertIn("【PR】", h, e["id"])

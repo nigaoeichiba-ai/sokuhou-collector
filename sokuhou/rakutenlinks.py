@@ -92,7 +92,7 @@ def text_problem(text: str, target: str) -> str:
         words = words.replace(kw, "")
     if _PRICE.search(words):
         return "a price in the link text"
-    if re.fullmatch(r"楽天(市場)?(で|を)?(チェック|見る|探す|はこちら)する?", words):
+    if re.fullmatch(r"楽天(市場)?の?(ページ|サイト)?(で|を)?(チェック|見る|探す|はこちら)する?", words):
         return "the link text does not say what the destination is"
     return ""
 
