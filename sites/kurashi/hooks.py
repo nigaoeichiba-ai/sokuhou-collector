@@ -274,6 +274,8 @@ def post(pages, content, cfg, spec, site_dir):
         if isinstance(h, str) and rel.endswith(".html") and icon32 in h and "favicon-16.png" not in h:
             pages[rel] = h.replace(icon32, ICON16 + "\n" + icon32 + "\n" + ICON48, 1)
     pages.update(files)
+    from sokuhou import widgetplace      # the Rakuten motion widgets (owner 2026-12-02): the wide and the tall one, in the common places
+    widgetplace.add_to_pages(pages)
     for s in sorted(set(STALE)):
         print(f"  warning kurashi: a day count that has passed ({s}): the page needs this season's review")
     return pages
