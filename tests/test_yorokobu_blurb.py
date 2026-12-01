@@ -39,6 +39,11 @@ class LineTest(unittest.TestCase):
     def test_the_kind_words_of_an_idea_stay_in_the_line(self):
         self.assertEqual(blurb.blurb("テスト商品a2 贈り物にぴったりのギフトセット 語0", must=["語0"]), "語0")
 
+    def test_styling_is_not_a_ring(self):
+        self.assertNotIn("リング", blurb.blurb("テスト商品 ヘアオイル スタイリング剤 スタイリング 30ml"))
+        self.assertEqual(blurb.occurrences("スタイリング剤", "リング"), [])
+        self.assertTrue(blurb.occurrences("テスト商品 シルバー リング 指輪", "リング"))
+
     def test_pairing_of_earphones_is_not_a_pair(self):
         self.assertNotIn("ペア", line("Bluetooth 6.0 イヤホン ノイズキャンセリング 自動ペアリング", "earphones"))
 
