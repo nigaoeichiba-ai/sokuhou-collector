@@ -1046,8 +1046,5 @@ img[src*="valuecommerce.com/servlet/gifbanner"] { position: absolute; width: 1px
 .rk-widget { margin: 28px auto; padding: 12px 0 14px; max-width: 740px; text-align: center; border-top: 1px solid var(--line, #e6dccf); border-bottom: 1px solid var(--line, #e6dccf); }
 .rk-pr { display: flex; align-items: center; justify-content: center; gap: .6em; margin: 0 0 8px; font-size: .86rem; color: var(--muted); }
 .rk-pr .pr-chip { font-size: .8rem; padding: 0 .8em; }
-.rk-box { min-height: 200px; max-width: 100%; margin: 0 auto; overflow: hidden; }
-.rk-box iframe { max-width: 100%; }
-@media (max-width: 799px) { .rk-box { min-height: 160px; } }
-@media (max-width: 519px) { .rk-widget[data-pos="lead"] .rk-box { min-height: 250px; } .rk-widget[data-pos="mid"] .rk-box, .rk-widget[data-pos="end"] .rk-box { min-height: 600px; } }
+.rk-box { width: 300px; min-height: 250px; margin-left: calc(50% - 150px); }
 @media print { .rk-widget { display: none !important; } }

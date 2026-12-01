@@ -4,6 +4,8 @@ import unittest
 from pathlib import Path
 
 from sites.minna import rakutenwidget as rw
+from sokuhou.rakutenwidget import CODE
+from tests.test_rakutenwidget import code_problems
 
 ILLUST = """<nav class="crumbs">x</nav>
 <div class="illust"><div class="pic"><img src="a.webp" alt="a"></div><div class="info"><h1>T</h1><p class="lead">L</p>
@@ -26,7 +28,8 @@ class Widget(unittest.TestCase):
         out = rw.add_widgets(page(ILLUST))
         self.assertEqual(out.count('class="rk-ad"'), 3)
         self.assertEqual(out.count("rakuten_widget.js"), 3)
-        self.assertIn("document.write", out)
+        self.assertEqual(out.count(CODE), 3)
+        self.assertEqual(code_problems(out), [])
         self.assertEqual(out.count("<b>PR</b>"), 3)
         illust = re.search(r'<div class="illust">.*?</div></div>\n', out, re.S).group(0)
         self.assertNotIn("rk-ad", illust)                                  # not between the picture, the download button and the embed code
@@ -46,31 +49,14 @@ class Widget(unittest.TestCase):
 
     def test_the_code_is_the_one_given_and_nothing_else_is_stored(self):
         b = rw.widget_block(0)
-        self.assertIn("0fbf5187.c5400194.0fbf5188.09a2b95f", b)
-        self.assertEqual(re.findall(r"https?://[^\"' ]+", b), [rw.WIDGET_SRC])    # one host: the widget script, no other mall
+        self.assertEqual(b.count(CODE), 1)
+        self.assertEqual(b.count("<script"), 2)
         self.assertNotIn("<a ", b)                                                  # no text link of ours in the part
-        self.assertNotIn('<script type="text/javascript" src=', b)                 # the widget script is only ever written by document.write
+        self.assertTrue(code_problems(b.replace("300x250", "200x600")))             # a resized code is found
 
-    def test_sizes_follow_the_screen_and_link_types_follow_the_position(self):
-        first, second, third = (rw.widget_block(n, 3) for n in range(3))
-        for b in (first, second, third):
-            self.assertIn('s=w>=800?"728x200":(w>=540?"468x160":', b)             # PC: 3 across, tablet: 3 across
-        self.assertIn('"300x250");', first)                                         # the first one on a phone stays small
-        self.assertIn('"200x600");', second)
-        self.assertIn('"200x600");', third)                                         # 3 stacked
-        self.assertIn('m="ctsmatch"', first)
-        self.assertIn('m="ctsmatch"', second)
-        self.assertIn('m="ranking"', third)                                         # the last one before the related section
-        self.assertIn('m="ranking"', rw.widget_block(1, 2))
-        self.assertIn('m="ctsmatch"', rw.widget_block(0, 1))
-        self.assertIn("rk-a", first)
-        self.assertIn("rk-b", third)
-
-    def test_reserved_heights_match_the_sizes(self):
+    def test_the_box_is_not_clipped_or_scaled(self):
         css = (Path(__file__).resolve().parents[1] / "sites/minna/assets/style.css").read_text(encoding="utf-8")
-        self.assertIn(".rk-box.rk-b { min-height: 600px; }", css)
-        self.assertIn("@media (min-width: 540px) { .rk-box, .rk-box.rk-b { min-height: 160px; } }", css)
-        self.assertIn("@media (min-width: 800px) { .rk-box, .rk-box.rk-b { min-height: 200px; } }", css)
+        self.assertIn(".rk-box { width: 300px; min-height: 250px; margin-left: calc(50% - 150px); }", css)
 
     def test_add_to_pages_skips_404_and_non_html(self):
         pages = {"index.html": page(ILLUST), "404.html": page(ILLUST), "a.png": b"x", "sitemap.xml": "<x/>"}

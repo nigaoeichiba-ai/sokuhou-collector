@@ -6,15 +6,11 @@ At most MAX_WIDGETS per page: after the lead, in the middle of a long page, and 
 """
 import re
 
+from sokuhou.rakutenwidget import CODE
+
 MAX_WIDGETS = 3
-AFFILIATE_ID = "0fbf5187.c5400194.0fbf5188.09a2b95f"
-WIDGET_JS = "https://xml.affiliate.rakuten.co.jp/widget/js/rakuten_widget.js?20230106"
-# 2026-11-23 (owner): a type that shows several products at once, chosen by the screen width when the page loads (the widget writes itself with document.write, so the size has to be
-# known before it is written).  PC (800px and wider; the text column is 47px narrower than the window there, so 728px needs 775): 728x200, three side by side; 520-799px: 468x160, three side by side; under 520px: 200x600, three in a column (the first one of a
-# page stays 300x250 there, so the first screen of a phone is not taken by an advertisement; plan: 480px, raised to 520 because a 468px widget is wider than the text column at 480-519).
-# The link type: the first and the second follow the page (ctsmatch), the last one (before the related links) is the popularity ranking.
-SIZES = {"lead": ("ctsmatch", "300x250"), "mid": ("ctsmatch", "200x600"), "end": ("ranking", "200x600")}
-CODE = r"""<script>(function(){var w=window.innerWidth||document.documentElement.clientWidth||375,m="__M__",s=w>=800?"728x200":(w>=520?"468x160":"__N__");var c='<scr'+'ipt type="text/javascript">rakuten_design="slide";rakuten_affiliateId="__ID__";rakuten_items="'+m+'";rakuten_genreId="0";rakuten_size="'+s+'";rakuten_target="_blank";rakuten_theme="gray";rakuten_border="off";rakuten_auto_mode="on";rakuten_genre_title="off";rakuten_recommend="on";rakuten_ts="1795398997582";</scr'+'ipt><scr'+'ipt type="text/javascript" src="__JS__"></scr'+'ipt>';document.write(c);})();</script>"""
+# 2026-12-01 (owner): the code is the one the tool gave, as it is (sokuhou/rakutenwidget.py); no switching by screen width or position.
+POSITIONS = ("lead", "mid", "end")
 
 # pages with a form or a visitor's own list, and the error page: no widget
 SKIP_PATHS = frozenset({"/404.html", "/contact/", "/contact/thanks.html", "/ask/", "/dock/", "/memo/", "/history/", "/favorites/", "/list/"})
@@ -25,9 +21,8 @@ SECTION = re.compile(r"<section\b")
 
 
 def block(position: str) -> str:
-    m, narrow = SIZES[position]
     return ('<aside class="rk-widget" data-pos="' + position + '" aria-label="広告"><p class="rk-pr"><span class="pr-chip">PR</span>'
-            '<span class="rk-pr-text">楽天市場のおすすめ</span></p><div class="rk-box">' + CODE.replace("__M__", m).replace("__N__", narrow).replace("__ID__", AFFILIATE_ID).replace("__JS__", WIDGET_JS) + '</div></aside>')
+            '<span class="rk-pr-text">楽天市場のおすすめ</span></p><div class="rk-box">' + CODE + '</div></aside>')
 
 
 def eligible(path: str) -> bool:

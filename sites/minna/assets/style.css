@@ -812,7 +812,4 @@ header.site nav a[aria-current] { background: var(--brand); color: var(--ink); }
 .rk-ad { margin: 36px auto; max-width: 100%; padding: 12px 0 14px; background: var(--yellow-s); border: var(--line2); border-radius: 18px; text-align: center; }
 .rk-pr { display: flex; align-items: center; justify-content: center; gap: .6em; margin: 0 0 8px; font-size: 1rem; font-weight: 800; line-height: 1.4; }
 .rk-pr b { padding: 0 .7em; border-radius: 6px; background: var(--ink); color: var(--yellow); font-size: 1.05rem; font-weight: 900; letter-spacing: .08em; }
-.rk-box { display: flex; justify-content: center; max-width: 100%; overflow: hidden; min-height: 250px; }
-.rk-box.rk-b { min-height: 600px; }
-@media (min-width: 540px) { .rk-box, .rk-box.rk-b { min-height: 160px; } }
-@media (min-width: 800px) { .rk-box, .rk-box.rk-b { min-height: 200px; } }
+.rk-box { width: 300px; min-height: 250px; margin-left: calc(50% - 150px); }
