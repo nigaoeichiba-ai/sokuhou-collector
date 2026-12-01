@@ -43,7 +43,7 @@ def pick(items: list[dict], tier: dict | None, filters: dict, limit: int | None 
     seen, per, out = set(exclude or ()), {}, []
     for relaxed in (False, True):
         for it in sorted((i for i in items if usable(i, filters, recipient, relaxed) and in_tier(i["price"], tier) and relevance.fits_idea(i["name"], must, never, strict=strict)),
-                         key=lambda i: (-score(i), i["price"])):
+                         key=lambda i: (bool(strict and must) and not relevance.fits_lead(i["name"], must), -score(i), i["price"])):     # theme pages: titles that lead with the kind first
             if it["code"] in seen or per.get(it["shop_code"], 0) >= per_shop:
                 continue
             seen.add(it["code"])

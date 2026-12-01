@@ -280,3 +280,9 @@ def foreign_kind(name: str, must: list[str] | tuple[str, ...] | None, limit: int
 def fits_lead(name: str, must: list[str] | tuple[str, ...] | None, limit: int = 50) -> bool:
     """fits_head, and the product is of the idea's kind rather than of another one that the title names first (see foreign_kind): who leads a page."""
     return fits_head(name, must, limit) and not foreign_kind(name, must, limit)
+
+
+def theme_shelf(items: list[dict], must: list[str] | tuple[str, ...] | None) -> list[dict]:
+    """The products of one theme shelf whose title LEADS with the idea's kind (2026-12-01: of 30 shown cards that did not, about 25 were another kind of thing, such as
+    a leather belt under ラチェット工具: the word was one of the keywords stuffed far back in the title, or came after the name of another kind)."""
+    return [it for it in items if fits_lead(it["name"], must)]

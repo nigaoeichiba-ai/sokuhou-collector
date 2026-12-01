@@ -78,6 +78,27 @@ class MustTest(unittest.TestCase):
         self.assertLess(bad / total, 0.02, f"{bad} of {total} curated picks are not of their idea's kind")
 
 
+class ThemeShelfTest(unittest.TestCase):
+    """2026-12-01: a theme shelf shows the titles that lead with the idea's kind; the word far back among a shop's keywords is another kind of thing."""
+
+    GOOD = "ラチェット レンチ セット 工具 72ギア"
+    BAD = "メンズ本革レザーベルト ワンタッチスライド式 穴なしスーツ用 サイズ調整可能 3cm幅 長めサイズ 黒 ブラウン 男性用ビジネスベルト ラチェット式ベルト"
+
+    def test_a_word_stuffed_behind_another_kind_does_not_stay_on_the_shelf(self):
+        must = ["ラチェット"]
+        good, bad = it("a", self.GOOD), it("b", self.BAD)
+        self.assertTrue(relevance.fits_idea(bad["name"], must))          # the plain word rule takes it: the reason the shelf rule exists
+        self.assertEqual(relevance.theme_shelf([bad, good], must), [good])
+
+    def test_the_search_puts_leading_titles_first_and_still_fills_with_the_others(self):
+        must = ["ラチェット"]
+        bad = it("b", self.BAD, shop="t", reviews=9000, rating=4.9)
+        good = it("a", self.GOOD, reviews=30, rating=4.2)
+        filters = content.load()["filters"]
+        self.assertEqual([x["code"] for x in picking.pick([bad, good], None, filters, limit=4, must=must, strict=True)], ["a", "b"])
+        self.assertEqual([x["code"] for x in picking.pick([bad, good], None, filters, limit=4, must=must)], ["b", "a"])   # other pages keep the score order
+
+
 class SpreadTest(unittest.TestCase):
     def test_the_best_of_each_kind_comes_first_and_one_shop_is_not_everything(self):
         necklaces = [it(f"n{i}", f"ネックレス{i}", reviews=5000 - i, shop="a") for i in range(5)]

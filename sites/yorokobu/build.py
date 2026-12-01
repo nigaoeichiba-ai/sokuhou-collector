@@ -2134,6 +2134,10 @@ def prepare(c: dict, items: dict | None, cfg: dict) -> dict:
             musts = [must_of.get((k, idea["label"])) or must_at.get((k, n)) or idea.get("must") for n, idea in enumerate(v["ideas"])]
             ideas = [{**idea, "must": musts[n], "items": [i for i in idea["items"] if ok(i) and relevance.fits_idea(i["name"], musts[n], not_at.get((k, n)), strict=k in theme_keys)]}
                      for n, idea in enumerate(v["ideas"])]
+            if k in theme_keys:         # only products whose title leads with the kind; a page that this would leave without enough products keeps its lists (it must not disappear)
+                led = [{**idea, "items": relevance.theme_shelf(idea["items"], musts[n])} for n, idea in enumerate(ideas)]
+                if len({i["code"] for idea in led for i in idea["items"]}) >= MIN_THEME_ITEMS:
+                    ideas = led
             shown = {i["code"] for idea in ideas for i in idea["items"]}
             pairs[k] = {"ideas": ideas, "tiers": {t: [i for i in lst if ok(i) and i["code"] in shown] for t, lst in v["tiers"].items()}}
         else:  # data fetched before ideas existed: budget lists only
