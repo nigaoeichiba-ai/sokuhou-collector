@@ -26,10 +26,10 @@ _TAIL = re.compile(r"\b(pager|prevnext|share|breadcrumbs?|crumbs|site-footer|cre
 DEFAULT_ATOMIC = ("exam-page", "guide-page", "guide-content", "home-page", "page-shells")
 
 
-def widget_block(n: int, total: int, label: str = "広告") -> str:
+def widget_block(n: int, total: int, label: str = "広告", ranking: bool = False) -> str:
     """n = position on the page (0 first), total = the number of places."""
     return (f'<aside class="rk-ad" aria-label="{label}" style="margin:28px auto;max-width:760px;text-align:center"><p class="rk-pr" style="margin:0 0 6px;font-size:1.05rem;'
-            f'font-weight:700;letter-spacing:.12em">PR</p>{slot_box(n, total)}</aside>' + chr(10))
+            f'font-weight:700;letter-spacing:.12em">PR</p>{slot_box(n, total, ranking)}</aside>' + chr(10))
 
 
 def top_blocks(inner: str) -> list[tuple[int, int, str, str]]:
@@ -123,7 +123,7 @@ def places(inner: str, atomic=DEFAULT_ATOMIC) -> list[int]:
     return pts
 
 
-def add_widgets(html: str, atomic=DEFAULT_ATOMIC) -> str:
+def add_widgets(html: str, atomic=DEFAULT_ATOMIC, ranking: bool = False) -> str:
     if MARK in html:
         return html
     m = _MAIN.search(html)
@@ -136,7 +136,7 @@ def add_widgets(html: str, atomic=DEFAULT_ATOMIC) -> str:
     out, last = [], 0
     for n, p in enumerate(pts):
         out.append(inner[last:p])
-        out.append(("\n" if inner[p - 1:p] != "\n" else "") + widget_block(n, len(pts)))
+        out.append(("\n" if inner[p - 1:p] != "\n" else "") + widget_block(n, len(pts), ranking=ranking))
         last = p
     out.append(inner[last:])
     return html[:m.start(2)] + "".join(out) + html[m.end(2):]
@@ -154,7 +154,7 @@ def add_to_pages(pages: dict, skip: frozenset | set = frozenset()) -> int:
     return n
 
 
-def add_to_folder(root) -> int:
+def add_to_folder(root, ranking_under: tuple = ()) -> int:
     """The same for the HTML files of a built folder (a site whose files are written by another program).  Returns the number of files changed."""
     from pathlib import Path
     n = 0
@@ -163,7 +163,7 @@ def add_to_folder(root) -> int:
         if rel in SKIP or LEGAL.search(rel):
             continue
         text = f.read_text(encoding="utf-8")
-        new = add_widgets(text)
+        new = add_widgets(text, ranking=rel.startswith(ranking_under) if ranking_under else False)
         if new != text:
             f.write_text(new, encoding="utf-8", newline=chr(10))
             n += 1

@@ -10,6 +10,8 @@ from sokuhou import rakutenwidget as rw
 OBTAINED_SHA256 = "ea29880647c816e2f461ba1d9cbf5ee1f904985d4de59a4a5f972012f89fbfcb"
 OBTAINED_TALL = "100d3e06d3711540be64d4b588156736ba0f36383531476183fc10b294ee056b"      # 200x600, obtained 2026-12-02 on the widget screen
 OBTAINED_WIDE = "a97f144a752211d561167cfaecb2dfe2342fab789bb7b210e7a08369c72359a1"      # 728x200
+OBTAINED_TALL_RANKING = "88cee8eab52f359e475d0ed7ede010213d97cc179dba0bc49195773654db7057"      # ranking type, obtained 2026-12-02
+OBTAINED_WIDE_RANKING = "77e9bc426a7ca46990810f9b226d7f2a364ceee5f35c80aa3840d7a8ca0a4808"
 
 
 def code_problems(html: str) -> list[str]:
@@ -28,6 +30,8 @@ class Original(unittest.TestCase):
     def test_the_tall_and_the_wide_codes_are_the_obtained_ones(self):
         self.assertEqual(hashlib.sha256(rw.TALL.encode("utf-8")).hexdigest(), OBTAINED_TALL)
         self.assertEqual(hashlib.sha256(rw.WIDE.encode("utf-8")).hexdigest(), OBTAINED_WIDE)
+        self.assertEqual(hashlib.sha256(rw.TALL_RANKING.encode("utf-8")).hexdigest(), OBTAINED_TALL_RANKING)
+        self.assertEqual(hashlib.sha256(rw.WIDE_RANKING.encode("utf-8")).hexdigest(), OBTAINED_WIDE_RANKING)
         self.assertIn('rakuten_recommend="off"', rw.TALL + rw.WIDE)      # the user-tailored display is off (owner 2026-12-02)
 
     def test_a_box_carries_the_code_whole_and_shows_it(self):
@@ -36,6 +40,8 @@ class Original(unittest.TestCase):
                 html = rw.slot_box(i, n)
                 self.assertEqual(code_problems(html), [], (i, n))
                 self.assertNotRegex(html, r"display:\s*none|hidden|visibility")      # never hidden by CSS
+        self.assertIn(rw.WIDE_RANKING, rw.slot_box(0, 1, ranking=True))
+        self.assertIn(rw.TALL_RANKING, rw.slot_box(1, 2, ranking=True))
         self.assertIn(rw.WIDE, rw.slot_box(0, 1))
         self.assertIn(rw.TALL, rw.slot_box(1, 2))
         self.assertIn(rw.WIDE, rw.slot_box(2, 3))

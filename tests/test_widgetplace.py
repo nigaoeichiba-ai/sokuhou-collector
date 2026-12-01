@@ -70,6 +70,22 @@ class Places(unittest.TestCase):
         self.assertEqual(wp.add_to_pages(pages), 1)
         self.assertEqual([k for k, v in pages.items() if "rk-ad" in v], ["exams/a/index.html"])
 
+    def test_the_ranking_codes_are_used_where_asked_and_only_there(self):
+        import tempfile
+        from pathlib import Path
+        from sokuhou.rakutenwidget import TALL_RANKING, WIDE_RANKING
+        with tempfile.TemporaryDirectory() as td:
+            for rel in ("exams/a/index.html", "guides/b/index.html"):
+                f = Path(td) / rel
+                f.parent.mkdir(parents=True)
+                f.write_text(ARTICLE, encoding="utf-8")
+            self.assertEqual(wp.add_to_folder(td, ranking_under=("exams/",)), 2)
+            exam = (Path(td) / "exams/a/index.html").read_text(encoding="utf-8")
+            guide = (Path(td) / "guides/b/index.html").read_text(encoding="utf-8")
+        self.assertEqual((exam.count(WIDE_RANKING), exam.count(TALL_RANKING), exam.count(WIDE), exam.count(TALL)), (2, 1, 0, 0))
+        self.assertEqual((guide.count(WIDE), guide.count(TALL), guide.count(WIDE_RANKING)), (2, 1, 0))
+        self.assertEqual(code_problems(exam) + code_problems(guide), [])
+
     def test_a_resized_code_is_caught(self):
         t = wp.add_widgets(ARTICLE)
         self.assertTrue(code_problems(t.replace("728x200", "468x160")))

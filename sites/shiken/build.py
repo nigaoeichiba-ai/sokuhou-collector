@@ -67,7 +67,7 @@ def make_site(out: Path, today: str | None = None) -> dict:
 
 def finish(out: Path) -> None:
     from sokuhou import widgetplace      # the Rakuten motion widgets (owner 2026-12-02): the wide and the tall one, in the common places
-    widgetplace.add_to_folder(out)
+    widgetplace.add_to_folder(out, ranking_under=("exams/",))      # the exam pages (about 70 KB): the page-match widget shows only a spinner there, so the ranking one is used
     tag = f'<script src="/assets/measure.js?v={hashlib.sha1(measure.MEASURE_JS.encode()).hexdigest()[:8]}" defer></script>'
     for f in out.rglob("*.html"):
         html = f.read_text(encoding="utf-8")
