@@ -36,10 +36,24 @@ class HagakiSize(unittest.TestCase):
         for t in ():
             self.assertIn(t, html)
 
-    def test_no_claim_about_the_address_side_layout(self):
-        g = [x for x in json.loads(GUIDES.read_text(encoding="utf-8"))["guides"] if x["slug"] == "hagaki-size-ichiran"][0]
-        self.assertNotIn("郵便番号枠", json.dumps(g, ensure_ascii=False))
+    LAYOUT_CLAIM = re.compile(r"(郵便番号枠|枠|欄)[^。]{0,24}\d+(\.\d+)?\s*(mm|ミリ|cm|センチ|px)|(上|左|右|下)から\s*\d+")
 
+    def guide_text(self) -> str:
+        g = [x for x in json.loads(GUIDES.read_text(encoding="utf-8"))["guides"] if x["slug"] == "hagaki-size-ichiran"][0]
+        return json.dumps(g, ensure_ascii=False)
+
+    def test_no_claim_about_the_address_side_layout(self):
+        # 2026-12-02: the frame facts below come from the post office's Q&A (45/46/599/147) and are allowed;
+        # an unfounded layout claim (where the frame sits, how many mm) is still refused.
+        t = self.guide_text()
+        self.assertIsNone(self.LAYOUT_CLAIM.search(t), self.LAYOUT_CLAIM.search(t))
+        for ok in ("入れなくても問題ない", "朱色か金赤色", "POSTCARD", "第一種郵便物"):
+            self.assertIn(ok, t)
+
+    def test_layout_claim_check_catches_a_made_up_position(self):
+        for bad in ("郵便番号枠は端から5mm離して置く", "左下の欄は縦12mmです", "枠は下から10mmに置く"):
+            self.assertIsNotNone(self.LAYOUT_CLAIM.search(bad), bad)
+        self.assertIsNone(self.LAYOUT_CLAIM.search("左下は差出人の郵便番号を入れる欄です。"))
 
 if __name__ == "__main__":
     unittest.main()
