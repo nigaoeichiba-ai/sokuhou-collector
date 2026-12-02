@@ -61,6 +61,13 @@ class Post(unittest.TestCase):
         rows = postcheck.verify("s", BASE, ["/b/"], site(), expect_hosts=["px.a8.net"])
         self.assertEqual([r["ok"] for r in rows if r["check"] == "expected-ad"], [False])
 
+    def test_an_expected_text_that_is_not_on_the_live_page_fails(self):
+        """2026-12-02: the new section was in the commit, the live page still had the old text, and the check said OK."""
+        rows = postcheck.verify("s", BASE, ["/a/"], site(), expect_texts=["公式を見る"])
+        self.assertEqual([r["ok"] for r in rows if r["check"] == "expected-text"], [True])
+        rows = postcheck.verify("s", BASE, ["/a/"], site(), expect_texts=["新しい節の見出し"])
+        self.assertEqual([r["ok"] for r in rows if r["check"] == "expected-text"], [False])
+
     def test_category_lacking_the_page(self):
         self.assertIn(("/a/", "parent"), self.bad(site(**{"/cat/": html('<a href="/b/">b</a>')})))
 
