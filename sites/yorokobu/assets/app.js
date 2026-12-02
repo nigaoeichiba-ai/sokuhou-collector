@@ -569,20 +569,7 @@
       var buy = el("span", "btn"), buya = el("a", "", "楽天市場で見る"); buya.href = a.href; buya.target = "_blank"; buya.rel = a.rel; buy.appendChild(buya);
       body.appendChild(buy); c.appendChild(pic); c.appendChild(body); return c;
     }
-    function amazon(rows, p) {                                   // a part of its own: no price, no picture, only the search of the idea's words (the Rakuten part carries Rakuten's links only)
-      amz.textContent = "";
-      var tag = root.getAttribute("data-amazon"); if (!tag || !rows.length) return;
-      amz.appendChild(el("h2", "gacha-amz-h", "Amazonで探す"));
-      amz.appendChild(el("p", "meta", "同じ種類の言葉でAmazonを検索します。価格や商品の写真は、Amazonのページでご確認ください。"));
-      var box = el("p", "more");
-      rows.forEach(function (row) {
-        var idea = p.i[row[0]]; if (!idea) return;
-        var s = el("span", "btn"), l = el("a", "", "「" + idea[0] + "」をAmazonで探す");
-        l.href = "https://www.amazon.co.jp/s?k=" + encodeURIComponent(idea[3]) + "&tag=" + encodeURIComponent(tag); l.target = "_blank"; l.rel = "nofollow sponsored noopener";
-        s.appendChild(l); box.appendChild(s); box.appendChild(document.createTextNode(" "));
-      });
-      amz.appendChild(box);
-    }
+    function amazon() { amz.textContent = ""; }                  // no Amazon address is put together in the browser (it was a search link built from the tag in the page)
     function spin() {
       if (busy) return;
       var r = form.elements.r.value, o = form.elements.o.value, t = form.elements.t.value, pk = pairOf(o, r);

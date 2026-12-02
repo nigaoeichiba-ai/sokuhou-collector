@@ -129,3 +129,29 @@ class WorkflowTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HandBackTest(unittest.TestCase):
+    """The day's top-up goes back to the server's private folder only when the server's file is still the one the deploy started from."""
+    def run_it(self, server: dict | None):
+        import tempfile
+        from sites.yorokobu import privatedata
+        old, new = {"fetched_at": "t1", "daily": {}}, {"fetched_at": "t1", "daily": {"a": {}}}
+        with tempfile.TemporaryDirectory() as t:
+            src = Path(t) / "yorokobu_items.json"
+            src.write_text(json.dumps(old), encoding="utf-8")
+            with mock.patch.object(privatedata, "fetch_bytes", return_value=None if server is None else json.dumps(server).encode()), \
+                 mock.patch.object(privatedata, "run") as run:
+                F.keep_topped_up(old, new, src)
+            return run.call_args_list, json.loads(src.read_text(encoding="utf-8"))
+
+    def test_the_same_file_on_the_server_gets_the_topped_up_one(self):
+        calls, local = self.run_it({"fetched_at": "t1"})
+        self.assertEqual(calls, [mock.call("push", ["yorokobu_items.json"])])
+        self.assertIn("a", local["daily"])
+
+    def test_a_newer_file_on_the_server_or_no_connection_is_left_alone(self):
+        for server in ({"fetched_at": "t2"}, None):
+            calls, local = self.run_it(server)
+            self.assertEqual(calls, [])
+            self.assertEqual(local["daily"], {})

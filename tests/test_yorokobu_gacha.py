@@ -134,7 +134,7 @@ class GachaDataTest(unittest.TestCase):
         card_part = html.split('id="gacha"', 1)[1].split("</section>", 1)[0]
         self.assertNotIn("amazon.co.jp", card_part)
         self.assertNotIn('<li class="item"', card_part)
-        self.assertIn('data-amazon="amazonmacs-22"', card_part)                                # the Amazon part is made by the script, in a box of its own
+        self.assertNotIn("data-amazon", card_part)                                              # no tracking ID in the page: the script puts no Amazon address together
 
 
 SCENARIO = r"""
@@ -231,11 +231,7 @@ class GachaBrowserTest(unittest.TestCase):
         for why in c["why"]:
             self.assertIn("誕生日に彼氏へ贈るなら、", why)                                             # the reason is the idea's own sentence with this occasion and this person
             self.assertIn("の中から選びました。", why)
-        self.assertTrue(o["amazon"])                                                             # a box of its own, search links only
-        for a in o["amazon"]:
-            self.assertTrue(a["href"].startswith("https://www.amazon.co.jp/s?k="))
-            self.assertIn("tag=amazonmacs-22", a["href"])
-            self.assertEqual(a["href"].count("&"), 1)                                            # k and tag, nothing else
+        self.assertEqual(o["amazon"], [])                                                        # the script makes no Amazon link
         self.assertFalse(o["amazonInCards"])
         self.assertFalse(o["amazonPrice"])
         self.assertTrue(o["again"])

@@ -183,7 +183,25 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    if "topped up" in why and src == ROOT / "data" / "yorokobu_items.json":
+        keep_topped_up(data, out, src)
     return 0
+
+
+def keep_topped_up(old: dict, new: dict, src: Path) -> None:
+    """Hand the day's top-up back to the server's private folder, so that the affiliateUrl values on the pages just built are in the data the patrol compares them with (a product fetched only
+    here would otherwise carry a link the private data does not hold).  Only when the server's file is still the one this deploy started from (the daily fetch may have replaced it); without the
+    server secrets in this step nothing happens."""
+    from sites.yorokobu import privatedata
+    try:
+        now = privatedata.fetch_bytes("yorokobu_items.json")
+        if not now or json.loads(now.decode("utf-8")).get("fetched_at") != old.get("fetched_at"):
+            print("items_fresh: the server's file is not the one this deploy started from; the top-up is not handed back")
+            return
+        src.write_text(json.dumps(new, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        privatedata.run("push", ["yorokobu_items.json"])
+    except Exception as e:      # the build goes on: the patrol will say what it does not find
+        print(f"items_fresh: the top-up could not be handed back ({type(e).__name__})")
 
 
 if __name__ == "__main__":

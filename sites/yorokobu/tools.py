@@ -210,7 +210,7 @@ def gacha_page(d: dict, cfg: dict, preview: bool, gp: dict) -> str:
     body = f"""{B.head_band("sky", '', "条件を選んで<wbr>3点提案します", lead, single=True, mascot="b-joy")}
 <div class="crumbs-wrap">{crumbs([("トップ", "/"), ("診断・ツール", "/tool/"), ("おまかせ提案", None)])}</div>
 {B.pr_quiet(cfg)}
-<section id="gacha" class="gacha" data-src="/api/items.php" data-amazon="{esc(cfg.get("amazon_tracking_id") or "")}">
+<section id="gacha" class="gacha" data-src="/api/items.php">
 <form class="gacha-form" onsubmit="return false"><label>贈る相手<select name="r">{rec}</select></label>
 <label>場面<select name="o"></select></label>
 <label>予算<select name="t">{bud}</select></label>
