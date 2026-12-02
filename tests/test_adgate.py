@@ -136,6 +136,43 @@ class Refused(unittest.TestCase):
         self.stops('<script>var a8 = "https://px.a8.net/svt/ejp?a8mat=" + code;</script>', "a8")
 
 
+class ApiUrl(unittest.TestCase):
+    """yorokobu only: a Rakuten link that is character for character an affiliateUrl of the private data (owner 2026-12-01)."""
+    GIVEN = "https://hb.afl.rakuten.co.jp/hgc/g00abcde.0.g00abcde.0/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fshop%2Fa%2F&m=https%3A%2F%2Fitem.rakuten.co.jp%2Fshop%2Fa%2F&rafcid=wsc_i_is_x"
+
+    def ctx(self, site="yorokobu"):
+        return adgate.Ctx(ads=CTX.ads, tags=CTX.tags, widgets=CTX.widgets, amazon_ids=CTX.amazon_ids, api=frozenset({self.GIVEN})).with_site(site) if site == "other" else             adgate.Ctx(ads=CTX.ads, tags=CTX.tags, widgets=CTX.widgets, amazon_ids=CTX.amazon_ids, site=site, api=frozenset({self.GIVEN}))
+
+    def judged(self, href, site="yorokobu"):
+        link = f'<a href="{href.replace("&", "&amp;")}" target="_blank" rel="nofollow sponsored noopener">商品</a>'
+        return adgate.judge(page(link), "p.html", self.ctx(site))[0]
+
+    def test_the_given_url_passes_for_yorokobu(self):
+        self.assertEqual(self.judged(self.GIVEN), [])
+
+    def test_a_url_that_differs_by_one_character_is_refused(self):
+        for bad in (self.GIVEN + "x", self.GIVEN.replace("rafcid=wsc_i_is_x", "rafcid=wsc_i_is_y"), self.GIVEN.replace("&m=", "&n="), self.GIVEN[:-1], self.GIVEN.replace("g00abcde.0.g00abcde.0", "g00abcdf.0.g00abcde.0")):
+            self.assertTrue(self.judged(bad), bad)
+
+    def test_other_sites_do_not_get_it(self):
+        self.assertTrue(self.judged(self.GIVEN, "kuma"))
+        self.assertTrue(self.judged(self.GIVEN, ""))
+        self.assertEqual(adgate.Ctx(api=frozenset({self.GIVEN})).with_site("kuma").api, frozenset())
+
+    def test_without_the_private_data_nothing_is_allowed(self):
+        c = adgate.Ctx(ads=CTX.ads, tags=CTX.tags, widgets=CTX.widgets, amazon_ids=CTX.amazon_ids, site="yorokobu")
+        self.assertTrue(adgate.judge(page(f'<a href="{self.GIVEN}">x</a>'.replace("&", "&amp;")), "p.html", c)[0])
+
+    def test_a_script_or_data_line_with_it_is_still_refused(self):
+        self.assertTrue(adgate.judge(page('<script>var u = "' + self.GIVEN + '";</script>'), "p.html", self.ctx())[0])
+
+    def test_the_urls_are_read_from_the_private_files(self):
+        with tempfile.TemporaryDirectory() as t:
+            (Path(t) / "data").mkdir()
+            (Path(t) / "data" / "yorokobu_items.json").write_text(json.dumps({"items": [{"aff": self.GIVEN, "name": "x"}, {"aff": "https://example.com/"}]}), encoding="utf-8")
+            self.assertEqual(adgate.api_urls(Path(t)), frozenset({self.GIVEN}))
+
+
 class Folder(unittest.TestCase):
     def setUp(self):
         t = tempfile.TemporaryDirectory()

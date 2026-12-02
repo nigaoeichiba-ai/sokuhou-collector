@@ -38,7 +38,7 @@ import subprocess
 import sys
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from fnmatch import fnmatch
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
@@ -83,6 +83,15 @@ class Ctx:
     undecided: list[str] = field(default_factory=list)      # Amazon search / page addresses with the tag: counted, not stopped (owner decision D45)
     held: list[str] = field(default_factory=list)            # ValueCommerce ads whose ad space has no obtained original: held, not judged (owner decision D46; sokuhou/adcodes.py HELD)
     spaces: frozenset[str] = frozenset()
+    site: str = ""                                            # the site being judged (only yorokobu may carry a link the Rakuten API gave)
+    api: frozenset[str] = frozenset()                         # yorokobu only: the affiliateUrl values of its private data, as the API gave them
+
+    def with_site(self, site: str) -> "Ctx":
+        """The same register, for one site.  yorokobu (owner 2026-12-01: "use the URL the API gives as it is"; the other sites are not registered for the API) also accepts a Rakuten
+        link that is, character for character, an affiliateUrl of its private data; the gate refuses all of them when that data cannot be read."""
+        if site != "yorokobu":
+            return replace(self, site=site, api=frozenset())
+        return replace(self, site=site, api=self.api or api_urls())
 
     def __post_init__(self):
         if not self.spaces:                 # the ad spaces that have an obtained original (only the other ValueCommerce ad spaces are held)
@@ -101,6 +110,34 @@ class Ctx:
                 ids.add(v)
         rows = adcodes.load()
         return cls(rows, {row[0]: target for target, row in rakutenlinks.load()["links"].items()}, tuple(rakutenwidget.CODES), frozenset(ids), [])
+
+
+API_SITE = "yorokobu"
+API_FILES = ("data/yorokobu_*.json", "out/yorokobu_items.json")       # the private data of the site (taken from the server's private folder; never in the repository)
+API_HOST = "https://hb.afl.rakuten.co.jp/"
+
+
+def api_urls(root: Path = ROOT) -> frozenset[str]:
+    """Every affiliateUrl the Rakuten API gave that yorokobu's private data holds (the keys "aff" / "affiliateUrl", any depth)."""
+    found: set[str] = set()
+
+    def walk(x) -> None:
+        if isinstance(x, dict):
+            for k, v in x.items():
+                if k in ("aff", "affiliateUrl") and isinstance(v, str) and v.startswith(API_HOST):
+                    found.add(v)
+                else:
+                    walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+    for pattern in API_FILES:
+        for f in root.glob(pattern):
+            try:
+                walk(json.loads(f.read_text(encoding="utf-8")))
+            except (OSError, ValueError):
+                continue
+    return frozenset(found)
 
 
 @dataclass(frozen=True)
@@ -184,6 +221,10 @@ def judge(text: str, page: str, ctx: Ctx | None = None) -> tuple[list[Problem], 
                 if bad:
                     out.append(Problem(page, line(pos), "rakuten", f"the words of an issued Rakuten link are not allowed ({bad.split(':')[0]})"))
                 continue
+        # 3b yorokobu only: a Rakuten link that is, character for character, an affiliateUrl the API gave (its private data)
+        if span and kind == "rakuten" and ctx.site == API_SITE and text.startswith("<a", span[0]) and _href(text, span) in ctx.api:
+            spans.append(span)
+            continue
         # 4 a ValueCommerce MyLink of Yahoo! Shopping (the form the programme's tool makes)
         if span and kind == "valuecommerce" and adcodes.yahoo_formula(_href(text, span)):
             spans.append(span)
@@ -239,9 +280,14 @@ def judge(text: str, page: str, ctx: Ctx | None = None) -> tuple[list[Problem], 
     return out, len(spans)
 
 
-def check_dir(root: Path, ctx: Ctx | None = None) -> tuple[list[Problem], dict]:
-    root = Path(root)
+def _ctx(ctx: Ctx | None, site: str | None) -> Ctx:
     ctx = ctx or Ctx.load()
+    return ctx.with_site(site) if site else ctx
+
+
+def check_dir(root: Path, ctx: Ctx | None = None, site: str | None = None) -> tuple[list[Problem], dict]:
+    root = Path(root)
+    ctx = _ctx(ctx, site)
     files = [p for p in sorted(root.rglob("*")) if p.is_file() and p.suffix.lower() not in BINARY]
     if not any(p.suffix.lower() in (".html", ".htm") for p in files):
         raise ValueError(f"no built page in {root}: nothing could be checked")
@@ -254,9 +300,9 @@ def check_dir(root: Path, ctx: Ctx | None = None) -> tuple[list[Problem], dict]:
     return problems, {"files": len(files), "originals": good, "held": len(ctx.held), "undecided": len(ctx.undecided)}
 
 
-def check_pages(pages: dict, ctx: Ctx | None = None) -> list[Problem]:
+def check_pages(pages: dict, ctx: Ctx | None = None, site: str | None = None) -> list[Problem]:
     """The build stage: {path: str | bytes} of a site about to be written."""
-    ctx = ctx or Ctx.load()
+    ctx = _ctx(ctx, site)
     out: list[Problem] = []
     for path, body in sorted(pages.items()):
         if Path(str(path)).suffix.lower() in BINARY:
@@ -269,7 +315,7 @@ def assert_build(pages: dict, site: str, ctx: Ctx | None = None, enforced: list[
     """Called by the builders before anything is written: a pending site passes (it is counted at the deploy), every other site stops here."""
     if site not in (enforced_sites() if enforced is None else enforced):
         return
-    bad = check_pages(pages, ctx)
+    bad = check_pages(pages, ctx, site)
     if bad:
         raise RuntimeError(f"affiliate-link gate: {len(bad)} place(s) of {site} are not allowed ({', '.join(sorted({p.kind for p in bad}))}); first: {bad[0].page}:{bad[0].line} {bad[0].why}")
 
@@ -277,10 +323,10 @@ def assert_build(pages: dict, site: str, ctx: Ctx | None = None, enforced: list[
 def guard_folder(out: Path, site: str, ctx: Ctx | None = None, enforced: list[str] | None = None) -> None:
     """The end of a builder that writes its own files: the written folder must pass, or the build fails (a pending site only prints its count)."""
     if site not in (enforced_sites() if enforced is None else enforced):
-        problems, info = check_dir(out, ctx)
+        problems, info = check_dir(out, ctx, site)
         print(f"affiliate-link gate (pending site {site}): {len(problems)} place(s) that are not allowed")
         return
-    problems, info = check_dir(out, ctx)
+    problems, info = check_dir(out, ctx, site)
     if problems:
         print(report(site, problems, info))
         raise SystemExit(f"affiliate-link gate: {len(problems)} place(s) of {site} are not allowed; the build is refused")
@@ -326,12 +372,12 @@ def check_posts(paths: list[str], ctx: Ctx | None = None) -> list[Problem]:
 
 
 # ------------------------------------------------------------------------------------------------------------------ the live site
-def check_live(base: str, ctx: Ctx | None = None, fetch=None, workers: int = 8) -> tuple[list[Problem], dict]:
+def check_live(base: str, ctx: Ctx | None = None, fetch=None, workers: int = 8, site: str | None = None) -> tuple[list[Problem], dict]:
     """The REAL pages (every sitemap address and the home page) and the scripts of the same host they load.  A page that cannot be fetched is a problem."""
     if fetch is None:
         from sokuhou import sitecheck
         fetch = sitecheck._get
-    ctx = ctx or Ctx.load()
+    ctx = _ctx(ctx, site)
     base = base.rstrip("/")
     host = urlparse(base).netloc
     code, body = fetch(base + "/sitemap.xml")
@@ -467,7 +513,7 @@ def precheck(base: str = "origin/main", only: list[str] | None = None) -> int:
             worst = worst or (BROKEN if stops else 0)
             continue
         subprocess.run([sys.executable, "-m", "sokuhou.styleloop", "apply", str(out), "--site", site, "--fail-open"], cwd=ROOT, capture_output=True)
-        problems, info = check_dir(out, ctx)
+        problems, info = check_dir(out, ctx, site)
         print(report(site, problems, info, stops=stops))
         if problems and stops:
             worst = STOP
@@ -534,8 +580,8 @@ def main(argv: list[str] | None = None) -> int:
                 if a.enforced_only:
                     print(f"affiliate-link gate: {a.site} is pending: its live pages are not checked here (the daily patrol counts them)")
                     return 0
-                return _counted(a.site, lambda: check_live(a.base), "live pages")
-            problems, info = check_live(a.base)
+                return _counted(a.site, lambda: check_live(a.base, site=a.site), "live pages")
+            problems, info = check_live(a.base, site=a.site)
             print(report(a.site, problems, info))
             if problems:
                 print(f"::error title=affiliate-link gate (live)::{a.site}: {len(problems)} place(s) are not allowed")
@@ -547,8 +593,8 @@ def main(argv: list[str] | None = None) -> int:
             print(report(a.site, bad, {"files": len(a.paths), "originals": 0}) if bad else "affiliate-link gate: the posts carry no refused affiliate link")
             return STOP if bad else 0
         if a.site not in enforced:
-            return _counted(a.site, lambda: check_dir(Path(a.root)), "build")
-        problems, info = check_dir(Path(a.root))
+            return _counted(a.site, lambda: check_dir(Path(a.root), site=a.site), "build")
+        problems, info = check_dir(Path(a.root), site=a.site)
         print(report(a.site, problems, info))
         if problems:
             print(f"::error title=affiliate-link gate::{a.site}: {len(problems)} place(s) are not allowed (the list is in this step's log)")
