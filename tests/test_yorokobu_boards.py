@@ -85,7 +85,7 @@ class BoardsTest(unittest.TestCase):
         self.assertEqual(surveyguard.problems(d26.visible_text(html)), [])
         self.assertEqual(len(re.findall(r'<figure class="chart" id="birthday-survey--', html)), 1)  # the chart of the site's own products
         self.assertGreaterEqual(html.count('<li class="item"'), 2)                                  # products of the price range
-        self.assertIn("楽天市場で探す", html)
+        self.assertNotIn("search.rakuten.co.jp%2Fsearch", html)             # no issued code for the words: no search link
         self.assertIn('class="pr-quiet"', html)                                                     # a page with affiliate links says so
         hub = self.read("data/index.html")
         self.assertIn("/data/birthday-survey/", hub)

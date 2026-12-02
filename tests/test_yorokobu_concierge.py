@@ -257,8 +257,7 @@ async function load(url) {
     const before = calls.length;
     d.querySelector('.cc-form input').value = '金継ぎの器'; d.querySelector('.cc-form').dispatchEvent(new w.Event('submit', { cancelable: true })); await wait(200);
     const aff = d.querySelector('.cc-link > a[rel~="sponsored"]');
-    out.miss_aff = aff ? aff.getAttribute('href').indexOf('hb.afl.rakuten.co.jp/hgc/AFF.ID/?pc=') > 0 : false;
-    out.miss_pr = aff ? aff.innerText.indexOf('広告(PR)') >= 0 : false;
+    out.miss_aff = !!aff;
     const vs = d.querySelectorAll('.cc-voice input'); const lastVoice = vs[vs.length - 1];
     out.preset = lastVoice.value;
     out.after_miss_calls = calls.slice(before).map(c => c.op + ':' + (c.k || ''));
@@ -333,8 +332,7 @@ class FlowTest(unittest.TestCase):
 
     def test_a_sentence_the_site_cannot_read_is_offered_as_a_pr_search_and_a_phone_number_is_not_sent(self):
         o = self.out
-        self.assertTrue(o["miss_aff"])
-        self.assertTrue(o["miss_pr"])
+        self.assertFalse(o["miss_aff"])                                       # no search link is made in the browser (only a code the affiliate screen issued may be a link)
         self.assertEqual(o["preset"], "金継ぎの器")
         self.assertEqual(o["after_miss_calls"], ["stat:cq.res.miss"])           # counted as a kind; the words are not sent until the visitor presses 送る
         self.assertIn("個人の情報", o["unsafe_error"])

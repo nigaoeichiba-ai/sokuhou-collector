@@ -129,14 +129,25 @@ def choose(events: list[dict], now: datetime, limit: int = 2) -> list[tuple[dict
 
 def js_data(events: list[dict], href: dict[str, str]) -> str:
     """The events the script needs (only those not over), as JSON for the data attribute; `href` maps an event id to its affiliate link."""
-    rows = [{"id": e["id"], "store": e["store"], "name": e["name"], "start": e["start"], "end": e["end"], "entry": e.get("entry_start", ""), "after": e.get("after", ""),
-             "href": href[e["id"]]} for e in events]
+    rows = [{"id": e["id"], "store": e["store"], "name": e["name"], "start": e["start"], "end": e["end"], "entry": e.get("entry_start", ""), "after": e.get("after", "")}
+            for e in events]            # no address in it: the links are real elements of the page (the template of bar()), which the script moves and never builds
     return json.dumps(rows, ensure_ascii=False, separators=(",", ":"))
+
+
+def link_text(e: dict) -> str:
+    return f"{e['name']}の詳細を見る"
+
+
+def _anchor(e: dict, link: str) -> str:
+    """The link of an event as an element: `link` is already an element (the code the affiliate screen issued, or an Amazon address with the tag), or an address (then a plain link)."""
+    if link.startswith("<a "):
+        return link
+    return f'<a href="{esc(link)}" target="_blank" rel="nofollow sponsored noopener">{esc(link_text(e))}</a>'
 
 
 def _item(e: dict, m: dict, href: str) -> str:
     return (f'<p class="sale-item sale-{m["phase"]}" data-id="{esc(e["id"])}"><span class="sale-tag">{esc(m["tag"])}</span><span class="sale-short">{esc(m["short"])}</span><span class="sale-text">{esc(m["text"])}</span>'
-            f'<span class="btn sale-btn"><a href="{esc(href)}" target="_blank" rel="nofollow sponsored noopener">{esc(m["cta"])}</a></span></p>')
+            f'<span class="btn sale-btn">{_anchor(e, href)}</span></p>')
 
 
 def bar(events: list[dict], now: datetime, href: dict[str, str]) -> str:
@@ -147,8 +158,9 @@ def bar(events: list[dict], now: datetime, href: dict[str, str]) -> str:
         return ""
     live = [e for e in events if _dt(e["end"]) >= now.astimezone(JST)]
     items = "".join(_item(e, m, href[e["id"]]) for e, m in shown)
+    stock = "".join(f'<span data-id="{esc(e["id"])}">{_anchor(e, href[e["id"]])}</span>' for e in live if e["id"] in href)
     return (f'<aside class="sale-bar" id="sale-bar" aria-label="セール情報" data-sales="{esc(js_data(live, href))}">'
-            f'<div class="sale-in"><span class="pr-chip" title="広告を含みます" aria-label="広告を含みます">PR</span><div class="sale-items">{items}</div><a class="sale-more" href="/sale/">日程</a></div></aside>')
+            f'<div class="sale-in"><span class="pr-chip" title="広告を含みます" aria-label="広告を含みます">PR</span><div class="sale-items">{items}</div><a class="sale-more" href="/sale/">日程</a></div><template class="sale-links">{stock}</template></aside>')
 
 
 # ---------------------------------------------------------------- the page /sale/
@@ -162,11 +174,15 @@ def event_href(cfg: dict, e: dict) -> str | None:
     """The affiliate link to the shop's event page (None for an Amazon event when there is no Associates ID: no Amazon link without it)."""
     B = _b()
     if e["store"] == "rakuten":
-        return B.rakuten_link(cfg, e["url"])
+        from sokuhou import rakutenlinks
+        try:
+            return rakutenlinks.anchor(e["url"], link_text(e))          # the code the affiliate screen issued, as it is; an event page with no code on record is not linked
+        except rakutenlinks.NoCode:
+            return None
     if not cfg.get("amazon_tracking_id"):
         return None
     from urllib.parse import quote
-    return f"{e['url']}{'&' if '?' in e['url'] else '?'}tag={quote(cfg['amazon_tracking_id'], safe='')}"
+    return _anchor(e, f"{e['url']}{'&' if '?' in e['url'] else '?'}tag={quote(cfg['amazon_tracking_id'], safe='')}")
 
 
 def hrefs(cfg: dict, events: list[dict]) -> tuple[list[dict], dict[str, str]]:
@@ -223,7 +239,7 @@ def sale_page(d: dict, cfg: dict, preview: bool, events: list[dict], href: dict[
         entry = f'<dt>エントリー</dt><dd>{esc(label(_dt(e["entry_start"])))} から</dd>' if e.get("entry_start") else ""
         cards += (f'<article class="sale-card sale-{ph}" data-id="{esc(e["id"])}"><header><span class="sale-tag">{esc(tag)}</span><h3>{esc(STORE[e["store"]])} {esc(e["name"])}</h3></header>'
                   f'<dl class="sale-dl"><dt>期間</dt><dd>{esc(_range(e))}</dd>{entry}</dl><p>{esc(e["note"])}</p>'
-                  f'<p class="more"><span class="btn"><a href="{esc(href[e["id"]])}" target="_blank" rel="nofollow sponsored noopener">{esc(STORE[e["store"]])}の公式ページを見る</a></span></p>'
+                  f'<p class="more"><span class="btn">{_anchor(e, href[e["id"]])}</span></p>'
                   f'<p class="sale-src">日程は、{esc(STORE[e["store"]])}の発表で確かめました(確認日 {esc(e["verified"])})。</p></article>')
     none = "いま発表されているセールはありません。決まりしだい、ここに載せます。"
     listing = f'<p class="notice">{none}</p>'

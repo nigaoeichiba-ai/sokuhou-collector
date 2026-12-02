@@ -204,8 +204,8 @@ class PagesTest(unittest.TestCase):
         for n in (1, 2, 3):
             block = re.search(rf'id="like-{n}">(.*?)(?=<li class="like-row"|</ol>)', html, re.S).group(1)
             self.assertIn(f"種類{n - 1}", block)
-            self.assertIn(f"検索{n - 1}a", block)                                              # the search of the line (one button each for Rakuten and Amazon would need an ID)
-            self.assertIn("楽天市場で「", block)
+            self.assertNotIn(f"検索{n - 1}a", block)                                           # no issued code for these words: no Rakuten search link, and no empty button
+            self.assertNotIn('<span class="btn"></span>', block)
             cards = re.findall(r'<li class="item"[^>]*>(.*?)</li>', block, re.S)
             if n == 1:
                 self.assertTrue(cards)

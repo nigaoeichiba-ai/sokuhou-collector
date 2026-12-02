@@ -157,9 +157,16 @@ class BarBehaviourTest(unittest.TestCase):
         self.assertTrue(o["after_close"])
         self.assertEqual(o["stored"], ["a:soon", "r:live"])
 
-    def test_links_of_the_bar_go_only_to_the_shops_hosts(self):
-        o = self.run_page(at("2026-10-13T12:00"), "out.safe = [YorokobuSale.safe('javascript:alert(1)'), YorokobuSale.safe('https://evil.example.com/'), YorokobuSale.safe('https://www.amazon.co.jp/primeappreciation?tag=x'), YorokobuSale.safe('https://hb.afl.rakuten.co.jp/hgc/a')]")
-        self.assertEqual(o["safe"], ["", "", "https://www.amazon.co.jp/primeappreciation?tag=x", "https://hb.afl.rakuten.co.jp/hgc/a"])
+    def test_the_script_writes_no_address_and_the_data_carries_none(self):
+        js = (Path(build.__file__).parent / "assets" / "sale.js").read_text(encoding="utf-8")
+        self.assertNotIn("afl.rakuten", js)
+        self.assertNotIn("href", js.replace('"href"', ""))
+        events = [ev(id="r")]
+        self.assertNotIn("href", sales.js_data(events, {"r": "https://example.com/r"}))
+
+    def test_the_bar_keeps_the_links_it_shows_after_the_script_redraws_it(self):
+        o = self.run_page(at("2026-10-15T12:00"), "out.hrefs = [].map.call(bar.querySelectorAll('.sale-btn a'), function (e) { return e.getAttribute('href'); });")
+        self.assertEqual(o["hrefs"], ["https://example.com/r", "https://example.com/a"])
 
     def test_a_sale_lasts_to_the_end_of_its_last_minute(self):
         real = [e for e in sales.load() if e["id"] == "rakuten-marathon-2026-10"][0]
@@ -196,7 +203,8 @@ class PagesTest(unittest.TestCase):
         self.assertIn('id="sale-bar"', home)
         self.assertIn('src="/assets/sale.js"', home)
         bar = re.search(r'<aside class="sale-bar".*?</aside>', home, re.S).group(0)
-        self.assertIn("hb.afl.rakuten.co.jp/hgc/AFF.ID/?pc=", bar)
+        from sokuhou import rakutenlinks
+        self.assertIn(rakutenlinks.open_tag("https://event.rakuten.co.jp/campaign/point-up/marathon/"), bar)      # the code the affiliate screen issued, as it is
         self.assertIn("https://www.amazon.co.jp/primeappreciation?tag=test-22", bar)
         self.assertIn('class="pr-chip"', bar)
         self.assertIn("Amazonのアソシエイトとして", home)                      # the page that carries an Amazon link has the Associates sentence

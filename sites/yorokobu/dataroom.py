@@ -420,7 +420,7 @@ def _shop_section(d: dict, b: dict) -> str:
                 break
         if len(picked) < 2:
             continue
-        btns = f'<span class="btn">{B.rk_search_a(cfg, r["query"], "楽天市場で探す")}</span>'
+        btns = f'{B.rk_btn(cfg, r["query"], "楽天市場で探す")}'
         out += (f'<div class="shop-range"><h3>{esc(r["label"])}</h3><ul class="items">{"".join(B.item_card(cfg, it) for it in picked)}</ul>'
                 f'<p class="more">{btns}</p></div>')
         if cfg.get("amazon_tracking_id"):                             # Amazon's buttons are a part of their own: a part made with the Rakuten Web Service carries Rakuten's links only (Article 8)
@@ -429,7 +429,7 @@ def _shop_section(d: dict, b: dict) -> str:
     if not out:
         return ""
     other = (f'<section class="block" id="shop-amazon"><div class="sec-head"><h2>Amazonで探す</h2></div><p class="more">{amazon}</p></section>') if amazon else ""
-    return ('<section class="block" id="shop"><div class="sec-head"><h2>この予算で探す</h2><p>予算の目安に合わせた価格帯の商品です。ボタンから楽天市場でほかの商品も探せます。</p></div>'
+    return ('<section class="block" id="shop"><div class="sec-head"><h2>この予算で探す</h2><p>予算の目安に合わせた価格帯の商品です。</p></div>'
             f'{out}{B.freshness(d)}</section>{other}')
 
 

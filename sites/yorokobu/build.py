@@ -429,11 +429,7 @@ def link_report() -> str:
 
 
 def other_link_report() -> str:
-    return f"other Rakuten links (search, event, travel): {ISSUED['issued']} with the issued code, {ISSUED['earlier']} without one (the earlier link)"
-
-
-def search_link(cfg: dict, keyword: str) -> str:
-    return rakuten_link(cfg, rakuten.search_url(keyword))
+    return f"other Rakuten links (search, event, travel): {ISSUED['issued']} with the issued code, {ISSUED['earlier']} left out (no issued code on record)"
 
 
 ISSUED: dict = {"issued": 0, "earlier": 0}   # links to a page that is not a product: how many are an issued code (sokuhou/rakutenlinks.py), how many still the earlier link (no code obtained yet)
@@ -451,7 +447,18 @@ def rk_a(cfg: dict, target: str, text: str, search_word: str = "") -> str:
 
 
 def rk_search_a(cfg: dict, keyword: str, text: str) -> str:
-    return rk_a(cfg, rakuten.search_url(keyword), text, keyword)
+    """The link to the Rakuten search results of a word: ONLY with the code the affiliate screen issued for that search.  No code on record: no link at all (an address is never put together here),
+    and the empty string is returned; the caller leaves the button out (a paragraph with nothing in it is not shown: assets/style.css)."""
+    target = rakuten.search_url(keyword)
+    if not rakutenlinks.has(target):
+        ISSUED["earlier"] += 1               # counted as "left out"
+        return ""
+    return rk_a(cfg, target, text, keyword)
+
+
+def rk_btn(cfg: dict, keyword: str, text: str, cls: str = "btn") -> str:
+    a = rk_search_a(cfg, keyword, text)
+    return f'<span class="{cls}">{a}</span>' if a else ""
 
 
 def point_end(it: dict):
@@ -646,16 +653,14 @@ def finder_map(d: dict) -> dict:
     return out
 
 
-def concierge(cfg: dict, d: dict, p: dict | None, heading: str = "一言入れて探す") -> str:
+def concierge(cfg: dict, d: dict, p: dict | None, heading: str = "言葉から探す") -> str:
     kws = (p or {}).get("keywords", [])[:8]
-    chips = "".join(f'<li>{rk_search_a(cfg, k, k)}</li>' for k in kws)
-    ctx = esc(" ".join(x for x in [(p or {}).get("recipient_keyword", "")] if x))
+    chips = "".join(f'<li>{a}</li>' for a in (rk_search_a(cfg, k, k) for k in kws) if a)
+    if not chips:                      # a search link only with the code the affiliate screen issued for it; the free-word box (it built the address in the browser) is gone
+        return ""
     return f"""<section class="concierge band-soft" id="concierge"><div class="concierge-in">
 <div class="concierge-body"><h2>{heading}</h2>
-<p>その人について一言教えてください(好きなもの、趣味、年齢など)。近い商品を楽天市場で探します。</p>
-<form class="kw-form" data-aff="{esc(cfg['rakuten_affiliate_id'])}" data-ctx="{ctx}">
-<input type="search" name="q" placeholder="例: ガーデニングが好きな60代" aria-label="その人のこと・ほしいもの">
-<button type="submit" class="btn">楽天市場で探す</button></form>
+<p>その人に近い言葉から、楽天市場の検索結果へ進めます。</p>
 <ul class="kw-chips">{chips}</ul></div></div></section>"""
 
 
@@ -717,14 +722,14 @@ def listing(d: dict, cfg: dict, p: dict, heading: str) -> tuple[str, str, dict |
 {f'<div class="ctl"><b>種類</b><div class="chipset" data-filter="type"><button type="button" class="chipbtn on" data-v="">すべて</button>{type_btns}</div></div>' if type_btns else ''}
 <div class="ctl row"><label class="chk"><input type="checkbox" data-ship> 送料無料</label><label class="chk"><input type="checkbox" data-gift> ギフト対応</label></div></div>
 <p class="count" aria-live="polite"></p>
-<p class="empty" hidden>この条件に合う商品は見つかりませんでした。条件をゆるめるか、下の入力欄から楽天市場で探してください。</p></section>"""
+<p class="empty" hidden>この条件に合う商品は見つかりませんでした。条件をゆるめてみてください。</p></section>"""
         if li:
             rest = (f'<section class="rest"><div class="sec-title"><span class="tag">ほかにも</span><h2>ほかの商品</h2></div>{sort_ctl}'
                     f'<ul class="items grid-all">{li}</ul>{freshness(d)}</section>')
         else:
             rest = freshness(d)      # the proposals alone show prices too, so Rakuten's price-time notice is due (weekly review 2026-11-02: 3 theme pages had none)
     else:
-        rest = '<section class="browse"><p class="notice">いま表示できる商品がありません。下の入力欄から楽天市場で探してください。</p></section>'
+        rest = '<section class="browse"><p class="notice">いま表示できる商品がありません。</p></section>'
     gm = gift_map(key, ideas, d["c"]["map_tags"], shown_ideas)
     return controls + proposals + gm, rest, own
 
@@ -1169,7 +1174,7 @@ def likes_section(d: dict, cfg: dict, r: dict) -> str:
         items = per_row[i]
         cards = f'<ul class="items mini">{"".join(item_card(cfg, it, must=row.get("must")) for it in items)}</ul>' if items else ""
         q = row["queries"][0]
-        btns = f'<span class="btn">{rk_search_a(cfg, q, "楽天市場で「" + q + "」を探す")}</span>'
+        btns = rk_btn(cfg, q, "楽天市場で「" + q + "」を探す")
         out += (f'<li class="like-row" id="like-{i + 1}"><div class="like-head"><span class="like-n">{i + 1}</span><div><h3>{esc(row["title"])}</h3><p>{esc(text)}</p></div></div>'
                 f'{cards}<p class="more">{btns}</p></li>')
     return f'<ol class="like-rows">{out}</ol>'

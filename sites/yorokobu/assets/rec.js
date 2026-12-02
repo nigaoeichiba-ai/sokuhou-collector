@@ -43,7 +43,7 @@
       })();
     });
     var cards = '<div id="' + id + '" class="rec-slot"></div>';
-    var btns = '<span class="btn"><a href="' + esc(group.r) + '"' + rel + '>楽天市場で「' + esc(group.q) + '」を探す</a></span>' + (group.a ? '<span class="btn"><a href="' + esc(amazon(group, o)) + '"' + rel + '>Amazonで探す</a></span>' : "");
+    var btns = (group.r ? '<span class="btn"><a href="' + esc(group.r) + '"' + rel + '>楽天市場で「' + esc(group.q) + '」を探す</a></span>' : "") + (group.a ? '<span class="btn"><a href="' + esc(amazon(group, o)) + '"' + rel + '>Amazonで探す</a></span>' : "");
     return cards + '<p class="more">' + btns + "</p>";
   }
   window.YorokobuRec = { load: load, pick: pick, card: card, block: block, esc: esc, yen: yen };

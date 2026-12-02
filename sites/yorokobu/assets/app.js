@@ -110,22 +110,6 @@
     apply();
   }
 
-  // ---------------------------------------------------------------- the concierge: free words -> Rakuten search (affiliate redirect)
-  function initConcierge() {
-    $$("form.kw-form").forEach(function (f) {
-      f.addEventListener("submit", function (e) {
-        e.preventDefault();
-        var q = f.elements.q.value.replace(/\s+/g, " ").trim();
-        if (!q) { f.elements.q.focus(); return; }
-        if (!/ギフト|プレゼント|贈り物/.test(q)) q += " ギフト";
-        var aff = f.getAttribute("data-aff");
-        var target = "https://search.rakuten.co.jp/search/mall/" + encodeURIComponent(q) + "/";
-        var url = "https://hb.afl.rakuten.co.jp/hgc/" + aff + "/?pc=" + encodeURIComponent(target);
-        window.open(url, "_blank", "noopener");
-      });
-    });
-  }
-
   // ---------------------------------------------------------------- 気になるリスト (kept in this browser only) and sharing
   function initFavorites() {
     var KEY = "yorokobu.favs", favs = [];
@@ -677,7 +661,7 @@
     initShare();
     var f = $("form.finder");
     if (f) window.YorokobuFinder(f);
-    initBrowse(); initConcierge(); initFavorites(); initMemo(); initMemoStrip(); initHistory();
+    initBrowse(); initFavorites(); initMemo(); initMemoStrip(); initHistory();
     initTaboo(); initCalc(); initGacha(); initQuiz(); initList();
   });
   // ---------------------------------------------------------------- copy buttons (message examples): shown only when copying works

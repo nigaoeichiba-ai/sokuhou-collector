@@ -106,7 +106,7 @@ def rec_data(d: dict, cfg: dict) -> dict | None:
             if len(items) >= REC_ITEMS:
                 break
         groups[gid] = {"id": gid, "label": spec["label"], "kind": spec["kind"], "items": items if len(items) >= MIN_REC_ITEMS else [], "range": quartiles([i["price"] for i in xs]),
-                       "q": spec["queries"][0], "r": B.search_link(cfg, spec["queries"][0]),
+                       "q": spec["queries"][0], "r": "",
                        "a": B.amazon_url(cfg, spec["queries"][0]) if cfg.get("amazon_tracking_id") else ""}
     tiers = [t["slug"] for t, _ in B.budget_tiers(d)]
     return {"fresh": d["fetched_label"], "groups": groups, "tiers": tiers, "bands": [[b, t, hi] for b, t, hi in BANDS]}

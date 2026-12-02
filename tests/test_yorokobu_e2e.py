@@ -90,10 +90,7 @@ const grid = (d) => rows(d, '.grid-all li.item');
     out.no_such_chip = !d.querySelector('.chipset[data-filter="tier"] .chipbtn[data-v="3000-5000"]');
     // 4. the concierge
     f = await load('/gift/birthday-boyfriend/'); d = f.contentDocument; w = f.contentWindow;
-    let opened = null; w.open = (u) => { opened = u; };
-    const kw = d.querySelector('form.kw-form'); kw.elements.q.value = 'ガーデニングが好きな60代';
-    kw.dispatchEvent(new w.Event('submit', {cancelable: true}));
-    out.concierge_url = opened;
+    out.free_word_box = !!d.querySelector('form.kw-form');            // the box built the address in the browser: it is gone (no search link without the code the affiliate screen issued)
     // 5. favourites
     const fav = d.querySelector('.fav'); fav.click();
     out.fav_bar_visible = !d.querySelector('.fav-bar').hidden;
@@ -329,11 +326,8 @@ class BrowserTest(unittest.TestCase):
         # the mother page keeps its one fitting product and the operator's own card; the men's wallet is gone
         self.assertEqual(sorted(self.out["unavailable_budget"]), ["b1", "p1"])
 
-    def test_concierge_opens_a_rakuten_search_through_our_affiliate_id(self):
-        url = self.out["concierge_url"]
-        self.assertTrue(url.startswith("https://hb.afl.rakuten.co.jp/hgc/AFF.ID/?pc="))
-        self.assertIn("%25E3%2582%25AC%25E3%2583%25BC%25E3%2583%2587%25E3%2583%258B%25E3%2583%25B3%25E3%2582%25B0", url)   # ガーデニング, double-encoded in pc
-        self.assertIn("%2520%25E3%2582%25AE%25E3%2583%2595%25E3%2583%2588", url)                                              # " ギフト" was appended
+    def test_the_page_has_no_free_word_box_that_builds_a_rakuten_address(self):
+        self.assertFalse(self.out["free_word_box"])
 
     def test_favourites_are_kept_and_shareable(self):
         o = self.out

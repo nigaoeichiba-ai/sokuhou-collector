@@ -79,12 +79,11 @@ class BuildTest(unittest.TestCase):
         for text in ("毎日使う財布", "毎日使う小物は、使うたびに思い出してもらえます。"):
             self.assertIn(text, html)
         self.assertNotIn("名入れの小物", html.split('class="proposals"')[1])     # an idea with a single product is not a proposal
-        self.assertIn("楽天市場で「誕生日 彼氏 財布」をもっと見る", html)
-        self.assertIn("search.rakuten.co.jp%2Fsearch%2Fmall%2F", html)
+        self.assertNotIn("search.rakuten.co.jp%2Fsearch%2Fmall%2F", html)      # no issued code for these words: no search link
 
     def test_filters_sorting_and_the_concierge_are_on_the_page(self):
         html = self.read("gift/birthday-mother/index.html")        # the mother page keeps one product in the list (the three of the boyfriend page all fit into the first four)
-        for needle in ('id="browse"', "data-sort", "data-ship", 'data-filter="tier"', 'data-filter="type"', 'class="kw-form"'):
+        for needle in ('id="browse"', "data-sort", "data-ship", 'data-filter="tier"', 'data-filter="type"'):
             self.assertIn(needle, html)
         self.assertIn('data-tier="under3000"', html)
         self.assertLess(html.index('id="browse"'), html.index('class="items grid-all"'))      # the filters stand before the cards they work on

@@ -215,7 +215,7 @@ class PagesTest(unittest.TestCase):
     def test_the_buttons_are_search_links_with_the_affiliate_marks(self):
         for p in self.paths():
             html = self.read(p)
-            self.assertRegex(html, r'<span class="btn"><a href="https://hb\.afl\.rakuten\.co\.jp/[^"]+" target="_blank" rel="nofollow sponsored noopener">楽天市場で', p)
+            self.assertNotIn("hb.afl.rakuten.co.jp/hgc/AFF.ID/", html, p)          # no issued code for these searches: no self-made Rakuten link
             self.assertIn("ck.jp.ap.valuecommerce.com", html, p)
 
 

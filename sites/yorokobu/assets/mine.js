@@ -13,10 +13,10 @@
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function yen(n) { return "¥" + Number(n).toLocaleString("ja-JP"); }
   // a link that comes from a data file (the products of /list/items.json) is drawn only when it goes to a shop of ours: https and a known host
-  var HOSTS = ["hb.afl.rakuten.co.jp", "item.rakuten.co.jp", "search.rakuten.co.jp", "www.amazon.co.jp"];
+  var HOSTS = ["www.amazon.co.jp"], SUFFIX = ".rakuten.co.jp";        // the shops' own hosts: Rakuten's (the item, search and affiliate hosts) and Amazon's
   var IMG_HOSTS = ["thumbnail.image.rakuten.co.jp", "image.rakuten.co.jp"];     // Rakuten's own picture hosts (no Amazon picture is ever kept)
   function safeUrl(u) {
-    try { var x = new URL(String(u), location.origin); return x.protocol === "https:" && HOSTS.indexOf(x.hostname) >= 0 ? String(u) : ""; } catch (e) { return ""; }       // the string as it came: only checked, never rewritten
+    try { var x = new URL(String(u), location.origin); return x.protocol === "https:" && (HOSTS.indexOf(x.hostname) >= 0 || x.hostname.slice(-SUFFIX.length) === SUFFIX) ? String(u) : ""; } catch (e) { return ""; }       // the string as it came: only checked, never rewritten
   }
   function safeImg(u) {
     try { var x = new URL(String(u), location.origin); return x.protocol === "https:" && IMG_HOSTS.indexOf(x.hostname) >= 0 ? String(u) : ""; } catch (e) { return ""; }

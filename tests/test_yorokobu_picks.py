@@ -208,7 +208,7 @@ class PagesTest(unittest.TestCase):
         self.assertEqual(r_part.count(">楽天市場で見る<"), 10)
         self.assertEqual(r_part.count(">Amazonで探す<"), 0)                   # a Rakuten part carries Rakuten's link only (terms Article 8): Amazon's products are in their own part below
         self.assertEqual(a_part.count(">Amazonで見る<"), 10)
-        self.assertEqual(a_part.count(">楽天市場で探す<"), 10)
+        self.assertEqual(a_part.count(">楽天市場で探す<"), 0)                 # no issued code for these searches: no Rakuten button (an address is never put together)
         self.assertIn("https://hb.afl.rakuten.co.jp/hgc/aaaa1111.bbbb2222.cccc3333.dddd4444/?pc=", r_part)
         self.assertIn("tag=amazonmacs-22", a_part)
         self.assertIn(f"https://www.amazon.co.jp/dp/{self.d['amazon'][0]['asin']}/ref=nosim?tag=amazonmacs-22", a_part)

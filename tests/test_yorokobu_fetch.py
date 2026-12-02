@@ -111,7 +111,7 @@ class UrlAndTitleTest(unittest.TestCase):
         self.assertIn('<a href="https://hb.afl.rakuten.co.jp/hgc/OUR.ID/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdemo-shop%2Fdemo-item-a%2F%3Frafcid%3Dwsc_i_ra_0123" target="_blank" rel="nofollow sponsored noopener">', card)
         self.assertNotIn("&amp;m=", card)                                      # no m=: there is no mobile URL to give
         self.assertNotIn("trk", card)
-        self.assertEqual(build.search_link(cfg, "ギフト"), "https://hb.afl.rakuten.co.jp/hgc/OUR.ID/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25AE%25E3%2583%2595%25E3%2583%2588%2F")
+        self.assertEqual(build.rk_search_a(cfg, "コード無しの語ゼロ", "楽天市場で探す"), "")           # a search with no issued code on record is not linked: an address is never put together
 
 
 class FetchersAskWithOurIdTest(unittest.TestCase):

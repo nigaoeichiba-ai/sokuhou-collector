@@ -119,6 +119,7 @@ section.block { margin-top: 64px; }
 .fresh { margin: 14px 0 0; font-size: .75rem; color: var(--muted); line-height: 1.8; }
 .notice { padding: .9em 1.1em; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
 .more { margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.more:empty, .idea-more:empty, .item-btns:empty { display: none; }
 .tier-more { margin: 22px 0 0; text-align: center; }
 
 /* countdowns: light cards, the number is the picture */
