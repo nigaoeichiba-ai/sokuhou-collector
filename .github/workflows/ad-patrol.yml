@@ -46,5 +46,12 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
+      - name: Private mall data of yorokobu (its Rakuten links are the API's affiliateUrl values, which the gate compares character for character; taken from the server's private folder, never in the repository)
+        if: matrix.site.name == 'yorokobu'
+        env:
+          XSERVER_SSH_KEY: ${{ secrets.XSERVER_SSH_KEY }}
+          XSERVER_HOST: ${{ secrets.XSERVER_HOST }}
+          XSERVER_USER: ${{ secrets.XSERVER_USER }}
+        run: python -m sites.yorokobu.privatedata pull
       - name: The live pages of ${{ matrix.site.name }}
         run: python -m sokuhou.adgate live --base ${{ matrix.site.url }} --site ${{ matrix.site.name }}

@@ -166,6 +166,12 @@ class ApiUrl(unittest.TestCase):
     def test_a_script_or_data_line_with_it_is_still_refused(self):
         self.assertTrue(adgate.judge(page('<script>var u = "' + self.GIVEN + '";</script>'), "p.html", self.ctx())[0])
 
+    def test_the_patrol_takes_the_private_data_of_yorokobu_before_it_looks_at_the_live_pages(self):
+        text = (ROOT / ".github" / "workflows" / "ad-patrol.yml").read_text(encoding="utf-8")
+        pull = text.index("python -m sites.yorokobu.privatedata pull")
+        self.assertLess(pull, text.index("python -m sokuhou.adgate live"))
+        self.assertIn("matrix.site.name == 'yorokobu'", text[pull - 600:pull])
+
     def test_the_urls_are_read_from_the_private_files(self):
         with tempfile.TemporaryDirectory() as t:
             (Path(t) / "data").mkdir()
