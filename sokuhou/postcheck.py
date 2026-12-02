@@ -69,7 +69,7 @@ def _local_links(pg: sc.Page, base: str, here: str) -> set[str]:
     return {x for tag, ref in pg.links if tag == "a" for x in [_path(base, ref, here)] if x}
 
 
-def verify(site: str, base: str, pages: list[str], fetch=None) -> list[dict]:
+def verify(site: str, base: str, pages: list[str], fetch=None, expect_hosts: list[str] | None = None) -> list[dict]:
     """[{'page', 'check', 'ok', 'detail'}]; ok is True / False, or None for a note that is not a pass or a fail."""
     fetch = fetch or Fetcher(base)
     base = base.rstrip("/")
@@ -143,6 +143,9 @@ def verify(site: str, base: str, pages: list[str], fetch=None) -> list[dict]:
             add(path, "affiliate", not changed and has_pr, f"{len(links)} affiliate link(s) to {', '.join(hosts)}; " + ("every A8 / AccessTrade / ValueCommerce ad is the obtained code" if not changed else f"{len(changed)} ad(s) NOT the obtained code: {changed[0]}") + "; " + ("PR mark present" if has_pr else "NO PR mark"))
         else:
             add(path, "affiliate", None, "no affiliate link on this page: write why none could be placed (the owner's rule: look for a natural place yourself)")
+        for host in expect_hosts or []:         # an ad that was meant to be placed (--expect-host): a page that was never deployed has none (2026-12-02: the A8 link was in the commit, not on the page, and every other check passed)
+            n = sum(1 for h in re.findall(r'<a\b[^>]*?href="([^"]+)"', text) if host in h)
+            add(path, "expected-ad", n > 0, f"{n} link(s) to {host}" if n else f"NO link to {host}: the change is not on the live page")
         urls = [t for h, t in pg.anchor_text if t and linkage.URL_TEXT.match(t.strip())]
         add(path, "link-text", not urls, "no link is worded as a URL" if not urls else "links worded as a URL: " + ", ".join(urls[:3]))
         for ad in (ads if art and path not in linkage.LEGAL else []):       # the content pages only (the gate's own scope: a category names a mall in passing)
@@ -183,11 +186,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--title", default="更新")
     ap.add_argument("--asked", default="")
     ap.add_argument("--commit", default="")
+    ap.add_argument("--expect-host", action="append", default=[], help="a host the live page must link to (an ad that was just added); a page without it fails")
     ap.add_argument("--out-dir", default=str(OUTBOX))
     ap.add_argument("--index", action="store_true", help="also add the line to 公開結果_索引.md (a failure is marked 要修正 in the Muse column)")
     a = ap.parse_args(argv)
     now = datetime.now(JST)
-    rows = verify(a.site, a.base, a.page)
+    rows = verify(a.site, a.base, a.page, expect_hosts=a.expect_host)
     text, ok = render(a.site, a.base, rows, a.title, a.asked, a.commit, now)
     out = Path(a.out_dir)
     slug = re.sub(r"[^\w\-]+", "", a.title)[:30] or "更新"

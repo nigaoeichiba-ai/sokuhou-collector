@@ -54,6 +54,13 @@ class Post(unittest.TestCase):
     def test_good_site_passes(self):
         self.assertEqual(self.bad(site()), [])
 
+    def test_an_expected_ad_that_is_not_on_the_live_page_fails(self):
+        """2026-12-02: the A8 link was added in a commit that had not been deployed, and the check said OK because it only judged the links that were there."""
+        rows = postcheck.verify("s", BASE, ["/a/"], site(), expect_hosts=["px.a8.net"])
+        self.assertEqual([r["ok"] for r in rows if r["check"] == "expected-ad"], [True])
+        rows = postcheck.verify("s", BASE, ["/b/"], site(), expect_hosts=["px.a8.net"])
+        self.assertEqual([r["ok"] for r in rows if r["check"] == "expected-ad"], [False])
+
     def test_category_lacking_the_page(self):
         self.assertIn(("/a/", "parent"), self.bad(site(**{"/cat/": html('<a href="/b/">b</a>')})))
 
