@@ -8,7 +8,7 @@
   ビルドの成果物に入るのは、欄の見出し・説明(固定の文章)と、PHP・JS の部品だけ。店名・件数・店のURLは1つも入らない。
 
 出すもの: 店ごとに「割引中 〇件・〇〜〇%引き・最長〇月〇日まで・店の評価」。出さないもの: 商品名・商品の価格・商品画像・順位。並びは、店名の順(おすすめの選び方をしない)。
-店へのリンクは、バリューコマースの MyLink(redesign/affiliate.py の形のまま)、PR 表示つき、rel="nofollow sponsored noopener" target="_blank"。
+店へのリンクは付けない(店ごとに組み立てるリンクは、発行された原本ではない。2026-12-01 オーナー指示)。広告ではないので PR 表示も出さない。
 """
 from __future__ import annotations
 
@@ -116,12 +116,6 @@ def age_days(updated: str, today: date) -> int | None:
         return None
 
 
-def store_href(shop_id: str) -> str:
-    """バリューコマースの MyLink(redesign/affiliate.py の vc_href と同じ形。提供された形のまま)。"""
-    from sites.kaidoki.redesign import affiliate
-    return affiliate.vc_href(affiliate.VC_PID["yahoo"], STORE_URL.format(shop_id))
-
-
 def answer(db: dict | None, today: date) -> dict:
     """欄に出す中身。データが無い・古い・読めないときは genres が空(欄は出ない)。"""
     empty = {"u": "", "genres": []}
@@ -135,7 +129,7 @@ def answer(db: dict | None, today: date) -> dict:
         rows = [r for r in (db.get("genres") or {}).get(slug, []) if SHOP_ID.match(str(r.get("id", ""))) and str(r.get("e", "")) >= today.isoformat()]      # 終わった店は出さない
         if len(rows) < MIN_SHOPS_PER_GENRE:
             continue
-        out.append({"s": slug, "shops": [{"n": r["n"], "c": int(r["c"]), "lo": int(r["lo"]), "hi": int(r["hi"]), "e": r["e"], "r": r["r"], "rc": int(r["rc"]), "h": store_href(r["id"])}
+        out.append({"s": slug, "shops": [{"n": r["n"], "c": int(r["c"]), "lo": int(r["lo"]), "hi": int(r["hi"]), "e": r["e"], "r": r["r"], "rc": int(r["rc"])}
                                          for r in rows[:MAX_SHOPS_PER_GENRE]]})
     return {"u": db["updated"], "genres": out} if out else empty
 
@@ -144,7 +138,6 @@ def answer(db: dict | None, today: date) -> dict:
 HEADING = "いま割引が多いYahoo!ショッピングの店"
 INTRO = "Yahoo!ショッピングで割引中の商品が見つかった店を、ジャンルごとに店名の順で並べています。おすすめの店を選んだ並びではありません。"
 NOTE = "件数・割引率・終了日は、検索で確認できた割引中の商品の範囲です。割引は途中で変わることがあるので、買う前に店のページでもう一度見ておきましょう。"
-PR_TEXT = "Yahoo!ショッピングの店へのリンクを含みます(バリューコマース)。"
 
 CSS = """<style>
 .shops-box[hidden]{display:none}
@@ -161,25 +154,22 @@ CSS = """<style>
 
 
 def php() -> str:
-    from sites.kaidoki.redesign import affiliate
     t = (HERE / "yahoo_shops.php.tpl").read_text(encoding="utf-8")
     return (t.replace("__SITE_URL__", json.loads((HERE / "config.json").read_text(encoding="utf-8"))["site_url"].rstrip("/")).replace("__PRIVATE__", PRIVATE)
             .replace("__DB__", DB_NAME).replace("__MAX_AGE__", str(MAX_AGE_DAYS)).replace("__MAX_SHOPS__", str(MAX_SHOPS_PER_GENRE)).replace("__MIN_SHOPS__", str(MIN_SHOPS_PER_GENRE))
-            .replace("__VC_SID__", affiliate.VC_SID).replace("__VC_PID__", affiliate.VC_PID["yahoo"]).replace("__GENRES__", json.dumps([s for s, _, _ in GENRES])))
+            .replace("__GENRES__", json.dumps([s for s, _, _ in GENRES])))
 
 
 def js() -> str:
-    from sites.kaidoki.redesign import affiliate
     t = (HERE / "yahoo_shops.js").read_text(encoding="utf-8")
-    return (t.replace("__LABELS__", json.dumps(LABELS, ensure_ascii=False)).replace("__MAX_AGE__", str(MAX_AGE_DAYS))
-            .replace("__VC_SID__", affiliate.VC_SID).replace("__VC_PID__", affiliate.VC_PID["yahoo"]))
+    return (t.replace("__LABELS__", json.dumps(LABELS, ensure_ascii=False)).replace("__MAX_AGE__", str(MAX_AGE_DAYS)))
 
 
 def section_html(version: str) -> str:
     """/yahoo/ に入れる欄。固定の文章だけ(店のデータは1つも入らない)。欄ごと hidden で、JS がデータを持ってきたときだけ出る。"""
     return (f'<section class="content-block shops-box" id="shops" hidden>\n{CSS}\n<h2>{escape(HEADING)}</h2>\n<p>{escape(INTRO)}</p>\n<div id="shops-body"></div>\n'
             f'<p class="shops-date" id="shops-date"></p>\n<p class="shops-note">{escape(NOTE)}</p>\n'
-            f'<p class="shops-pr"><span class="pr-chip">PR</span>{escape(PR_TEXT)}</p>\n{CREDIT}\n</section>\n'
+            f'{CREDIT}\n</section>\n'
             f'<script src="/assets/yahoo-shops.js?v={version}" defer></script>\n')
 
 

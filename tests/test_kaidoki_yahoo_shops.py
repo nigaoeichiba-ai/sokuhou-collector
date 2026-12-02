@@ -2,7 +2,7 @@
 
 守ること(オーナー厳命 2026-10-17 と 2026-11-12):
   - 店名・件数・店のURL・商品名・価格・画像は、ログにも、ビルドの成果物にも、リポジトリにも入らない(非公開フォルダ → PHP → JS)。
-  - 欄の文に、価格・順位・おすすめの語が無い。リンクは MyLink・PR・rel="nofollow sponsored noopener"・target=_blank。クレジットがある。
+  - 欄の文に、価格・順位・おすすめの語が無い。店へのリンク・PR 表示・計測の画像は無い(店ごとに組み立てたリンクは発行された原本ではない。2026-12-01)。クレジットがある。
   - データが無い・古い・店が少ないときは、欄が出ない(PHP も JS も隠す)。鮮度点検が、古い・無い・測れなかったを拾う。
 負例: 古いデータ・禁止の店・評価の低い店・終わった店は出ない。ログに店名が出たら落ちる検査が、実際に落とせる。"""
 from __future__ import annotations
@@ -124,13 +124,12 @@ class AnswerTest(unittest.TestCase):
     db = S.aggregate({"phone": genre_hits(), "tv": genre_hits()}, NOW, TODAY)
     D = date(2027, 1, 15)
 
-    def test_fresh_data_is_given_with_the_mylink(self):
+    def test_fresh_data_is_given_without_any_link(self):
         a = S.answer(self.db, self.D)
         self.assertEqual(a["u"], TODAY)
         self.assertEqual([g["s"] for g in a["genres"]], ["phone", "tv"])
-        h = a["genres"][0]["shops"][0]["h"]
-        self.assertEqual(h, AFF.vc_href(AFF.VC_PID["yahoo"], f"https://store.shopping.yahoo.co.jp/{self.db['genres']['phone'][0]['id']}/"))
-        self.assertTrue(h.startswith("//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3787704&pid=892746613&vc_url="))
+        self.assertEqual(set(a["genres"][0]["shops"][0]), {"n", "c", "lo", "hi", "e", "r", "rc"})       # 店のリンク(h)は渡さない
+        self.assertNotIn("valuecommerce", json.dumps(a))
 
     def test_old_missing_or_unreadable_data_shows_nothing(self):
         for d in (date(2027, 1, 18), date(2027, 2, 1), date(2027, 1, 14)):             # 古い(3日後・2週間後)・取得日が未来
@@ -177,19 +176,15 @@ class PageTest(unittest.TestCase):
             self.assertNotIn(w, js.lower(), w)
         self.assertNotIn("<img", self.text)                                   # 商品画像なし
 
-    def test_pr_credit_and_credit_text(self):
-        self.assertIn('<span class="pr-chip">PR</span>', self.section)
+    def test_credit_text_and_no_pr_label_without_an_ad(self):
+        self.assertNotIn("pr-chip", self.text)                                 # 広告ではないものを広告表示にしない
         self.assertIn("Web Services by Yahoo! JAPAN", self.section)
         self.assertIn('href="https://developer.yahoo.co.jp/sitemap/"', self.section)
 
-    def test_the_link_the_script_makes_is_sponsored_blank_and_a_mylink(self):
+    def test_the_script_makes_no_link_and_no_counter_image(self):
         js = self.pages["assets/yahoo-shops.js"]
-        self.assertIn('a.target = "_blank"', js)
-        self.assertIn('a.rel = "nofollow sponsored noopener"', js)
-        self.assertIn('SID = "3787704"', js)
-        self.assertIn('PID = "892746613"', js)
-        self.assertIn("gifbanner", js)                                        # 提携先の1x1のカウンター(既存のリンクと同じ)
-        self.assertNotIn("innerHTML", js)                                     # 店名は textContent(HTMLとして入れない)
+        for bad in ("createElement(\"a\")", "createElement(\"img\")", ".href", "valuecommerce", "gifbanner", "sponsored", "SID", "PID", "innerHTML"):
+            self.assertNotIn(bad, js.split("*/", 1)[1], bad)                   # 店名は textContent(HTMLとして入れない)。リンクは出さない
         self.assertNotRegex(js, r"__[A-Z_]+__")        # 差し込み忘れなし
 
     def test_the_php_hides_old_data_reads_the_private_folder_and_holds_no_shop(self):
@@ -197,8 +192,8 @@ class PageTest(unittest.TestCase):
         self.assertIn("/kaidoki-private", php)
         self.assertIn("yahoo_shops.json", php)
         self.assertIn("$age > 2", php)
-        self.assertIn("pid=892746613", php)
-        self.assertIn("rawurlencode('https://store.shopping.yahoo.co.jp/'", php)
+        for bad in ("valuecommerce", "vc_url", "rawurlencode", "store.shopping.yahoo.co.jp"):
+            self.assertNotIn(bad, php, bad)                                    # 店のリンクを組み立てない
         self.assertIn("Sec-Fetch-Site".upper().replace("-", "_"), php)
         self.assertNotRegex(php.replace("__DIR__", ""), r"__[A-Z_]+__")
         self.assertIn('"phone"', php)

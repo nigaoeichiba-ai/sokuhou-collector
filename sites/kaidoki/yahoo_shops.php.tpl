@@ -2,7 +2,7 @@
 // 「いま割引が多いYahoo!ショッピングの店」の欄のデータ(sites/kaidoki/shops.py が yahoo_shops.php.tpl から作る。手で直さない)。
 // 店のデータ(店名・件数・店のURL)は、公開のファイルではない。サーバーの非公開フォルダ ~/__PRIVATE__/ (Web の外)に、毎日 06:00 の kaidoki-sale-daily が置く。
 // このファイルは、そこから欄の中身だけを出す:
-//   GET -> {"u": "YYYY-MM-DD"(取得した日), "genres": [{"s": ジャンルID, "shops": [{"n": 店名, "c": 件数, "lo": 割引率の下, "hi": 割引率の上, "e": 終了日, "r": 店の評価, "rc": 評価の件数, "h": リンク}]}]}
+//   GET -> {"u": "YYYY-MM-DD"(取得した日), "genres": [{"s": ジャンルID, "shops": [{"n": 店名, "c": 件数, "lo": 割引率の下, "hi": 割引率の上, "e": 終了日, "r": 店の評価, "rc": 評価の件数}]}]}
 //   データが無い・__MAX_AGE__日より古い・読めないときは genres が空(ページは欄を出さない)。
 // 同じサイトのページからの要求だけ。1日の回数の上限あり。
 date_default_timezone_set('Asia/Tokyo');
@@ -56,9 +56,8 @@ foreach (json_decode('__GENRES__', true) as $slug) {
         if (!is_array($r) || !isset($r['id'], $r['n'], $r['c'], $r['lo'], $r['hi'], $r['e'], $r['r'], $r['rc'])) { continue; }
         if (!is_string($r['id']) || preg_match('/^[A-Za-z0-9_.-]{1,60}$/', $r['id']) !== 1) { continue; }
         if (!is_string($r['e']) || $r['e'] < $today) { continue; }                      // a shop whose sale has ended is not shown
-        // the ValueCommerce MyLink, in the form of redesign/affiliate.py (vc_href): the store's own page as vc_url
-        $rows[] = array('n' => (string)$r['n'], 'c' => (int)$r['c'], 'lo' => (int)$r['lo'], 'hi' => (int)$r['hi'], 'e' => $r['e'], 'r' => (float)$r['r'], 'rc' => (int)$r['rc'],
-                        'h' => '//ck.jp.ap.valuecommerce.com/servlet/referral?sid=__VC_SID__&pid=__VC_PID__&vc_url=' . rawurlencode('https://store.shopping.yahoo.co.jp/' . $r['id'] . '/'));
+        // no link: a link made per shop is not an obtained original (owner 2026-12-01), so only the name and the numbers are given
+        $rows[] = array('n' => (string)$r['n'], 'c' => (int)$r['c'], 'lo' => (int)$r['lo'], 'hi' => (int)$r['hi'], 'e' => $r['e'], 'r' => (float)$r['r'], 'rc' => (int)$r['rc']);
         if (count($rows) >= __MAX_SHOPS__) { break; }
     }
     if (count($rows) >= __MIN_SHOPS__) { $genres[] = array('s' => $slug, 'shops' => $rows); }
