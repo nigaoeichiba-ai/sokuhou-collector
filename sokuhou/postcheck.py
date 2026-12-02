@@ -134,10 +134,11 @@ def verify(site: str, base: str, pages: list[str], fetch=None, expect_hosts: lis
             back = qc == 200 and path in _local_links(parse(qt), base, q)
             add(path, "related", qc == 200 and back, f"{q} HTTP {qc}, " + ("links back" if back else "does NOT link back"))
         # affiliate
+        ctx_site = adgate.Ctx.load().with_site(site)      # the site's own rule (yorokobu may carry the API's affiliateUrl as it is), as the build, upload and live stages judge it
         text_plain = " ".join(pg.text)
         links =[h for h in re.findall(r'<a\b[^>]*?href="([^"]+)"', text) if linkage._is_affiliate(h) and "gifbanner" not in h]
         hosts = sorted({(urlparse(h).netloc or "amazon-tag") for h in links})
-        changed = [f"{x.kind}: {x.why}" for x in adgate.judge(text, path)[0]]      # the same judge as the build and the upload (sokuhou/adgate.py)
+        changed = [f"{x.kind}: {x.why}" for x in adgate.judge(text, path, ctx_site)[0]]      # the same judge as the build and the upload (sokuhou/adgate.py)
         has_pr = "PR" in text_plain or "広告" in text_plain
         if links or changed:
             add(path, "affiliate", not changed and has_pr, f"{len(links)} affiliate link(s) to {', '.join(hosts)}; " + ("every A8 / AccessTrade / ValueCommerce ad is the obtained code" if not changed else f"{len(changed)} ad(s) NOT the obtained code: {changed[0]}") + "; " + ("PR mark present" if has_pr else "NO PR mark"))

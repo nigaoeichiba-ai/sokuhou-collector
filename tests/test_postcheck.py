@@ -90,6 +90,21 @@ class Post(unittest.TestCase):
         self.assertIn(("/a/", "affiliate"), got)
         self.assertIn(("/a/", "link-text"), got)
 
+    def test_the_judge_is_given_the_site_it_judges(self):
+        """The live check judges a page with the rule of its own site (yorokobu may carry the API's affiliateUrl as it is), as the build, upload and live gate stages do; without the site a good yorokobu page failed."""
+        from unittest import mock
+
+        from sokuhou import adgate
+        seen = []
+        real = adgate.judge
+
+        def spy(text, page, ctx=None):
+            seen.append(ctx.site if ctx else None)
+            return real(text, page, ctx)
+        with mock.patch.object(adgate, "judge", spy):
+            postcheck.verify("yorokobu", BASE, ["/a/"], fetch=site())
+        self.assertTrue(seen and set(seen) == {"yorokobu"})
+
     def test_advertiser_named_without_link(self):
         a = html("<p>アクメのセール</p>" + rel("/b/"), [crumb("/cat/", "/a/"), {"@type": "Article", "datePublished": "2026-11-15"}])
         self.assertIn(("/a/", "advertiser"), self.bad(site(**{"/a/": a})))
