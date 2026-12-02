@@ -717,6 +717,13 @@
    "sites": [
     "trend"
    ]
+  },
+  {
+   "id": "yukimura-soba-007",
+   "advertiser": "雪村そば(お試しセット)",
+   "len": 200,
+   "lead": 17,
+   "sha256": "c196f3922755f78613b7d3537961d0fb96d8c9f7dd39c15181831b762acbdf70"
   }
  ]
 }
