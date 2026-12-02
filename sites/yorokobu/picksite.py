@@ -72,7 +72,7 @@ def rakuten_card(cfg: dict, d: dict, e: dict, eid: str, n: int, more: str = "") 
 def amazon_card(cfg: dict, d: dict, e: dict, eid: str, n: int, more: str = "") -> str:
     B = _b()
     href = B.amazon_dp(cfg, e["asin"])
-    rk = B.search_link(cfg, B.amazon_query(e["name"]))
+    rk = B.rk_search_a(cfg, B.amazon_query(e["name"]), "楽天市場で探す")
     fav = B.fav_button("a:" + e["asin"], B.short(e["name"], 40), None, href)
     return (f'<article class="pick" id="{eid}" data-asin="{esc(e["asin"])}"><div class="imgbox mood"><div class="pick-img mood"><a href="{esc(href)}" target="_blank" rel="nofollow sponsored noopener">'
             f'{B.mood_img(e["mood"], B.amazon_mood_alt(e["name"]), "(max-width: 640px) 100vw, 360px")}<span class="img-note">{B.AMAZON_IMG_NOTE}</span></a></div>{fav}</div>'
@@ -80,7 +80,7 @@ def amazon_card(cfg: dict, d: dict, e: dict, eid: str, n: int, more: str = "") -
             f'<h3>{esc(e["headline"])}</h3><p class="pick-name">{esc(e["name"])}</p><p class="pick-sum">{esc(e["summary"])}</p>{_chips(e["for"])}{_facts(e)}'
             f'<p class="pick-price"><small>価格・在庫はAmazonのページでご確認ください。</small></p>'
             f'<div class="item-btns"><span class="btn"><a href="{esc(href)}" target="_blank" rel="nofollow sponsored noopener">Amazonで見る</a></span>'
-            f'<span class="btn"><a href="{esc(rk)}" target="_blank" rel="nofollow sponsored noopener">楽天市場で探す</a></span></div>{more}</div></article>')
+            f'<span class="btn">{rk}</span></div>{more}</div></article>')
 
 
 def _entries(day: dict) -> dict[str, tuple[str, dict]]:

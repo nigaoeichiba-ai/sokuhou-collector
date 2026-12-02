@@ -46,6 +46,7 @@ from sites.yorokobu.picking import in_tier, score, usable  # noqa: E402
 from sites.yorokobu import rakutenwidget  # noqa: E402
 from sites.yorokobu.tools import (calc_page, gacha_data, gacha_page, gacha_pool, gift_map, persona_page, quiz_page, taboo_page, tools_hub_page)  # noqa: E402
 from sokuhou import rakuten  # noqa: E402
+from sokuhou import rakutenlinks  # noqa: E402
 from sokuhou.sitekit import (BuildError, amazon_disclosure, asset_pages, crumbs, esc, layout, legal_pages,  # noqa: E402
                              missing_config, standard_files, write_pages)
 
@@ -427,8 +428,30 @@ def link_report() -> str:
     return f"rakuten product links: {given} products with the API's affiliateUrl as it is, {len(LINKS) - given} without one (the earlier link)"
 
 
+def other_link_report() -> str:
+    return f"other Rakuten links (search, event, travel): {ISSUED['issued']} with the issued code, {ISSUED['earlier']} without one (the earlier link)"
+
+
 def search_link(cfg: dict, keyword: str) -> str:
     return rakuten_link(cfg, rakuten.search_url(keyword))
+
+
+ISSUED: dict = {"issued": 0, "earlier": 0}   # links to a page that is not a product: how many are an issued code (sokuhou/rakutenlinks.py), how many still the earlier link (no code obtained yet)
+
+
+def rk_a(cfg: dict, target: str, text: str, search_word: str = "") -> str:
+    """A Rakuten link to a page that is not a product (search results, an event, travel).  When the affiliate screen's code for that destination is on record (data/rakuten_link_codes.json),
+    the code as issued with only the words ours (a search link then says the word searched, as rakutenlinks.search_text does); a destination without a code keeps the earlier link (the build
+    counts them, and the code is to be obtained on the screen, never put together here)."""
+    if rakutenlinks.has(target):
+        ISSUED["issued"] += 1
+        return rakutenlinks.anchor(target, rakutenlinks.search_text(search_word) if search_word else text)
+    ISSUED["earlier"] += 1
+    return f'<a href="{esc(rakuten_link(cfg, target))}" target="_blank" rel="nofollow sponsored noopener">{esc(text)}</a>'
+
+
+def rk_search_a(cfg: dict, keyword: str, text: str) -> str:
+    return rk_a(cfg, rakuten.search_url(keyword), text, keyword)
 
 
 def point_end(it: dict):
@@ -610,8 +633,7 @@ def idea_card(cfg: dict, idea: dict, i: int, tiers: list[dict]) -> str:
     body = f'<ul class="items mini">{cards}</ul>' if cards else '<p class="notice">この種類の商品はいま見つかりませんでした。下のリンクから楽天市場で探せます。</p>'
     return (f'<article class="idea" id="idea-{i}"><header><span class="type">{esc(idea["type"])}</span><h3>{esc(idea["label"])}</h3></header>'
             f'{bird_say(SOMMELIER_IMGS[i % 4], esc(idea["why"]), "sommelier")}{body}'
-            f'<p class="idea-more"><a href="{esc(search_link(cfg, idea["query"]))}" target="_blank" rel="nofollow sponsored noopener">'
-            f'楽天市場で「{esc(idea["query"])}」をもっと見る</a></p></article>')
+            f'<p class="idea-more">{rk_search_a(cfg, idea["query"], "楽天市場で「" + idea["query"] + "」をもっと見る")}</p></article>')
 
 
 def finder_map(d: dict) -> dict:
@@ -626,7 +648,7 @@ def finder_map(d: dict) -> dict:
 
 def concierge(cfg: dict, d: dict, p: dict | None, heading: str = "一言入れて探す") -> str:
     kws = (p or {}).get("keywords", [])[:8]
-    chips = "".join(f'<li><a href="{esc(search_link(cfg, k))}" target="_blank" rel="nofollow sponsored noopener">{esc(k)}</a></li>' for k in kws)
+    chips = "".join(f'<li>{rk_search_a(cfg, k, k)}</li>' for k in kws)
     ctx = esc(" ".join(x for x in [(p or {}).get("recipient_keyword", "")] if x))
     return f"""<section class="concierge band-soft" id="concierge"><div class="concierge-in">
 <div class="concierge-body"><h2>{heading}</h2>
@@ -1147,7 +1169,7 @@ def likes_section(d: dict, cfg: dict, r: dict) -> str:
         items = per_row[i]
         cards = f'<ul class="items mini">{"".join(item_card(cfg, it, must=row.get("must")) for it in items)}</ul>' if items else ""
         q = row["queries"][0]
-        btns = f'<span class="btn"><a href="{esc(search_link(cfg, q))}" target="_blank" rel="nofollow sponsored noopener">楽天市場で「{esc(q)}」を探す</a></span>'
+        btns = f'<span class="btn">{rk_search_a(cfg, q, "楽天市場で「" + q + "」を探す")}</span>'
         out += (f'<li class="like-row" id="like-{i + 1}"><div class="like-head"><span class="like-n">{i + 1}</span><div><h3>{esc(row["title"])}</h3><p>{esc(text)}</p></div></div>'
                 f'{cards}<p class="more">{btns}</p></li>')
     return f'<ol class="like-rows">{out}</ol>'
@@ -2071,7 +2093,7 @@ def travel_page(d: dict, cfg: dict, preview: bool) -> str:
     occ_links = "".join(f'<li><a href="/occasion/{s}/">{esc(occ[s]["name"])}</a></li>' for s in TRAVEL_OCCASIONS if s in occ)
     thm_links = "".join(f'<li><a href="/theme/{s}/">{esc(thm[s]["title"])}</a></li>' for s in TRAVEL_THEMES if s in thm)
     lead = "宿に泊まる、旅に出る。そんな時間を贈る方法と、渡す前に決めておきたいことをまとめています。"
-    rk = f'<a href="{esc(rakuten_link(cfg, TRAVEL_URL))}" target="_blank" rel="nofollow sponsored noopener">楽天トラベル</a>'
+    rk = rk_a(cfg, TRAVEL_URL, "楽天トラベル")
     ways = [
         ("宿の宿泊券・ギフト券", "行く日を相手が決められるので、日程が読めない相手に向きます。渡す前に、有効期限と使える宿の範囲を調べておきます。"),
         ("日程と宿を決めて予約して渡す", "手間が少なく、「連れて行く」贈り方になります。予約の前にキャンセルの条件を読み、相手の予定も聞いておきます。"),
@@ -2232,6 +2254,7 @@ def render_site(c: dict, items: dict | None, cfg: dict, out: Path, release: bool
     OG.clear()
     SEEN.clear()
     LINKS.clear()
+    ISSUED.update(issued=0, earlier=0)
     PRIVATE.clear()
     if ogimage.available():
         site = cfg["site_name"]
@@ -2393,6 +2416,7 @@ def main() -> None:
         for name, text in PRIVATE.items():                                  # git-ignored (data/.gitignore); the deploy copies them to the server's private folder
             (ROOT / "data" / name).write_text(text, encoding="utf-8")
     print(link_report())
+    print(other_link_report())
     print(f"built {len(files)} files into {a.out}")
 
 

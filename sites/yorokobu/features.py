@@ -342,7 +342,7 @@ def feature_page(d: dict, cfg: dict, preview: bool, f: dict, day: dict, entry: d
     else:
         href = B.amazon_dp(cfg, entry["asin"])
         buy = f'<span class="btn big"><a href="{esc(href)}" target="_blank" rel="nofollow sponsored noopener">Amazonで見る</a></span>'
-        other_btn = f'<span class="btn btn-sub"><a href="{esc(B.search_link(cfg, B.amazon_query(entry["name"])))}" target="_blank" rel="nofollow sponsored noopener">楽天市場で探す</a></span>'
+        other_btn = f'<span class="btn btn-sub">{B.rk_search_a(cfg, B.amazon_query(entry["name"]), "楽天市場で探す")}</span>'
         price = '<p class="pick-price"><small>価格・在庫・購入者の評価はAmazonのページでご確認ください。</small></p>'
         pl, how = pool(d, f, entry["kind"])
         st = stats(pl, None)

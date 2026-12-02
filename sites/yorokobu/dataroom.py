@@ -420,7 +420,7 @@ def _shop_section(d: dict, b: dict) -> str:
                 break
         if len(picked) < 2:
             continue
-        btns = f'<span class="btn"><a href="{esc(B.search_link(cfg, r["query"]))}" target="_blank" rel="nofollow sponsored noopener">楽天市場で探す</a></span>'
+        btns = f'<span class="btn">{B.rk_search_a(cfg, r["query"], "楽天市場で探す")}</span>'
         out += (f'<div class="shop-range"><h3>{esc(r["label"])}</h3><ul class="items">{"".join(B.item_card(cfg, it) for it in picked)}</ul>'
                 f'<p class="more">{btns}</p></div>')
         if cfg.get("amazon_tracking_id"):                             # Amazon's buttons are a part of their own: a part made with the Rakuten Web Service carries Rakuten's links only (Article 8)

@@ -35,16 +35,12 @@ class TravelTest(unittest.TestCase):
         self.assertIn('href="/travel/"', self.read("tool/index.html"))
         self.assertIn('href="/travel/"', self.read("index.html"))
 
-    def test_the_rakuten_travel_links_are_the_spec_formula_with_pr_and_a_word_as_text(self):
+    def test_the_rakuten_travel_links_are_the_issued_code_with_pr_and_a_word_as_text(self):
+        from sokuhou import rakutenlinks
         t = self.read("travel/index.html")
-        want = f"https://hb.afl.rakuten.co.jp/hgc/{CFG['rakuten_affiliate_id']}/?pc={quote('https://travel.rakuten.co.jp/', safe='')}"
-        hrefs = re.findall(r'<a href="([^"]+)" target="_blank" rel="([^"]+)">([^<]+)</a>', t)
-        aff = [h for h in hrefs if "hb.afl.rakuten" in h[0]]
-        self.assertGreaterEqual(len(aff), 2)
-        for href, rel, text in aff:
-            self.assertEqual(href, want)
-            self.assertEqual(rel, "nofollow sponsored noopener")
-            self.assertEqual(text, "楽天トラベル")           # a word, never the URL
+        want = rakutenlinks.open_tag("https://travel.rakuten.co.jp/") + "楽天トラベル</a>"      # the code the affiliate screen issued; only the words are ours
+        self.assertGreaterEqual(t.count(want), 2)
+        self.assertEqual(t.count("hb.afl.rakuten"), t.count(want))      # no other Rakuten address on the page
         self.assertIn("pr-note", t)
         self.assertEqual(t.count('<aside class="pr-foot"'), 1)    # one notice only (2026-11-28: there were two)
         self.assertNotIn("amazon.co.jp", t)                 # no other mall's link next to a Rakuten link
