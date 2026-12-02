@@ -77,6 +77,8 @@ export const config={
  'boki-nittei-2027':{parent:'/yomimono/',art:'decided',related:['ids:boki,boki-175,boki-net-2026'],pr:'boki',prAfter:'次に決めること'},
  'denken3-nittei-2027':{parent:'/yomimono/',art:'decided',related:['ids:denken3-r8-2'],pr:'denken',prAfter:'今から決めておくこと'},
  'denko2-nittei-2027':{parent:'/yomimono/',art:'decided',related:['ids:denken3-r8-2'],pr:'denko',prAfter:'今から決めておくこと'},
+ 'career-consultant-34-moshikomi':{parent:'/yomimono/',art:'decided',related:['ids:career-consultant-34'],live:{scope:'ids:career-consultant-34',types:['deadline','exam','result'],limit:6,heading:'第34回のこれからの日程'},pr:'careercon',prAfter:'申し込みの前にしておくこと'},
+ 'komuin-haru-2027-moshikomi':{parent:'/yomimono/',art:'decided',related:['ids:komuin-sogo,komuin-ippan'],live:{scope:'ids:komuin-sogo,komuin-ippan',types:['deadline','exam','result'],limit:10,heading:'2027年春の国家公務員試験のこれからの日程'},pr:'komuin',prAfter:'申し込みの前にしておくこと'},
  'hoikushi-moshikomi-2027':{parent:'/yomimono/',art:'prepared',related:['ids:kaigo'],pr:'hoikushi',prAfter:'12月のうちにしておくこと'},
  'it-passport-kyushi-2027':{parent:'/yomimono/',art:'decided',related:['ids:itpassport-cbt,fe-cbt'],pr:'itpassport',prAfter:'今日決めておくこと'},
  'todai-nyushi-2027':{parent:'/nyushi/',art:'family',related:['ids:todai-2027,kyotsu'],live:{scope:'ids:todai-2027',types:['deadline','exam','result'],limit:8,heading:'東京大学のこれからの日程'},pr:'todai',prAfter:'出願の前に済ませる準備'},
