@@ -27,11 +27,12 @@
   // 2026-11-30 の午後に公式の価格ページで確認した割引。確認した時刻(13:00)から、各社の締切まで使う
   var NOW1130 = at("2026-11-30T13:00:00");
   var SQUARE_SALE44 = [3377, 3674, 3984, 4313, 4557, 5111, 5426, 5627, 5845, 6146, 6587, 6965, 7418, 7675, 7934, 8190, 8393, 8596, 8806, 9188];   // お買い得定番、12/1 23:59 まで
+  var SQUARE_SALE42 = [3496, 3806, 4126, 4467, 4720, 5294, 5619, 5827, 6054, 6365, 6823, 7214, 7683, 7949, 8218, 8483, 8693, 8903, 9121, 9517];   // お買い得定番、12/6 23:59 まで(公式の料金表で2026-12-04に確認)
   var SQUARE_SALE43 = [3437, 3740, 4055, 4390, 4638, 5203, 5523, 5727, 5949, 6255, 6705, 7089, 7550, 7813, 8076, 8336, 8543, 8750, 8963, 9353];   // お買い得定番
   var AISATSU30 = [2984, 3388, 3831, 4273, 4716, 5159, 5602, 6044, 6487, 6930, 7738, 8547, 9355, 10164, 10972];   // AISATSU と同じ枚数の順
   var RAKPO54 = [2392, 2622, 2852, 3082, 3312, 3542, 3772, 4002, 4232, 4462];                                      // RAKPO と同じ枚数の順(カラー)
   var CURRENT = {
-    square: { until: at("2026-12-04T00:00:00"), label: "12月3日(木)23:59", rate: "43%OFF" },
+    square: { until: at("2026-12-07T00:00:00"), label: "12月6日(日)23:59", rate: "42%OFF" },
     shimauma: { until: at("2026-12-07T13:00:00"), label: "12月7日(月)12:59", rate: "10%OFF" },
     aisatsu: { until: at("2026-12-07T00:00:00"), label: "12月6日(日)24:00", rate: "30%OFF" },
     rakpo: { until: at("2026-12-01T02:00:00"), label: "11月30日(月)26:00", rate: "54%OFF" }
@@ -86,11 +87,12 @@
     var sqNotes = addr ? ["宛名印刷は、会員なら無料です"] : [];
     if (s && !first && i !== 2) sqNotes.push("45%OFFの印刷代は、通常価格から割引率で計算した目安です。21〜30枚の3,912円だけが公式の価格表で確認した金額です。注文画面で、最終の金額を確認しておきましょう");
     var sqNow = current("square", now);
+    var sq42 = now >= at("2026-12-04T00:00:00");
     var sq43 = now >= at("2026-12-02T00:00:00");   // 44%OFF は 12/1 23:59 まで、43%OFF は 12/2 の公式で確認(12/3 23:59 まで)
-    if (sqNow) { s = true; sqPrint = (sq43 ? SQUARE_SALE43 : SQUARE_SALE44)[i]; sqNotes = addr ? ["宛名印刷は、会員なら無料です"] : []; sqNotes.push("印刷代は「お買い得定番」の価格です。デザインの種類で金額が変わります"); }
+    if (sqNow) { s = true; sqPrint = (sq42 ? SQUARE_SALE42 : sq43 ? SQUARE_SALE43 : SQUARE_SALE44)[i]; sqNotes = addr ? ["宛名印刷は、会員なら無料です"] : []; sqNotes.push("印刷代は「お買い得定番」の価格です。デザインの種類で金額が変わります"); }
     var sqRow = row("square", { onSale: s, postcard: POSTCARD * n, print: sqPrint, address: 0, shipping: 0, notes: sqNotes });
     if (s && first) { sqRow.saleLabel = sq.firstLabel; sqRow.saleRate = sq.firstRate; }
-    if (sqNow) { sqRow.saleLabel = sq43 ? CURRENT.square.label : "12月1日(火)23:59"; sqRow.saleRate = sq43 ? CURRENT.square.rate : "44%OFF"; }
+    if (sqNow) { sqRow.saleLabel = sq42 ? CURRENT.square.label : sq43 ? "12月3日(木)23:59" : "12月1日(火)23:59"; sqRow.saleRate = sq42 ? CURRENT.square.rate : sq43 ? "43%OFF" : "44%OFF"; }
     out.push(sqRow);
 
     // しまうまプリント: 1枚の単価×枚数。枚数割のあとに早割

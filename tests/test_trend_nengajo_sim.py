@@ -105,13 +105,16 @@ class TestNengajoSimCalc(unittest.TestCase):
         r2 = by_id(compute([mk(30, now="2026-12-02T09:00:00+09:00")])[0])["square"]
         self.assertEqual((r2["print"], r2["min"], r2["saleRate"]), (4055, 6605, "43%OFF"))   # the official table read on 12/2 (21-30 sheets, お買い得定番)
         self.assertEqual(by_id(compute([mk(30, now="2026-12-03T23:59:00+09:00")])[0])["square"]["onSale"], True)
-        self.assertEqual(by_id(compute([mk(30, now="2026-12-04T00:00:00+09:00")])[0])["square"]["onSale"], False)
+        r3 = by_id(compute([mk(30, now="2026-12-04T09:00:00+09:00")])[0])["square"]
+        self.assertEqual((r3["print"], r3["min"], r3["saleRate"]), (4126, 6676, "42%OFF"))   # the official table read on 12/4 (21-30 sheets, お買い得定番)
+        self.assertEqual(by_id(compute([mk(30, now="2026-12-06T23:59:00+09:00")])[0])["square"]["onSale"], True)
+        self.assertEqual(by_id(compute([mk(30, now="2026-12-07T00:00:00+09:00")])[0])["square"]["onSale"], False)
         edges = ("2026-12-01T01:59:00+09:00", "2026-12-01T02:00:00+09:00", "2026-12-01T23:59:00+09:00", "2026-12-02T00:00:00+09:00",
                  "2026-12-06T23:59:00+09:00", "2026-12-07T00:00:00+09:00", "2026-12-07T12:59:00+09:00", "2026-12-07T13:00:00+09:00")
         g = [by_id(x) for x in compute([mk(30, now=t) for t in edges])]
         T, F = True, False
         self.assertEqual([x["rakpo"]["onSale"] for x in g], [T, F, F, F, F, F, F, F])
-        self.assertEqual([x["square"]["onSale"] for x in g], [T, T, T, T, F, F, F, F])   # 44%OFF to 12/1 23:59, then the 43%OFF (to 12/3 23:59)
+        self.assertEqual([x["square"]["onSale"] for x in g], [T, T, T, T, T, F, F, F])   # 44%OFF to 12/1 23:59, 43%OFF to 12/3, then the 42%OFF (to 12/6 23:59)
         self.assertEqual([x["aisatsu"]["onSale"] for x in g], [T, T, T, T, T, F, F, F])
         self.assertEqual([x["shimauma"]["onSale"] for x in g], [T, T, T, T, T, T, T, F])
 
