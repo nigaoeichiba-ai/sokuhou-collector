@@ -70,5 +70,41 @@
    "お年玉の新札は年末の前に用意する",
    "口座のある銀行で、手数料と年末年始の営業日を先に確認しましょう。"
   ]
+ },
+ "trend-furusato-henreihin-todoku-nen-2026": {
+  "name": "ふるさと納税返礼品到着年2026",
+  "crumb": "返礼品が年明けに届いたら",
+  "kw": "ふるさと納税",
+  "related": [
+   "trend-furusato-nenmatsu-schedule-2026",
+   "trend-furusato-nozei-nenmatsu",
+   "trend-nenmatsu-chosei-shorui"
+  ],
+  "catfrom": "trend-furusato-nozei-nenmatsu",
+  "alt": "",
+  "todo": [
+   "2026-12-31",
+   "12月31日23:59まで",
+   "ふるさと納税は届く日ではなく決済した日で数える",
+   "返礼品が年明けに届いても、12月31日23:59までに決済していれば今年分です。"
+  ]
+ },
+ "trend-nengajo-kakisonji-kokan-2026": {
+  "name": "年賀はがき書き損じ交換2026",
+  "crumb": "年賀はがきの書き損じ交換",
+  "kw": "書き損じ",
+  "related": [
+   "trend-nengajo-toukan-2027",
+   "trend-nengajo-hayawari",
+   "trend-nengajo-print"
+  ],
+  "catfrom": "trend-nengajo-toukan-2027",
+  "alt": "「書き損じは捨てない！」「郵便局で交換できる」の文字と、無地のはがきを掲げて喜ぶ高齢の男性、丸めた紙くずが散らかった机のイラスト",
+  "todo": [
+   "2026-12-27",
+   "12月27日までに投函",
+   "年賀はがきの書き損じは捨てずに交換する",
+   "書き損じは郵便局で交換できます。元日に届けたい年賀状は12月27日(日)までに出しましょう。"
+  ]
  }
 }
