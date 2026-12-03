@@ -135,6 +135,18 @@ class Renewal(unittest.TestCase):
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
+    # --- the Rakuten search links of the two pages (issued on the affiliate screen, 2026-12-03) ------------------------------------
+    def test_the_ouyou_and_suken_pages_carry_the_issued_rakuten_codes(self):
+        from sokuhou import rakutenlinks as R
+        for slug, word in (("ouyou-joho-2027-moshikomi", "応用情報技術者 参考書"), ("suken-2027-1-3gatsu-moshikomi", "数学検定 問題集")):
+            html = next(v for k, v in self.pages.items() if slug in k)
+            target = R.SEARCH + word.replace(" ", "+") + "/"
+            self.assertIn(R.open_tag(target) + R.search_text(word) + "</a>", html, slug)
+            self.assertEqual(R.problems(html), [], slug)
+            self.assertIn("tag=amazonmacs-22", html)
+        # negative: a code with the tag changed is refused
+        self.assertTrue(R.problems(R.open_tag(R.SEARCH + "応用情報技術者+参考書/").replace("hgc/", "hgc/x") + "楽天市場の「応用情報技術者 参考書」の検索結果</a>"))
+
     # --- the URLs ---------------------------------------------------------------------------------------------------------------------
     def test_every_old_url_is_kept_or_redirected(self):
         htaccess = (self.out / ".htaccess").read_text(encoding="utf-8")

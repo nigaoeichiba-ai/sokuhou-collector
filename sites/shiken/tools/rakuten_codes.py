@@ -19,6 +19,16 @@ DIST = SITE / "renewal" / "template" / "dist"
 OUT = DIST / "rakuten-codes.js"
 
 
+# words whose code the screen issued for the address with "+" between the words (the form the desk typed), not the %20 form
+PLUS = {"応用情報技術者 参考書", "数学検定 問題集"}
+
+
+def link(word: str) -> str:
+    if word in PLUS:
+        return rakutenlinks.anchor(rakutenlinks.SEARCH + word.replace(" ", "+") + "/", rakutenlinks.search_text(word))
+    return rakutenlinks.search_anchor(word)
+
+
 def words() -> list[str]:
     source = (DIST / "affiliate.js").read_text(encoding="utf-8")
     return list(dict.fromkeys(re.findall(r"(?:word|also):'([^']+)'", source)))
@@ -32,7 +42,7 @@ def quoted(text: str) -> str:
 
 
 def module() -> str:
-    rows = ",\n".join(f" {quoted(w)}:{quoted(rakutenlinks.search_anchor(w))}" for w in words())
+    rows = ",\n".join(f" {quoted(w)}:{quoted(link(w))}" for w in words())
     return ("// Made by sites/shiken/tools/rakuten_codes.py from data/rakuten_link_codes.json: the codes as the Rakuten Affiliate screen issued them.  Never edit by hand.\n"
             f"export const RAKUTEN_LINKS={{\n{rows}\n}};\n")
 
