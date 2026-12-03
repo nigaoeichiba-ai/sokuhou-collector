@@ -38,12 +38,7 @@ def link_html(label):
     mm = re.match(r"楽天(?:市場|ブックス)で(.+?)を探す（PR）", label)
     if mm:
         # the Rakuten code exactly as the affiliate screen issued it (sokuhou/rakutenlinks.py); only the words are ours
-        kw = mm.group(1)
-        try:
-            return "<p>" + rakutenlinks.search_anchor(kw) + "（PR）</p>"
-        except rakutenlinks.NoCode:
-            # codes saved under the unencoded address (鏡餅, ポチ袋): same issued code, looked up by the address as recorded
-            return "<p>" + rakutenlinks.anchor(rakutenlinks.SEARCH + kw + "/", rakutenlinks.search_text(kw)) + "（PR）</p>"
+        return "<p>" + rakutenlinks.search_anchor(mm.group(1)) + "（PR）</p>"
     return day29.link_html(label)
 
 
