@@ -783,6 +783,7 @@ def wrap(ctx: Ctx, path: str, head: str, breadcrumb: str, heading: str, body: st
             body += f'<p class="credit">{GENERAL}</p>'
     if page_type != "404":          # owner 2026-11-22: Rakuten motion widget on every page (rakuten_widget.py)
         body = rakuten_widget.inject(body)
+        body += affiliate.foot_note()      # owner 2026-12-04: the one advertising notice of a page, at its foot
     demo = ctx.set["demo"]
     bar = ""
     if demo:

@@ -91,8 +91,8 @@ class CoverageTest(unittest.TestCase):
             self.assertTrue(mine, it["id"])
             self.assertTrue(any(len(SPONSORED.findall(sg)) >= len(links) for sg in mine), it["id"])
         for rel in ("index.html", "calendar/rakuten/index.html", "calendar/amazon/index.html", "calendar/yahoo/index.html"):
-            self.assertIn('class="aff-disclose"', pages[rel], rel)
-            self.assertRegex(pages[rel], r"PR</span>「PR」の付いたリンクは広告です", rel)
+            self.assertEqual(pages[rel].count('class="aff-foot"'), 1, rel)      # owner 2026-12-04: one notice, at the foot; none near a heading
+            self.assertRegex(pages[rel], r"aff-foot\">「PR」の付いたリンクは広告です", rel)
 
     def test_the_forms_of_the_programmes(self):
         cfg = AFF.CFG
@@ -212,7 +212,7 @@ class CoverageTest(unittest.TestCase):
         self.assertIn("hb.afl.rakuten.co.jp", anchors[0][0])
         self.assertIn("tag=amazonmacs-22", anchors[1][0])
         self.assertIn("valuecommerce.com", anchors[2][0])
-        self.assertEqual(h.count('class="pr-chip"'), 4)      # three lines + the disclosure sentence
+        self.assertEqual(h.count('class="pr-chip"'), 3)      # three lines (the long notice is gone from the body: owner 2026-12-04)
         self.assertEqual(R.page_affiliate("/kaden/pc/"), "")
 
     def test_conditions_of_the_advertisers(self):
@@ -367,7 +367,7 @@ class TableAndLeadLinkTest(unittest.TestCase):
     def test_a_page_with_a_table_link_says_pr(self):
         for p, h in self.pages.items():
             if p.endswith(".html") and re.search(r"<table\b(?:(?!</table>).)*aff-line", h, flags=re.S):
-                self.assertIn("aff-disclose", h, p)
+                self.assertEqual(h.count("aff-foot"), 1, p)
 
     def test_negative_a_row_without_a_link_is_caught_and_filled(self):
         items = S.all_items()
@@ -375,7 +375,6 @@ class TableAndLeadLinkTest(unittest.TestCase):
         self.assertEqual(unlinked_rows(page, items), ["楽天"])
         filled = S.link_tables(page, items)
         self.assertEqual(unlinked_rows(filled, items), [])
-        self.assertIn("aff-disclose", filled)
         self.assertEqual(len(SPONSORED.findall(filled)), 1)
 
     def test_a_coming_paypay_row_written_month_first_is_linked(self):

@@ -308,9 +308,14 @@ def lines(links: list[dict], cls: str = "aff-lines") -> str:
 
 
 def disclosure(links_present: set[str] | None = None) -> str:
-    """The sentence near a heading: these links are advertisements."""
+    """Owner 2026-12-04: no long notice near headings or links (only the PR mark by each link); the one notice is at the foot of the page: foot_note()."""
+    return ""
+
+
+def foot_note() -> str:
+    """The one notice of a page, at its foot."""
     amazon = f"Amazonのアソシエイトとして、{CFG.get('amazon_disclosure_name') or SITE_NAME}は適格販売により収入を得ています。"
-    return (f'<p class="aff-disclose"><span class="pr-chip">PR</span>「PR」の付いたリンクは広告です(楽天アフィリエイト・Amazonアソシエイト・バリューコマース・A8.net)。'
+    return (f'<p class="aff-foot">「PR」の付いたリンクは広告です(楽天アフィリエイト・Amazonアソシエイト・バリューコマース・A8.net)。'
             f'リンク先で購入や申し込みがあると、運営者に報酬が支払われることがあります。リンクの有無や報酬で、日程の内容を変えることはありません。{amazon}</p>')
 
 

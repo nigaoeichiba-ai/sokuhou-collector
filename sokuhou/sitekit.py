@@ -241,7 +241,7 @@ _AMAZON_LINK = re.compile(r'''href=["']https?://(?:www\.)?amazon\.co\.jp/[^"']*[
 def add_amazon_notice(pages: dict, cfg: dict) -> dict:
     """The same sentence, where a reader sees it: right under the heading of every page that carries an Amazon link (the privacy page alone is not enough, 2026-12-01)."""
     sentence = amazon_disclosure(cfg)
-    if not sentence:
+    if not sentence or cfg.get("amazon_notice") == "site":      # "site": the site puts the sentence once at the foot of every page itself (kaidoki, owner 2026-12-04)
         return pages
     notice = sentence.replace("<p>", '<p class="notice amazon-notice">', 1)
     for rel, t in pages.items():

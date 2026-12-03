@@ -416,6 +416,7 @@ def add_shops(pages: dict) -> dict:
 
 
 def add_jalan_notice(pages: dict) -> dict:
+    return pages      # owner 2026-12-04: the top-of-page line is deleted (the one notice is at the foot of every page)
     """じゃらんnet(VC 2021810)の掲載条件: じゃらんの広告があるページは、ページ上部に広告である旨を出す(2026-12-01)。広告の有無は、そのページの HTML にある広告番号で決める。"""
     from sites.kaidoki.redesign import affiliate
     mark = "pid=" + affiliate.VC_PID["jalan"]

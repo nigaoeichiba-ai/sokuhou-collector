@@ -11,8 +11,8 @@ from sokuhou.rakutenwidget import slot_box
 
 
 def block(i: int = 0, n: int = 1) -> str:
-    return ('<aside class="rk-widget" aria-label="広告(楽天市場)"><p class="rk-pr"><span class="pr-chip">PR</span>楽天市場のおすすめ(広告)</p>'
-            + slot_box(i, n) + '</aside>')
+    return ('<aside class="rk-widget" aria-label="広告(楽天市場)"><p class="rk-pr"><span class="pr-chip">PR</span></p>'
+            + slot_box(0, 1) + '</aside>')
 
 
 CANDIDATE = re.compile(r'<section class="(?:content-block|section)[ "]')

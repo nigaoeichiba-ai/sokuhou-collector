@@ -331,3 +331,4 @@ body{background:var(--p-paper)}
 .rk-widget .pr-chip{display:inline-block;margin-right:8px;font-size:16px;padding:4px 14px}
 .rk-widget .rk-box{width:300px;min-height:250px;margin-left:calc(50% - 150px)}
 @media (max-width:360px){.rk-widget{padding:10px 0 12px;border-width:2px;border-radius:8px}}
+.aff-foot{display:block;max-width:1180px;margin:24px auto;font-size:12px;line-height:1.9;color:var(--muted,#75685c)}
