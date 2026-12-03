@@ -3,9 +3,54 @@
   "name": "ソニーELF-MN1",
   "crumb": "ソニー ELF-MN1",
   "kw": "ELF-MN1",
-  "related": ["trend-sony-wh1000xm6-xm5", "trend-christmas-toy-2026", "trend-ps-portal-shingata"],
+  "related": [
+   "trend-sony-wh1000xm6-xm5",
+   "trend-christmas-toy-2026",
+   "trend-ps-portal-shingata"
+  ],
   "catfrom": "trend-sony-wh1000xm6-xm5",
   "alt": "「メガネなしで立体！」「買う前に対応を確認」の文字と、モニターから飛び出す立方体と球をのぞきこんで驚く男性のイラスト",
-  "todo": ["2026-12-11", "12月11日発売", "ELF-MN1は発売前に対応機種を確かめる", "12月11日発売、ソニーストアの価格は53,900円(税込)です。買う前に対応機種を確かめましょう。"]
+  "todo": [
+   "2026-12-11",
+   "12月11日発売",
+   "ELF-MN1は発売前に対応機種を確かめる",
+   "12月11日発売、ソニーストアの価格は53,900円(税込)です。買う前に対応機種を確かめましょう。"
+  ]
+ },
+ "trend-kagamimochi-2026": {
+  "name": "鏡餅2026",
+  "crumb": "鏡餅はいつ飾る",
+  "kw": "鏡餅",
+  "related": [
+   "trend-shimekazari-itsukara-2026",
+   "trend-nenmatsu-9renkyu-2026",
+   "trend-osechi-2027"
+  ],
+  "catfrom": "trend-shimekazari-itsukara-2026",
+  "alt": "「鏡餅は28日に！」「29日と31日は避ける」の文字と、みかんをのせた鏡餅を子どもに見せるおばあさんのイラスト",
+  "todo": [
+   "2026-12-28",
+   "12月28日がねらい目",
+   "鏡餅は12月28日に飾る日を決める",
+   "12月29日と31日は避けるとされます。置き場所と大きさを先に決めましょう。"
+  ]
+ },
+ "trend-seven-xmas-cake-shimekiri-2026": {
+  "name": "セブンクリスマスケーキ締切2026",
+  "crumb": "セブンのケーキ最終締切",
+  "kw": "セブン",
+  "related": [
+   "trend-xmas-cake-hayawari",
+   "trend-famima-christmas-cake-2026",
+   "trend-31-christmas-cake-2026"
+  ],
+  "catfrom": "trend-xmas-cake-hayawari",
+  "alt": "「ケーキの予約、締切迫る！」「受け取り日で締切が違う」の文字と、スマホを掲げてガッツポーズする女性、苺のケーキ、白紙のカレンダーのイラスト",
+  "todo": [
+   "2026-12-16",
+   "店頭は12月16日から",
+   "セブンのケーキは受け取り日で最終締切が違う",
+   "店頭は12月16日と19日、アプリは17日と20日の午前までです。早く終わる商品もあります。"
+  ]
  }
 }
