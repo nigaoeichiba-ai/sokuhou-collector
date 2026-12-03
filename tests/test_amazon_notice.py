@@ -15,11 +15,15 @@ def page(body: str) -> str:
 
 
 class Notice(unittest.TestCase):
-    def test_a_page_with_an_amazon_link_says_it_under_the_heading(self):
+    def test_a_page_with_an_amazon_link_says_it_once_at_the_foot(self):
         out = sitekit.add_amazon_notice({"a/index.html": page(LINK)}, CFG)["a/index.html"]
         self.assertEqual(out.count(SENTENCE), 1)
-        self.assertLess(out.index("</h1>"), out.index(SENTENCE))
-        self.assertLess(out.index(SENTENCE), out.index("amazon.co.jp"))
+        self.assertLess(out.index("amazon.co.jp"), out.index(SENTENCE))
+        self.assertLess(out.index(SENTENCE), out.index("<footer"))
+
+    def test_a_site_that_puts_it_itself_gets_none_added(self):
+        out = sitekit.add_amazon_notice({"a/index.html": page(LINK)}, dict(CFG, amazon_notice="site"))["a/index.html"]
+        self.assertNotIn(SENTENCE, out)
 
     def test_a_page_without_one_is_left_alone_and_a_second_run_adds_nothing(self):
         pages = {"a/index.html": page("<p>Amazonの話</p>"), "b/index.html": page(LINK)}

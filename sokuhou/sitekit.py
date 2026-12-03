@@ -239,7 +239,7 @@ _AMAZON_LINK = re.compile(r'''href=["']https?://(?:www\.)?amazon\.co\.jp/[^"']*[
 
 
 def add_amazon_notice(pages: dict, cfg: dict) -> dict:
-    """The same sentence, where a reader sees it: right under the heading of every page that carries an Amazon link (the privacy page alone is not enough, 2026-12-01)."""
+    """The same sentence, once at the foot of every page that carries an Amazon link (the privacy page alone is not enough, 2026-12-01; moved from under the heading to the foot 2026-12-04, owner)."""
     sentence = amazon_disclosure(cfg)
     if not sentence or cfg.get("amazon_notice") == "site":      # "site": the site puts the sentence once at the foot of every page itself (kaidoki, owner 2026-12-04)
         return pages
@@ -247,11 +247,7 @@ def add_amazon_notice(pages: dict, cfg: dict) -> dict:
     for rel, t in pages.items():
         if not (rel.endswith(".html") and isinstance(t, str)) or not _AMAZON_LINK.search(t) or "amazon-notice" in t:
             continue
-        end = t.find("</h1>")
-        if end >= 0:
-            end += len("</h1>")
-        else:
-            end = next((i for i in (t.find("</main>"), t.find("<footer")) if i >= 0), -1)
+        end = next((i for i in (t.rfind("<footer"), t.rfind("</main>")) if i >= 0), -1)      # owner 2026-12-04: once, at the foot of the page, not under the heading
         if end < 0:
             raise BuildError(f"{rel}: an Amazon link and nowhere to put the Associates sentence")
         pages[rel] = t[:end] + "\n" + notice + t[end:]
