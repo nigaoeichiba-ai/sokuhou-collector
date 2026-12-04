@@ -65,5 +65,23 @@
    "ブラックサンダー福袋は売り切れ。代わりを探す",
    "公式ショップの2種類は12月4日に売り切れ。再入荷の案内は公式で確認しましょう。"
   ]
+ },
+ "trend-disneystore-fukubukuro-2027": {
+  "name": "ディズニーストア福袋2027",
+  "crumb": "ディズニーストア福袋2027",
+  "kw": "ディズニーストア",
+  "related": [
+   "trend-hario-fukubukuro-2027",
+   "trend-sanrio-fukubukuro-2027",
+   "trend-blacksunder-fukubukuro-urikire-2026"
+  ],
+  "catfrom": "trend-sanrio-fukubukuro-2027",
+  "alt": "",
+  "todo": [
+   "2026-12-18",
+   "福袋は公式で確認",
+   "ディズニーストアの福袋は、いま買えるかを公式で確認する",
+   "ラッキーバッグは4,000円、ラッキーボックスは10,000円（税込）。予約の日時は公式ページで確認しましょう。"
+  ]
  }
 }
