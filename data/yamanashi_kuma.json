@@ -1,13 +1,14 @@
 {
- "as_of": "2026-11-30",
+ "as_of": "2026-12-04",
  "bad_coords": 1,
  "credit": "出典:「ツキノワグマ出没・目撃情報(令和8年度)」(山梨県)(https://catalog.dataplatform-yamanashi.jp/dataset/kuma1)を加工して作成(山梨県オープンデータ利用規約に基づく)",
- "fetched_at": "2026-12-02T06:18:19.524531+09:00",
+ "fetched_at": "2026-12-05T06:18:29.308615+09:00",
  "fy_current": "R08",
  "monthly": {
   "R08": {
    "10": 86,
-   "11": 76,
+   "11": 78,
+   "12": 2,
    "4": 16,
    "5": 33,
    "6": 53,
@@ -17,6 +18,26 @@
   }
  },
  "sightings": [
+  {
+   "city": "身延町",
+   "count": 2,
+   "kind": "目撃",
+   "lat": 35.4458,
+   "lon": 138.4016,
+   "observed_at": "2026-12-04T07:40:00+09:00",
+   "place": "江尻窪地内",
+   "species": "ツキノワグマ"
+  },
+  {
+   "city": "身延町",
+   "count": 1,
+   "kind": "目撃",
+   "lat": 35.4493,
+   "lon": 138.3954,
+   "observed_at": "2026-12-02T07:25:00+09:00",
+   "place": "福原地内",
+   "species": "ツキノワグマ"
+  },
   {
    "city": "南部町",
    "count": 1,
@@ -94,7 +115,7 @@
    "lat": 35.6123,
    "lon": 139.1133,
    "observed_at": "2026-11-26T22:50:00+09:00",
-   "place": "島田地区\n鶴島地内",
+   "place": "島田地区鶴島地内",
    "species": "ツキノワグマ"
   },
   {
@@ -358,6 +379,16 @@
    "species": "ツキノワグマ"
   },
   {
+   "city": "富士吉田市",
+   "count": 1,
+   "kind": "目撃",
+   "lat": 35.489,
+   "lon": 138.8262,
+   "observed_at": "2026-11-14T08:30:00+09:00",
+   "place": "小明見地内",
+   "species": "ツキノワグマ"
+  },
+  {
    "city": "都留市",
    "count": 2,
    "kind": "目撃",
@@ -365,6 +396,16 @@
    "lon": 138.9105,
    "observed_at": "2026-11-14T03:00:00+09:00",
    "place": "大野地内",
+   "species": "ツキノワグマ"
+  },
+  {
+   "city": "富士吉田市",
+   "count": 1,
+   "kind": "目撃",
+   "lat": 35.5001,
+   "lon": 138.8049,
+   "observed_at": "2026-11-12T22:30:00+09:00",
+   "place": "新町地内",
    "species": "ツキノワグマ"
   },
   {
@@ -3840,7 +3881,7 @@
    "species": "ツキノワグマ"
   }
  ],
- "sightings_in_window": 384,
+ "sightings_in_window": 388,
  "source": "yamanashi",
  "source_file": [
   "https://catalog.dataplatform-yamanashi.jp/dataset/bed5301d-75b2-4976-8687-2b2721ae143a/resource/89d2478e-e29e-46e3-9ad3-19bf44822d4d/download/2026kumadata.csv",
