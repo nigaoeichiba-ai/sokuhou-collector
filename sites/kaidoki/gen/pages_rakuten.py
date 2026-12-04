@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from datetime import timedelta
 
-from .common import TODAY, d, ev_span, jp, md, phase, state, until
+from .common import TODAY, d, ev_span, hm, jp, left_days, md, phase, state, until
 from .facts import BY_ID
 from .kit import R, S, T, page
 from .sel import dur, grp, row, upcoming
@@ -26,6 +26,8 @@ def next_sentence(g: str, name: str, unannounced: str) -> str:
         e = up[0]
         if phase(e) == "now":
             return f"{name}は開催中で、{ev_span(e)}です。"
+        if left_days(e["start"]) == 0:
+            return f"次の{name}は{ev_span(e)}です。本日{hm(e['start_t'])}に始まります。"
         return f"次の{name}は{ev_span(e)}です。{until(e['start'])}で始まります。"
     return unannounced
 

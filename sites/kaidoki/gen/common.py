@@ -83,6 +83,8 @@ def phase(ev) -> str:
     """before / now / done.  By the day, except on the last day: once the build hour is past the organiser's end hour (1:59 -> from 2:00) the sale is done."""
     if TODAY < d(ev["start"]):
         return "before"
+    if TODAY == d(ev["start"]) and NOW_T and ev.get("start_t") and NOW_T < str(ev["start_t"]):
+        return "before"   # the start day, but the start hour (e.g. 20:00) has not come yet
     if TODAY < d(ev["end"]):
         return "now"
     if TODAY == d(ev["end"]):
@@ -94,6 +96,8 @@ def phase(ev) -> str:
 def state(ev) -> str:
     p = phase(ev)
     if p == "before":
+        if left_days(ev["start"]) == 0:
+            return f"本日{hm(ev['start_t'])}から"
         return f"開始まで{until(ev['start'])}"
     if p == "now":
         return "開催中" if TODAY != d(ev["end"]) else "本日最終日"

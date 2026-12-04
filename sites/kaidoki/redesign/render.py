@@ -533,7 +533,12 @@ def native_body(ctx: Ctx, path: str, pg: dict) -> str | None:
     if mall:
         info = next(m for m in ctx.malls if m["id"] == mall)
         kids = [ctx.card(c["path"]) for c in ctx.content if c.get("parent") == path]
-        return template("mall", intro="", sales=sales_grid([s for s in ctx.sales if s["mall_id"] == mall and state(s, at) != "終了"], at, block=True),
+        mall_sales = [s for s in ctx.sales if s["mall_id"] == mall and state(s, at) != "終了"]
+        # a mall's confirmed sale that only the schedule knows (e.g. 超PayPay祭 on /yahoo/) fills the section instead of "該当なし"
+        mall_items = [it for it in ctx.sched if it["kind"] == "confirmed" and it["mall"] == mall and not schedule.over(it, at.date())]
+        mall_items.sort(key=lambda it: (it["s"], it["title"]))
+        sales_html = sales_grid(mall_sales, at, block=True) if mall_sales or not mall_items else '<div class="sale-blocks">' + "".join(brand_block(it, at) for it in mall_items) + "</div>"
+        return template("mall", intro="", sales=sales_html,
                         checks=checks(info["checks"]), links=article_cards(kids or [ctx.card("/calc/points/", "計算")]) + mall_calendar_teaser(ctx, mall))
     if path == "/kaden/":
         return genre_body(ctx, "electronics")
