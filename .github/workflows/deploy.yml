@@ -285,6 +285,7 @@ jobs:
         if: steps.gate.outputs.go == 'true'
         env:
           BUILD: ${{ matrix.build }}
+          ADGATE_HOLD: "1"   # a page the affiliate-link gate refuses does not abort the build; the gate step below keeps that page's LIVE version (only that page) or stops the site
           MIN_PAGES: ${{ matrix.min_pages }}
           MIN_CARDS: ${{ matrix.min_cards }}
         run: |
@@ -369,7 +370,9 @@ jobs:
           for d in demo demo.atomou.com; do mkdir -p "release/$d"; cp -a demo_build/. "release/$d/"; done
       - name: Affiliate-link gate (owner 2026-12-01 - for a site listed in data/ad_gate_sites.json every affiliate link of the real build must be the obtained code, character for character, and a stop here leaves the live site as it is; an unlisted site is only counted)
         if: steps.gate.outputs.go == 'true'
-        run: python -m sokuhou.adgate release release --site ${{ matrix.site }}
+        env:
+          URL: ${{ matrix.url }}
+        run: python -m sokuhou.adgate release release --site ${{ matrix.site }} --hold-live "$URL" --hold-report ad_held.txt
       - name: Check the server (read only)
         id: servercheck
         if: steps.gate.outputs.go == 'true'

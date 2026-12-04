@@ -47,7 +47,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LIST = "data/ad_gate_sites.json"
 STOP, BROKEN = 11, 2
 # the files of the gate itself and of its registers: their combined hash must equal the repository variable ADGATE_SEAL once the owner has set it
-PROTECTED = ("sokuhou/adgate.py", LIST, "sokuhou/adcodes.py", "data/ad_code_hashes.json", "sokuhou/rakutenlinks.py", "data/rakuten_link_codes.json", "sokuhou/rakutenwidget.py",
+PROTECTED = ("sokuhou/adgate.py", LIST, "sokuhou/adcodes.py", "data/ad_code_hashes.json", "sokuhou/rakutenlinks.py", "data/rakuten_link_codes.json", "sokuhou/rakutenwidget.py", "sokuhou/adregister.py", "sokuhou/adinject.py",
              "tests/test_adgate.py", ".github/workflows/deploy.yml", ".github/workflows/ad-patrol.yml", ".github/workflows/atomou-social.yml")
 BINARY = {".png", ".jpg", ".jpeg", ".webp", ".avif", ".gif", ".ico", ".woff", ".woff2", ".ttf", ".otf", ".eot", ".pdf", ".zip", ".gz", ".mp4", ".webm", ".mp3", ".wav"}
 
@@ -186,9 +186,11 @@ def judge(text: str, page: str, ctx: Ctx | None = None) -> tuple[list[Problem], 
     from sokuhou import adcodes, rakutenlinks
     ctx = ctx or Ctx.load()
     text = _lf(text)
+    from sokuhou import adinject
+    marks = [Problem(page, text.count(chr(10), 0, i) + 1, "mark", "a {{ad:ID}} mark was not replaced by its registered code (a typo in the id, or the build did not insert it)") for i in adinject.leftovers(text)]
     found = traces(text)
     if not found:
-        return [], 0
+        return marks, 0
     spans: list[tuple[int, int]] = []
     out: list[Problem] = []
     done: set = set()
@@ -277,7 +279,7 @@ def judge(text: str, page: str, ctx: Ctx | None = None) -> tuple[list[Problem], 
         if not span:
             why += "; it sits in a script, data or template line (a link put together by a script is refused)"
         out.append(Problem(page, line(pos), kind, why))
-    return out, len(spans)
+    return marks + out, len(spans)
 
 
 def _ctx(ctx: Ctx | None, site: str | None) -> Ctx:
@@ -311,17 +313,30 @@ def check_pages(pages: dict, ctx: Ctx | None = None, site: str | None = None) ->
     return out
 
 
+HOLD_LIMIT = 20      # more pages than this are not "a page that slipped": the whole site stops, as before
+
+
+def hold_mode() -> bool:
+    """ADGATE_HOLD=1 (set by deploy.yml for the build): a refused page does not abort the build; the release step then keeps that page's live version (hold_pages) or stops."""
+    return os.environ.get("ADGATE_HOLD") == "1"
+
+
 def assert_build(pages: dict, site: str, ctx: Ctx | None = None, enforced: list[str] | None = None) -> None:
     """Called by the builders before anything is written: a pending site passes (it is counted at the deploy), every other site stops here."""
     if site not in (enforced_sites() if enforced is None else enforced):
         return
     bad = check_pages(pages, ctx, site)
+    if bad and hold_mode():
+        print(f"affiliate-link gate (hold mode): {len(bad)} place(s) of {site} are not allowed; the release step keeps those pages' live versions or stops")
+        return
     if bad:
         raise RuntimeError(f"affiliate-link gate: {len(bad)} place(s) of {site} are not allowed ({', '.join(sorted({p.kind for p in bad}))}); first: {bad[0].page}:{bad[0].line} {bad[0].why}")
 
 
 def guard_folder(out: Path, site: str, ctx: Ctx | None = None, enforced: list[str] | None = None) -> None:
     """The end of a builder that writes its own files: the written folder must pass, or the build fails (a pending site only prints its count)."""
+    from sokuhou import adinject
+    adinject.expand_folder(out, site)           # {{ad:ID}} -> the registered code (stage 2) before the judge looks
     if site not in (enforced_sites() if enforced is None else enforced):
         problems, info = check_dir(out, ctx, site)
         print(f"affiliate-link gate (pending site {site}): {len(problems)} place(s) that are not allowed")
@@ -329,7 +344,43 @@ def guard_folder(out: Path, site: str, ctx: Ctx | None = None, enforced: list[st
     problems, info = check_dir(out, ctx, site)
     if problems:
         print(report(site, problems, info))
+        if hold_mode():
+            return
         raise SystemExit(f"affiliate-link gate: {len(problems)} place(s) of {site} are not allowed; the build is refused")
+
+
+def hold_pages(root: Path, problems: list[Problem], base: str, site: str, ctx: Ctx | None = None, fetch=None, limit: int = HOLD_LIMIT) -> tuple[list[dict], list[str]]:
+    """Stage 3: a file of the release that is refused is replaced by the LIVE version of the same file - when there is one, and it passes the judge itself.  Only that file is
+    kept back; every other page and every other site goes on.  Returns (held [{page, kinds}], unholdable [reason]).  Anything unholdable, or more than `limit` pages, must stop the site."""
+    if fetch is None:
+        from sokuhou import sitecheck
+        fetch = sitecheck._get
+    ctx = _ctx(ctx, site)
+    pages: dict[str, list[Problem]] = {}
+    for p in problems:
+        pages.setdefault(p.page, []).append(p)
+    if len(pages) > limit:
+        return [], [f"{len(pages)} pages are refused (more than {limit}): this is not one page that slipped, the whole site stops"]
+    held, why = [], []
+    todo = []
+    for page, ps in sorted(pages.items()):
+        if page.startswith("(") or page not in {f.relative_to(root).as_posix() for f in Path(root).rglob("*") if f.is_file()}:
+            why.append(f"{page}: not a file of the release")
+            continue
+        code, body = fetch(base.rstrip("/") + "/" + page)
+        if code != 200:
+            why.append(f"{page}: no live version to keep (HTTP {code}): a new page that is refused stops the site")
+            continue
+        if judge(body.decode("utf-8", errors="replace"), page, ctx)[0]:
+            why.append(f"{page}: its live version is refused too")
+            continue
+        todo.append((page, body, sorted({p.kind for p in ps})))
+    if why:
+        return [], why
+    for page, body, kinds in todo:
+        (Path(root) / page).write_bytes(body)
+        held.append({"page": page, "kinds": kinds})
+    return held, []
 
 
 def site_of_script() -> str | None:
@@ -544,6 +595,8 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("release")
     p.add_argument("root")
     p.add_argument("--site", required=True)
+    p.add_argument("--hold-live", metavar="BASE_URL", help="a refused page is kept at its live version (only that page); without it, any refused page stops the site")
+    p.add_argument("--hold-report", metavar="FILE", help="where the list of kept pages is written")
     p = sub.add_parser("precheck")
     p.add_argument("--base", default="origin/main")
     p.add_argument("--site", action="append")
@@ -567,7 +620,10 @@ def main(argv: list[str] | None = None) -> int:
             if a.expect is None:
                 print(now)
                 return 0
-            if a.expect.strip() == now:
+            if now in a.expect.split():       # the variable may hold two seals while a registration is on its way to main (sokuhou/adregister.py); more than two is refused
+                if len(a.expect.split()) > 2:
+                    print("::error title=affiliate-link gate seal::ADGATE_SEAL holds more than two seals")
+                    return STOP
                 print("affiliate-link gate: its own files are the ones the owner sealed")
                 return 0
             if not a.expect.strip():
@@ -596,6 +652,25 @@ def main(argv: list[str] | None = None) -> int:
             return _counted(a.site, lambda: check_dir(Path(a.root), site=a.site), "build")
         problems, info = check_dir(Path(a.root), site=a.site)
         print(report(a.site, problems, info))
+        if problems and a.hold_live:
+            held, why = hold_pages(Path(a.root), problems, a.hold_live, a.site)
+            if not why:
+                problems, info = check_dir(Path(a.root), site=a.site)
+                if problems:
+                    why = ["the release still has refused places after the live versions were put back"]
+            if why:
+                print("affiliate-link gate: cannot keep pages back, the site stops: " + "; ".join(why[:10]))
+            else:
+                lines = [f"{h['page']} ({', '.join(h['kinds'])})" for h in held]
+                print(f"::warning title=affiliate-link gate: {len(held)} page(s) of {a.site} kept at the live version::" + "; ".join(lines))
+                print("PAGES KEPT AT THE LIVE VERSION (the new version was refused):" + chr(10) + chr(10).join("  " + x for x in lines))
+                if a.hold_report:
+                    Path(a.hold_report).write_text(chr(10).join(lines) + chr(10), encoding="utf-8")
+                summary = os.environ.get("GITHUB_STEP_SUMMARY")
+                if summary:
+                    with open(summary, "a", encoding="utf-8") as f:
+                        f.write(f"- affiliate-link gate, {a.site}: **{len(held)} page(s) kept at the live version** (the new version was refused): " + ", ".join(h["page"] for h in held) + chr(10))
+                return 0
         if problems:
             print(f"::error title=affiliate-link gate::{a.site}: {len(problems)} place(s) are not allowed (the list is in this step's log)")
         return STOP if problems else 0

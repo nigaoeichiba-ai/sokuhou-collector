@@ -393,8 +393,9 @@ def standard_files(pages: dict, cfg: dict, preview: bool, lastmod: str) -> dict:
 def write_pages(pages: dict, out: Path) -> None:
     """Overwrite in place and delete only stale files: removing the whole folder fails on Windows when Dropbox or
     the indexer briefly holds a directory open."""
-    from sokuhou import adgate           # the build stage of the affiliate-link gate (owner 2026-12-02): a page that is not allowed is never written
+    from sokuhou import adgate, adinject  # the build stage of the affiliate-link gate (owner 2026-12-02): a page that is not allowed is never written
     site = adgate.site_of_script()
+    pages = adinject.expand_pages(pages, site or "")      # {{ad:ID}} -> the registered code, character for character (stage 2); the same gate then judges the result
     if site:
         adgate.assert_build(pages, site)
     for rel, content in pages.items():
