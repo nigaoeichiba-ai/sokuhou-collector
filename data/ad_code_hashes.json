@@ -724,6 +724,14 @@
    "len": 200,
    "lead": 17,
    "sha256": "c196f3922755f78613b7d3537961d0fb96d8c9f7dd39c15181831b762acbdf70"
+  },
+  {
+   "id": "vc-jtb-tdr-trend-892766080",
+   "advertiser": "JTB 東京ディズニーリゾートへの旅(trend)",
+   "len": 239,
+   "lead": 11,
+   "sha256": "4ec8c3192a49f51f9453dc6aec7561e00fe13471b56f2d55012528f48a27ab84",
+   "space_sha256": "90fd28d08ffb3a200f35845ae5635e448f62f93ceb0b287851f4808d58cae47a"
   }
  ]
 }
