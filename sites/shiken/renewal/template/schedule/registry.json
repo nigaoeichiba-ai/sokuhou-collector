@@ -1596,8 +1596,8 @@
       "url": "https://www.dokyoi.pref.hokkaido.lg.jp/hk/gks/184082.html"
     },
     "catalog-koko-hokkaido-extra-0": {
-      "title": "北海道教育委員会｜令和9年度 道立高校 出願手続マニュアル p1",
-      "url": "https://www.dokyoi.pref.hokkaido.lg.jp/fs/1/3/2/4/3/4/8/9/_/00_R9_%E5%87%BA%E9%A1%98%E6%89%8B%E7%B6%9A%E3%83%9E%E3%83%8B%E3%83%A5%E3%82%A2%E3%83%AB%E8%A1%A8%E7%B4%99~11.pdf"
+      "title": "北海道教育委員会｜令和9年度 道立高校 Web出願のご案内",
+      "url": "https://www.dokyoi.pref.hokkaido.lg.jp/hk/gks/dokyoi-web-application.html"
     },
     "catalog-koko-hokkaido-extra-1": {
       "title": "一般入学者選抜実施要項 p9",
@@ -1959,7 +1959,7 @@
         "exam": "published",
         "result": "published"
       },
-      "notes": "郵送は書留・締切日の消印有効。持参の受付は平日9:00〜12:00／13:00〜17:00です。",
+      "notes": "郵送は書留・締切日の消印有効。持参の受付時間は、運営臨時事務所の案内でご確認ください。",
       "checkedAt": "2026-11-13",
       "field": "医療",
       "category": "qualification"
@@ -4417,16 +4417,16 @@
         {
           "start": "2026-12-04",
           "label": "一般・推薦等のWeb申請入力開始",
-          "sourceUrl": "https://www.dokyoi.pref.hokkaido.lg.jp/fs/1/3/2/4/3/4/8/9/_/00_R9_%E5%87%BA%E9%A1%98%E6%89%8B%E7%B6%9A%E3%83%9E%E3%83%8B%E3%83%A5%E3%82%A2%E3%83%AB%E8%A1%A8%E7%B4%99~11.pdf",
-          "sourceTitle": "北海道教育委員会｜令和9年度 道立高校 出願手続マニュアル p1",
+          "sourceUrl": "https://www.dokyoi.pref.hokkaido.lg.jp/hk/gks/dokyoi-web-application.html",
+          "sourceTitle": "北海道教育委員会｜令和9年度 道立高校 Web出願のご案内",
           "sourceId": "catalog-koko-hokkaido-extra-0"
         },
         {
           "start": "2027-01-18",
           "time": "09:00",
           "label": "一般・推薦の願書受付開始（紙）",
-          "sourceUrl": "https://www.dokyoi.pref.hokkaido.lg.jp/fs/1/3/2/4/3/4/8/9/_/00_R9_%E5%87%BA%E9%A1%98%E6%89%8B%E7%B6%9A%E3%83%9E%E3%83%8B%E3%83%A5%E3%82%A2%E3%83%AB%E8%A1%A8%E7%B4%99~11.pdf",
-          "sourceTitle": "北海道教育委員会｜令和9年度 道立高校 出願手続マニュアル p1",
+          "sourceUrl": "https://www.dokyoi.pref.hokkaido.lg.jp/hk/gks/dokyoi-web-application.html",
+          "sourceTitle": "北海道教育委員会｜令和9年度 道立高校 Web出願のご案内",
           "sourceId": "catalog-koko-hokkaido-extra-0"
         }
       ],
@@ -5774,7 +5774,7 @@
       "application": [
         {
           "start": "2026-12-21",
-          "label": "特色選抜 出願（中学校等最終承認）",
+          "label": "特色選抜 インターネット出願の書類受付開始",
           "sourceId": "catalog-koko-shimane"
         },
         {
@@ -7013,10 +7013,9 @@
       "id": "nurse-counter-deadline",
       "exam": "nurse",
       "date": "2026-11-27",
-      "time": "17:00",
       "type": "deadline",
       "label": "持参の出願締切",
-      "note": "受付9:00〜12:00／13:00〜17:00・指定窓口へ",
+      "note": "指定窓口へ持参する場合の受付時間は、案内でご確認ください。",
       "sourceId": "nurse",
       "checkedAt": "2026-11-13"
     },
@@ -10515,8 +10514,7 @@
       "date": "2026-12-14",
       "type": "deadline",
       "label": "前期・特別 志願者情報の入力 締切(本人)",
-      "note": "12月8日9時からです。志願者本人がWeb出願システムに入力します。中学校の確認と訂正の連絡は12月21日までです。",
-      "time": "17:00",
+      "note": "12月8日から入力できます。志願者本人がWeb出願システムに入力します。中学校の確認と訂正の連絡は12月21日までです。",
       "exam": "koko-kyoto",
       "sourceId": "catalog-koko-kyoto",
       "checkedAt": "2026-11-13"
@@ -10989,7 +10987,7 @@
       "id": "koko-shimane-1",
       "date": "2027-01-08",
       "type": "deadline",
-      "label": "特色選抜 出願（中学校等最終承認） 締切",
+      "label": "特色選抜 インターネット出願の書類受付 締切",
       "time": "17:00",
       "exam": "koko-shimane",
       "sourceId": "catalog-koko-shimane",
@@ -12193,8 +12191,8 @@
       "label": "一般・推薦等 Web申請締切",
       "time": "12:00",
       "note": "Web入力・送信に加えて、印刷した願書等の高校への提出が必要です。Webだけでは正式な出願になりません。",
-      "sourceUrl": "https://www.dokyoi.pref.hokkaido.lg.jp/fs/1/3/2/4/3/4/8/9/_/00_R9_%E5%87%BA%E9%A1%98%E6%89%8B%E7%B6%9A%E3%83%9E%E3%83%8B%E3%83%A5%E3%82%A2%E3%83%AB%E8%A1%A8%E7%B4%99~11.pdf",
-      "sourceTitle": "北海道教育委員会｜令和9年度 道立高校 出願手続マニュアル p1",
+      "sourceUrl": "https://www.dokyoi.pref.hokkaido.lg.jp/hk/gks/dokyoi-web-application.html",
+      "sourceTitle": "北海道教育委員会｜令和9年度 道立高校 Web出願のご案内",
       "exam": "koko-hokkaido",
       "sourceId": "catalog-koko-hokkaido-extra-0",
       "checkedAt": "2026-11-15"
