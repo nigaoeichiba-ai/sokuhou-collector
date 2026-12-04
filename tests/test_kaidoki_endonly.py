@@ -46,7 +46,7 @@ class EndOnlyTest(unittest.TestCase):
         r = subprocess.run(["node", "-e", code], capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(json.loads(r.stdout), [c[3] for c in cases])
-        self.assertIn("isOver(e, li.dataset.et) ? '終了' : saleText(s, e, li.hasAttribute('data-endonly'), today)", src)
+        self.assertIn("isOver(e, li.dataset.et) ? '終了' : saleText(s, e, li.hasAttribute('data-endonly'), today, li.dataset.st, jstNow().toISOString().slice(11, 16))", src)
 
 
 if __name__ == "__main__":

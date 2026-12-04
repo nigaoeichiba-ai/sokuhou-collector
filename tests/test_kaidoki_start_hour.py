@@ -67,5 +67,25 @@ class PagesTest(unittest.TestCase):
         self.assertNotIn("この条件に合う掲載情報はありません", h)
 
 
+class VisitorClockTest(unittest.TestCase):
+    """The top page's ribbons and rows are written by the visitor's clock (calendar.js): on the start day, before the start hour, 'not running yet'."""
+
+    def test_start_hour_is_read_from_the_words_and_given_to_the_script(self):
+        from sites.kaidoki.gen import facts
+        from sites.kaidoki.redesign import schedule as S
+        its = {i["id"]: i for i in S.all_items()}
+        self.assertEqual(S.start_hm(its["rsup-2026-12"]), "20:00")
+        self.assertEqual(S.start_hm(its["c-ypp-2026-12"]), "00:00")
+        self.assertEqual(S.start_hm(its["c-dospara-ssd"]), "")             # only the end day is known
+        self.assertEqual(S.start_hm(its["x-rsup-2027-12"]), "")            # an expectation
+        self.assertIn('data-st="20:00"', S.hero_card(its["rsup-2026-12"], 1, 1))
+
+    def test_the_script_checks_the_start_hour(self):
+        src = (ROOT / "sites/kaidoki/redesign/static/scripts/calendar.js").read_text(encoding="utf-8")
+        self.assertIn("function notYet(", src)
+        self.assertIn("hm < st", src)
+        self.assertIn("notYet(s, td.dataset.st)", src)
+
+
 if __name__ == "__main__":
     unittest.main()

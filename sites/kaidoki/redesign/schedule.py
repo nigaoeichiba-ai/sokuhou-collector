@@ -79,6 +79,16 @@ def _t(t: str) -> str:
     return hm(t) if t else ""
 
 
+def start_hm(it: dict) -> str:
+    """The hour a dated sale starts on its first day as 'HH:MM', read from the words shown ('2026年12月4日(金)20時から…' -> '20:00'); '' when no start hour is written or only the end day is known (then the day alone decides)."""
+    if it.get("kind") != "confirmed" or end_only(it):
+        return ""
+    m = re.match(r"[^から]*?(\d{1,2})時(?:(\d{1,2})分)?から", it.get("when") or "")
+    if not m or int(m.group(1)) > 23 or not m.group(0).strip() or "まで" in m.group(0):
+        return ""
+    return f"{int(m.group(1)):02d}:{int(m.group(2) or 0):02d}"
+
+
 def end_hm(it: dict) -> str:
     """The hour a dated sale ends on its last day as 'HH:MM', read from the words shown ('…1時59分まで' -> '01:59'); '' when no hour is written (then the day alone decides)."""
     if it.get("kind") not in ("confirmed", "notice"):
@@ -642,7 +652,7 @@ def item_li(it: dict) -> str:
     mall_title = ENT[it["mall"]][0]
     dates = ""
     if it.get("s") and it["kind"] != "regular":
-        dates = f' data-s="{it["s"]}" data-e="{it["e"] or it["s"]}" data-et="{end_hm(it)}"' + (" data-endonly" if end_only(it) else "")
+        dates = f' data-s="{it["s"]}" data-e="{it["e"] or it["s"]}" data-et="{end_hm(it)}" data-st="{start_hm(it)}"' + (" data-endonly" if end_only(it) else "")
     extra = f'<p class="cal-note">{e(it["note"])}</p>' if it.get("note") else ""
     ann = f'<p class="cal-note">公式が発表を予定している日時は、{e(it["announce"])}です。</p>' if it.get("announce") else ""
     basis = ""
@@ -818,7 +828,7 @@ def home_choose(pool: list[dict], today: date) -> list[str]:
 def home_li(it: dict, shown: bool) -> str:
     label, sym, _ = KINDS[it["kind"]]
     title = f'<a href="{e(it["href"])}">{e(it["title"])}</a>' if it["href"] else e(it["title"])
-    return (f'<li class="cal-item k-{it["kind"]}" data-kind="{it["kind"]}" data-s="{it["s"]}" data-e="{it["e"] or it["s"]}" data-et="{end_hm(it)}" data-rule="{e(it["rule"])}" data-id="{e(it["id"])}"{"" if shown else " hidden"}>'
+    return (f'<li class="cal-item k-{it["kind"]}" data-kind="{it["kind"]}" data-s="{it["s"]}" data-e="{it["e"] or it["s"]}" data-et="{end_hm(it)}" data-st="{start_hm(it)}" data-rule="{e(it["rule"])}" data-id="{e(it["id"])}"{"" if shown else " hidden"}>'
             f'<div class="cal-head"><span class="cal-badge k-{it["kind"]}">{sym} {e(label)}</span><span class="cal-mall">{e(ENT[it["mall"]][0])}</span><span class="cal-live" data-live></span></div>'
             f'<h4>{title}</h4><p class="cal-when">{e(it["when"])}</p>{AFF.lines(AFF.links_for(it))}</li>')
 
@@ -856,7 +866,7 @@ def home_table(items: list[dict], today: date) -> str:
             name, nxt = "【発表予定日】" + it["title"], ("今日" if s0 == today else f"発表予定日まであと{(s0 - today).days}日")
         else:
             name, nxt = it["title"], ("開催中" if s0 <= today <= e0 else f"開始まであと{(s0 - today).days}日")
-        live = f'data-sale-s="{it["s"]}" data-e="{it["e"] or it["s"]}" data-et="{end_hm(it)}" data-kind="{it["kind"]}"'      # on the cell: the linkage gate reads the rows as plain <tr>
+        live = f'data-sale-s="{it["s"]}" data-e="{it["e"] or it["s"]}" data-et="{end_hm(it)}" data-st="{start_hm(it)}" data-kind="{it["kind"]}"'      # on the cell: the linkage gate reads the rows as plain <tr>
         body += f'<tr><td>{e(ENT[it["mall"]][0])}</td><td>{e(name)}{AFF.lines(AFF.links_for(it))}</td><td>{e(it["when"])}</td><td {live}>{e(nxt)}</td></tr>'
     if not body:
         return ""
@@ -967,7 +977,7 @@ def hero_card(it: dict, n: int, total: int) -> str:
         notes += f'<p class="cal-note">公式が発表を予定している日時は、{e(it["announce"])}です。</p>'
     if it.get("note") and it["kind"] != "expected":
         notes += f'<p class="cal-note">{e(it["note"])}</p>'
-    dates = f' data-s="{it["s"]}" data-e="{it["e"] or it["s"]}" data-et="{end_hm(it)}"' if it.get("s") else ""
+    dates = f' data-s="{it["s"]}" data-e="{it["e"] or it["s"]}" data-et="{end_hm(it)}" data-st="{start_hm(it)}"' if it.get("s") else ""
     more = f'<p class="hs-more"><a class="text-link" href="{e(it["href"])}">このセールのページを見る →</a></p>' if it["href"] else ""
     return (f'<li class="hs-slide cal-item k-{cls}" data-kind="{it["kind"]}" data-id="{e(it["id"])}"{dates} aria-roledescription="スライド" aria-label="{n} / {total}">'
             f'<div class="cal-head"><span class="cal-badge k-{cls}">{sym} {e(label)}</span><span class="cal-mall">{e(ENT[it["mall"]][0])}</span><span class="cal-seg">{e(SEGMENTS[ENT[it["mall"]][2]])}</span>'
