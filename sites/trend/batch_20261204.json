@@ -3,9 +3,31 @@
   "name": "マフラーリボン巻き2026",
   "crumb": "マフラーのリボン巻き",
   "kw": "マフラー",
-  "related": ["trend-kandansa-hirou", "trend-winter-tire-kanki", "trend-danto-kanki-yuki-sonae"],
+  "related": [
+   "trend-kandansa-hirou",
+   "trend-winter-tire-kanki",
+   "trend-danto-kanki-yuki-sonae"
+  ],
   "catfrom": "trend-nenmatsu-9renkyu-2026",
   "alt": "",
   "todo": null
+ },
+ "trend-tds-25th-finale-2026": {
+  "name": "ディズニーシー25周年フィナーレ2026",
+  "crumb": "ディズニーシー25周年フィナーレ",
+  "kw": "ディズニーシー",
+  "related": [
+   "trend-billie-disney-2026",
+   "trend-nenmatsu-9renkyu-2026",
+   "trend-kandansa-hirou"
+  ],
+  "catfrom": "trend-nenmatsu-9renkyu-2026",
+  "alt": "",
+  "todo": [
+   "2026-12-26",
+   "12月26日からメニュー",
+   "ディズニーシーのメニューは12月26日、グッズは1月12日から",
+   "スペシャルメニューは12月26日(土)、スペシャルグッズは1月12日(火)から。行く日と宿を先に決めましょう。"
+  ]
  }
 }
