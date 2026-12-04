@@ -155,5 +155,23 @@
    "共通テストの受験票は紙に印刷して持参する",
    "受験票は12月4日から取得できます。スマホの画面では入場できません。"
   ]
+ },
+ "trend-yahoofuri-otegaru-yamato-2026": {
+  "name": "フリマおてがる配送改定2026",
+  "crumb": "フリマのおてがる配送",
+  "kw": "おてがる配送",
+  "related": [
+   "trend-nenmatsu-takuhai-shitei-2026",
+   "trend-nenmatsu-9renkyu-2026",
+   "trend-nenmatsu-chosei-shorui"
+  ],
+  "catfrom": "trend-nenmatsu-takuhai-shitei-2026",
+  "alt": "",
+  "todo": [
+   "2026-12-27",
+   "27日までに受付完了",
+   "フリマの発送は12月27日までに受け付けを済ませる",
+   "ヤマトのおてがる配送は12月28日0時から値上げ。営業所に持ち込むと確実です。"
+  ]
  }
 }
