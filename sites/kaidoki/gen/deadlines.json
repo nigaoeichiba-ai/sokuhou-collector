@@ -321,7 +321,14 @@
    "deadline": "2026-12-24T21:00",
    "what": "おせちの最終の受付です。「おせち結」だけは、12月26日(土)の15時までです。沖縄県には配送できません。送料は無料で、クール代が別にかかります。",
    "checked": "2026-11-24",
-   "basis": "https://belluna-gourmet.com/pg/osechi.html 「2026年12月24日(木)21:00まで」(2026-11-24 確認)"
+   "basis": "https://belluna-gourmet.com/pg/osechi.html 「2026年12月24日(木)21:00まで」(2026-11-24 確認)",
+   "aff": [
+    {
+     "k": "vctext",
+     "key": "belluna",
+     "label": "ベルーナグルメのおせちを見る"
+    }
+   ]
   },
   {
    "id": "amazon-bf-2026",
