@@ -137,5 +137,23 @@
    "楽天スーパーSALEは初めてでも3ステップ",
    "先にエントリー。税込1,000円以上のお店を増やすと、買いまわりで最大10倍です。"
   ]
+ },
+ "trend-kyotsu-test-2027-jukenhyo": {
+  "name": "共通テスト2027受験票",
+  "crumb": "共通テスト2027の受験票",
+  "kw": "共通テスト2027",
+  "related": [
+   "trend-kandansa-hirou",
+   "trend-danto-kanki-yuki-sonae",
+   "trend-ideco-tesuryo-2027"
+  ],
+  "catfrom": "trend-kandansa-hirou",
+  "alt": "",
+  "todo": [
+   "2027-01-16",
+   "1月16日が本試験",
+   "共通テストの受験票は紙に印刷して持参する",
+   "受験票は12月4日から取得できます。スマホの画面では入場できません。"
+  ]
  }
 }
