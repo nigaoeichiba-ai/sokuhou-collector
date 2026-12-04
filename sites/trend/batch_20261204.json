@@ -83,5 +83,41 @@
    "ディズニーストアの福袋は、いま買えるかを公式で確認する",
    "ラッキーバッグは4,000円、ラッキーボックスは10,000円（税込）。予約の日時は公式ページで確認しましょう。"
   ]
+ },
+ "trend-yucho-nenmatsu-nenshi-2026": {
+  "name": "ゆうちょ年末年始2026",
+  "crumb": "ゆうちょの年末年始",
+  "kw": "ゆうちょ",
+  "related": [
+   "trend-nenmatsu-9renkyu-2026",
+   "trend-nenmatsu-takuhai-shitei-2026",
+   "trend-otoshidama-shinsatsu-2026"
+  ],
+  "catfrom": "trend-nenmatsu-9renkyu-2026",
+  "alt": "",
+  "todo": [
+   "2026-12-30",
+   "窓口は12月30日まで",
+   "ゆうちょの窓口は12月30日まで。年内の用事を済ませる",
+   "12月31日から1月3日は窓口が使えません。元日からはホリデーサービスのATMだけです。"
+  ]
+ },
+ "trend-ideco-tesuryo-2027": {
+  "name": "iDeCo手数料改定2027",
+  "crumb": "iDeCoの手数料改定",
+  "kw": "iDeCo",
+  "related": [
+   "trend-ideco-kyoshutsu-2026",
+   "trend-nenmatsu-chosei-shorui",
+   "trend-furusato-nozei-nenmatsu"
+  ],
+  "catfrom": "trend-ideco-kyoshutsu-2026",
+  "alt": "",
+  "todo": [
+   "2027-01-26",
+   "1月26日の引落分から",
+   "iDeCoの手数料は2027年1月26日の引落分から月額120円",
+   "毎月拠出なら年1,260円が1,440円に。自分が加入者かを先に確認しましょう。"
+  ]
  }
 }
