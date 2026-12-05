@@ -1,0 +1,62 @@
+# D52 plan A (tried in the test repository sokuhou-gate-test, 2026-12-06): after the check of a pr/** branch has passed, merge its pull request, then start the deploy by workflow_dispatch.
+# A merge made with GITHUB_TOKEN starts no push workflow, but workflow_dispatch is the documented exception, so no token other than GITHUB_TOKEN is needed.
+# The merge is refused by the repository rules when they are not met (Code Owners approval for protected files, the required check): then nothing is deployed here; the owner merges such a pull request
+# himself and that push starts deploy-sites the usual way.
+# Which site is deployed: sokuhou.deployonly (the deploy plan's own relevance rule) on the files of the pull request.  Nothing concerned = no deploy; one or more sites = one run each with -f only=<site>;
+# "*" = one run for every site.  This workflow runs main's code only (workflow_run runs from the default branch) and never checks out the branch.
+name: merge-and-deploy
+on:
+  workflow_run:
+    workflows: ["check"]
+    types: [completed]
+permissions:
+  contents: read
+  pull-requests: write
+  actions: write
+concurrency:
+  group: merge-and-deploy
+  cancel-in-progress: false
+jobs:
+  merge:
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && startsWith(github.event.workflow_run.head_branch, 'pr/') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Merge the pull request of the branch
+        id: merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -eu
+          number=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --state open --json number --jq '.[0].number')
+          if [ -z "$number" ]; then echo "no open pull request for $BRANCH"; echo "merged=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$number/files" --jq '.[].filename' > "$RUNNER_TEMP/files.txt"
+          gh pr merge "$number" --repo "$GITHUB_REPOSITORY" --merge --match-head-commit "$SHA"
+          echo "merged pull request $number"
+          echo "merged=true" >> "$GITHUB_OUTPUT"
+          echo "files=$RUNNER_TEMP/files.txt" >> "$GITHUB_OUTPUT"
+      - name: Start deploy-sites by workflow_dispatch
+        if: steps.merge.outputs.merged == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FILES: ${{ steps.merge.outputs.files }}
+        run: |
+          set -eu
+          targets=$(python -m sokuhou.deployonly < "$FILES")
+          if [ -z "$targets" ]; then echo "no site is concerned: nothing to deploy"; exit 0; fi
+          for t in $targets; do
+            if [ "$t" = "*" ]; then
+              gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main -f deploy=true
+            else
+              gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main -f deploy=true -f only="$t"
+            fi
+            echo "deploy started for $t"
+          done

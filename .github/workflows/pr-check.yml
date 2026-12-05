@@ -1,0 +1,47 @@
+# D52: the check a pull request must pass before it is merged (the required status check "check" of the main-protect rule).
+# It runs on the PUSH of a pr/** branch (a push by the machine account needs no approval; the pull_request event of a pull request opened with GITHUB_TOKEN waits for one) and on pull_request.
+# What it checks: the seal of the gate's files against the repository variable ADGATE_SEAL, the shared tests (core), and the tests of every site the change concerns
+# (sokuhou.deployonly: the same decision the deploy plan makes).  It has no secrets and no write rights; the code it runs is the branch's own, which is why it is only a check and
+# the merge is made by merge-and-deploy.yml from main's code.
+name: check
+on:
+  pull_request:
+  push:
+    branches: ["pr/**"]
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: python -m pip install --quiet pillow -r requirements.txt
+      - name: Affiliate-link gate seal (the gate's files must be the ones sealed in ADGATE_SEAL)
+        env:
+          SEAL: ${{ vars.ADGATE_SEAL }}
+        run: python3 -m sokuhou.adgate seal --expect "$SEAL"
+      - name: The shared tests
+        run: CI=true python tests/run_tests.py --strict --site core
+      - name: The tests of the sites this change concerns
+        run: |
+          set -eu
+          git fetch --no-tags origin main
+          sites=$(git diff --name-only origin/main...HEAD | python -m sokuhou.deployonly)
+          echo "sites: ${sites:-none}"
+          for s in $sites; do
+            if [ "$s" = "*" ]; then
+              CI=true python tests/run_tests.py --strict
+            else
+              CI=true python tests/run_tests.py --strict --site "$s"
+            fi
+          done

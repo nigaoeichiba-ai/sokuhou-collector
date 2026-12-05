@@ -1,0 +1,27 @@
+# D52: a branch pr/** pushed by the machine account gets a pull request by itself, so that nobody has to open a PR by hand.
+# It only OPENS the pull request.  The merge is made by merge-and-deploy.yml after the check has passed (tried in the test repository sokuhou-gate-test, 2026-12-06).
+# GITHUB_TOKEN does the work; no personal token anywhere.  Needs: Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests" ON.
+name: auto-pr
+on:
+  push:
+    branches: ["pr/**"]
+permissions:
+  contents: read
+  pull-requests: write
+concurrency:
+  group: auto-pr-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  open:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -eu
+          url=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --state open --json url --jq '.[0].url')
+          if [ -z "$url" ]; then
+            gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$BRANCH" --title "publish: $BRANCH" --body "Opened by auto-pr for the machine account's branch $BRANCH."
+          fi
