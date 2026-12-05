@@ -12,8 +12,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from sokuhou import adgate, adinject, adregister  # noqa: E402
 
 REAL = Path(__file__).resolve().parents[1]
-JTB = ('<a href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3788020&pid=892766080" rel="nofollow"><img src="//ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=3788020&pid=892766080" '
-       'height="1" width="1" border="0">【JTB】東京ディズニーリゾート(R)への旅</a>')
+JTB = ('<a href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=1&pid=2" rel="nofollow"><img src="//ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=1&pid=2" '
+       'height="1" width="1" border="0">見本の店(R)への旅</a>')
 AT = ('<a href="https://h.accesstrade.net/sp/cc?rk=0100q8vc00p3as" rel="nofollow" referrerpolicy="no-referrer-when-downgrade">見本<img src="https://h.accesstrade.net/sp/rr?rk=0100q8vc00p3as" '
       'width="1" height="1" border="0" alt=""></a>')
 A8 = ('<a href="https://px.a8.net/svt/ejp?a8mat=TEST01+AAAA+BBBB+CCCC" rel="nofollow">見本</a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=TEST01+AAAA+BBBB+CCCC" alt="">')
@@ -56,8 +56,8 @@ class Form(unittest.TestCase):
             "an attribute removed": JTB.replace(' rel="nofollow"', ""),
             "an attribute added": JTB.replace('border="0">', 'border="0" alt="">'),
             "another order": JTB.replace('height="1" width="1"', 'width="1" height="1"'),
-            "another pid in the picture": JTB.replace("gifbanner?sid=3788020&pid=892766080", "gifbanner?sid=3788020&pid=892766081"),
-            "a hand-made address": JTB.replace("//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3788020&pid=892766080", "https://example.com/?sid=3788020&pid=892766080"),
+            "another pid in the picture": JTB.replace("gifbanner?sid=1&pid=2", "gifbanner?sid=1&pid=3"),
+            "a hand-made address": JTB.replace("//ck.jp.ap.valuecommerce.com/servlet/referral?sid=1&pid=2", "https://example.com/?sid=1&pid=2"),
             "an address that is escaped": JTB.replace("&pid", "&amp;pid"),
             "a line break": JTB + "\n",
             "a space around": " " + JTB,
@@ -80,7 +80,7 @@ class Add(unittest.TestCase):
         self.log = mock.patch.object(adregister, "log").start()
         self.addCleanup(mock.patch.stopall)
 
-    def add(self, code=JTB, ident="valuecommerce-jtb-tds", fake=None, variable="auto", **kw):
+    def add(self, code=JTB, ident="valuecommerce-test-ad", fake=None, variable="auto", **kw):
         fake = fake or Fake()
         return fake, adregister.add(code, ident, "jtb", ["trend"], variable, root=self.root, getter=fake.get, setter=fake.set, **kw)
 
@@ -88,9 +88,9 @@ class Add(unittest.TestCase):
         fake, r = self.add()
         reg = json.loads((self.root / "data" / "ad_code_hashes.json").read_text(encoding="utf-8"))["originals"]
         row = reg[-1]
-        self.assertEqual((row["id"], row["sites"], row["programme"], row["advertiser"]), ("valuecommerce-jtb-tds", ["trend"], "valuecommerce", "jtb"))
+        self.assertEqual((row["id"], row["sites"], row["programme"], row["advertiser"]), ("valuecommerce-test-ad", ["trend"], "valuecommerce", "jtb"))
         self.assertTrue(row["space_sha256"])
-        self.assertEqual(adregister.load_texts(self.root / "data" / "ad_code_texts.json")["valuecommerce-jtb-tds"], JTB)
+        self.assertEqual(adregister.load_texts(self.root / "data" / "ad_code_texts.json")["valuecommerce-test-ad"], JTB)
         self.assertNotEqual(r["old_seal"], r["new_seal"])
         self.assertEqual(r["new_seal"], adgate.seal(self.root))
         self.assertEqual(fake.value, f"{r['old_seal']} {r['new_seal']}")
@@ -135,7 +135,7 @@ class Add(unittest.TestCase):
         def no(*a):
             raise adregister.Unavailable("no gh")
         with self.assertRaises(adregister.Unavailable):
-            adregister.add(JTB, "valuecommerce-jtb-tds", "jtb", ["trend"], "auto", root=self.root, getter=no, setter=no)
+            adregister.add(JTB, "valuecommerce-test-ad", "jtb", ["trend"], "auto", root=self.root, getter=no, setter=no)
         self.assertEqual((self.root / "data" / "ad_code_hashes.json").read_text(encoding="utf-8"), self.hashes)
         self.assertFalse((self.root / "data" / "ad_code_texts.json").exists())
 
@@ -158,7 +158,7 @@ class Add(unittest.TestCase):
     def test_the_same_code_twice_is_refused(self):
         self.add()
         with self.assertRaises(adregister.Reject):
-            self.add(ident="valuecommerce-jtb-two")
+            self.add(ident="valuecommerce-test-two")
 
     def test_dry_run_changes_nothing(self):
         fake, r = self.add(dry_run=True)
@@ -185,19 +185,19 @@ class Inject(unittest.TestCase):
         mock.patch.object(adregister, "log").start()
         self.addCleanup(mock.patch.stopall)
         fake = Fake()
-        adregister.add(JTB, "valuecommerce-jtb-tds", "jtb", ["trend"], root=self.root, getter=fake.get, setter=fake.set)
+        adregister.add(JTB, "valuecommerce-test-ad", "jtb", ["trend"], root=self.root, getter=fake.get, setter=fake.set)
         self.reg = adinject.registry(self.root)
         self.ctx = adgate.Ctx(ads=json.loads((self.root / "data" / "ad_code_hashes.json").read_text(encoding="utf-8"))["originals"])
 
     def test_a_mark_becomes_the_code_character_for_character_and_the_gate_accepts_it(self):
-        html = '<p>次の行動</p><p>{{ad:valuecommerce-jtb-tds}}</p>'
+        html = '<p>次の行動</p><p>{{ad:valuecommerce-test-ad}}</p>'
         out = adinject.expand(html, "trend", self.reg)
         self.assertEqual(out, f"<p>次の行動</p><p>{JTB}</p>")
         self.assertEqual(adgate.judge(out, "p.html", self.ctx)[0], [])
 
     def test_unknown_id_and_another_sites_code_are_build_errors(self):
         self.assertRaises(adinject.InjectError, adinject.expand, "{{ad:valuecommerce-nothing}}", "trend", self.reg)
-        self.assertRaises(adinject.InjectError, adinject.expand, "{{ad:valuecommerce-jtb-tds}}", "kuma", self.reg)
+        self.assertRaises(adinject.InjectError, adinject.expand, "{{ad:valuecommerce-test-ad}}", "kuma", self.reg)
 
     def test_a_mark_that_is_left_is_a_gate_problem(self):
         for left in ("{{ad:valuecommerce-typo}}", "{{ ad : x }}"):
@@ -206,27 +206,27 @@ class Inject(unittest.TestCase):
     def test_a_text_that_differs_from_its_hash_is_not_usable(self):
         tf = self.root / "data" / "ad_code_texts.json"
         t = json.loads(tf.read_text(encoding="utf-8"))
-        t["codes"]["valuecommerce-jtb-tds"] = JTB.replace("旅", "ツアー")
+        t["codes"]["valuecommerce-test-ad"] = JTB.replace("旅", "ツアー")
         tf.write_text(json.dumps(t, ensure_ascii=False), encoding="utf-8")
-        self.assertNotIn("valuecommerce-jtb-tds", adinject.registry(self.root))
-        self.assertRaises(adinject.InjectError, adinject.expand, "{{ad:valuecommerce-jtb-tds}}", "trend", adinject.registry(self.root))
+        self.assertNotIn("valuecommerce-test-ad", adinject.registry(self.root))
+        self.assertRaises(adinject.InjectError, adinject.expand, "{{ad:valuecommerce-test-ad}}", "trend", adinject.registry(self.root))
 
     def test_pages_and_folders(self):
-        pages = {"a/index.html": "x {{ad:valuecommerce-jtb-tds}}", "b.html": "none", "c.bin": b"\x00{{ad:valuecommerce-jtb-tds}}", "d.html": b"y {{ad:valuecommerce-jtb-tds}}"}
+        pages = {"a/index.html": "x {{ad:valuecommerce-test-ad}}", "b.html": "none", "c.bin": b"\x00{{ad:valuecommerce-test-ad}}", "d.html": b"y {{ad:valuecommerce-test-ad}}"}
         out = adinject.expand_pages(pages, "trend", self.reg)
         self.assertEqual(out["a/index.html"], "x " + JTB)
         self.assertIs(out["b.html"], pages["b.html"])
         self.assertEqual(out["d.html"], ("y " + JTB).encode())
         d = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, d, True)
-        (d / "i.html").write_text("z {{ad:valuecommerce-jtb-tds}}", encoding="utf-8")
+        (d / "i.html").write_text("z {{ad:valuecommerce-test-ad}}", encoding="utf-8")
         self.assertEqual(adinject.expand_folder(d, "trend", self.reg), 1)
         self.assertEqual((d / "i.html").read_text(encoding="utf-8"), "z " + JTB)
 
     def test_swap_is_a_round_trip_and_changes_no_output(self):
         src = f"<p>前</p>\n{JTB}\n<p>後</p>"
         new = adinject.swap(src, "trend", self.reg)
-        self.assertEqual(new, "<p>前</p>\n{{ad:valuecommerce-jtb-tds}}\n<p>後</p>")
+        self.assertEqual(new, "<p>前</p>\n{{ad:valuecommerce-test-ad}}\n<p>後</p>")
         self.assertEqual(adinject.expand(new, "trend", self.reg), src)
         self.assertEqual(adinject.swap(src, "kuma", self.reg), src)          # another site: left as it is
 
@@ -234,9 +234,9 @@ class Inject(unittest.TestCase):
         from sokuhou import sitekit
         with tempfile.TemporaryDirectory() as d, mock.patch.object(sys, "argv", ["sites/trend/build.py"]), mock.patch.object(adgate, "enforced_sites", return_value=["trend"]), \
                 mock.patch.object(adgate.Ctx, "load", return_value=self.ctx), mock.patch.object(adinject, "registry", return_value=self.reg):
-            sitekit.write_pages({"index.html": "<!doctype html><p>PR</p>{{ad:valuecommerce-jtb-tds}}"}, Path(d))
+            sitekit.write_pages({"index.html": "<!doctype html><p>PR</p>{{ad:valuecommerce-test-ad}}"}, Path(d))
             self.assertIn(JTB, (Path(d) / "index.html").read_text(encoding="utf-8"))
-            self.assertRaises(RuntimeError, sitekit.write_pages, {"index.html": "<p>{{ad:valuecommerce-jtb-tds}}</p>" + JTB.replace("旅", "x")}, Path(d))
+            self.assertRaises(RuntimeError, sitekit.write_pages, {"index.html": "<p>{{ad:valuecommerce-test-ad}}</p>" + JTB.replace("旅", "x")}, Path(d))
 
 
 if __name__ == "__main__":
