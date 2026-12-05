@@ -104,5 +104,49 @@ class Hold(unittest.TestCase):
         self.assertIn('--hold-live "$URL"', w)
 
 
+class PrivateData(unittest.TestCase):
+    """yorokobu's Rakuten links are judged against the private files; a stop for lack of them says so (the judgment itself is unchanged)."""
+
+    def setUp(self):
+        quiet(self)
+
+    def test_the_missing_files_are_named(self):
+        d = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, d, True)
+        self.assertEqual(adgate.private_data_missing(d), list(adgate.API_REQUIRED))
+        (d / "data").mkdir()
+        for rel in adgate.API_REQUIRED:
+            (d / rel).write_text("{}", encoding="utf-8")
+        self.assertEqual(adgate.private_data_missing(d), [])
+
+    def run_precheck(self, missing, built_html=None):
+        import io
+        buf = io.StringIO()
+
+        def fake_run(cmd, **kw):
+            if built_html is not None and "build.py" in " ".join(map(str, cmd)):
+                out = Path(cmd[cmd.index("--out") + 1])
+                out.mkdir(parents=True, exist_ok=True)
+                (out / "index.html").write_text(built_html, encoding="utf-8")
+            elif built_html is None:
+                raise AssertionError("the site must not be built when private data is missing")
+            return mock.Mock(returncode=0, stdout="", stderr="")
+        with mock.patch.object(adgate, "enforced_sites", return_value=["yorokobu"]), mock.patch.object(adgate, "private_data_missing", return_value=missing),                 mock.patch.object(adgate.subprocess, "run", fake_run), mock.patch.object(adgate.Ctx, "load", return_value=CTX), mock.patch.object(sys, "stdout", buf):
+            rc = adgate.precheck(only=["yorokobu"])
+        return rc, buf.getvalue()
+
+    def test_missing_data_is_a_clear_stop_and_nothing_is_built(self):
+        rc, out = self.run_precheck(["data/yorokobu_compare.json"])
+        self.assertEqual(rc, adgate.BROKEN)
+        self.assertIn("PRIVATE DATA MISSING (data/yorokobu_compare.json)", out)
+
+    def test_a_refused_rakuten_link_with_all_data_present_is_still_a_stop_with_a_hint(self):
+        bad = page('<a href="https://hb.afl.rakuten.co.jp/hgc/00000000.11111111.22222222.33333333/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fx%2Fy%2F">x</a>')
+        with mock.patch.object(adgate, "api_urls", return_value=frozenset()):
+            rc, out = self.run_precheck([], bad)
+        self.assertEqual(rc, adgate.STOP)
+        self.assertIn("hint - yorokobu's Rakuten links", out)
+
+
 if __name__ == "__main__":
     unittest.main()

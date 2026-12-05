@@ -115,6 +115,12 @@ class Ctx:
 API_SITE = "yorokobu"
 API_FILES = ("data/yorokobu_*.json", "out/yorokobu_items.json")       # the private data of the site (taken from the server's private folder; never in the repository)
 API_HOST = "https://hb.afl.rakuten.co.jp/"
+API_REQUIRED = ("data/yorokobu_items.json", "data/yorokobu_compare.json", "data/yorokobu_items_db.json")     # the private files whose affiliateUrl values yorokobu's pages are made from
+
+
+def private_data_missing(root: Path = ROOT) -> list[str]:
+    """The private yorokobu files that are not here.  Only the message depends on this (a stop for lack of data says so, instead of thousands of refused places); what is allowed is decided by judge() alone."""
+    return [rel for rel in API_REQUIRED if not (root / rel).exists()]
 
 
 def api_urls(root: Path = ROOT) -> frozenset[str]:
@@ -556,6 +562,11 @@ def precheck(base: str = "origin/main", only: list[str] | None = None) -> int:
     ctx = Ctx.load()
     for site in targets:
         stops = site in enforced
+        lack = private_data_missing() if site == API_SITE else []
+        if lack:
+            print(f"affiliate-link gate: {'STOP - ' if stops else ''}{site} cannot be checked here: PRIVATE DATA MISSING ({', '.join(lack)}). Pull all the private {site} files, then run this again.")
+            worst = worst or (BROKEN if stops else 0)
+            continue
         out = ROOT / "out" / "adgate" / site
         shutil.rmtree(out, ignore_errors=True)               # a builder refuses a folder that is not empty
         r = subprocess.run(build_command(site, register, out), cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
@@ -566,6 +577,9 @@ def precheck(base: str = "origin/main", only: list[str] | None = None) -> int:
         subprocess.run([sys.executable, "-m", "sokuhou.styleloop", "apply", str(out), "--site", site, "--fail-open"], cwd=ROOT, capture_output=True)
         problems, info = check_dir(out, ctx, site)
         print(report(site, problems, info, stops=stops))
+        if problems and site == API_SITE and any(p.kind == "rakuten" for p in problems):
+            print("affiliate-link gate: hint - yorokobu's Rakuten links are accepted only when they are, character for character, an affiliateUrl of the private files (" + ", ".join(API_REQUIRED) +
+                  "). Many refused places usually mean one of them is older than the build's data: pull them all again, then run this again.")
         if problems and stops:
             worst = STOP
     return worst
