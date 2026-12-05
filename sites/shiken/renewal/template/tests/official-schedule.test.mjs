@@ -19,7 +19,7 @@ test('全公表日程に公式出典と固定の照合日があり、不明な�
 test('公式の区分別期限・発表時刻を保持する',()=>{
  assert.equal(event('eiken-cash-deadline').date,'2026-12-11');assert.equal(event('eiken-deadline').date,'2026-12-14');
  assert.equal(event('eiken-second-a').date,'2027-02-28');assert.equal(event('eiken-second-b').date,'2027-03-07');
- assert.equal(event('nurse-deadline').time,'');assert.match(event('nurse-deadline').note,/消印有効/);assert.equal(event('nurse-counter-deadline').time,'17:00');
+ assert.equal(event('nurse-deadline').time,'');assert.match(event('nurse-deadline').note,/消印有効/);assert.equal(event('nurse-counter-deadline').time,'');
  assert.equal(event('fp-result').date,'2027-03-05');assert.equal(event('fp-result').time,'10:00');assert.equal(event('fp-result').planned,true);
  assert.equal(event('nurse-result').time,'14:00');assert.equal(event('takken-result').time,'09:30');
  assert.equal(event('kyotsu-registration-deadline').time,'17:00');assert.equal(event('kyotsu-payment-deadline').time,'23:59');
