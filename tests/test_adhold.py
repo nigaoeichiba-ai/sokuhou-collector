@@ -19,8 +19,17 @@ def page(body):
     return f"<!doctype html><html><body><p>PR</p>{body}</body></html>"
 
 
+def quiet(case):
+    """The gate prints GitHub annotation lines (::error::); a test that provokes them must not make a green run look red in the CI summary."""
+    import io
+    p = mock.patch.object(sys, "stdout", io.StringIO())
+    p.start()
+    case.addCleanup(p.stop)
+
+
 class Hold(unittest.TestCase):
     def setUp(self):
+        quiet(self)
         self.d = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.d, True)
         self.release = {"index.html": page(GOOD), "a/index.html": page("old"), "b/index.html": page(BAD), "c/index.html": page("c")}

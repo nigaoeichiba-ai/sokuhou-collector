@@ -19,6 +19,14 @@ AT = ('<a href="https://h.accesstrade.net/sp/cc?rk=0100q8vc00p3as" rel="nofollow
 A8 = ('<a href="https://px.a8.net/svt/ejp?a8mat=TEST01+AAAA+BBBB+CCCC" rel="nofollow">見本</a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=TEST01+AAAA+BBBB+CCCC" alt="">')
 
 
+def quiet(case):
+    """The gate prints GitHub annotation lines (::error::); a test that provokes them must not make a green run look red in the CI summary."""
+    import io
+    p = mock.patch.object(sys, "stdout", io.StringIO())
+    p.start()
+    case.addCleanup(p.stop)
+
+
 class Fake:
     """The repository variable, in memory."""
     def __init__(self, value="OLD", fail_set=False):
@@ -74,6 +82,7 @@ class Form(unittest.TestCase):
 
 class Add(unittest.TestCase):
     def setUp(self):
+        quiet(self)
         self.root = make_root()
         self.addCleanup(shutil.rmtree, self.root, True)
         self.hashes = (self.root / "data" / "ad_code_hashes.json").read_text(encoding="utf-8")
@@ -180,6 +189,7 @@ class Add(unittest.TestCase):
 
 class Inject(unittest.TestCase):
     def setUp(self):
+        quiet(self)
         self.root = make_root()
         self.addCleanup(shutil.rmtree, self.root, True)
         mock.patch.object(adregister, "log").start()
