@@ -38,7 +38,10 @@ class Original(unittest.TestCase):
 
     def test_the_register_holds_hashes_only(self):
         for r in adcodes.load():
-            self.assertEqual(sorted(set(r) - {"space_sha256", "sites"}), ["advertiser", "id", "lead", "len", "sha256"])
+            self.assertEqual(sorted(set(r) - {"space_sha256", "sites", "added", "programme"}), ["advertiser", "id", "lead", "len", "sha256"])       # added / programme: written by sokuhou.adregister (a date and a name)
+            self.assertTrue(set(r) <= {"id", "advertiser", "len", "lead", "sha256", "space_sha256", "sites", "added", "programme"}, "no key may hold a code or an address")
+            self.assertRegex(r.get("added", "2000-01-01"), r"^\d{4}-\d{2}-\d{2}$")
+            self.assertIn(r.get("programme", "valuecommerce"), ("valuecommerce", "accesstrade", "a8"))
 
     def test_a_link_is_asked_for_only_where_one_may_be_placed(self):
         self.assertTrue(linkage.link_wanted({"id": "rakuten", "via": "mall"}))
