@@ -87,6 +87,8 @@ export const config={
  'todai-kyodai-hokudai-nyushi-hikaku-2027':{parent:'/nyushi/',art:'family',related:['ids:todai-2027,kyodai-2027,hokudai-zenki-2027'],pr:'daigaku',prAfter:'出願の前にしておくこと'},
  'nenmatsu-nenshi-moshikomi-shimekiri-2027':{parent:'/yomimono/',art:'decided',related:['ids:eiken,toeic-20270124,kanken-2027-02-14'],pr:'shikaku',prAfter:'年内にしておくこと'},
  '1gatsu-goukaku-happyo-2027':{parent:'/yomimono/',art:'decided',related:['ids:shindanshi,kanri,gyosei'],pr:'shikaku',prAfter:'発表のあとで、読んでおくページ'},
+ '2-3gatsu-goukaku-happyo-2027':{parent:'/yomimono/',art:'decided',related:['ids:nurse,kaigo,eiken'],pr:'shikaku',prAfter:'発表を待つあいだに、決めておくこと'},
+ 'kanri-shiken-go-goukaku-happyo-2027':{parent:'/yomimono/',art:'decided',related:['ids:kanri'],pr:'kanri',prAfter:'発表のあとで、読んでおくページ'},
  'shindanshi-2ji-goukaku-happyo-2027':{parent:'/yomimono/',art:'decided',related:['ids:shindanshi'],live:{scope:'ids:shindanshi',types:['deadline','exam','result'],limit:6,heading:'中小企業診断士試験のこれからの日程'},pr:'shindanshi',prAfter:'発表を待つあいだにしておくこと'},
  'hoikushi-moshikomi-2027':{parent:'/yomimono/',art:'prepared',related:['ids:kaigo'],pr:'hoikushi',prAfter:'12月のうちにしておくこと'},
  'it-passport-kyushi-2027':{parent:'/yomimono/',art:'decided',related:['ids:itpassport-cbt,fe-cbt'],pr:'itpassport',prAfter:'今日決めておくこと'},
