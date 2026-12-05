@@ -60,3 +60,28 @@ class MakingThemesTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CardPurposeMismatchTest(unittest.TestCase):
+    """2026-12-04 (report desk): the coin page showed winter gloves, a photo mount and a photo album under 'gloves' and 'album', and the seed page showed a
+    seasoning oil pot as the storage jar.  The cause was a bare 「手袋」「アルバム」「保存瓶」 in the idea's words.  Names below are made up for the check."""
+    themes = {t["slug"]: t for t in content.load()["themes"]}
+
+    def fits(self, slug, label, title):
+        i = next(i for i in self.themes[slug]["ideas"] if i["label"] == label)
+        return relevance.fits_idea(title, i["must"], i.get("not"))
+
+    def test_the_coin_page_takes_handling_gloves_and_not_winter_or_sun_gloves(self):
+        for bad in ["ファー付き 防寒 手袋 レディース 5本", "指なし UV 手袋 日焼け防止", "ボア ミトン 手袋 防寒", "ゴルフ 手袋 左手用"]:
+            self.assertFalse(self.fits("coin-collecting-care", "収集用手袋", bad), bad)
+        self.assertTrue(self.fits("coin-collecting-care", "収集用手袋", "コットン手袋 薄手 コイン 取り扱い用 10双"))
+
+    def test_the_coin_page_takes_coin_albums_and_not_photo_albums_or_keyholders(self):
+        for bad in ["L判 はがき フォトアルバム 200枚", "貼る 写真 台紙 アルバム", "2L 写真台紙 アルバム", "写真入り アクリル キーホルダー コイン型"]:
+            self.assertFalse(self.fits("coin-collecting-care", "コインアルバム", bad), bad)
+        self.assertTrue(self.fits("coin-collecting-care", "コインアルバム", "コインアルバム ポケット式 記念硬貨 収集"))
+
+    def test_the_seed_page_takes_light_blocking_jars_and_not_a_seasoning_pot(self):
+        for bad in ["調味料 保存瓶 オイルポット 注ぎ口", "ガラス 保存瓶 密閉 醤油差し", "ガラス瓶 ドレッシング ボトル"]:
+            self.assertFalse(self.fits("seed-saving-garden", "遮光保存瓶", bad), bad)
+        self.assertTrue(self.fits("seed-saving-garden", "遮光保存瓶", "遮光瓶 茶色 ガラス 蓋付き 種子 保存"))
