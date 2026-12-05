@@ -1,0 +1,6 @@
+{
+ "_about": "The obtained codes themselves, by id (sokuhou/adinject.py inserts them where an article says {{ad:ID}}). The gate still judges every page against ad_code_hashes.json.",
+ "codes": {
+  "valuecommerce-jtb-tds": "<a href=\"//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3788020&pid=892766080\" rel=\"nofollow\"><img src=\"//ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=3788020&pid=892766080\" height=\"1\" width=\"1\" border=\"0\">【JTB】東京ディズニーリゾート(R)への旅</a>"
+ }
+}
