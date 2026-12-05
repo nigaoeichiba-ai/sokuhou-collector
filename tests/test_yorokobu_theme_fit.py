@@ -85,3 +85,8 @@ class CardPurposeMismatchTest(unittest.TestCase):
         for bad in ["調味料 保存瓶 オイルポット 注ぎ口", "ガラス 保存瓶 密閉 醤油差し", "ガラス瓶 ドレッシング ボトル"]:
             self.assertFalse(self.fits("seed-saving-garden", "遮光保存瓶", bad), bad)
         self.assertTrue(self.fits("seed-saving-garden", "遮光保存瓶", "遮光瓶 茶色 ガラス 蓋付き 種子 保存"))
+
+    def test_the_seed_page_takes_sieves_and_not_a_noodle_shop_or_a_flour_tin(self):
+        for bad in ["倉敷名物 ぶっかけうどん お土産セット ふるいち 半生麺", "楽天限定 倉敷 ふるいちの本格冷凍生麺 うどん", "粉もの缶 小麦粉 パウダー缶 メッシュ フタ付き ふるい 粉振り"]:
+            self.assertFalse(self.fits("seed-saving-garden", "種ふるい", bad), bad)
+        self.assertTrue(self.fits("seed-saving-garden", "種ふるい", "栗原はるみ 粉ふるい兼用ストレーナー 17cm こし網"))
