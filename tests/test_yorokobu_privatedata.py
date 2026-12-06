@@ -46,6 +46,11 @@ class FakeRun:
         return subprocess.CompletedProcess(cmd, 0, stdout=buf.getvalue(), stderr=b"")
 
 
+# D57 option B, stage 1: the counters file moves to the private folder in two steps.  Stage 1 (this change) lets the workflow store it there and the deploy pull it; the file is still tracked
+# (it is the fallback until the first private copy exists).  Stage 2 removes the tracked file with git rm and empties this tuple.
+TRANSITION_STILL_TRACKED = ("yorokobu_ask_stats.json",)
+
+
 class StoreTest(unittest.TestCase):
     def test_without_the_server_secrets_nothing_happens(self):
         with mock.patch.dict(os.environ, {k: "" for k in ENV}):
@@ -119,6 +124,8 @@ class StoreTest(unittest.TestCase):
             self.assertIn(n, ignore.split())
         out = subprocess.run(["git", "ls-files", "data"], cwd=ROOT, capture_output=True, text=True).stdout
         for n in privatedata.FILES:
+            if n in TRANSITION_STILL_TRACKED:
+                continue
             self.assertNotIn(f"data/{n}", out, "the API data is in the public repository")
 
 

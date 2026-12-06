@@ -28,7 +28,8 @@ DATA = ROOT / "data"
 REMOTE_DIR = "yorokobu-private"                    # in the SSH user's home, beside public_html: nothing in it is served
 FILES = ("yorokobu_compare.json", "yorokobu_yahoo.json", "yorokobu_ranking.json", "yorokobu_candidates.json", "yorokobu_items.json",
          "yorokobu_content.tar.gz",       # the content files with product data (privatecontent.py); a pull unpacks it into sites/yorokobu/content/
-         "yorokobu_ask_pop.json")         # the counters keyed by product (askstats.py)
+         "yorokobu_ask_pop.json",        # the counters keyed by product (askstats.py)
+         "yorokobu_ask_stats.json")       # the merged counters of the ask/dock surveys (D57 option B: no workflow writes to the repository any more)
 BUILD_FILES = ("yorokobu_items_db.json", "yorokobu_gacha_db.json", "yorokobu_rec_db.json")            # made by the build and only pushed (api/items.php reads them); a pull of everything does not fetch them
 WAIT = (0, 10, 30)                                 # seconds before the 1st, 2nd and 3rd try: a connection that fails at once (ssh 255, seen on 2026-10-18 for all four files in two deploys) is tried again after a pause
 PORT = os.environ.get("SSH_PORT", "10022")

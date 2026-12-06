@@ -53,8 +53,10 @@ class PlanAndMatrix(unittest.TestCase):
     def test_the_manual_run_keeps_its_inputs(self):
         for name in ("deploy:", "only:", "live_only:", "attempt:"):
             self.assertIn("      " + name, TEXT)
-        kuma_live = (ROOT / ".github" / "workflows" / "kuma-live.yml").read_text(encoding="utf-8")
-        self.assertIn("gh workflow run deploy.yml --ref main -f deploy=true -f only=kuma", kuma_live)
+        # D52/D57: kuma-live publishes by a pull request (pr/data-kuma-*); merge-and-deploy starts the deploy of the kuma site with the same `only`
+        merge = (ROOT / ".github" / "workflows" / "merge-and-deploy.yml").read_text(encoding="utf-8")
+        self.assertIn("-f only=", merge)
+        self.assertIn("pr/data-kuma-", (ROOT / ".github" / "workflows" / "kuma-live.yml").read_text(encoding="utf-8"))
 
     def test_the_plan_gets_the_atomou_switches_and_the_workflow_token_is_read_only_except_for_the_restart(self):
         plan = TEXT[TEXT.index("\n  plan:"):TEXT.index("\n  deploy:")]
