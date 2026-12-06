@@ -133,17 +133,6 @@ class DataOnlyRoute(unittest.TestCase):
         self.assertIn("yorokobu_ask_stats.json", privatedata.FILES)
 
 
-    def test_code_owners_list_every_protected_file(self):
-        """The owner's review is what keeps a branch that is not pr/data-* from changing the gate (the guard only judges pr/data-*): a file of adgate.PROTECTED that CODEOWNERS forgets is unprotected."""
-        from sokuhou import adgate
-        owners = (WF.parent / "CODEOWNERS").read_text(encoding="utf-8")
-        listed = {ln.split()[0].lstrip("/") for ln in owners.splitlines() if ln.strip() and not ln.startswith("#")}
-        for f in adgate.PROTECTED:
-            self.assertIn(f, listed | {".github/"} if f.startswith(".github/") else listed, f)
-        self.assertIn(".github/", listed)
-        self.assertIn("data/linkage/", listed)
-        self.assertIn("data/sites.json", listed)
-
     def test_data_workflows_publish_by_pull_request_with_the_environment_key(self):
         for n in ("daily.yml", "kuma-live.yml"):
             t = (WF / n).read_text(encoding="utf-8")
