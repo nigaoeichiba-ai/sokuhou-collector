@@ -6,6 +6,9 @@ name: atomou-monthly
 # consented pen names only) are written back into ~/atomou.com/members/ on the server.  Counts only in the log.
 # Needs the deploy secrets XSERVER_SSH_KEY, XSERVER_HOST, XSERVER_USER.  Without them, or without members, it ends quietly.
 
+# Nothing is committed here (owner 2026-11-30: visitor messages never go into the repository; they stay on the server), so this workflow has read-only access to the repository.
+# If a decision ever puts restored data into the repository, do NOT add git push here: push a branch pr/data-<name>-<time> and let auto-pr -> check -> merge-and-deploy take it (D52), and give this workflow only the permission that push needs.
+
 on:
   schedule:
     - cron: "20 19 * * 0"   # Monday 04:20 JST: export the new answers
@@ -17,7 +20,7 @@ on:
         default: "false"
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: data-commit
@@ -101,16 +104,3 @@ jobs:
       - name: Forget the copy
         if: always() && steps.gate.outputs.go == 'true'
         run: rm -rf members
-      - name: Commit
-        if: steps.gate.outputs.go == 'true'
-        run: |
-          git config user.name "sokuhou-bot"
-          git config user.email "sokuhou-bot@users.noreply.github.com"
-          echo 'owner 2026-11-30: visitor messages are never committed to the repository; they stay on the server'
-          if git diff --cached --quiet; then
-            echo "no new answers"
-          else
-            git commit -m "data: atomou monitor answers (encrypted)"
-            git pull --rebase origin main
-            git push
-          fi
