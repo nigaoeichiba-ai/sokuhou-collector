@@ -10,7 +10,7 @@ on:
     workflows: ["check"]
     types: [completed]
 permissions:
-  contents: read
+  contents: write   # gh pr merge (GraphQL mergePullRequest) needs it; this workflow runs main's code only and never checks out the PR branch
   pull-requests: write
   actions: write
 concurrency:
