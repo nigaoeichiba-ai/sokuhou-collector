@@ -58,7 +58,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           FILES: ${{ steps.merge.outputs.files }}
         run: |
-          set -eu
+          set -eu -f   # -f: no file-name expansion. The plan can be "*" (every site); an unquoted $targets would turn it into the names of the files in the checkout and start one deploy per file name (2026-12-06, runs 2134-2145)
           targets=$(python -m sokuhou.deployonly < "$FILES")
           if [ -z "$targets" ]; then echo "no site is concerned: nothing to deploy"; exit 0; fi
           for t in $targets; do

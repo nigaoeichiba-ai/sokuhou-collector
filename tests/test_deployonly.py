@@ -153,5 +153,13 @@ class DataOnlyRoute(unittest.TestCase):
         self.assertNotIn("pull_request:", head.split("on:")[1])     # a second, pending "check" of the pull_request event would not satisfy the rule
 
 
+    def test_the_star_plan_is_not_expanded_to_file_names(self):
+        """2026-12-06: a plan of "*" (every site) went through an unquoted `for t in $targets` and became the names of the files of the checkout: six deploys with only=<file name>, all failed in the plan."""
+        t = (WF / "merge-and-deploy.yml").read_text(encoding="utf-8").replace(chr(13)+chr(10), chr(10))
+        step = t[t.index("Start deploy-sites by workflow_dispatch"):]
+        self.assertIn("set -eu -f", step)
+        self.assertLess(step.index("set -eu -f"), step.index("for t in $targets"))
+
+
 if __name__ == "__main__":
     unittest.main()
