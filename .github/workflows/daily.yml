@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read   # D52: the data is published by a pull request (below), not by a push of this workflow's own token
 
 concurrency:
   group: data-commit
@@ -15,6 +15,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
+    environment: data-publish   # only main may use it (Deployment branches = main); holds the data deploy key
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -32,18 +33,31 @@ jobs:
         id: collect
         continue-on-error: true   # keep what succeeded, then fail the job below
         run: python -m sokuhou.run daily
-      - name: Commit data
+      - name: Publish the data by a pull request (D52/D57; the key is the Environment secret of data-publish, usable only from main)
+        id: commit
+        env:
+          DATA_DEPLOY_KEY: ${{ secrets.DATA_DEPLOY_KEY }}
         run: |
-          git config user.name "sokuhou-bot"
-          git config user.email "sokuhou-bot@users.noreply.github.com"
+          set -eu
           git add data
           if git diff --cached --quiet; then
             echo "no changes"
-          else
-            git commit -m "data: daily update"
-            git pull --rebase origin main
-            git push
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$DATA_DEPLOY_KEY" > ~/.ssh/id_data
+          chmod 600 ~/.ssh/id_data
+          # GitHub's published ed25519 host key (pinned; not fetched)
+          echo "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl" > ~/.ssh/known_hosts
+          branch="pr/data-daily-$(date -u +%Y%m%d-%H%M%S)"
+          git config user.name "sokuhou-bot"
+          git config user.email "sokuhou-bot@users.noreply.github.com"
+          git checkout -q -b "$branch"
+          git commit -q -m "data: daily update"
+          GIT_SSH_COMMAND="ssh -i $HOME/.ssh/id_data -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" git push "git@github.com:${GITHUB_REPOSITORY}.git" "$branch"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "pushed $branch: auto-pr, check and merge-and-deploy take it from here"
       - name: Fail if any source failed
         if: steps.collect.outcome == 'failure'
         run: exit 1

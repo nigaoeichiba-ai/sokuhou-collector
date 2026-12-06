@@ -1,11 +1,10 @@
 # D52: the check a pull request must pass before it is merged (the required status check "check" of the main-protect rule).
-# It runs on the PUSH of a pr/** branch (a push by the machine account needs no approval; the pull_request event of a pull request opened with GITHUB_TOKEN waits for one) and on pull_request.
+# It runs on the PUSH of a pr/** branch only (a push by the machine account or the data deploy key needs no approval; the pull_request event of a pull request opened with GITHUB_TOKEN waits for one and would leave a second, pending "check" beside it - measured 2026-12-06).
 # What it checks: the seal of the gate's files against the repository variable ADGATE_SEAL, the shared tests (core), and the tests of every site the change concerns
 # (sokuhou.deployonly: the same decision the deploy plan makes).  It has no secrets and no write rights; the code it runs is the branch's own, which is why it is only a check and
 # the merge is made by merge-and-deploy.yml from main's code.
 name: check
 on:
-  pull_request:
   push:
     branches: ["pr/**"]
 permissions:
