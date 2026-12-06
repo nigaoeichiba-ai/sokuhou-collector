@@ -24,8 +24,11 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
-      - name: Install
-        run: python -m pip install --quiet pillow -r requirements.txt
+      - name: Fonts and Pillow (same as deploy.yml, layoutcheck needs the CJK font)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+          python -m pip install --quiet pillow -r requirements.txt
       - name: Affiliate-link gate seal (the gate's files must be the ones sealed in ADGATE_SEAL)
         env:
           SEAL: ${{ vars.ADGATE_SEAL }}
