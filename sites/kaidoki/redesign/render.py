@@ -463,7 +463,7 @@ class Ctx:
         self.malls = _json(HERE / "malls.json")
         self.ver = hashlib.sha1(b"".join((HERE / "static" / "styles" / n).read_bytes() for n in ("site.css", "templates.css", "extra.css"))
                                 + (HERE / "static" / "scripts" / "site.js").read_bytes() + (HERE / "static" / "scripts" / "calendar.js").read_bytes()).hexdigest()[:8]
-        self.products = load_products(self.site_dir)
+        self.products = [apply_phases(p, self.at) for p in load_products(self.site_dir)]
         self.hero = _json(HERE / "hero.json")
         self.sched = schedule.all_items()
 
@@ -498,6 +498,16 @@ def derive_checked(pr: dict) -> dict:
         pr["checked"] = old.isoformat()
         pr["meta"] = re.sub(r"確認日：\d{4}年\d{1,2}月\d{1,2}日", f"確認日：{old.year}年{old.month}月{old.day}日", pr.get("meta", ""))
     return pr
+
+
+def apply_phases(pr: dict, at: datetime) -> dict:
+    """A product file may carry "phases": [{"from": "2026-12-07T10:00:00+09:00", "set": {"title": ..., "lead": ...}}]: from that moment the page is built with these fields
+    instead (a sentence that is true only until a sale ends comes out of the data, not from a hand edit).  The last phase that has begun wins."""
+    out = dict(pr)
+    for ph in sorted(pr.get("phases", []), key=lambda x: x["from"]):
+        if at >= datetime.fromisoformat(ph["from"]):
+            out.update(ph["set"])
+    return out
 
 
 def load_products(site_dir: Path) -> list[dict]:
