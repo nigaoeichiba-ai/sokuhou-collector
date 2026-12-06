@@ -5,13 +5,16 @@ name: minna-requests
 # `python -m sites.minna.wishes read --mark`.  Runs every three hours so that a request can be drawn and published the next day.  The contact form's long messages come through inbox.yml (daily).
 # Needs the repository secrets XSERVER_SSH_KEY, XSERVER_HOST and XSERVER_USER (the same ones the deploy job uses).
 
+# Nothing is committed here (owner 2026-11-30: visitor messages never go into the repository; they stay on the server), so this workflow has read-only access to the repository.
+# If a decision ever puts restored data into the repository, do NOT add git push here: push a branch pr/data-<name>-<time> and let auto-pr -> check -> merge-and-deploy take it (D52), and give this workflow only the permission that push needs.
+
 on:
   schedule:
     - cron: "23 */3 * * *"   # minute 23: not on the hour, when the deploys and the other timers connect to the same server
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: data-commit
@@ -59,15 +62,3 @@ jobs:
             openssl smime -encrypt -aes256 -binary -in new_minna.jsonl -out "data/inbox/minna-req-$stamp.p7m" -outform DER sokuhou/inbox_cert.pem
           fi
           rm -f raw_minna.txt new_minna.jsonl
-      - name: Commit
-        run: |
-          git config user.name "sokuhou-bot"
-          git config user.email "sokuhou-bot@users.noreply.github.com"
-          echo 'owner 2026-11-30: visitor messages are never committed to the repository; they stay on the server'
-          if git diff --cached --quiet; then
-            echo "no new requests"
-          else
-            git commit -m "data: minna requests (encrypted)"
-            git pull --rebase origin main
-            git push
-          fi
