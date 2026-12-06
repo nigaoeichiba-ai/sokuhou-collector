@@ -1,0 +1,25 @@
+# D52: files whose change needs the owner's review (the machine account and the data deploy key cannot approve them).
+# adgate.PROTECTED is listed in full (tests/test_codeowners.py checks that), plus the files that decide which sites are deployed and what a data branch may carry.
+# Anything not listed here (the sites' content, shared code, ordinary data) is merged by merge-and-deploy.yml once the check passes.
+/.github/ @nigaoeichiba-ai
+/.github/CODEOWNERS @nigaoeichiba-ai
+/tests/test_codeowners.py @nigaoeichiba-ai
+/sokuhou/adgate.py @nigaoeichiba-ai
+/data/ad_gate_sites.json @nigaoeichiba-ai
+/sokuhou/adcodes.py @nigaoeichiba-ai
+/data/ad_code_hashes.json @nigaoeichiba-ai
+/sokuhou/rakutenlinks.py @nigaoeichiba-ai
+/data/rakuten_link_codes.json @nigaoeichiba-ai
+/sokuhou/rakutenwidget.py @nigaoeichiba-ai
+/sokuhou/adregister.py @nigaoeichiba-ai
+/sokuhou/adinject.py @nigaoeichiba-ai
+/tests/test_adgate.py @nigaoeichiba-ai
+/.github/workflows/deploy.yml @nigaoeichiba-ai
+/.github/workflows/ad-patrol.yml @nigaoeichiba-ai
+/.github/workflows/atomou-social.yml @nigaoeichiba-ai
+/sokuhou/deployonly.py @nigaoeichiba-ai
+/sokuhou/deployplan.py @nigaoeichiba-ai
+/tests/test_deployonly.py @nigaoeichiba-ai
+/data/ad_code_texts.json @nigaoeichiba-ai
+/data/sites.json @nigaoeichiba-ai
+/data/linkage/ @nigaoeichiba-ai
