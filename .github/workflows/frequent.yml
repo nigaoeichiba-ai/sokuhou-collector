@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: data-commit
@@ -25,17 +25,15 @@ jobs:
         id: collect
         continue-on-error: true
         run: python -m sokuhou.run frequent
-      - name: Commit data
+      - name: Stop if data was collected (this workflow cannot publish it)
+        # The group has been empty since 2026-10-29, so nothing is collected and nothing is committed (D52: this workflow has read-only access to the repository).
+        # If a source is added to the group, do NOT add git push here: push a branch pr/data-frequent-<time> and let the PR flow publish it (see the other data workflows), with only the permission that needs.
+        # Until then a change in data/ must not be dropped silently: fail loudly.
         run: |
-          git config user.name "sokuhou-bot"
-          git config user.email "sokuhou-bot@users.noreply.github.com"
-          git add data
-          if git diff --cached --quiet; then
-            echo "no changes"
-          else
-            git commit -m "data: fire dispatch update"
-            git pull --rebase origin main
-            git push
+          if [ -n "$(git status --porcelain data)" ]; then
+            echo "data/ changed but this workflow no longer pushes (D52); wire it to the PR flow"
+            git status --porcelain data
+            exit 1
           fi
       - name: Fail if any source failed
         if: steps.collect.outcome == 'failure'
