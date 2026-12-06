@@ -5,13 +5,16 @@ name: yorokobu-voice
 # Only the owner's PC holds the private key (~/.sokuhou/inbox_private.pem); the routine reads them there with `python -m sites.yorokobu.voice read --mark` and `analyze`.
 # Needs the repository secrets XSERVER_SSH_KEY, XSERVER_HOST and XSERVER_USER (the same ones the deploy job uses).
 
+# Nothing is committed here (owner 2026-11-30: visitor messages never go into the repository; they stay on the server), so this workflow has read-only access to the repository.
+# If a decision ever puts restored data into the repository, do NOT add git push here: push a branch pr/data-<name>-<time> and let auto-pr -> check -> merge-and-deploy take it (D52), and give this workflow only the permission that push needs.
+
 on:
   schedule:
     - cron: "41 */6 * * *"   # minute 41: not on the hour, when the deploys and the other timers connect to the same server
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: data-commit
@@ -60,15 +63,3 @@ jobs:
             openssl smime -encrypt -aes256 -binary -in new_voice.jsonl -out "data/inbox/yorokobu-voice-$stamp.p7m" -outform DER sokuhou/inbox_cert.pem
           fi
           rm -f raw_voice.txt new_voice.jsonl
-      - name: Commit
-        run: |
-          git config user.name "sokuhou-bot"
-          git config user.email "sokuhou-bot@users.noreply.github.com"
-          echo 'owner 2026-11-30: visitor messages are never committed to the repository; they stay on the server'
-          if git diff --cached --quiet; then
-            echo "no new sentences"
-          else
-            git commit -m "data: yorokobu concierge sentences (encrypted)"
-            git pull --rebase origin main
-            git push
-          fi
