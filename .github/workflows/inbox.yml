@@ -5,13 +5,16 @@ name: inbox
 # the messages there with `python -m sokuhou.inbox read`.  Messages stay on the server too (<site folder>/inbox/*.jsonl).
 # Needs the repository secrets XSERVER_SSH_KEY, XSERVER_HOST and XSERVER_USER (the same ones the deploy job uses).
 
+# Nothing is committed here (owner 2026-11-30: visitor messages never go into the repository; they stay on the server), so this workflow has read-only access to the repository.
+# If a decision ever puts restored data into the repository, do NOT add git push here: push a branch pr/data-<name>-<time> and let auto-pr -> check -> merge-and-deploy take it (D52), and give this workflow only the permission that push needs.
+
 on:
   schedule:
     - cron: "50 18 * * *"   # 03:50 JST, before the daily factory routine
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: data-commit
@@ -62,15 +65,3 @@ jobs:
             fi
           done
           rm -f raw_*.txt new_*.jsonl
-      - name: Commit
-        run: |
-          git config user.name "sokuhou-bot"
-          git config user.email "sokuhou-bot@users.noreply.github.com"
-          echo 'owner 2026-11-30: visitor messages are never committed to the repository; they stay on the server'
-          if git diff --cached --quiet; then
-            echo "no new messages"
-          else
-            git commit -m "data: inbox (encrypted)"
-            git pull --rebase origin main
-            git push
-          fi
