@@ -82,13 +82,13 @@ class MonthStayTest(unittest.TestCase):
         self.assertNotIn("ハロウィン", t)
 
     def test_no_link_without_an_entry_or_without_the_file(self):
-        self.assertEqual(build.month_stay_section(self.C, [{"slug": "mothers-day", "name": "母の日"}]), "")
+        self.assertEqual(build.month_stay_section(self.C, [{"slug": "halloween", "name": "ハロウィン"}]), "")
         self.assertEqual(build.month_stay_section({}, [{"slug": "respect-for-aged-day", "name": "敬老の日"}]), "")
 
-    def test_the_real_content_puts_the_link_on_august_and_september_only(self):
+    def test_the_real_content_puts_the_link_on_the_months_of_the_four_occasions(self):
         c = content.load()
         got = [m for m in range(1, 13) if build.month_stay_section(c, build.month_content(c, m, TODAY)["occ"])]
-        self.assertEqual(got, [8, 9])
+        self.assertEqual(got, [4, 5, 6, 8, 9])
 
 
 class MonthReadsTest(unittest.TestCase):

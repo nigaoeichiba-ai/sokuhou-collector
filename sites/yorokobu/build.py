@@ -1809,6 +1809,13 @@ def message_hub_page(d: dict, cfg: dict, preview: bool) -> str:
     return page(cfg, preview, path="/message/", title=f"プレゼントに添えるメッセージ例文集 | {cfg['site_name']}", description=lead, body=body)
 
 
+def travel_msg_link(c: dict, slug: str) -> str:
+    """On /message/<occasion>/: a link to the stay messages of /travel/, only when that occasion has them (travel_messages.json) and is listed there."""
+    if slug not in c.get("travel_messages", {}) or slug not in TRAVEL_OCCASIONS:
+        return ""
+    return f'<p><a href="/travel/">宿泊や旅行を贈るときの一言メッセージ例(旅行・宿泊を贈る)</a></p>'
+
+
 def message_page(d: dict, cfg: dict, preview: bool, slug: str) -> str:
     c = d["c"]
     o, m = c["occ"][slug], c["messages"][slug]
@@ -1830,7 +1837,7 @@ def message_page(d: dict, cfg: dict, preview: bool, slug: str) -> str:
 <section style="margin-top:44px"><h2><span class="scribble">最後に添える一言</span></h2><ul class="msg-list">{closing}</ul></section>
 <section class="avoid" style="margin-top:44px"><h2><span class="scribble">言葉を選ぶときに気をつけたいこと</span></h2>{ul(m["manners"], "warn")}</section>
 <section style="margin-top:44px"><h2><span class="scribble">贈るものを探す</span></h2>
-<p><a class="btn" href="/occasion/{slug}/">{esc(o["name"])}のプレゼントを探す</a></p>{guide_link(c, slug)}</section>
+<p><a class="btn" href="/occasion/{slug}/">{esc(o["name"])}のプレゼントを探す</a></p>{guide_link(c, slug)}{travel_msg_link(c, slug)}</section>
 {amazon_more(cfg, o["name"] + " プレゼント", o["name"] + "に贈るものをAmazonで探す")}
 {related}"""
     return page(cfg, preview, path=f"/message/{slug}/", title=f"{o['name']}のメッセージ例文集 | {cfg['site_name']}", description=lead[:110], body=body,

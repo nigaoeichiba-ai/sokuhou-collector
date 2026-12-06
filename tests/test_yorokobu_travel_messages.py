@@ -73,11 +73,27 @@ class TravelMessagesTest(unittest.TestCase):
         c = content.load(self.d)
         self.assertEqual(c["travel_messages"], {})
 
-    def test_the_real_file_covers_the_two_occasions_and_every_line_is_a_plain_sentence(self):
+    def test_the_real_file_covers_the_four_occasions_and_every_line_is_a_plain_sentence(self):
         data = json.loads((REAL / "travel_messages.json").read_text(encoding="utf-8"))["travel_messages"]
-        self.assertEqual([m["occasion"] for m in data], ["respect-for-aged-day", "wedding-anniversary"])
+        self.assertEqual([m["occasion"] for m in data], ["respect-for-aged-day", "wedding-anniversary", "mothers-day", "fathers-day"])
         for m in data:
             for s in m["sets"]:
                 for ln in s["lines"]:
                     self.assertTrue(ln.endswith(("。", "ね。")), ln)
                     self.assertLessEqual(len(ln), 60, ln)
+
+
+class TravelMessageLinkTest(unittest.TestCase):
+    """/message/<行事>/ links to /travel/ only for an occasion that has stay messages."""
+    def test_link_only_for_occasions_with_travel_messages(self):
+        c = {"travel_messages": {"mothers-day": {}}}
+        self.assertIn('href="/travel/"', build.travel_msg_link(c, "mothers-day"))
+        self.assertEqual(build.travel_msg_link(c, "birthday"), "")
+        self.assertEqual(build.travel_msg_link({}, "mothers-day"), "")
+        self.assertEqual(build.travel_msg_link({"travel_messages": {"birthday": {}}}, "birthday"), "")      # not listed on /travel/
+
+    def test_real_site_message_pages_link_to_travel(self):
+        data = json.loads((REAL / "travel_messages.json").read_text(encoding="utf-8"))["travel_messages"]
+        c = {"travel_messages": {m["occasion"]: m for m in data}}
+        for slug in build.TRAVEL_OCCASIONS:
+            self.assertIn('href="/travel/"', build.travel_msg_link(c, slug))
