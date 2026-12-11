@@ -50,6 +50,17 @@ class BuildTest(unittest.TestCase):
         self.assertTrue("5月9日" in month)
         self.assertFalse("5月9日<small>(あと" in month)
 
+    def test_a_season_that_is_on_is_not_counted_to_next_year(self):
+        o = {"slug": "oseibo", "name": "お歳暮", "timing": "12月上旬から20日ごろまで。"}
+        on = build.season_tile(o, date(2026, 12, 11))
+        self.assertIn("いまが時期(12月20日ごろまで)・", on)
+        self.assertNotIn("あと355日", on)
+        self.assertIn("あと345日(12月1日)・", build.season_tile(o, date(2026, 12, 21)))       # over: the next one is next year's
+
+    def test_the_filter_box_needs_a_card_to_filter(self):
+        self.assertFalse(build.has_filterable("", ""))                                  # all in 「まず見たい」: this showed 「0点を表示中」
+        self.assertTrue(build.has_filterable('<article><li class="item" data-tier="a">', ""))
+
 
 if __name__ == "__main__":
     unittest.main()

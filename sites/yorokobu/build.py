@@ -715,7 +715,7 @@ def listing(d: dict, cfg: dict, p: dict, heading: str) -> tuple[str, str, dict |
 <option value="rating">評価が高い順</option><option value="price-asc">価格が安い順</option><option value="price-desc">価格が高い順</option></select></label></div>'''
                 if len(grid_items) + (1 if own else 0) >= 2 else "")
     controls = rest = ""
-    if union:
+    if union and has_filterable(cards_html, li):
         # the filters sit BEFORE the cards they work on (the cards of the proposals and the list of the rest; the first four are not filtered)
         controls = f"""<section class="browse" id="browse"><div class="sec-title"><span class="tag">絞り込み</span><h2>条件で絞って比べる</h2></div>
 {bird_say("navi-map", "予算や種類を選ぶと下の商品からぴったりのものだけを表示します。", "navigator")}
@@ -730,6 +730,8 @@ def listing(d: dict, cfg: dict, p: dict, heading: str) -> tuple[str, str, dict |
                     f'<ul class="items grid-all">{li}</ul>{freshness(d)}</section>')
         else:
             rest = freshness(d)      # the proposals alone show prices too, so Rakuten's price-time notice is due (weekly review 2026-11-02: 3 theme pages had none)
+    elif union:
+        rest = freshness(d)          # everything is in 「まず見たい」: nothing to filter (the box would only say 「0点を表示中」), the prices still need the notice
     else:
         rest = '<section class="browse"><p class="notice">いま表示できる商品がありません。</p></section>'
     gm = gift_map(key, ideas, d["c"]["map_tags"], shown_ideas)
@@ -1242,9 +1244,20 @@ def next_fixed(slug: str, today: date) -> date | None:
     return next((x for x in days if x >= today), None)
 
 
+SEASON_ENDS = {"ochugen": (7, 1, 8, 15), "oseibo": (12, 1, 12, 20)}     # seasons, not days: (first month, day, last month, day), as the occasion's own 「timing」 says
+
+
+def has_filterable(cards_html: str, li: str) -> bool:
+    """Is there a card the 絞り込み box can work on?  (The cards of 「まず見たい」 are not filtered.)"""
+    return '<li class="item"' in cards_html + li
+
+
 def season_tile(o: dict, today: date) -> str:
     when = next_fixed(o["slug"], today)
     lead = f"{countdown(when, today)}({when.month}月{when.day}日)・" if when else ""
+    ends = SEASON_ENDS.get(o["slug"])
+    if ends and (ends[0], ends[1]) <= (today.month, today.day) <= (ends[2], ends[3]):
+        lead = f"いまが時期({ends[2]}月{ends[3]}日ごろまで)・"          # not 「あと355日」, which counts to next year's first day
     return tile(f'/occasion/{o["slug"]}/', "occasion", o["slug"], o["name"], lead + o["timing"][:30] + "…", wide=True)
 
 
