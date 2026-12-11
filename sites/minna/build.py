@@ -1082,7 +1082,7 @@ def tag_hub(cfg, preview, items, tags: list[str]) -> str:
         f'<section style="margin-top:36px" id="tag-{k}"><h2><span class="scribble">{esc(n)}</span></h2><nav class="chips">'
         + "".join(f'<a href="{tag_url(t)}">{esc(t)}({c})</a>' for t, c in sorted(groups[n], key=lambda x: (-x[1], x[0]))) + "</nav></section>"
         for k, n in enumerate(order))
-    body = f"""{crumbs([("トップ", "/"), ("キーワード", None)])}
+    body = f"""{crumbs([("トップ", "/"), ("イラスト", "/illust/"), ("キーワード", None)])}
 <h1>キーワードからイラストを探す</h1>
 <p class="lead">イラストに付いているキーワードのうち、{MIN_TAG}点以上あるものを{len(tags)}語、五十音の行ごとにまとめました。カッコの中は、その語のイラストの点数です。無料・商用OK・クレジット不要です。</p>
 <p>漢字や英数字で始まる語は読みが分からないので、まとめて最後に置いています。語が見つからないときは、<a href="/search/">イラストを検索</a>してください。</p>
