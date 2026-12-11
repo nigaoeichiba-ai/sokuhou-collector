@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-09T05:43:14.549683+00:00",
+ "fetched_at": "2026-12-11T21:19:38.194560+00:00",
  "source": "https://api.jgrants-portal.go.jp/exp/v1/public/subsidies",
  "subsidies": [
   {
@@ -1107,6 +1107,18 @@
    "title": "東広島市小児科新規開業支援事業補助金"
   },
   {
+   "acceptance_end_datetime": "2027-01-29T09:00:00.000Z",
+   "acceptance_start_datetime": "2026-12-11T03:00:00.000Z",
+   "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000004MkbNUAS",
+   "id": "a0WfQ000004MkbNUAS",
+   "institution_name": "令和８年度GX戦略地域制度におけるコンビナート等再生に向けた事業化促進事業（コンビナート等再生Pre-FEED補助金）",
+   "name": "S-00010083",
+   "subsidy_max_limit": 0,
+   "target_area_search": "全国",
+   "target_number_of_employees": "従業員数の制約なし",
+   "title": "【事前着手届出】令和８年度GX戦略地域制度におけるコンビナート等再生に向けた事業化促進事業（二次公募 コンビナート等再生Pre-FEED補助金）"
+  },
+  {
    "acceptance_end_datetime": "2027-02-28T14:59:00.000Z",
    "acceptance_start_datetime": "2026-07-29T00:00:00.000Z",
    "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDdm6MAD",
@@ -1407,6 +1419,18 @@
    "title": "【久留米市】中小企業先端設備等導入支援補助金（令和8年度）"
   },
   {
+   "acceptance_end_datetime": "2027-02-08T07:00:00.000Z",
+   "acceptance_start_datetime": "2026-12-11T07:00:00.000Z",
+   "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000004PHPxUAO",
+   "id": "a0WfQ000004PHPxUAO",
+   "institution_name": "令和８年度二酸化炭素排出抑制対策事業費等補助金 脱炭素型循環経済システム構築促進事業 （うち、プラスチック等資源循環システム構築実証事業）",
+   "name": "S-00010100",
+   "subsidy_max_limit": 0,
+   "target_area_search": "全国 / 北海道 / 青森県 / 岩手県 / 宮城県 / 秋田県 / 山形県 / 福島県 / 茨城県 / 栃木県 / 群馬県 / 埼玉県 / 千葉県 / 東京都 / 神奈川県 / 新潟県 / 山梨県 / 長野県 / 富山県 / 石川県 / 福井県 / 岐阜県 / 静岡県 / 愛知県 / 三重県 / 滋賀県 / 京都府 / 大阪府 / 兵庫県 / 奈良県 / 和歌山県 / 鳥取県 / 島根県 / 岡山県 / 広島県 / 山口県 / 徳島県 / 香川県 / 愛媛県 / 高知県 / 福岡県 / 佐賀県 / 長崎県 / 熊本県 / 大分県 / 宮崎県 / 鹿児島県 / 沖縄県",
+   "target_number_of_employees": "従業員数の制約なし",
+   "title": "【応募事業者】令和８年度 プラスチック等資源循環システム構築実証事業　＜四次公募＞"
+  },
+  {
    "acceptance_end_datetime": "2027-02-26T08:00:00.000Z",
    "acceptance_start_datetime": "2026-06-04T00:00:00.000Z",
    "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDYCmMAP",
@@ -1539,6 +1563,18 @@
    "title": "成田空港の次代を担う若者の奨学金返還支援事業補助金"
   },
   {
+   "acceptance_end_datetime": "2027-01-29T09:00:00.000Z",
+   "acceptance_start_datetime": "2026-12-11T03:00:00.000Z",
+   "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000004MnxRUAS",
+   "id": "a0WfQ000004MnxRUAS",
+   "institution_name": "令和８年度GX戦略地域制度におけるコンビナート等再生に向けた事業化促進事業（コンビナート等再生Pre-FEED補助金）",
+   "name": "S-00010084",
+   "subsidy_max_limit": 2766000000,
+   "target_area_search": "全国",
+   "target_number_of_employees": "従業員数の制約なし",
+   "title": "令和8年度「GX戦略地域制度におけるコンビナート等再生に向けた 事業化促進事業」に係る間接補助事業者の公募（二次公募 コンビナート等再生Pre-FEED補助金）"
+  },
+  {
    "acceptance_end_datetime": "2026-12-15T08:00:00.000Z",
    "acceptance_start_datetime": "2026-11-02T08:00:00.000Z",
    "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000003iibVUAQ",
@@ -1561,6 +1597,30 @@
    "target_area_search": "全国",
    "target_number_of_employees": "20名以下",
    "title": "小規模事業者持続化補助金＜創業型＞ 第４回受付締切"
+  },
+  {
+   "acceptance_end_datetime": "2026-12-17T08:00:00.000Z",
+   "acceptance_start_datetime": "2026-12-11T01:00:00.000Z",
+   "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000003l4EXUAY",
+   "id": "a0WfQ000003l4EXUAY",
+   "institution_name": "令和8年度先端医療機器アクセラレーションプロジェクト補助金（継続）",
+   "name": "S-00009954",
+   "subsidy_max_limit": 100000000,
+   "target_area_search": "東京都",
+   "target_number_of_employees": "300名以下",
+   "title": "令和８年度先端医療機器アクセラレーションプロジェクト補助事業（継続）"
+  },
+  {
+   "acceptance_end_datetime": "2026-12-17T08:00:00.000Z",
+   "acceptance_start_datetime": "2026-12-11T01:00:00.000Z",
+   "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000003l0m2UAA",
+   "id": "a0WfQ000003l0m2UAA",
+   "institution_name": "令和8年度先端医療機器アクセラレーションプロジェクト補助金（継続）",
+   "name": "S-00009953",
+   "subsidy_max_limit": 100000000,
+   "target_area_search": "東京都",
+   "target_number_of_employees": "300名以下",
+   "title": "令和８年度先端医療機器アクセラレーションプロジェクト補助事業（新規）"
   },
   {
    "acceptance_end_datetime": "2027-01-29T07:30:00.000Z",
@@ -1635,5 +1695,5 @@
    "title": "【農産園芸課向け】都城市農業資材等価格高騰緊急支援事業費補助金（令和８年度）"
   }
  ],
- "total": 136
+ "total": 141
 }
