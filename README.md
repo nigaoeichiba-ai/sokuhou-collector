@@ -1,5 +1,7 @@
 # sokuhou-collector
 
+[![On GitHub's Eye View](https://img.shields.io/badge/on-GitHub's_Eye_View-39d0ff)](https://johnnythetank.github.io/githubs-eye-view/#layers=japan-bear-sightings)
+
 Collects publicly available official information and normalizes it to JSON.
 Each source is one module under `sokuhou/sources/` that exposes `parse()` (pure, tested against saved snapshots) and `collect()` (one polite HTTP request).
 
