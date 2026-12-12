@@ -1127,7 +1127,7 @@ def series_head_title(s: dict) -> str:
 
 # Sets a visitor uses together, whatever their genre: (heading, slugs or prefix*).  A set of a family links to the others of it (Search Console 2026-11-26: the year-end greeting sets did not
 # link to each other, because the "other sets of the genre" block stops at eight).
-SET_FAMILIES = (("年末年始のあいさつで一緒に使うセット", ("oseibo-reijo-wa", "oseibo-gifts-flat", "nenga-jimai-flat", "mochu-flowers-watercolor", "nenga-frames-*")),
+SET_FAMILIES = (("年末年始のあいさつで一緒に使うセット", ("oseibo-reijo-wa", "oseibo-gifts-flat", "nenga-jimai-flat", "mochu-flowers-watercolor", "nenga-frames-*", "eto-sheep-*")),
                 ("月と季節で選ぶ花のセット", ("birth-flowers-linecolor", "winter-flowers-linecolor")),)
 
 
