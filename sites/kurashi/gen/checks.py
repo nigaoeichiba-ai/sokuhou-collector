@@ -20,6 +20,9 @@ TOKUSHU_SEEN = "2026-12-01"
 
 # day -> the pages whose dates were compared with the sources that day
 CHECKED_ON = {
+    "2026-12-12": [
+        "/nengajo/",
+    ],
     "2026-12-11": [
         "/nengajo/",
     ],

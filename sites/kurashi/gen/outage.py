@@ -5,7 +5,7 @@ while SEEN is set (the failed fetch stays open in the private fetch log until th
 """
 from __future__ import annotations
 
-SEEN = "12月11日"
+SEEN = "12月12日"
 PAGES = ("/nenmatsu-chosei/", "/month/12/", "/kakutei-shinkoku/junbi/", "/kakutei-shinkoku/kanpu/")
 EXTRA = {"/nenmatsu-chosei/": "年末調整の用紙は、勤務先から配られたものを使いましょう。"}
 
@@ -18,7 +18,7 @@ def add(page: dict) -> None:
         "h2": f"国税庁のホームページは一時停止中です({SEEN}確認)",
         "paras": [
             f"2026年12月9日から、国税庁のホームページとe-Taxのホームページが停止しています。不審な通信が見つかったため、機器のメンテナンスをしていると案内されています。{SEEN}の時点で、再開の日は示されていません。",
-            "確定申告書等作成コーナーは使えます。e-Taxへのログインと、申告書や申請書の送信もできます。",
+            "停止中も、e-Taxを利用できる時間内なら、ログイン、申告書や申請書の送信、確定申告書等作成コーナーの利用ができます。ただし、12月12日(土)午前0時から12月14日(月)午前8時30分までは、定期メンテナンスのためe-Taxを利用できません。",
             EXTRA.get(page["path"], "") + "制度の説明や様式をインターネットで調べる予定だった人は、再開を待ちましょう。急ぐときは、税務署に聞けます。",
         ],
     })
