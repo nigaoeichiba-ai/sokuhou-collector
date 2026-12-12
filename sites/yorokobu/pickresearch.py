@@ -26,7 +26,16 @@ from sites.yorokobu import features as feats  # noqa: E402
 
 WORK = ROOT.parent / "sokuhou-sites" / "work" / "picks"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
-KEY_LINES = re.compile(r"内容量|賞味期限|消費期限|保存方法|サイズ|重量|原材料|アレルゲン|アレルギー|のし|ラッピング|包装|配送|送料|素材|容量|対象年齢|産地|製造者|販売者|名称|冷凍|冷蔵|常温|総合評価|評価 ")
+KEY_LINES = re.compile(r"内容量|賞味期限|消費期限|保存方法|サイズ|重量|原材料|アレルゲン|アレルギー|のし|ラッピング|包装|配送|送料|素材|容量|対象年齢|産地|製造者|販売者|名称|冷凍|冷蔵|常温|総合評価|評価 |セット内容|商品内容|お届け内容")
+# A table on a shop's page often puts the label and its value on different lines (cells hold <p>, <br> or a table of their own).  These words, standing alone on a line,
+# are labels: the lines after one are its value, up to the next label.
+LABELS = ("内容量|内容|賞味期限|消費期限|保存方法|サイズ|本体サイズ|重量|重さ|原材料名|原材料|アレルゲン|アレルギー|アレルギー物質|アレルギー表示|特定原材料|のし|熨斗|ラッピング|包装|配送|配送方法|送料|素材|材質|容量|対象年齢|"
+          "産地|原産国|原産地|製造者|製造元|販売者|販売元|名称|品名|セット内容|商品内容|お届け内容|商品説明|お手入れ|付属品|仕様|備考|注意事項|カラー|型番|品番|温度帯|配送温度")
+BARE_LABEL = re.compile(rf"^[\s【\[■◆●〇○◎▼▽★☆<＜《（(]*(?:{LABELS})[\s】\]>＞》）):：／/]*$")
+STARTS_LABEL = re.compile(rf"^[\s【\[■◆●〇○◎▼▽★☆<＜《（(]*(?:{LABELS})")
+NEXT_LABEL = re.compile(rf"^[\s【\[■◆●〇○◎▼▽★☆<＜《（(]*(?:{LABELS})(?:[\s】\]>＞》）):：／/]|$)")     # a line that begins the next row of the table
+ITEM_LINE = re.compile(r"^[・･\-*※]|[0-9０-９]\s*(?:個|枚|袋|本|箱|缶|瓶|食|粒|切|包|点|種|[x×]|g|kg|ml|mL|L|cm|mm|グラム|ミリ)")
+VALUE_LINES = 12                       # the most lines taken as one label's value
 
 
 def visible_text(raw: str) -> str:
@@ -42,6 +51,34 @@ def fetch_page(url: str) -> str:
     m = re.search(rb"charset=([A-Za-z0-9_\-]+)", body[:3000])
     enc = {"euc-jp": "euc_jp", "shift_jis": "cp932", "x-sjis": "cp932"}.get((m.group(1).decode() if m else "utf-8").lower(), (m.group(1).decode() if m else "utf-8").lower())
     return visible_text(body.decode(enc, "ignore"))
+
+
+def key_lines(text: str) -> list[str]:
+    """The lines that answer "how much, how long, what in it": every line with a key word, and the value lines under a label.  A label alone on its line takes the
+    following lines up to the next label; a label with a value on its line takes the list lines (・, numbers with a unit) that go on under it."""
+    lines = [l.strip() for l in text.splitlines() if l.strip()]
+    out: list[str] = []
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        bare = bool(BARE_LABEL.match(line))
+        if not (bare or KEY_LINES.search(line)):
+            i += 1
+            continue
+        value: list[str] = []
+        j = i + 1
+        if bare or STARTS_LABEL.match(line):
+            while j < len(lines) and len(value) < VALUE_LINES and not NEXT_LABEL.match(lines[j]) and (bare or (ITEM_LINE.search(lines[j]) and not KEY_LINES.search(lines[j]))):
+                value.append(lines[j][:200])
+                j += 1
+        out.append(f"{line[:200]}: {' / '.join(value)}" if bare and value else " / ".join([line[:200], *value]))
+        i = j
+    return out
+
+
+def clip(text: str, limit: int = 8000) -> str:
+    """Never cut in silence: say that there is more, in the saved file."""
+    return text if len(text) <= limit else text[:limit] + "\n…(続きは保存した本文ファイルを読む)"
 
 
 def item_url(code: str, ranking: dict) -> str | None:
@@ -184,7 +221,7 @@ def main() -> None:
         text = fetch_page(url)
         (WORK / (code.replace(":", "_") + ".txt")).write_text(text, encoding="utf-8")
         print(f"===== {code} {url} ({len(text)} chars)")
-        print("\n".join(l.strip()[:200] for l in text.splitlines() if KEY_LINES.search(l))[:3500])
+        print(clip("\n".join(key_lines(text))))
 
 
 if __name__ == "__main__":
