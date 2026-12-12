@@ -407,12 +407,15 @@ def save_rewrites(site: str, entries: list[dict]) -> None:
     f.parent.mkdir(parents=True, exist_ok=True)
     entries = sorted(entries, key=lambda e: (e["added"], e["from"]))
     private = private_style_path("rewrites", site)
-    if private is not None:                                  # a line that holds a product name or a code goes to the private file, never to the public one
+    if private is not None:                                  # a line with a product name, a code, or wording found only in the private content goes to the private file, never to the public one
         from sites.yorokobu import privatecontent as pc
+        from sokuhou import styleprivate
         ids = pc.identifiers()
         words = ids["asin"] | ids["code"] | ids["name"]
         kept = {e["from"] for e in _entries(private)}
-        secret = [e for e in entries if e["from"] in kept or any(w in e["from"] or w in e.get("to", "") for w in words)]
+        index = styleprivate.load_index()                    # None: there is no private content here to quote from
+        quoted = {e["from"] for e in styleprivate.quoting(entries, index)} if index else set()
+        secret = [e for e in entries if e["from"] in kept or e["from"] in quoted or any(w in e["from"] or w in e.get("to", "") for w in words)]
         entries = [e for e in entries if e not in secret]
         if secret or private.exists():
             private.parent.mkdir(parents=True, exist_ok=True)

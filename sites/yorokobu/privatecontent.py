@@ -490,7 +490,9 @@ def main(argv: list[str] | None = None) -> int:
             for p, h in sorted(hits.items()):
                 print(p, h)
             print(f"{len(hits)} tracked file(s) hold an identifier or a name of the private content")
-            return 1 if hits else 0
+            from sokuhou import styleprivate                  # 2026-12-12: headings and descriptions of the private files in the public dictionary
+            quoted = styleprivate.main(["check"]) if (ROOT / styleprivate.DICTIONARY).is_file() else 0
+            return 1 if hits or quoted else 0
     except PrivateContentError as e:
         print(f"privatecontent: {e}")
         return 2
