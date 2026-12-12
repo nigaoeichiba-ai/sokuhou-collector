@@ -74,6 +74,7 @@ const AMAZON_LINKS={
  'ドローン 国家資格 テキスト':'https://www.amazon.co.jp/s?k=%E3%83%89%E3%83%AD%E3%83%BC%E3%83%B3%20%E5%9B%BD%E5%AE%B6%E8%B3%87%E6%A0%BC%20%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22',
  'メンタルヘルス・マネジメント検定 公式テキスト':'https://www.amazon.co.jp/s?k=%E3%83%A1%E3%83%B3%E3%82%BF%E3%83%AB%E3%83%98%E3%83%AB%E3%82%B9%E3%83%BB%E3%83%9E%E3%83%8D%E3%82%B8%E3%83%A1%E3%83%B3%E3%83%88%E6%A4%9C%E5%AE%9A%20%E5%85%AC%E5%BC%8F%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22',
  '知的財産管理技能検定 過去問':'https://www.amazon.co.jp/s?k=%E7%9F%A5%E7%9A%84%E8%B2%A1%E7%94%A3%E7%AE%A1%E7%90%86%E6%8A%80%E8%83%BD%E6%A4%9C%E5%AE%9A%20%E9%81%8E%E5%8E%BB%E5%95%8F&tag=amazonmacs-22',
+ '管理栄養士国家試験 過去問':'https://www.amazon.co.jp/s?k=%E7%AE%A1%E7%90%86%E6%A0%84%E9%A4%8A%E5%A3%AB%E5%9B%BD%E5%AE%B6%E8%A9%A6%E9%A8%93%20%E9%81%8E%E5%8E%BB%E5%95%8F&tag=amazonmacs-22',
  '資格試験 テキスト':'https://www.amazon.co.jp/s?k=%E8%B3%87%E6%A0%BC%E8%A9%A6%E9%A8%93%20%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22'
 };
 export const amazonUrl=word=>{const a=AMAZON_LINKS[word];if(!a)throw new Error('no Amazon address for: '+word);return a;};
@@ -122,6 +123,7 @@ export const GROUPS={
  nihongo:{name:'日本語教員試験',word:'資格試験 テキスト',amazon:'日本語教員試験 テキスト'},
  drone:{name:'ドローンの国家資格',word:'資格試験 テキスト',amazon:'ドローン 国家資格 テキスト'},
  shienshi:{name:'情報処理安全確保支援士試験',word:'資格試験 テキスト'},
+ kanrieiyoshi:{name:'管理栄養士国家試験',word:'資格試験 テキスト',amazon:'管理栄養士国家試験 過去問'},
  // supplies for the day of the welfare national exams (the admission-ticket page)
  shakaigoods:{name:'社会福祉士国家試験',word:'マークシート 鉛筆 HB 試験用',also:'アナログ 腕時計 試験用',goods:'当日の鉛筆と時計を探すなら',note:'鉛筆はHBを選びます。時計は、通信や辞書などの機能がないものにしましょう。',agaroot:'ag-sogo'},
  // supplies for the day of the public high school exams (the belongings page, 2026-12-09)
