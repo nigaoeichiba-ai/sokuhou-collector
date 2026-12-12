@@ -121,6 +121,8 @@ export const config={
  'touroku-hanbaisha-goukakugo-tetsuzuki':{parent:'/yomimono/',art:'decided',related:['ids:touroku-tokyo-2027,touroku-tokyo-2026'],pr:'touroku',prAfter:'合格したら今週やること'},
  'osaka-koko-nyushi-2027':{parent:'/nyushi/',art:'family',related:['ids:koko-osaka'],live:{scope:'ids:koko-osaka',types:['deadline','exam','result'],limit:12,heading:'大阪府のこれからの日程'},pr:'koko',prAfter:'12月から3月にやること'},
  'kanri-eiyoshi-kokushi-2027':{parent:'/yomimono/',art:'decided',related:[FEATURED],pr:'kanrieiyoshi',prAfter:'2月28日までの勉強の進め方'},
+ 'lasalle-koko-nyushi-2027':{parent:'/nyushi/',art:'family',related:['ids:koko-kagoshima'],pr:'kokoshiritsu',prAfter:'次にやること'},
+ 'kaisei-koko-nyushi-2027':{parent:'/nyushi/',art:'family',related:['ids:koko-tokyo'],pr:'kokoshiritsu',prAfter:'次にやること'},
  'komuin':{parent:'/schedule/',art:'decided',related:['fam:komuin'],live:{scope:'fam:komuin',types:['deadline','exam','result'],limit:10},pr:'komuin'},
  'method':{parent:'/yomimono/',art:'decided',related:[FEATURED]},
  'minkan':{parent:'/schedule/',art:'decided',related:['fam:toeic','fam:kanken','ids:itpassport-cbt,fe-cbt'],live:{scope:['ids:toeic,toeic-20261206,toeic-20261219,toeic-20270124,toeic-20270214,toeic-20270306,toeic-20270314','fam:kanken'],types:['deadline','exam'],limit:16},pr:'toeic'},
