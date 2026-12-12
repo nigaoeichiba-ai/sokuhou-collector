@@ -54,6 +54,13 @@ class FreshTest(unittest.TestCase):
         c = {**self.c, "daily": days, "features": features}
         self.assertIn("shop:1b", F.missing(c, d)[0])
 
+    def test_the_alternatives_of_an_article_are_looked_up_too(self):          # 2026-12-12: the product's shop was closed and the page had no purchase link at all
+        days = [{"date": f"2026-10-{n:02d}", "rakuten": [{"code": f"shop:{n}-{i}"} for i in range(1, 4)]} for n in range(30, 0, -1)]
+        features = [{"ref": "r1", "date": "2026-10-01", "alts": ["r3", "a1", "r9", "r1"]}]
+        without = F.dp.rakuten_codes(days, limit=5)
+        self.assertNotIn("shop:1-3", without)                                   # negative example: the window alone drops the old article's alternative
+        self.assertEqual(F.dp.rakuten_codes(days, limit=5, features=features), without + ["shop:1-1", "shop:1-3"])
+
     def test_new_daily_items_are_looked_up_one_by_one_and_added(self):
         d = data_for(self.c)
         new = sorted(d["daily"])[:2]

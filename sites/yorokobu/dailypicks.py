@@ -149,16 +149,18 @@ def load_days(directory: Path = DAILY_DIR) -> list[dict]:
 
 
 def rakuten_codes(days: list[dict], limit: int = 45, features: list[dict] | None = None) -> list[str]:
-    """The Rakuten item codes that the daily refresh looks up again: the newest `limit` days, and the product of every feature article whatever its age (the article stays
-    published, so its page needs today's answer; 2026-12-08: the 14 articles older than the window showed no picture and no price)."""
+    """The Rakuten item codes that the daily refresh looks up again: the newest `limit` days, and the product and the alternatives of every feature article whatever its age
+    (the article stays published, so its page needs today's answer; 2026-12-08: the 14 articles older than the window showed no picture and no price; 2026-12-12: an article
+    whose product's shop was closed had no purchase link at all because its alternatives were not looked up)."""
     codes = [e["code"] for day in days[:limit] for e in day["rakuten"]]
     by_date = {day.get("date"): day for day in days}
     for f in features or []:
-        ref, rows = f.get("ref", ""), (by_date.get(f.get("date")) or {}).get("rakuten") or []
-        if ref[:1] == "r" and ref[1:].isdigit() and 0 < int(ref[1:]) <= len(rows):
-            code = rows[int(ref[1:]) - 1]["code"]
-            if code not in codes:
-                codes.append(code)
+        rows = (by_date.get(f.get("date")) or {}).get("rakuten") or []
+        for ref in [f.get("ref", "")] + list(f.get("alts") or []):
+            if ref[:1] == "r" and ref[1:].isdigit() and 0 < int(ref[1:]) <= len(rows):
+                code = rows[int(ref[1:]) - 1]["code"]
+                if code not in codes:
+                    codes.append(code)
     return codes
 
 
