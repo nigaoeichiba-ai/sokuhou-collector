@@ -67,6 +67,11 @@ def problems(pages: dict[str, str]) -> list[str]:
     return bad
 
 
+def official_only(pages: dict[str, str]) -> list[str]:
+    """Owner 2026-11-12: the screen says nothing is confirmed only by an official source (the one general sentence about many sources stays)."""
+    return [p for p, h in pages.items() if "公式で確認" in h]
+
+
 class SeoTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -104,6 +109,11 @@ class SeoTest(unittest.TestCase):
         self.assertGreaterEqual(seen, 20)
         # negative: the titles as they were (the pages' own h1) do name advertisers, so the check above has something to catch
         self.assertTrue(any(n in "お名前.comのドメイン移管キャッシュバック" for n in names))
+
+    def test_no_page_says_only_official_sources_count(self):
+        self.assertEqual(official_only(self.pages), [])
+        # negative: the sentence the product pages carried until 2026-12-12 is caught
+        self.assertEqual(official_only({"/x/": '<div class="notice">公式で確認できた対象情報と条件を整理するページです。</div>'}), ["/x/"])
 
     def test_negative_each_finding_is_caught(self):
         dup = dict(self.pages)
