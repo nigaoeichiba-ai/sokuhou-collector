@@ -1,0 +1,86 @@
+{
+ "slug": "shogatsu-kazari-realistic",
+ "title": "お正月飾りと祝い膳(リアルなタッチ)",
+ "subject": "",
+ "genre": "eto",
+ "touch": "realistic",
+ "title_fmt": "{ja}",
+ "subject_en": "Realistic detailed illustration style of Japanese New Year decorations and celebratory foods, true-to-life shapes and natural colours, soft painted shading on the subject only, each ONE object centred, no scene or background. Outlines are closed and darker than the fill; light parts (paper, rice cake, white streamers, plates) are warm cream (#FFF6E0) or tinted, never pure white. No letters, no text, no logos.",
+ "lead": "門松・鏡餅・しめ飾り・破魔矢・羽子板・おせち・お雑煮など、お正月の飾りと祝い膳を実物に近いタッチで描いた12点です。年賀状や案内、飲食店のメニューに使えます。",
+ "tags": [
+  "お正月",
+  "リアル",
+  "鏡餅",
+  "門松",
+  "しめ飾り",
+  "おせち",
+  "年賀状"
+ ],
+ "season": {
+  "from": "12-01",
+  "to": "01-15"
+ },
+ "holes": false,
+ "items": [
+  [
+   "kadomatsu",
+   "門松",
+   "a realistic kadomatsu: three cut bamboo stalks of different heights with pine branches and a small plum sprig, tied with straw rope, standing in a straw-wrapped base"
+  ],
+  [
+   "kagami",
+   "鏡餅",
+   "a realistic kagami mochi: two stacked round rice cakes on a white paper-lined wooden stand, with a bitter orange (daidai) and a green leaf on top"
+  ],
+  [
+   "shimekazari",
+   "しめ飾り",
+   "a realistic New Year shimekazari: a twisted straw rope wreath with white paper zigzag streamers, a bitter orange, fern leaves and a red-and-white ornament"
+  ],
+  [
+   "hamaya",
+   "破魔矢",
+   "a realistic hamaya arrow: a bamboo arrow with white feather fletching, tied with a red and gold cord and a small bell, pointing upward"
+  ],
+  [
+   "hagoita",
+   "羽子板",
+   "a realistic hagoita paddle with a raised-relief decoration of a camellia and plum blossoms in red and gold, with a black feathered shuttlecock beside it"
+  ],
+  [
+   "daruma",
+   "だるま",
+   "a realistic red daruma doll, round and glossy, with blank white eyes, a gold-painted face band and beard"
+  ],
+  [
+   "osechi",
+   "おせち重箱",
+   "a realistic three-tier lacquer jubako box for osechi, seen from above at an angle, open to show the top tier filled with colourful traditional dishes"
+  ],
+  [
+   "ozoni",
+   "お雑煮",
+   "a realistic bowl of ozoni soup in a red lacquer bowl with a round mochi, carrot slices, green leafy vegetable, and fish cake, steam rising"
+  ],
+  [
+   "otoso",
+   "お屠蘇",
+   "a realistic otoso set: a red lacquer sake cup stack on a stand and a gold-decorated sake pitcher"
+  ],
+  [
+   "iseebi",
+   "伊勢海老",
+   "a realistic spiny lobster (ise-ebi), whole, reddish-orange shell, long antennae curved"
+  ],
+  [
+   "tai",
+   "鯛",
+   "a realistic red sea bream (tai), whole, side view, pinkish-red scales and a silver belly"
+  ],
+  [
+   "nanten",
+   "南天と松の枝",
+   "a realistic arrangement of a red nandina berry branch and a pine sprig tied with a white and red paper cord"
+  ]
+ ]
+}

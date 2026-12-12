@@ -1,0 +1,240 @@
+{
+ "added": "2026-12-12",
+ "slug": "shogatsu-kazari-realistic",
+ "title": "お正月飾りと祝い膳(リアルなタッチ)",
+ "genre": "eto",
+ "touch": "realistic",
+ "lead": "門松・鏡餅・しめ飾り・破魔矢・羽子板・おせち・お雑煮など、お正月の飾りと祝い膳を実物に近いタッチで描いた12点です。年賀状や案内、飲食店のメニューに使えます。",
+ "tags": [
+  "お正月",
+  "リアル",
+  "鏡餅",
+  "門松",
+  "しめ飾り",
+  "おせち",
+  "年賀状"
+ ],
+ "subject": "",
+ "season": {
+  "from": "12-01",
+  "to": "01-15"
+ },
+ "planned": 12,
+ "items": [
+  {
+   "id": "shogatsu-kazari-realistic-kadomatsu",
+   "file": "shogatsu-kazari-realistic-kadomatsu.webp",
+   "title": "門松",
+   "desc": "門松のリアル・図鑑風イラストです。",
+   "tags": [
+    "お正月",
+    "リアル",
+    "鏡餅",
+    "門松",
+    "お正月飾りと祝い膳(リアルなタッチ)",
+    "リアル・図鑑風",
+    "干支・年賀状"
+   ],
+   "w": 401,
+   "h": 535
+  },
+  {
+   "id": "shogatsu-kazari-realistic-kagami",
+   "file": "shogatsu-kazari-realistic-kagami.webp",
+   "title": "鏡餅",
+   "desc": "鏡餅のリアル・図鑑風イラストです。",
+   "tags": [
+    "お正月",
+    "リアル",
+    "鏡餅",
+    "門松",
+    "お正月飾りと祝い膳(リアルなタッチ)",
+    "リアル・図鑑風",
+    "干支・年賀状"
+   ],
+   "w": 470,
+   "h": 491
+  },
+  {
+   "id": "shogatsu-kazari-realistic-shimekazari",
+   "file": "shogatsu-kazari-realistic-shimekazari.webp",
+   "title": "しめ飾り",
+   "desc": "しめ飾りのリアル・図鑑風イラストです。",
+   "tags": [
+    "お正月",
+    "リアル",
+    "鏡餅",
+    "門松",
+    "しめ飾り",
+    "お正月飾りと祝い膳(リアルなタッチ)",
+    "リアル・図鑑風",
+    "干支・年賀状"
+   ],
+   "w": 460,
+   "h": 475
+  },
+  {
+   "id": "shogatsu-kazari-realistic-hamaya",
+   "file": "shogatsu-kazari-realistic-hamaya.webp",
+   "title": "破魔矢",
+   "desc": "破魔矢のリアル・図鑑風イラストです。",
+   "tags": [
+    "お正月",
+    "リアル",
+    "鏡餅",
+    "門松",
+    "お正月飾りと祝い膳(リアルなタッチ)",
+    "破魔矢",
+    "リアル・図鑑風",
+    "干支・年賀状"
+   ],
+   "w": 465,
+   "h": 497
+  },
+  {
+   "id": "shogatsu-kazari-realistic-hagoita",
+   "file": "shogatsu-kazari-realistic-hagoita.webp",
+   "title": "羽子板",
+   "desc": "羽子板のリアル・図鑑風イラストです。",
+   "tags": [
+    "お正月",
+    "リアル",
+    "鏡餅",
+    "門松",
+    "お正月飾りと祝い膳(リアルなタッチ)",
+    "羽子板",
+    "リアル・図鑑風",
+    "干支・年賀状"
+   ],
+   "w": 437,
+   "h": 510
+  },
+  {
+   "id": "shogatsu-kazari-realistic-daruma",
+   "file": "shogatsu-kazari-realistic-daruma.webp",
+   "title": "だるま",
+   "desc": "だるまのリアル・図鑑風イラストです。",
+   "tags": [
+    "お正月",
+    "リアル",
+    "鏡餅",
+    "門松",
+    "お正月飾りと祝い膳(リアルなタッチ)",
+    "だるま",
+    "リアル・図鑑風",
+    "干支・年賀状"
+   ],
+   "w": 437,
+   "h": 472
+  },
+  {
+   "id": "shogatsu-kazari-realistic-osechi",
+   "file": "shogatsu-kazari-realistic-osechi.webp",
+   "title": "おせち重箱",
+   "desc": "おせち重箱のリアル・図鑑風イラストです。",
+   "tags": [
+    "お正月",
+    "リアル",
+    "鏡餅",
+    "門松",
+    "おせち",
+    "お正月飾りと祝い膳(リアルなタッチ)",
+    "おせち重箱",
+    "リアル・図鑑風",
+    "干支・年賀状"
+   ],
+   "w": 444,
+   "h": 515
+  },
+  {
+   "id": "shogatsu-kazari-realistic-ozoni",
+   "file": "shogatsu-kazari-realistic-ozoni.webp",
+   "title": "お雑煮",
+   "desc": "お雑煮のリアル・図鑑風イラストです。",
+   "tags": [
+    "お正月",
+    "リアル",
+    "鏡餅",
+    "門松",
+    "お正月飾りと祝い膳(リアルなタッチ)",
+    "お雑煮",
+    "リアル・図鑑風",
+    "干支・年賀状"
+   ],
+   "w": 429,
+   "h": 490
+  },
+  {
+   "id": "shogatsu-kazari-realistic-otoso",
+   "file": "shogatsu-kazari-realistic-otoso.webp",
+   "title": "お屠蘇",
+   "desc": "お屠蘇のリアル・図鑑風イラストです。",
+   "tags": [
+    "お正月",
+    "リアル",
+    "鏡餅",
+    "門松",
+    "お正月飾りと祝い膳(リアルなタッチ)",
+    "お屠蘇",
+    "リアル・図鑑風",
+    "干支・年賀状"
+   ],
+   "w": 495,
+   "h": 491
+  },
+  {
+   "id": "shogatsu-kazari-realistic-iseebi",
+   "file": "shogatsu-kazari-realistic-iseebi.webp",
+   "title": "伊勢海老",
+   "desc": "伊勢海老のリアル・図鑑風イラストです。",
+   "tags": [
+    "お正月",
+    "リアル",
+    "鏡餅",
+    "門松",
+    "お正月飾りと祝い膳(リアルなタッチ)",
+    "伊勢海老",
+    "リアル・図鑑風",
+    "干支・年賀状"
+   ],
+   "w": 493,
+   "h": 482
+  },
+  {
+   "id": "shogatsu-kazari-realistic-tai",
+   "file": "shogatsu-kazari-realistic-tai.webp",
+   "title": "鯛",
+   "desc": "鯛のリアル・図鑑風イラストです。",
+   "tags": [
+    "お正月",
+    "リアル",
+    "鏡餅",
+    "門松",
+    "お正月飾りと祝い膳(リアルなタッチ)",
+    "鯛",
+    "リアル・図鑑風",
+    "干支・年賀状"
+   ],
+   "w": 530,
+   "h": 342
+  },
+  {
+   "id": "shogatsu-kazari-realistic-nanten",
+   "file": "shogatsu-kazari-realistic-nanten.webp",
+   "title": "南天と松の枝",
+   "desc": "南天と松の枝のリアル・図鑑風イラストです。",
+   "tags": [
+    "お正月",
+    "リアル",
+    "鏡餅",
+    "門松",
+    "お正月飾りと祝い膳(リアルなタッチ)",
+    "南天と松の枝",
+    "リアル・図鑑風",
+    "干支・年賀状"
+   ],
+   "w": 497,
+   "h": 503
+  }
+ ]
+}

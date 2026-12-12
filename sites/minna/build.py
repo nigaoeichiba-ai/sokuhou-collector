@@ -782,6 +782,7 @@ GUIDE_PR = {
 }
 # Sets that readers print (cards, wall displays): the box sits on the set page and on each of its picture pages, right after how to use them.
 SERIES_PR = {
+    "shogatsu-kazari-realistic": ("お正月の案内や年賀状を印刷するときに", [("年賀状向けのプリンター用紙", "年賀状 プリンター用紙"), ("はがきサイズの用紙", "はがき 用紙 インクジェット"), ("ラミネートフィルム", "ラミネートフィルム A4")]),
     "tropical-fruits-flat": ("メニューやPOPを印刷するときに", [("A4の厚手用紙", "A4 用紙 厚手"), ("ラミネートフィルム", "ラミネートフィルム A4")]),
     "nenmatsu-oshirase-linecolor": ("休業のお知らせを印刷して貼るときに", [("A4の印刷用紙", "A4 コピー用紙 白"), ("ラミネートフィルム", "ラミネートフィルム A4"), ("厚手の用紙", "A4 用紙 厚手")]),
     "christmas-watercolor": ("クリスマスカードを印刷して送るときに", [("カード用の厚紙", "メッセージカード 用紙 A4"), ("封筒", "封筒 カード用"), ("シール・スタンプ", "クリスマス シール")]),
