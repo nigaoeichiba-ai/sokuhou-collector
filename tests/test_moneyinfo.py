@@ -187,7 +187,7 @@ class MoneyinfoBuildTest(unittest.TestCase):
         where = {"4BGSTF+247PXE+4JGQ+BZ8OY": soft, "4BGSTF+201OOY+35XE+5YJRM": soft,
                  "0100q8vc00p3as": ("case-first-living", "case-marriage-new-life", "case-university-living-cost", "case-moving-cost-saving"),
                  "0100q7ix00p3as": ("case-first-living", "case-income-plus-1million", "case-household-check-50s",
-                                   "case-family4-saving", "case-single-living-saving", "case-saving-1million-yearly", "case-fixed-cost-review", "case-moving-cost-saving")}
+                                   "case-family4-saving", "case-single-living-saving", "case-saving-1million-yearly", "case-fixed-cost-review", "case-moving-cost-saving", "case-takehome-200k-living")}
         self.assertEqual(set(case_articles.ISSUED), set(where))
         for key, slug in where.items():
             for p in self.rel.rglob("*.html"):
@@ -415,7 +415,9 @@ class ConsultArticlesTest(unittest.TestCase):
                   "case-savings-30million-years": ("12年6か月", 1), "case-fixed-cost-review": ("固定費の確認表", 2),
                   "case-monthly-30000-accumulation": ("4,192,243円", 2), "case-side-job-employer-notice": ("特別徴収", 2),
                   "case-saving-1million-yearly": ("83,334円", 2), "case-moving-cost-saving": ("約26,667円", 2),
-                  "case-family4-saving": ("35,000円", 2), "case-food-cost-saving": ("5,400円", 1), "case-single-living-saving": ("38,500円", 2)}
+                  "case-family4-saving": ("35,000円", 2), "case-food-cost-saving": ("5,400円", 1), "case-single-living-saving": ("38,500円", 2),
+                  "case-bonus-saving-ratio": ("120,000円", 2), "case-takehome-200k-living": ("175,000円", 2),
+                  "case-household-book-how-to": ("約23,000円", 1)}
         for slug, (needle, boxes) in wanted.items():
             page = self.page(slug)
             self.assertIn(needle, page, slug)

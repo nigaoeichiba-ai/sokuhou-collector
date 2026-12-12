@@ -432,6 +432,34 @@ LINK_ADS.update({
 })
 
 
+# 2026-12-12: bonus saving, take-home 200k living, household book.
+LINK_ADS.update({
+    "case-bonus-saving-ratio": (
+        ("3割・5割・7割で残る額を比べる",
+         "貯める目的と使う時期を書き出したら、お金の扱い方は本で調べられます。目次に家計の分け方の説明があるかを見て選んでください。",
+         (rakuten_search("お金の入門書"),)),
+        ("使う前に分けて続ける手順",
+         "使い道を書き残すには、紙の家計簿も使えます。書く欄の分け方を見て、続けられるものを選んでください。",
+         (rakuten_search("家計簿"),)),
+    ),
+    "case-takehome-200k-living": (
+        ("年に数回の出費を月に直す",
+         "年の出費を書き出すには、紙の家計簿も使えます。書く欄の分け方を見て、続けられるものを選んでください。",
+         (rakuten_search("家計簿"),)),
+    ),
+    "case-household-book-how-to": (
+        ("手書き・表計算・アプリの選び方",
+         "手書きを選ぶ場合は、紙の家計簿も使えます。費目の欄が6つに分けやすいかを見て選んでください。",
+         (rakuten_search("家計簿"),)),
+    ),
+})
+AT_ADS["case-takehome-200k-living"] = (
+    ("部屋を決める前と暮らし始めた後にすること",
+     "0100q7ix00p3as",
+     "自宅のネット回線の月額を調べる場合は、税込の月額総額、解約にかかる費用、開通までの日数を申し込みの前に比べてください。"),
+)
+
+
 def link_box(lead, links):
     items = "".join(f"<li>{link}</li>" for link in links)
     return f'<aside class="ad-box" aria-label="広告"><p class="ad-label">PR（広告）</p><p>{escape(lead)}</p><ul>{items}</ul></aside>'

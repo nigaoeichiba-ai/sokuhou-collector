@@ -7,6 +7,21 @@ from year_end_article import SOURCE, parse
 CHECKED = "2026-12-09"
 META = (
     {
+        "slug": "case-bonus-saving-ratio", "file": "bonus-saving-ratio.md", "theme": "貯蓄・資産", "household": "会社員", "tag": "ボーナスの貯金", "checked": "2026-12-12",
+        "amount": "5割の貯金で200,000円", "condition": "ボーナスの手取りが400,000円と仮定した場合",
+        "related": (("case-saving-1million-yearly.html", "1年で100万円を貯金する計算を読む"), ("case-household-book-how-to.html", "家計簿のつけ方と6つの費目を読む"), ("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる")),
+    },
+    {
+        "slug": "case-takehome-200k-living", "file": "takehome-200k-living.md", "theme": "日常の家計", "household": "単身", "tag": "手取り20万円の内訳", "checked": "2026-12-12",
+        "amount": "毎月25,000円の貯金", "condition": "家賃65,000円の一人暮らしと仮定した内訳の場合",
+        "related": (("case-single-living-saving.html", "一人暮らしの手元残高を増やす手順を読む"), ("case-first-living.html", "初めての一人暮らしの初期費用を読む"), ("case-household-book-how-to.html", "家計簿のつけ方と6つの費目を読む"), ("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる")),
+    },
+    {
+        "slug": "case-household-book-how-to", "file": "household-book-how-to.md", "theme": "日常の家計", "household": "会社員", "tag": "家計簿のつけ方", "checked": "2026-12-12",
+        "amount": "1週間の目安は約23,000円", "condition": "固定費以外の支出が月100,000円と仮定した場合",
+        "related": (("case-takehome-200k-living.html", "手取り20万円の一人暮らしの内訳を読む"), ("case-bonus-saving-ratio.html", "ボーナスの貯金割合の決め方を読む"), ("case-fixed-cost-review.html", "固定費の確認表と見直し方を読む"), ("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる")),
+    },
+    {
         "slug": "case-savings-30million-years", "file": "savings-30million-years.md", "theme": "老後のお金", "household": "独身・ご夫婦", "tag": "貯金の取り崩し", "checked": "2026-12-11",
         "amount": "月20万円の取り崩しで12年6か月", "condition": "3,000万円を、利息と物価の変化を含めず取り崩す場合",
         "related": (("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる"), ("case-retirement-30million.html", "老後の3000万円は足りるかを読む"), ("case-monthly-30000-accumulation.html", "毎月3万円の積立の試算を読む")),
@@ -14,7 +29,7 @@ META = (
     {
         "slug": "case-fixed-cost-review", "file": "fixed-cost-review.md", "theme": "日常の家計", "household": "2人暮らし", "tag": "固定費の見直し", "checked": "2026-12-11",
         "amount": "年216,000円の差", "condition": "2人暮らしの固定費4項目を見直すと仮定した場合",
-        "related": (("case-single-living-saving.html", "一人暮らしの手元残高を増やす手順を読む"), ("case-family4-saving.html", "4人家族の節約の順番を読む"), ("case-saving-1million-yearly.html", "1年で100万円を貯金する計算を読む")),
+        "related": (("case-household-book-how-to.html", "家計簿のつけ方と6つの費目を読む"), ("case-single-living-saving.html", "一人暮らしの手元残高を増やす手順を読む"), ("case-family4-saving.html", "4人家族の節約の順番を読む"), ("case-saving-1million-yearly.html", "1年で100万円を貯金する計算を読む")),
     },
     {
         "slug": "case-monthly-30000-accumulation", "file": "monthly-30000-accumulation.md", "theme": "貯蓄・資産", "household": "会社員", "tag": "積立の試算", "checked": "2026-12-11",
@@ -29,7 +44,7 @@ META = (
     {
         "slug": "case-saving-1million-yearly", "file": "saving-1million-yearly.md", "theme": "貯蓄・資産", "household": "会社員", "tag": "1年の貯金計画", "checked": "2026-12-10",
         "amount": "月83,334円", "condition": "ボーナスを使わず1年で100万円を貯める場合",
-        "related": (("case-monthly-30000-accumulation.html", "毎月3万円の積立の試算を読む"), ("case-fixed-cost-review.html", "固定費の確認表と見直し方を読む"), ("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる")),
+        "related": (("case-bonus-saving-ratio.html", "ボーナスの貯金割合の決め方を読む"), ("case-monthly-30000-accumulation.html", "毎月3万円の積立の試算を読む"), ("case-fixed-cost-review.html", "固定費の確認表と見直し方を読む"), ("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる")),
     },
     {
         "slug": "case-moving-cost-saving", "file": "moving-cost-saving.md", "theme": "仕事・転居", "household": "一人暮らし・夫婦", "tag": "引っ越しの費用", "checked": "2026-12-10",
@@ -49,7 +64,7 @@ META = (
     {
         "slug": "case-single-living-saving", "file": "single-living-saving.md", "theme": "日常の家計", "household": "単身", "tag": "一人暮らしの節約", "checked": "2026-12-09",
         "amount": "月11,500円の差", "condition": "手取り月20万円の仮定で4項目を見直した場合",
-        "related": (("case-fixed-cost-review.html", "固定費の確認表と見直し方を読む"), ("case-food-cost-saving.html", "食費を下げる回数別の計算を読む"), ("case-moving-cost-saving.html", "引っ越し費用を抑える計算手順を読む")),
+        "related": (("case-takehome-200k-living.html", "手取り20万円の一人暮らしの内訳を読む"), ("case-fixed-cost-review.html", "固定費の確認表と見直し方を読む"), ("case-food-cost-saving.html", "食費を下げる回数別の計算を読む"), ("case-moving-cost-saving.html", "引っ越し費用を抑える計算手順を読む")),
     },
     {
         "slug": "case-household-check-50s", "file": "household-check-50s.md", "theme": "家計の診断", "household": "50代の世帯", "tag": "50代・家計診断",
