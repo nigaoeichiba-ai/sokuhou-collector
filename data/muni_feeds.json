@@ -431,12 +431,6 @@
     },
     {
      "date": "2026-12-04",
-     "link": "https://www.city.joetsu.niigata.jp/site/auren-plaza/gyouziyotei.html",
-     "summary": "高田城址公園オーレンプラザで行われる催し",
-     "title": "高田城址公園オーレンプラザ行事予定"
-    },
-    {
-     "date": "2026-12-04",
      "link": "https://www.city.joetsu.niigata.jp/soshiki/bunka/raion-event.html",
      "summary": "ライオン像のある館(旧直江津銀行)で行われるイベント情報をお知らせします",
      "title": "ライオン像のある館(旧直江津銀行)のイベント"
@@ -652,90 +646,6 @@
      "link": "https://www.city.sapporo.jp/s140/206156.html",
      "summary": "令和8年度末に東消防署は新庁舎へ移転いたします。最新情報や移転情報はコチラで確認",
      "title": "東消防署新庁舎の建設の様子を更新しました。"
-    },
-    {
-     "date": "2026-11-21",
-     "link": "https://www.city.sapporo.jp/s348/213794.html",
-     "summary": "障がい者スポーツイベント情報を掲載します。",
-     "title": "障がい者スポーツイベント情報"
-    },
-    {
-     "date": "2026-11-21",
-     "link": "https://www.city.sapporo.jp/s045/208158.html",
-     "summary": "",
-     "title": "令和7年度の臨時小児ドライブスルー発熱外来は終了しました。"
-    },
-    {
-     "date": "2026-11-21",
-     "link": "https://www.city.sapporo.jp/s400/29169.html",
-     "summary": "",
-     "title": "今週の「コラム「川のすがた」」を更新しました。"
-    },
-    {
-     "date": "2026-11-21",
-     "link": "https://www.city.sapporo.jp/s051/4883.html",
-     "summary": "",
-     "title": "衛生研究所のページ「札幌市の主な感染症の発生動向」のデータを更新しました。"
-    },
-    {
-     "date": "2026-11-21",
-     "link": "https://www.city.sapporo.jp/s037/66204.html",
-     "summary": "",
-     "title": "認知症高齢者グループホームの整備について(令和9年度整備分)"
-    },
-    {
-     "date": "2026-11-21",
-     "link": "https://www.city.sapporo.jp/s049/81497.html",
-     "summary": "",
-     "title": "動物愛護管理センター(あいまる さっぽろ)"
-    },
-    {
-     "date": "2026-11-21",
-     "link": "https://www.city.sapporo.jp/s001/203607.html",
-     "summary": "",
-     "title": "防災資機材購入費補助制度について"
-    },
-    {
-     "date": "2026-11-21",
-     "link": "https://www.city.sapporo.jp/s074/162966.html",
-     "summary": "",
-     "title": "自衛隊演習の音について"
-    },
-    {
-     "date": "2026-11-21",
-     "link": "https://www.city.sapporo.jp/s411/178943.html",
-     "summary": "",
-     "title": "下水サーベイランスの結果を更新しました"
-    },
-    {
-     "date": "2026-11-21",
-     "link": "https://www.city.sapporo.jp/s370/24763.html",
-     "summary": "",
-     "title": "「人口統計」のページを更新しました。"
-    },
-    {
-     "date": "2026-11-21",
-     "link": "https://www.city.sapporo.jp/s146/172458.html",
-     "summary": "札幌市豊平消防署のご案内・お知らせです。",
-     "title": "豊平消防署からのお知らせ~火災情報を更新しました~"
-    },
-    {
-     "date": "2026-11-21",
-     "link": "https://www.city.sapporo.jp/s366/217698.html",
-     "summary": "",
-     "title": "手稲山口受入地の利活用に関する検討"
-    },
-    {
-     "date": "2026-11-21",
-     "link": "https://www.city.sapporo.jp/s066/170466.html",
-     "summary": "",
-     "title": "フードドライブ"
-    },
-    {
-     "date": "2026-11-21",
-     "link": "https://www.city.sapporo.jp/s023/25599.html",
-     "summary": "",
-     "title": "「9月16(水)からハロウィンジャンボ宝くじ発売開始」"
     }
    ],
    "name": "札幌市",
@@ -1309,6 +1219,18 @@
    "items": [
     {
      "date": "2026-12-12",
+     "link": "https://www.pref.fukushima.lg.jp/sec/21620a/joto-dog-miharu.html",
+     "summary": "現在福島県動物愛護センターで保護されている譲渡犬の検索",
+     "title": "福島県動物愛護センター (本所) の譲渡犬情報"
+    },
+    {
+     "date": "2026-12-12",
+     "link": "https://www.pref.fukushima.lg.jp/sec/21620a/joto-cat-miharu.html",
+     "summary": "現在福島県動物愛護センターで保護されている譲渡猫の検索",
+     "title": "福島県動物愛護センター (本所) の譲渡猫情報"
+    },
+    {
+     "date": "2026-12-12",
      "link": "https://www.pref.fukushima.lg.jp/sec/21045e/cleaning-pass.html",
      "summary": "",
      "title": "令和8年度福島県クリーニング師試験合格発表"
@@ -1384,18 +1306,6 @@
      "link": "https://www.pref.fukushima.lg.jp/site/edu/",
      "summary": "",
      "title": "福島県教育委員会トップページ"
-    },
-    {
-     "date": "2026-12-11",
-     "link": "https://www.pref.fukushima.lg.jp/sec/41370a/soso18790.html",
-     "summary": "相双建設事務所のプレスリリース情報を掲載しています。",
-     "title": "プレスリリース情報のお知らせ(相双建設事務所)"
-    },
-    {
-     "date": "2026-12-11",
-     "link": "https://www.pref.fukushima.lg.jp/sec/41370a/soso18769.html",
-     "summary": "プロポーザル情報について掲載しています。",
-     "title": "相双建設事務所のプロポーザル情報について"
     }
    ],
    "name": "福島県庁",
@@ -2853,10 +2763,10 @@
    "id": "3e98598ed8",
    "items": [
     {
-     "date": "2026-12-11",
+     "date": "2026-12-12",
      "link": "https://www.pref.niigata.lg.jp/sec/kankyotaisaku/20261211sekikawahakudaku.html",
      "summary": "関川における白濁の発生について",
-     "title": "関川における白濁の発生について"
+     "title": "関川における白濁の発生について(第2報)"
     },
     {
      "date": "2026-12-11",
@@ -3380,6 +3290,12 @@
    "id": "0330a26da3",
    "items": [
     {
+     "date": "2026-12-13",
+     "link": "https://www.pref.tochigi.lg.jp/a01/pref/chiji/page/260427.html",
+     "summary": "",
+     "title": "週間行事予定"
+    },
+    {
      "date": "2026-12-11",
      "link": "https://www.pref.tochigi.lg.jp/a03/marriage/info.html",
      "summary": "とちぎ結婚支援センターサービスの一時停止に関するお知らせです。",
@@ -3462,12 +3378,6 @@
      "link": "https://www.pref.tochigi.lg.jp/c10/education/bunkazai/suginamiki/walk20261107.html",
      "summary": "",
      "title": "日光杉並木ウォーク2026を開催しました(R8.11.7)"
-    },
-    {
-     "date": "2026-12-11",
-     "link": "https://www.pref.tochigi.lg.jp/g05/kouhou/r8hanasennta-youranntenn.html",
-     "summary": "",
-     "title": "とちぎ花センター 洋ラン展"
     }
    ],
    "name": "栃木県庁",
@@ -4239,5 +4149,5 @@
    "title": ""
   }
  ],
- "fetched_at": "2026-12-12T06:24:48.272941+09:00"
+ "fetched_at": "2026-12-13T06:23:44.249518+09:00"
 }
