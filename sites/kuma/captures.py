@@ -47,6 +47,38 @@ def as_of_label(c: dict) -> str:
     return f"{c['as_of_text']}の暫定値"
 
 
+HISTORY_YEARS = 6  # finished fiscal years in the per-prefecture history table (the current, unfinished one is added after them)
+
+
+def record_year(c: dict, short: str) -> tuple[str, int]:
+    """The finished fiscal year with the most captures since H20 for one prefecture (the newest one when two tie)."""
+    done = [y for y in c["years"] if y != c["cur"]]
+    best = max(done, key=lambda y: (c["by"][short][y][0], done.index(y)))
+    return best, c["by"][short][best][0]
+
+
+def records_now(c: dict) -> list[str]:
+    """Prefectures whose last finished year is their highest since H20 (never one with no captures)."""
+    done = c["done"]
+    return [p for p in c["ranked"] if c["by"][p][done][0] > 0 and c["by"][p][done][0] == record_year(c, p)[1]]
+
+
+def _history_block(c: dict) -> str:
+    cur, done = c["cur"], c["done"]
+    ys = [y for y in c["years"] if y != cur][-HISTORY_YEARS:]
+    rows = [[f'<a href="/{pf.SLUG[p]}/#captures">{esc(pf.full(p))}</a>'] + [n(c["by"][p][y][0]) for y in ys] + [n(c["by"][p][cur][0])]
+            for p in c["ranked"]]
+    head = ["道府県"] + [fy_label(y).replace("年度", "") for y in ys] + [f"{fy_label(cur).replace('年度', '')}(途中)"]
+    top = records_now(c)
+    lead = ""
+    if top:
+        names = "、".join(esc(pf.full(p)) for p in top[:5]) + ("など" if len(top) > 5 else "")
+        lead = f"<p>表にある{len(c['ranked'])}道府県のうち{len(top)}道府県は、{fy_label(done)}の頭数が平成20年度以降で最も多くなりました({names})。</p>\n"
+    return f"""<h2>道府県別の捕獲数の推移({fy_label(ys[0])}から)</h2>
+{lead}{table(head, rows)}
+<p class="notice">単位は頭。道府県名を押すと、その県の推移が開きます。{fy_label(cur)}は{c['as_of_text']}までの途中の数です。</p>"""
+
+
 def ranking_page(page, c: dict, tabs) -> str:
     cur, done, prev = c["cur"], c["done"], c["years"][-3]
     by = c["by"]
@@ -63,18 +95,19 @@ def ranking_page(page, c: dict, tabs) -> str:
     top = c["ranked"][0]
     body = f"""{crumbs([("全国", "/"), ("ランキング", "/ranking/sightings/"), ("許可捕獲数", None)])}
 <h1>熊の捕獲数ランキング({fy_label(done)}の都道府県別・速報値)</h1>
-<p class="lead">{fy_label(done)}の全国のクマ類の許可捕獲数は{n(nat[done][0])}頭で、{esc(pf.full(top))}が{n(by[top][done][0])}頭で最も多くなっています。{fy_label(prev)}は{n(nat[prev][0])}頭で、{fy_label(done)}は{ratio_text(nat[done][0], nat[prev][0])}です。</p>
+<p class="lead">{fy_label(done)}の全国のクマ類の許可捕獲数は{n(nat[done][0])}頭で、{esc(pf.full(top))}が{n(by[top][done][0])}頭で最も多くなっています。このうち駆除(捕殺)された頭数は{n(nat[done][1])}頭です。{fy_label(prev)}の捕獲数は{n(nat[prev][0])}頭で、{fy_label(done)}は{ratio_text(nat[done][0], nat[prev][0])}です。</p>
 {tabs("captures")}
 <h2>全国の推移(平成20年度から)</h2>
 {chart}
 {table(["年度", "計", "捕殺", "非捕殺", "うちツキノワグマ", "うちヒグマ"], nat_rows)}
 <h2>道府県別({fy_label(done)}の多い順)</h2>
 {table(head, rows)}
+{_history_block(c)}
 <p class="notice">{NOTE}{fy_label(cur)}は、{c['as_of_text']}までの暫定値です。{NOT_LISTED}</p>
 <p class="notice credit">出典: 環境省「クマ類の捕獲数(許可捕獲数)について[速報値]」を加工して作成。環境省が作成したものではありません。環境省の更新日: {jp_date(c['updated'])}。</p>"""
     # the searched words are 「熊の捕獲数」「熊 捕獲数」 (Search Console, 2026-11)
-    return page(path="/ranking/captures/", title=f"熊の捕獲数ランキング {fy_label(done)}の都道府県別(許可捕獲数の速報値)",
-                description=f"熊の捕獲数(許可捕獲数)は、{fy_label(done)}が全国で{n(nat[done][0])}頭で、{pf.full(top)}が{n(by[top][done][0])}頭と最も多くなっています。道府県別の順位、捕殺と非捕殺の内訳、平成20年度からの推移を載せています。", body=body)
+    return page(path="/ranking/captures/", title=f"熊の捕獲数ランキング {fy_label(done)}の都道府県別(駆除数・許可捕獲数の速報値)",
+                description=f"熊の捕獲数(許可捕獲数)は、{fy_label(done)}が全国で{n(nat[done][0])}頭で、{pf.full(top)}が{n(by[top][done][0])}頭と最も多くなっています。このうち駆除(捕殺)は{n(nat[done][1])}頭。道府県別の順位と年度ごとの推移も載せています。", body=body)
 
 
 def pref_block(c: dict | None, short: str, name: str) -> str:
@@ -88,8 +121,10 @@ def pref_block(c: dict | None, short: str, name: str) -> str:
     chart = charts.bars([short_label(y) for y in ys], [by[y][0] for y in ys], title="許可捕獲数(頭)",
                         desc=f"{name}のクマ類の許可捕獲数(頭)と、うち非捕殺の頭数", uid="pcap", marks=[by[y][2] for y in ys], marks_label="うち非捕殺(放獣など)")
     rows = [[fy_label(y) + ("(暫定)" if y == cur else ""), n(by[y][0]), n(by[y][1]), n(by[y][2])] for y in reversed(c["years"][-6:])]
-    return f"""<h2>クマ類の許可捕獲数</h2>
-<p>{fy_label(done)}の許可捕獲数は、{n(by[done][0])}頭(捕殺{n(by[done][1])}頭・非捕殺{n(by[done][2])}頭)で、{len(c['ranked'])}道府県中{c['rank'][short]}位でした。{fy_label(cur)}は、{c['as_of_text']}までで{n(by[cur][0])}頭です。</p>
+    best, most = record_year(c, short)
+    record = f"平成20年度以降で最も多かったのは、{fy_label(best)}の{n(most)}頭です。" if most else ""
+    return f"""<h2 id="captures">{esc(name)}の熊の捕獲数(駆除数)</h2>
+<p>{fy_label(done)}の許可捕獲数は、{n(by[done][0])}頭(捕殺{n(by[done][1])}頭・非捕殺{n(by[done][2])}頭)で、{len(c['ranked'])}道府県中{c['rank'][short]}位でした。{fy_label(cur)}は、{c['as_of_text']}までで{n(by[cur][0])}頭です。{record}</p>
 {chart}{table(["年度", "計", "捕殺", "非捕殺"], rows)}
 <p class="notice">{NOTE}{c['as_of_text']}までの暫定値を含みます。環境省の更新日: {jp_date(c['updated'])}。環境省の資料を加工して作成。<a href="/ranking/captures/">全国のランキング</a></p>
 """
