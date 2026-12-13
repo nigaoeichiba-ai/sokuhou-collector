@@ -84,7 +84,7 @@ class RealDictionaryTest(unittest.TestCase):
     def test_the_public_dictionary_quotes_no_private_wording(self):
         index = sp.load_index()
         if index is None or not pc.has_master():
-            self.skipTest("the private content is not on this machine")
+            self.skipTest("the private content is not here")   # the wording run_tests.py --strict allows: only the owner's PC and the yorokobu jobs have it
         entries = json.loads((pc.ROOT / sp.DICTIONARY).read_text(encoding="utf-8"))["entries"]
         self.assertEqual(len(sp.quoting(entries, index)), 0, "lines quoting private content are in the public dictionary (not printed here)")
 
