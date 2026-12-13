@@ -197,7 +197,7 @@ class Renewal(unittest.TestCase):
             self.assertIn(f"exams/{e['id']}/index.html", self.pages, e["id"])
         for g in ("decided", "discover", "compare", "family", "prepared"):
             self.assertIn(f"guides/{g}/index.html", self.pages)
-        self.assertEqual(len(REGISTRY["exams"]), 104)
+        self.assertEqual(len(REGISTRY["exams"]), 112)
         self.assertGreaterEqual(len(self.pages), 125)
 
     def test_the_sitemap_lists_what_is_indexed_and_nothing_else(self):
@@ -610,7 +610,7 @@ class Renewal(unittest.TestCase):
             self.assertIn("【PR】", h, e["id"])
             self.assertEqual(AFF.problems(h), [], e["id"])
             n += 1
-        self.assertEqual(n, 104, sys_path)
+        self.assertEqual(n, 112, sys_path)
 
     def test_courses_of_the_partners_are_the_obtained_codes_on_the_exams_they_cover(self):
         # 2026-12-01: each A8 ad is the code obtained again from the link creation screen, character for character (sites/shiken/renewal/template/dist/affiliate.js: A8)

@@ -1324,6 +1324,102 @@
       "page": "https://www.pref.nagasaki.jp/doc/53004.html",
       "description": "学校・課程・選抜方法で必要な手続きが異なります。中学校への提出期限は、県の締切より早いことがあります。",
       "category": "school"
+    },
+    {
+      "id": "harikyu",
+      "name": "はり師・きゅう師国家試験",
+      "short": "はり師・きゅう師",
+      "aliases": "はり きゅう 鍼灸 しんきゅう 医療 国家試験",
+      "field": "医療",
+      "edition": "第35回",
+      "page": "https://shiken-nittei.com/harikyu-kokushi-2027/",
+      "description": "受験書類は期間内に出す必要があります。手数料の納め方と、必要な書類を早めに確かめておきましょう。",
+      "family": "harikyu",
+      "category": "qualification"
+    },
+    {
+      "id": "rinsho-kogaku",
+      "name": "臨床工学技士国家試験",
+      "short": "臨床工学技士",
+      "aliases": "臨床工学 こうがく 医療機器 医療 国家試験",
+      "field": "医療",
+      "edition": "第40回",
+      "page": "https://shiken-nittei.com/rinsho-kogaku-gishi-kokushi-2027/",
+      "description": "受験書類は期間内に出す必要があります。手数料の納め方と、必要な書類を早めに確かめておきましょう。",
+      "family": "rinsho-kogaku",
+      "category": "qualification"
+    },
+    {
+      "id": "rigaku",
+      "name": "理学療法士国家試験",
+      "short": "理学療法士",
+      "aliases": "理学療法 りがく PT リハビリ 医療 国家試験",
+      "field": "医療",
+      "edition": "第62回",
+      "page": "https://shiken-nittei.com/rigaku-sagyo-ryohoshi-kokushi-2027/",
+      "description": "受験書類は期間内に出す必要があります。手数料の納め方と、必要な書類を早めに確かめておきましょう。",
+      "family": "rigaku",
+      "category": "qualification"
+    },
+    {
+      "id": "sagyo",
+      "name": "作業療法士国家試験",
+      "short": "作業療法士",
+      "aliases": "作業療法 さぎょう OT リハビリ 医療 国家試験",
+      "field": "医療",
+      "edition": "第62回",
+      "page": "https://shiken-nittei.com/rigaku-sagyo-ryohoshi-kokushi-2027/",
+      "description": "受験書類は期間内に出す必要があります。手数料の納め方と、必要な書類を早めに確かめておきましょう。",
+      "family": "sagyo",
+      "category": "qualification"
+    },
+    {
+      "id": "rinsho-kensa",
+      "name": "臨床検査技師国家試験",
+      "short": "臨床検査技師",
+      "aliases": "臨床検査 けんさ 医療 国家試験",
+      "field": "医療",
+      "edition": "第73回",
+      "page": "https://shiken-nittei.com/rinsho-kensa-gishi-kokushi-2027/",
+      "description": "受験書類は期間内に出す必要があります。手数料の納め方と、必要な書類を早めに確かめておきましょう。",
+      "family": "rinsho-kensa",
+      "category": "qualification"
+    },
+    {
+      "id": "hoshasen",
+      "name": "診療放射線技師国家試験",
+      "short": "診療放射線技師",
+      "aliases": "放射線 レントゲン 医療 国家試験",
+      "field": "医療",
+      "edition": "第79回",
+      "page": "https://shiken-nittei.com/shinryo-hoshasen-gishi-kokushi-2027/",
+      "description": "受験書類は期間内に出す必要があります。手数料の納め方と、必要な書類を早めに確かめておきましょう。",
+      "family": "hoshasen",
+      "category": "qualification"
+    },
+    {
+      "id": "shinou",
+      "name": "視能訓練士国家試験",
+      "short": "視能訓練士",
+      "aliases": "視能訓練 しのう 医療 国家試験",
+      "field": "医療",
+      "edition": "第57回",
+      "page": "https://shiken-nittei.com/shinou-kunrenshi-kokushi-2027/",
+      "description": "受験書類は期間内に出す必要があります。手数料の納め方と、必要な書類を早めに確かめておきましょう。",
+      "family": "shinou",
+      "category": "qualification"
+    },
+    {
+      "id": "judo",
+      "name": "柔道整復師国家試験",
+      "short": "柔道整復師",
+      "aliases": "柔道整復 接骨 じゅうどう 医療 国家試験",
+      "field": "医療",
+      "edition": "第35回",
+      "page": "https://shiken-nittei.com/judo-seifukushi-kokushi-2027/",
+      "description": "受験書類は期間内に出す必要があります。手数料の納め方と、必要な書類を早めに確かめておきましょう。",
+      "family": "judo",
+      "category": "qualification"
     }
   ],
   "sources": {
@@ -1886,6 +1982,38 @@
     "catalog-koko-niigata-youkou": {
       "title": "令和9年度新潟県公立高等学校入学者選抜要項・事務日程、5ページ、6ページ、18ページ",
       "url": "https://www.pref.niigata.lg.jp/uploaded/attachment/513787.pdf"
+    },
+    "harikyu": {
+      "title": "厚生労働省｜第35回はり師・きゅう師国家試験の施行",
+      "url": "https://www.mhlw.go.jp/kouseiroudoushou/shikaku_shiken/harishi/"
+    },
+    "rinsho-kogaku": {
+      "title": "厚生労働省｜第40回臨床工学技士国家試験の施行",
+      "url": "https://www.mhlw.go.jp/kouseiroudoushou/shikaku_shiken/rinshoukougakugishi/"
+    },
+    "rigaku": {
+      "title": "厚生労働省｜第62回理学療法士国家試験の施行",
+      "url": "https://www.mhlw.go.jp/kouseiroudoushou/shikaku_shiken/rigakuryouhoushi/"
+    },
+    "sagyo": {
+      "title": "厚生労働省｜第62回作業療法士国家試験の施行",
+      "url": "https://www.mhlw.go.jp/kouseiroudoushou/shikaku_shiken/sagyouryouhoushi/"
+    },
+    "rinsho-kensa": {
+      "title": "厚生労働省｜第73回臨床検査技師国家試験の施行",
+      "url": "https://www.mhlw.go.jp/kouseiroudoushou/shikaku_shiken/rinshoukensagishi/"
+    },
+    "hoshasen": {
+      "title": "厚生労働省｜第79回診療放射線技師国家試験の施行",
+      "url": "https://www.mhlw.go.jp/kouseiroudoushou/shikaku_shiken/shinryouhoushasengishi/"
+    },
+    "shinou": {
+      "title": "厚生労働省｜第57回視能訓練士国家試験の施行",
+      "url": "https://www.mhlw.go.jp/kouseiroudoushou/shikaku_shiken/shinoukunrenshi/"
+    },
+    "judo": {
+      "title": "厚生労働省｜第35回柔道整復師国家試験の施行",
+      "url": "https://www.mhlw.go.jp/kouseiroudoushou/shikaku_shiken/judouseihukushi/"
     }
   },
   "meta": {
@@ -6942,6 +7070,182 @@
       ],
       "fieldSourceIds": {},
       "category": "school"
+    },
+    "harikyu": {
+      "scope": "第35回はり師・きゅう師国家試験",
+      "sourceIds": [
+        "harikyu"
+      ],
+      "application": [
+        {
+          "start": "2026-12-01",
+          "label": "受験書類の受付",
+          "sourceId": "harikyu"
+        }
+      ],
+      "fields": {
+        "deadline": "published",
+        "exam": "published",
+        "result": "published"
+      },
+      "notes": "受験書類の郵送は、締切日の消印まで有効です。持参の受付時間は、案内でご確認ください。",
+      "checkedAt": "2026-12-13",
+      "field": "医療",
+      "category": "qualification"
+    },
+    "rinsho-kogaku": {
+      "scope": "第40回臨床工学技士国家試験",
+      "sourceIds": [
+        "rinsho-kogaku"
+      ],
+      "application": [
+        {
+          "start": "2026-12-01",
+          "label": "受験書類の受付",
+          "sourceId": "rinsho-kogaku"
+        }
+      ],
+      "fields": {
+        "deadline": "published",
+        "exam": "published",
+        "result": "published"
+      },
+      "notes": "受験書類の郵送は、締切日の消印まで有効です。持参の受付時間は、案内でご確認ください。",
+      "checkedAt": "2026-12-13",
+      "field": "医療",
+      "category": "qualification"
+    },
+    "rigaku": {
+      "scope": "第62回理学療法士国家試験",
+      "sourceIds": [
+        "rigaku"
+      ],
+      "application": [
+        {
+          "start": "2026-12-14",
+          "label": "受験書類の受付",
+          "sourceId": "rigaku"
+        }
+      ],
+      "fields": {
+        "deadline": "published",
+        "exam": "published",
+        "result": "published"
+      },
+      "notes": "受験書類の郵送は、締切日の消印まで有効です。持参の受付時間は、案内でご確認ください。",
+      "checkedAt": "2026-12-13",
+      "field": "医療",
+      "category": "qualification"
+    },
+    "sagyo": {
+      "scope": "第62回作業療法士国家試験",
+      "sourceIds": [
+        "sagyo"
+      ],
+      "application": [
+        {
+          "start": "2026-12-14",
+          "label": "受験書類の受付",
+          "sourceId": "sagyo"
+        }
+      ],
+      "fields": {
+        "deadline": "published",
+        "exam": "published",
+        "result": "published"
+      },
+      "notes": "受験書類の郵送は、締切日の消印まで有効です。持参の受付時間は、案内でご確認ください。",
+      "checkedAt": "2026-12-13",
+      "field": "医療",
+      "category": "qualification"
+    },
+    "rinsho-kensa": {
+      "scope": "第73回臨床検査技師国家試験",
+      "sourceIds": [
+        "rinsho-kensa"
+      ],
+      "application": [
+        {
+          "start": "2026-12-14",
+          "label": "受験書類の受付",
+          "sourceId": "rinsho-kensa"
+        }
+      ],
+      "fields": {
+        "deadline": "published",
+        "exam": "published",
+        "result": "published"
+      },
+      "notes": "受験書類の郵送は、締切日の消印まで有効です。持参の受付時間は、案内でご確認ください。",
+      "checkedAt": "2026-12-13",
+      "field": "医療",
+      "category": "qualification"
+    },
+    "hoshasen": {
+      "scope": "第79回診療放射線技師国家試験",
+      "sourceIds": [
+        "hoshasen"
+      ],
+      "application": [
+        {
+          "start": "2026-12-14",
+          "label": "受験書類の受付",
+          "sourceId": "hoshasen"
+        }
+      ],
+      "fields": {
+        "deadline": "published",
+        "exam": "published",
+        "result": "published"
+      },
+      "notes": "受験書類の郵送は、締切日の消印まで有効です。持参の受付時間は、案内でご確認ください。",
+      "checkedAt": "2026-12-13",
+      "field": "医療",
+      "category": "qualification"
+    },
+    "shinou": {
+      "scope": "第57回視能訓練士国家試験",
+      "sourceIds": [
+        "shinou"
+      ],
+      "application": [
+        {
+          "start": "2026-12-14",
+          "label": "受験書類の受付",
+          "sourceId": "shinou"
+        }
+      ],
+      "fields": {
+        "deadline": "published",
+        "exam": "published",
+        "result": "published"
+      },
+      "notes": "受験書類の郵送は、締切日の消印まで有効です。持参の受付時間は、案内でご確認ください。",
+      "checkedAt": "2026-12-13",
+      "field": "医療",
+      "category": "qualification"
+    },
+    "judo": {
+      "scope": "第35回柔道整復師国家試験",
+      "sourceIds": [
+        "judo"
+      ],
+      "application": [
+        {
+          "start": "2026-12-21",
+          "label": "受験書類の受付",
+          "sourceId": "judo"
+        }
+      ],
+      "fields": {
+        "deadline": "published",
+        "exam": "published",
+        "result": "published"
+      },
+      "notes": "受験書類の郵送は、締切日の消印まで有効です。持参の受付時間は、案内でご確認ください。",
+      "checkedAt": "2026-12-13",
+      "field": "医療",
+      "category": "qualification"
     }
   },
   "rows": [
@@ -13570,6 +13874,241 @@
       "exam": "koko-nagasaki",
       "sourceId": "catalog-koko-nagasaki",
       "checkedAt": "2026-11-16"
+    },
+    {
+      "id": "harikyu-deadline",
+      "exam": "harikyu",
+      "date": "2026-12-18",
+      "type": "deadline",
+      "label": "受験書類の受付締切",
+      "note": "書留・当日消印有効",
+      "sourceId": "harikyu",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "harikyu-exam",
+      "exam": "harikyu",
+      "date": "2027-02-28",
+      "type": "exam",
+      "label": "試験日",
+      "note": "筆記試験",
+      "sourceId": "harikyu",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "harikyu-result",
+      "exam": "harikyu",
+      "date": "2027-03-26",
+      "type": "result",
+      "label": "合格発表",
+      "note": "午後2時",
+      "sourceId": "harikyu",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "rinsho-kogaku-deadline",
+      "exam": "rinsho-kogaku",
+      "date": "2026-12-18",
+      "type": "deadline",
+      "label": "受験書類の受付締切",
+      "note": "原則書留・当日消印有効",
+      "sourceId": "rinsho-kogaku",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "rinsho-kogaku-exam",
+      "exam": "rinsho-kogaku",
+      "date": "2027-03-07",
+      "type": "exam",
+      "label": "試験日",
+      "sourceId": "rinsho-kogaku",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "rinsho-kogaku-result",
+      "exam": "rinsho-kogaku",
+      "date": "2027-03-26",
+      "type": "result",
+      "label": "合格発表",
+      "note": "午後2時",
+      "sourceId": "rinsho-kogaku",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "rigaku-deadline",
+      "exam": "rigaku",
+      "date": "2027-01-04",
+      "type": "deadline",
+      "label": "受験書類の受付締切",
+      "note": "書留・当日消印有効",
+      "sourceId": "rigaku",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "rigaku-exam",
+      "exam": "rigaku",
+      "date": "2027-02-21",
+      "type": "exam",
+      "label": "試験日",
+      "note": "筆記試験",
+      "sourceId": "rigaku",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "rigaku-result",
+      "exam": "rigaku",
+      "date": "2027-03-23",
+      "type": "result",
+      "label": "合格発表",
+      "note": "午後2時",
+      "sourceId": "rigaku",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "sagyo-deadline",
+      "exam": "sagyo",
+      "date": "2027-01-04",
+      "type": "deadline",
+      "label": "受験書類の受付締切",
+      "note": "書留・当日消印有効",
+      "sourceId": "sagyo",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "sagyo-exam",
+      "exam": "sagyo",
+      "date": "2027-02-21",
+      "type": "exam",
+      "label": "試験日",
+      "note": "筆記試験",
+      "sourceId": "sagyo",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "sagyo-result",
+      "exam": "sagyo",
+      "date": "2027-03-23",
+      "type": "result",
+      "label": "合格発表",
+      "note": "午後2時",
+      "sourceId": "sagyo",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "rinsho-kensa-deadline",
+      "exam": "rinsho-kensa",
+      "date": "2027-01-04",
+      "type": "deadline",
+      "label": "受験書類の受付締切",
+      "note": "書留・当日消印有効",
+      "sourceId": "rinsho-kensa",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "rinsho-kensa-exam",
+      "exam": "rinsho-kensa",
+      "date": "2027-02-17",
+      "type": "exam",
+      "label": "試験日",
+      "sourceId": "rinsho-kensa",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "rinsho-kensa-result",
+      "exam": "rinsho-kensa",
+      "date": "2027-03-23",
+      "type": "result",
+      "label": "合格発表",
+      "note": "午後2時",
+      "sourceId": "rinsho-kensa",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "hoshasen-deadline",
+      "exam": "hoshasen",
+      "date": "2027-01-04",
+      "type": "deadline",
+      "label": "受験書類の受付締切",
+      "note": "書留・当日消印有効",
+      "sourceId": "hoshasen",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "hoshasen-exam",
+      "exam": "hoshasen",
+      "date": "2027-02-18",
+      "type": "exam",
+      "label": "試験日",
+      "sourceId": "hoshasen",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "hoshasen-result",
+      "exam": "hoshasen",
+      "date": "2027-03-23",
+      "type": "result",
+      "label": "合格発表",
+      "note": "午後2時",
+      "sourceId": "hoshasen",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "shinou-deadline",
+      "exam": "shinou",
+      "date": "2027-01-04",
+      "type": "deadline",
+      "label": "受験書類の受付締切",
+      "note": "書留・当日消印有効",
+      "sourceId": "shinou",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "shinou-exam",
+      "exam": "shinou",
+      "date": "2027-02-18",
+      "type": "exam",
+      "label": "試験日",
+      "sourceId": "shinou",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "shinou-result",
+      "exam": "shinou",
+      "date": "2027-03-23",
+      "type": "result",
+      "label": "合格発表",
+      "note": "午後2時",
+      "sourceId": "shinou",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "judo-deadline",
+      "exam": "judo",
+      "date": "2027-01-13",
+      "type": "deadline",
+      "label": "受験書類の受付締切",
+      "note": "原則書留・当日消印有効",
+      "sourceId": "judo",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "judo-exam",
+      "exam": "judo",
+      "date": "2027-03-07",
+      "type": "exam",
+      "label": "試験日",
+      "sourceId": "judo",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "judo-result",
+      "exam": "judo",
+      "date": "2027-03-26",
+      "type": "result",
+      "label": "合格発表",
+      "note": "午後2時",
+      "sourceId": "judo",
+      "checkedAt": "2026-12-13"
     }
   ]
 }

@@ -126,6 +126,13 @@ export const config={
  'touroku-hanbaisha-moshikomi-2027':{parent:'/yomimono/',art:'decided',related:['ids:touroku-tokyo-2027,touroku-tokyo-2026'],pr:'touroku',prAfter:'受付が始まる前にやること'},
  'lasalle-koko-nyushi-2027':{parent:'/nyushi/',art:'family',related:['ids:koko-kagoshima'],pr:'kokoshiritsu',prAfter:'次にやること'},
  'kaisei-koko-nyushi-2027':{parent:'/nyushi/',art:'family',related:['ids:koko-tokyo'],pr:'kokoshiritsu',prAfter:'次にやること'},
+ 'harikyu-kokushi-2027':{parent:'/yomimono/',art:'decided',related:[FEATURED],pr:'harikyu',prAfter:'次にやること',series:'iryo'},
+ 'rinsho-kogaku-gishi-kokushi-2027':{parent:'/yomimono/',art:'decided',related:[FEATURED],pr:'rinshokogaku',prAfter:'次にやること',series:'iryo'},
+ 'rigaku-sagyo-ryohoshi-kokushi-2027':{parent:'/yomimono/',art:'decided',related:[FEATURED],pr:'ptot',prAfter:'次にやること',series:'iryo'},
+ 'rinsho-kensa-gishi-kokushi-2027':{parent:'/yomimono/',art:'decided',related:[FEATURED],pr:'rinshokensa',prAfter:'次にやること',series:'iryo'},
+ 'shinryo-hoshasen-gishi-kokushi-2027':{parent:'/yomimono/',art:'decided',related:[FEATURED],pr:'hoshasen',prAfter:'次にやること',series:'iryo'},
+ 'shinou-kunrenshi-kokushi-2027':{parent:'/yomimono/',art:'decided',related:[FEATURED],pr:'shinou',prAfter:'次にやること',series:'iryo'},
+ 'judo-seifukushi-kokushi-2027':{parent:'/yomimono/',art:'decided',related:[FEATURED],pr:'judo',prAfter:'次にやること',series:'iryo'},
  'komuin':{parent:'/schedule/',art:'decided',related:['fam:komuin'],live:{scope:'fam:komuin',types:['deadline','exam','result'],limit:10},pr:'komuin'},
  'method':{parent:'/yomimono/',art:'decided',related:[FEATURED]},
  'minkan':{parent:'/schedule/',art:'decided',related:['fam:toeic','fam:kanken','ids:itpassport-cbt,fe-cbt'],live:{scope:['ids:toeic,toeic-20261206,toeic-20261219,toeic-20270124,toeic-20270214,toeic-20270306,toeic-20270314','fam:kanken'],types:['deadline','exam'],limit:16},pr:'toeic'},
@@ -190,9 +197,11 @@ function relatedPairs(legacy){
   const a=slugs[i],b=slugs[j],ca=config[a],cb=config[b];
   const shared=ids(a).filter(x=>ids(b).includes(x)).length;
   const group=ca.pr&&ca.pr===cb.pr&&ca.pr!=='shikaku';
-  if(!shared&&!group)continue;
+  // the same series (the medical national exams) goes first: each page lists its sisters
+  const series=ca.series&&ca.series===cb.series;
+  if(!shared&&!group&&!series)continue;
   const newer=[legacy[a].published||'',legacy[b].published||''].sort()[1];
-  pairs.push({a,b,score:(group?3:0)+Math.min(shared,3),newer});
+  pairs.push({a,b,score:(series?5:0)+(group?3:0)+Math.min(shared,3),newer});
  }
  pairs.sort((x,y)=>y.score-x.score||y.newer.localeCompare(x.newer)||x.a.localeCompare(y.a)||x.b.localeCompare(y.b));
  const map=new Map(slugs.map(s=>[s,[]]));

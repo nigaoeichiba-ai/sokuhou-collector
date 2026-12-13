@@ -24,3 +24,13 @@
 
 ## 判定
 - 判定: テストと NG語0件を確認して公開する。
+
+# 追加の公開(2026-12-13、shiken-daily-ledger)
+- 作業者: Claude Code。執筆 Gemini(Hydrogen・高)、内容の確認と修正 Codex、最終確認 Claude Code
+- 対象ページ: 新設 /harikyu-kokushi-2027/ /rinsho-kogaku-gishi-kokushi-2027/ /rigaku-sagyo-ryohoshi-kokushi-2027/ /rinsho-kensa-gishi-kokushi-2027/ /shinryo-hoshasen-gishi-kokushi-2027/ /shinou-kunrenshi-kokushi-2027/ /judo-seifukushi-kokushi-2027/ 。日程データに医療系8試験を追加(/exams/ の8ページ)
+- 読んだルール: ng_rules.json version 2026-12-13.1、副業/CLAUDE.md、sites/shiken/CLAUDE.md
+- check_text.py(tests/test_shiken_gate.py): ハードNG 0件。書き直し2回目で通過(1回目は「確かめます」系7件)
+- naturaljp: 新ページの指摘は0件
+- テスト: 全体 1180件中3件が失敗(NG語2、トップの新着1)。直してから shiken の2ファイル57件 OK
+- 数字の照合: 厚生労働省の各国家試験の施行公告(試験日・受付期間・手数料・試験地・科目・受験資格・合格発表)の本文と2026-12-13に照合
+- トップの「新しい特集」: 同じ日の公開が6本を超えるときは、その日の分を全部出すように直した

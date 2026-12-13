@@ -31,6 +31,13 @@ export const rakutenLink=word=>{const a=RAKUTEN_LINKS[word];if(!a)throw new Erro
 // Amazon search addresses, finished (the form of Amazon's help: /s?k=<words>&tag=<the site's tracking ID>); a word with no entry is an error, no address is put together here.
 // To add a word: add its address here (sokuhou/adgate.py checks every address of this table).
 const AMAZON_LINKS={
+ 'はり師きゅう師 国家試験 過去問':'https://www.amazon.co.jp/s?k=%E3%81%AF%E3%82%8A%E5%B8%AB%E3%81%8D%E3%82%85%E3%81%86%E5%B8%AB%20%E5%9B%BD%E5%AE%B6%E8%A9%A6%E9%A8%93%20%E9%81%8E%E5%8E%BB%E5%95%8F&tag=amazonmacs-22',
+ '臨床工学技士 国家試験 過去問':'https://www.amazon.co.jp/s?k=%E8%87%A8%E5%BA%8A%E5%B7%A5%E5%AD%A6%E6%8A%80%E5%A3%AB%20%E5%9B%BD%E5%AE%B6%E8%A9%A6%E9%A8%93%20%E9%81%8E%E5%8E%BB%E5%95%8F&tag=amazonmacs-22',
+ '理学療法士 作業療法士 国家試験 過去問':'https://www.amazon.co.jp/s?k=%E7%90%86%E5%AD%A6%E7%99%82%E6%B3%95%E5%A3%AB%20%E4%BD%9C%E6%A5%AD%E7%99%82%E6%B3%95%E5%A3%AB%20%E5%9B%BD%E5%AE%B6%E8%A9%A6%E9%A8%93%20%E9%81%8E%E5%8E%BB%E5%95%8F&tag=amazonmacs-22',
+ '臨床検査技師 国家試験 過去問':'https://www.amazon.co.jp/s?k=%E8%87%A8%E5%BA%8A%E6%A4%9C%E6%9F%BB%E6%8A%80%E5%B8%AB%20%E5%9B%BD%E5%AE%B6%E8%A9%A6%E9%A8%93%20%E9%81%8E%E5%8E%BB%E5%95%8F&tag=amazonmacs-22',
+ '診療放射線技師 国家試験 過去問':'https://www.amazon.co.jp/s?k=%E8%A8%BA%E7%99%82%E6%94%BE%E5%B0%84%E7%B7%9A%E6%8A%80%E5%B8%AB%20%E5%9B%BD%E5%AE%B6%E8%A9%A6%E9%A8%93%20%E9%81%8E%E5%8E%BB%E5%95%8F&tag=amazonmacs-22',
+ '視能訓練士 国家試験 過去問':'https://www.amazon.co.jp/s?k=%E8%A6%96%E8%83%BD%E8%A8%93%E7%B7%B4%E5%A3%AB%20%E5%9B%BD%E5%AE%B6%E8%A9%A6%E9%A8%93%20%E9%81%8E%E5%8E%BB%E5%95%8F&tag=amazonmacs-22',
+ '柔道整復師 国家試験 過去問':'https://www.amazon.co.jp/s?k=%E6%9F%94%E9%81%93%E6%95%B4%E5%BE%A9%E5%B8%AB%20%E5%9B%BD%E5%AE%B6%E8%A9%A6%E9%A8%93%20%E9%81%8E%E5%8E%BB%E5%95%8F&tag=amazonmacs-22',
  '宅建 参考書':'https://www.amazon.co.jp/s?k=%E5%AE%85%E5%BB%BA%20%E5%8F%82%E8%80%83%E6%9B%B8&tag=amazonmacs-22',
  '行政書士 参考書':'https://www.amazon.co.jp/s?k=%E8%A1%8C%E6%94%BF%E6%9B%B8%E5%A3%AB%20%E5%8F%82%E8%80%83%E6%9B%B8&tag=amazonmacs-22',
  '社会保険労務士 テキスト':'https://www.amazon.co.jp/s?k=%E7%A4%BE%E4%BC%9A%E4%BF%9D%E9%99%BA%E5%8A%B4%E5%8B%99%E5%A3%AB%20%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22',
@@ -127,6 +134,14 @@ export const GROUPS={
  kishou:{name:'気象予報士試験',word:'資格試験 テキスト',amazon:'気象予報士 テキスト',agaroot:'ag-sogo'},
  shienshi:{name:'情報処理安全確保支援士試験',word:'資格試験 テキスト'},
  kanrieiyoshi:{name:'管理栄養士国家試験',word:'資格試験 テキスト',amazon:'管理栄養士国家試験 過去問'},
+ // the medical national exams (2026-12-13)
+ harikyu:{name:'はり師・きゅう師国家試験',word:'資格試験 テキスト',amazon:'はり師きゅう師 国家試験 過去問'},
+ rinshokogaku:{name:'臨床工学技士国家試験',word:'資格試験 テキスト',amazon:'臨床工学技士 国家試験 過去問'},
+ ptot:{name:'理学療法士・作業療法士国家試験',word:'資格試験 テキスト',amazon:'理学療法士 作業療法士 国家試験 過去問'},
+ rinshokensa:{name:'臨床検査技師国家試験',word:'資格試験 テキスト',amazon:'臨床検査技師 国家試験 過去問'},
+ hoshasen:{name:'診療放射線技師国家試験',word:'資格試験 テキスト',amazon:'診療放射線技師 国家試験 過去問'},
+ shinou:{name:'視能訓練士国家試験',word:'資格試験 テキスト',amazon:'視能訓練士 国家試験 過去問'},
+ judo:{name:'柔道整復師国家試験',word:'資格試験 テキスト',amazon:'柔道整復師 国家試験 過去問'},
  // supplies for the day of the welfare national exams (the admission-ticket page)
  shakaigoods:{name:'社会福祉士国家試験',word:'マークシート 鉛筆 HB 試験用',also:'アナログ 腕時計 試験用',goods:'当日の鉛筆と時計を探すなら',note:'鉛筆はHBを選びます。時計は、通信や辞書などの機能がないものにしましょう。',agaroot:'ag-sogo'},
  // supplies for the day of the public high school exams (the belongings page, 2026-12-09)
@@ -147,7 +162,7 @@ export function groupFor(exam){
  if(id.startsWith('fp'))return 'fp';
  if(fam.startsWith('komuin'))return 'komuin';
  if(fam.startsWith('national')||fam.startsWith('public'))return 'daigaku';
- return {takken:'takken',gyosei:'gyosei',sharoshi:'sharoshi',shindanshi:'shindanshi',kaigo:'kaigo',nurse:'nurse',kanri:'kanri',boki:'boki',eiken:'eiken',toeic:'toeic','career-consultant':'careercon',denken:'denken',kanken:'kanken',kyotsu:'kyotsu',itpassport:'itpassport',fe:'fe',touroku:'touroku',todai:'todai',kyodai:'kyodai',hokudai:'hokudai'}[fam]||null;
+ return {takken:'takken',gyosei:'gyosei',sharoshi:'sharoshi',shindanshi:'shindanshi',kaigo:'kaigo',nurse:'nurse',kanri:'kanri',boki:'boki',eiken:'eiken',toeic:'toeic','career-consultant':'careercon',denken:'denken',kanken:'kanken',kyotsu:'kyotsu',itpassport:'itpassport',fe:'fe',touroku:'touroku',todai:'todai',kyodai:'kyodai',hokudai:'hokudai',harikyu:'harikyu','rinsho-kogaku':'rinshokogaku',rigaku:'ptot',sagyo:'ptot','rinsho-kensa':'rinshokensa',hoshasen:'hoshasen',shinou:'shinou',judo:'judo'}[fam]||null;
 }
 // what the sentence before each partner's ad calls it
 const AGAROOT_TEXT={'ag-sogo':'アガルートアカデミーの講座一覧','ag-gyosei':'アガルートアカデミーの行政書士試験の講座','ag-takken':'アガルートアカデミーの宅建士試験の講座','ag-sharoshi':'アガルートアカデミーの社労士試験の講座'};
