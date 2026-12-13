@@ -460,6 +460,34 @@ AT_ADS["case-takehome-200k-living"] = (
 )
 
 
+# 2026-12-13: advance saving, emergency fund, 365-day saving.
+_BOOK = rakuten_search("お金の入門書")
+_KAKEIBO = rakuten_search("家計簿")
+LINK_ADS.update({
+    "case-advance-saving-how-to": (
+        ("先取りする額を決める計算",
+         "固定費と変わる支出を書き出すには、紙の家計簿も使えます。費目の分け方を見て、続けられるものを選んでください。",
+         (_KAKEIBO,)),
+        ("続けるための見直し",
+         "貯める目的と使う時期を書き出したら、お金の扱い方は本で調べられます。目次に貯め方の説明があるかを見て選んでください。",
+         (_BOOK,)),
+    ),
+    "case-emergency-fund-amount": (
+        ("毎月どうしても払う額を出す",
+         "毎月の支払いを書き出すには、紙の家計簿も使えます。固定費の欄があるかを見て選んでください。",
+         (_KAKEIBO,)),
+        ("預け先と使ったあとの戻し方",
+         "預け先の選び方は、お金の入門書でも調べられます。目次に預金の説明があるかを見て選んでください。",
+         (_BOOK,)),
+    ),
+    "case-365day-saving": (
+        ("途中で抜けた日の取り戻し方",
+         "入れた日と金額を書き残すには、紙の家計簿も使えます。毎日の記入欄があるかを見て選んでください。",
+         (_KAKEIBO,)),
+    ),
+})
+
+
 def link_box(lead, links):
     items = "".join(f"<li>{link}</li>" for link in links)
     return f'<aside class="ad-box" aria-label="広告"><p class="ad-label">PR（広告）</p><p>{escape(lead)}</p><ul>{items}</ul></aside>'

@@ -417,7 +417,9 @@ class ConsultArticlesTest(unittest.TestCase):
                   "case-saving-1million-yearly": ("83,334円", 2), "case-moving-cost-saving": ("約26,667円", 2),
                   "case-family4-saving": ("35,000円", 2), "case-food-cost-saving": ("5,400円", 1), "case-single-living-saving": ("38,500円", 2),
                   "case-bonus-saving-ratio": ("120,000円", 2), "case-takehome-200k-living": ("175,000円", 2),
-                  "case-household-book-how-to": ("約23,000円", 1)}
+                  "case-household-book-how-to": ("約23,000円", 1),
+                  "case-advance-saving-how-to": ("30,000円", 2), "case-emergency-fund-amount": ("900,000円", 2),
+                  "case-365day-saving": ("66,795円", 1)}
         for slug, (needle, boxes) in wanted.items():
             page = self.page(slug)
             self.assertIn(needle, page, slug)
