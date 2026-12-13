@@ -183,6 +183,18 @@ def christmas_card() -> None:
     save(im, "christmas-card-1")
 
 
+def seijin_card() -> None:
+    """The example of the guide /guide/seijin-iwai-message-card/: a postcard (100x148mm at 150dpi) with one picture at its own size."""
+    s = "seijin-wa"
+    im, d = paper(592, 876)
+    centered(d, "ご成人おめでとう", 296, 48, font(50, 800), ACCENT)
+    p = pic(s, "seijin-wa-flower")
+    put(im, p, 296, 140)
+    centered(d, "○○さんへ\nこれからの毎日が\n実り多いものになりますように。", 296, 650, font(30, 500), INK, 14)
+    centered(d, "○○より", 296, 806, font(26, 600), SOFT)
+    save(im, "seijin-iwai-message-card-1")
+
+
 def silhouette(im: Image.Image, colour=(40, 40, 40)) -> Image.Image:
     """The shape of a picture in one colour (its own alpha, nothing drawn)."""
     out = Image.new("RGBA", im.size, colour + (0,))
@@ -483,6 +495,7 @@ if __name__ == "__main__":
     winter()
     eto()
     christmas_card()
+    seijin_card()
     tropical()
     undokai()
     newyear_eve()

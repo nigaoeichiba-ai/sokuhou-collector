@@ -755,6 +755,7 @@ def printables_hub(cfg, preview, year: int, themes: list[dict], items: list[dict
 
 # ------------------------------------------------------------------ affiliate boxes (only when the owner's ids are in config.json; always marked as advertising)
 GUIDE_PR = {
+    "seijin-iwai-message-card": ("カードを手作りするときに", [("メッセージカード用のA4用紙", "メッセージカード 用紙 A4"), ("はがき用の印刷用紙", "はがき 用紙 インクジェット"), ("カード用の封筒", "封筒 カード用")]),
     "nenmatsu-kyugyo-oshirase": ("休業のお知らせを印刷して貼るときに", [("A4の印刷用紙", "A4 コピー用紙 白"), ("ラミネートフィルム", "ラミネートフィルム A4")]),
     "mochu-hagaki": ("喪中はがきの準備に", [("喪中はがきの用紙", "喪中はがき 用紙 プリンター"), ("筆ペン", "筆ペン 薄墨")]),
     "nenmatsu-junbi-calendar": ("年末の準備に", [("年賀状向けのプリンター用紙", "年賀状 プリンター用紙"), ("宛名ラベル", "年賀状 宛名 ラベル")]),
