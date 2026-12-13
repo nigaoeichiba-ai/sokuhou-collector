@@ -1424,6 +1424,7 @@ def article_page(d: dict, cfg: dict, preview: bool, a: dict) -> str:
 <article class="guide">{secs}{checks}<section class="g-sec"><h2><span class="scribble">よくある質問</span></h2>{faq}</section></article>
 {picks}
 {share_bar(cfg, f"/read/{a['slug']}/", a["title"], "この記事をだれかに送る")}
+{related_section([("関連する記事", "".join(f'<li><a href="{esc(u)}">{esc(t)}</a></li>' for u, t in a.get("related", [])))])}
 {f'<section class="related" style="margin-top:44px"><h2><span class="scribble">贈り物を探してみる</span></h2><ul class="plain cols2 chips">{rel}</ul></section>' if rel else ""}
 <script type="application/ld+json">{ld}</script><script type="application/ld+json">{faq_ld}</script>"""
     return page(cfg, preview, path=f"/read/{a['slug']}/", title=f"{a['title']} | {cfg['site_name']}", description=a.get("seo_description") or meta_cut(a["lead"]), body=body, og_image=og_for(f"read/{a['slug']}"))
