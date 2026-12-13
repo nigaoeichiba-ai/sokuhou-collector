@@ -205,7 +205,9 @@ function relatedPairs(legacy){
  }
  pairs.sort((x,y)=>y.score-x.score||y.newer.localeCompare(x.newer)||x.a.localeCompare(y.a)||x.b.localeCompare(y.b));
  const map=new Map(slugs.map(s=>[s,[]]));
- for(const {a,b} of pairs)if(map.get(a).length<4&&map.get(b).length<4){map.get(a).push(b);map.get(b).push(a);}
+ // four a page; the pages of one series list all their sisters (up to six)
+ const cap=s=>config[s].series?6:4;
+ for(const {a,b} of pairs)if(map.get(a).length<cap(a)&&map.get(b).length<cap(b)){map.get(a).push(b);map.get(b).push(a);}
  return map;
 }
 export function legacyMain({slug,data,registry,today,prefix,legacy}){
