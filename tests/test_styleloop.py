@@ -159,6 +159,13 @@ class Dictionary(unittest.TestCase):
             self.assertEqual((site / "privacy" / "index.html").read_text(encoding="utf-8"), PAGE)      # legal page untouched
             self.assertEqual(sl.apply_dir(site, "minna")["replacements"], 0)                                          # another site's dictionary is not used
 
+    def test_an_original_without_an_ending_gets_none(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(sl, "DATA", Path(d) / "style"):
+            self.assertTrue(sl.add_entry("minna", "道具から選ぶと外しにくいです", "道具を選ぶと外しにくくなります。", force=True)[0])
+            self.assertEqual({e["from"]: e["to"] for e in sl.load_rewrites("minna")}["道具から選ぶと外しにくいです"], "道具を選ぶと外しにくくなります")
+            self.assertTrue(sl.add_entry("minna", "先に連絡します。", "訪ねる前に連絡します。", force=True)[0])          # an ending that was there stays
+            self.assertEqual({e["from"]: e["to"] for e in sl.load_rewrites("minna")}["先に連絡します。"], "訪ねる前に連絡します。")
+
     def test_add_refuses_what_the_checks_refuse(self):
         with tempfile.TemporaryDirectory() as d, mock.patch.object(sl, "DATA", Path(d) / "style"):
             ok, why = sl.add_entry("minna", "価格は3,000円から", "価格は3,500円から")

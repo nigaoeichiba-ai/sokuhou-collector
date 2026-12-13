@@ -469,6 +469,10 @@ SHOP_URL = re.compile(r"rakuten\.co\.jp|shopping\.yahoo|image\.rakuten|thumbnail
 def add_entry(site: str, old: str, new: str, by: str = "codex", why: str = "", kind: str = "heading", force: bool = False, today: str | None = None,
               small_edit: bool = True) -> tuple[bool, list[str]]:
     old, new = norm(old), norm(new)
+    # An original with no sentence ending (a list item, or the front of a longer sentence) keeps none: a rewording that closes it
+    # leaves the rest of the sentence behind it and stops the publish test (2026-12-13).
+    if not old.endswith(("。", "！", "？")):
+        new = new.rstrip("。")
     if SHOP_URL.search(old) or SHOP_URL.search(new):
         return False, ["a shop's address or image is the shop's data: never stored"]
     problems = [] if force else check_rewrite(old, new, site, kind, small_edit=small_edit)
