@@ -91,6 +91,7 @@ PAUSED: dict[str, str] = {}
 
 # Shops with no link, and why (reported to the owner; the test pins that every shop of the calendar is here or has a link).
 NO_LINK = {
+    "aoyama": "2026-12-13にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
     "ikea": "2026-12-13にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
     "pckoubou": "2026-12-13にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
     "dell": "2026-11-12のASP横断の調査でA8とバリューコマースに案件なし。アクセストレードは未確認",

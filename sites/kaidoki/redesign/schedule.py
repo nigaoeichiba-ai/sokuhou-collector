@@ -34,7 +34,7 @@ MALLS = {"rakuten": ("楽天市場", "楽"), "amazon": ("Amazon", "A"), "yahoo":
 SEGMENTS = {"mall": "大型モール", "ec": "そのほか大手EC", "brand": "ブランド直販EC", "store": "実店舗の企画", "web": "WEBサービス"}
 # every shop the calendar lists: id -> (name, one letter for the grid, segment).  A shop is listed only when a sale of it is confirmed (the malls: or expected).
 ENT = {"rakuten": ("楽天市場", "楽", "mall"), "amazon": ("Amazon", "A", "mall"), "yahoo": ("Yahoo!ショッピング", "Y", "mall"),
-       "ikea": ("IKEA", "イ", "brand"), "pckoubou": ("パソコン工房", "工", "ec"), "dell": ("デル", "デ", "brand"), "onamae": ("お名前.com", "名", "web"),
+       "ikea": ("IKEA", "イ", "brand"), "pckoubou": ("パソコン工房", "工", "ec"), "dell": ("デル", "デ", "brand"), "onamae": ("お名前.com", "名", "web"), "aoyama": ("洋服の青山", "青", "brand"),
        "yamada": ("ヤマダウェブコム", "ヤ", "ec"), "nitori": ("ニトリ", "ニ", "brand"), "dyson": ("ダイソン", "ダ", "brand"), "playstation": ("PlayStation公式", "P", "brand"),
        "sonystore": ("ソニーストア", "ソ", "brand"), "xserver": ("エックスサーバー", "X", "web"), "xdomain": ("XServerドメイン", "ド", "web"),
        "google": ("Googleストア", "G", "brand"), "asus": ("ASUS Store", "エ", "brand"), "lg": ("LG", "L", "brand"), "sharp": ("シャープ COCORO STORE", "シ", "brand"),
@@ -623,6 +623,10 @@ EXTRA_CONFIRMED += [
       note="対象の有機ELモニターのキャッシュバックは表示期間が購入期間で、応募締め切りは2027年1月31日です。"),
     C("c-bne-winter", "bandainamco", "バンダイナムコ ダウンロード版セール(12月27日まで)", "2026-11-30", "2026-12-27", _span("2026-11-30", "2026-12-27"), "", src=SRC_OFFICIAL, checked="2026-12-13",
       note="バンダイナムコのダウンロード版セールです。PlayStationは12月14日まで、Nintendo Switchは12月27日までです。"),
+    C("c-aoyama-saimatsu", "aoyama", "洋服の青山 歳末バーゲン(終了日)", "2026-12-20", "2026-12-20", f"{jpd('2026-12-20')}まで(開始日は確認していません)", "", src=SRC_PAGE, checked="2026-12-13",
+      note="洋服の青山の歳末バーゲンで、最大半額になります。オンラインストアは12月21日9時59分までです。"),
+    C("c-joshin-saimatsu", "joshin", "Joshin web 歳末大感謝SALE", "2026-12-05", "2026-12-19", _span("2026-12-05", "2026-12-19", "10:00", "09:59"), "", src=SRC_PAGE, checked="2026-12-13",
+      note="Joshin webの歳末大感謝SALEで、数量限定の商品があります。"),
     C("c-edion-fukubukuro", "edion", "エディオンネットショップ 福袋の抽選受付", "2026-12-04", "2026-12-14", _span("2026-12-04", "2026-12-14", "", "23:59"), "", src=PRESS2, checked="2026-12-13",
       note="エディオンの福袋の抽選受付で、当選発表は12月22日です。"),
 ]
