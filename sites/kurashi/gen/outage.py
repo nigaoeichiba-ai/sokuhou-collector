@@ -5,7 +5,7 @@ while SEEN is set (the failed fetch stays open in the private fetch log until th
 """
 from __future__ import annotations
 
-SEEN = "12月12日"
+SEEN = None  # the sites are back: restarted 2026-12-12 around 19:00 (the agency's own notice, read 2026-12-13)
 PAGES = ("/nenmatsu-chosei/", "/month/12/", "/kakutei-shinkoku/junbi/", "/kakutei-shinkoku/kanpu/")
 EXTRA = {"/nenmatsu-chosei/": "年末調整の用紙は、勤務先から配られたものを使いましょう。"}
 

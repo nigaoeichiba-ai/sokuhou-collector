@@ -1,12 +1,13 @@
 {
- "updated": "2026-11-29",
+ "updated": "2026-12-13",
  "data_basis": "2026年11月28日確認",
  "sources": [
   "nta_2030",
   "soumu_onestop",
   "post_nenga",
   "dnc_r9",
-  "etax_hours"
+  "etax_hours",
+  "nenkin_hokenryo"
  ],
  "path": "/month/1/",
  "kind": "list",
@@ -55,6 +56,15 @@
       {
        "text": "年賀状",
        "href": "/nengajo/"
+      }
+     ],
+     [
+      "2027年1月4日(月)",
+      "{rel:2027-01-04}",
+      "国民年金保険料の2026年11月分の納付期限(自分で納める人。12月31日が年末年始のため1月4日)",
+      {
+       "text": "退職後の年金",
+       "href": "/life/taishoku/"
       }
      ],
      [

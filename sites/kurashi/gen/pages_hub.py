@@ -28,6 +28,7 @@ KAKUTEI_PREV_END = d(2026, 3, 16)          # reiwa 7 filing: the 15th was a Sund
 KYOTSU = (d(2027, 1, 16), d(2027, 1, 17))
 KYOTSU_RETEST = (d(2027, 1, 23), d(2027, 1, 24))
 REFUND_START = d(2027, 1, 1)
+PREMIUM_NOV_DUE = d(2027, 1, 4)          # month end, or the next business day when it falls on 12/31 (Japan Pension Service)
 REFUND_R3_END = d(2026, 12, 31)          # the 5th year of the 令和3年分 refund return ends
 
 
@@ -182,6 +183,7 @@ def m12() -> dict:
         [jp(YEAR_END), n_days(YEAR_END), "ふるさと納税の寄附の年内の締め", row_link("ふるさと納税", "/furusato/deadline/")],
         [jp(YEAR_END), n_days(YEAR_END), "医療費控除に入れる支払いの年内の締め(支払った日で年が決まる)", row_link("医療費控除", "/iryouhi-koujo/")],
         [jp(REFUND_R3_END), n_days(REFUND_R3_END), "令和3年分(2021年分)の還付申告を出せる最後の日", row_link("還付申告", "/kakutei-shinkoku/kanpu/")],
+        [jp(PREMIUM_NOV_DUE), n_days(PREMIUM_NOV_DUE), "国民年金保険料の2026年11月分の納付期限(自分で納める人。12月31日が年末年始のため1月4日)", row_link("退職後の年金", "/life/taishoku/")],
     ]
     return _month(
         "/month/12/", "12月 やること 年末の手続きと期限(2026年版・曜日つき)", "12月のやること。年賀状・年末の休み・年内の締めを日付で",
@@ -212,7 +214,7 @@ def m12() -> dict:
              "html": ideco_books()},
         ],
         [("/month/11/", "11月のやること"), ("/month/1/", "1月のやること"), ("/nengajo/", "年賀状はいつまでに出すか")],
-        ["post_nenga", "egov_kyujitsu", "egov_ginko", "nta_2675", "nta_1120", "mhlw_ideco", "etax_hours", "nenkin_r8"],
+        ["post_nenga", "egov_kyujitsu", "egov_ginko", "nta_2675", "nta_1120", "mhlw_ideco", "etax_hours", "nenkin_r8", "nenkin_hokenryo"],
         secondary=["年末 やること"],
     )
 
@@ -222,6 +224,7 @@ def m1() -> dict:
     rows = [
         [jp(REFUND_START), n_days(REFUND_START), "令和8年分の還付申告の期間が始まる日(期限は5年間。国の窓口は1月4日から)", row_link("還付申告", "/kakutei-shinkoku/kanpu/")],
         [jp(d(2027, 1, 3)), n_days(d(2027, 1, 3)), "年賀郵便の配達日(元日と1月3日)", row_link("年賀状", "/nengajo/")],
+        [jp(PREMIUM_NOV_DUE), n_days(PREMIUM_NOV_DUE), "国民年金保険料の2026年11月分の納付期限(自分で納める人。12月31日が年末年始のため1月4日)", row_link("退職後の年金", "/life/taishoku/")],
         [jp(ONESTOP_CHANGE), n_days(ONESTOP_CHANGE), "ワンストップ特例の申請書の期限(この日の必着とする自治体の例。寄附先の案内で確かめる)", row_link("ワンストップ特例", "/furusato/one-stop/")],
         [jp(ONESTOP_CHANGE), n_days(ONESTOP_CHANGE), "ワンストップ特例の申請後に住所などが変わったときの変更届の期限(法律上の日。寄附先の案内も確かめる)", row_link("ワンストップ特例", "/furusato/one-stop/")],
         [jp(NENGA_SALE_END), n_days(NENGA_SALE_END), "年賀はがきの販売の最終日", row_link("年賀状", "/nengajo/")],
@@ -248,7 +251,7 @@ def m1() -> dict:
                 "出願の期間はすでに終わっています。受験する人が今できるのは、受験案内を読み直して、当日の動き方を確かめることです。"]},
         ],
         [("/month/12/", "12月のやること"), ("/month/2/", "2月のやること"), ("/furusato/one-stop/", "ワンストップ特例の期限")],
-        ["nta_2030", "soumu_onestop", "post_nenga", "dnc_r9", "etax_hours"],
+        ["nta_2030", "soumu_onestop", "post_nenga", "dnc_r9", "etax_hours", "nenkin_hokenryo"],
         secondary=["1月 手続き"],
     )
 

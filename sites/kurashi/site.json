@@ -1,7 +1,7 @@
 {
  "og_image": "/assets/og.jpg",
  "glyph": "暦",
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "home_label": "トップ",
  "nav": [
   [
@@ -141,6 +141,9 @@
    "fetched": "2026-11-03"
   },
   "nenkin_ikuji": {
+   "fetched": "2026-11-03"
+  },
+  "nenkin_hokenryo": {
    "fetched": "2026-11-03"
   },
   "dnc_r9": {
