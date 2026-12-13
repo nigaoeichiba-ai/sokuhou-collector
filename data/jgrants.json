@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-11T21:19:38.194560+00:00",
+ "fetched_at": "2026-12-13T21:18:53.041348+00:00",
  "source": "https://api.jgrants-portal.go.jp/exp/v1/public/subsidies",
  "subsidies": [
   {
@@ -181,18 +181,6 @@
    "target_area_search": "東京都",
    "target_number_of_employees": "従業員数の制約なし",
    "title": "東京都民間事業者に係る低公害・低燃費車導入促進補助金（補助金申請）"
-  },
-  {
-   "acceptance_end_datetime": "2027-03-31T14:59:00.000Z",
-   "acceptance_start_datetime": "2026-03-31T15:00:00.000Z",
-   "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDK7KMAX",
-   "id": "a0WJ200000CDK7KMAX",
-   "institution_name": null,
-   "name": "S-00006094",
-   "subsidy_max_limit": 0,
-   "target_area_search": "東京都",
-   "target_number_of_employees": "従業員数の制約なし",
-   "title": "東京都環境保全資金融資あっせん"
   },
   {
    "acceptance_end_datetime": "2027-02-28T14:59:00.000Z",
@@ -1695,5 +1683,5 @@
    "title": "【農産園芸課向け】都城市農業資材等価格高騰緊急支援事業費補助金（令和８年度）"
   }
  ],
- "total": 141
+ "total": 140
 }
