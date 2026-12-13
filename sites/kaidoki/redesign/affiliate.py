@@ -77,7 +77,7 @@ STORES = {
     "motorola": [("amazon_s", "motorola スマートフォン")],
 }
 # The shops of an ASP programme that is already ours (the programme's own landing page).
-ASP = {"minisforum": ("vctext", "minisforum", ""), "muumuu": ("a8", "muumuu", ""), "dhc": ("vc", "dhc", "https://www.dhc.co.jp/goods/campaign.jsp"), "xdomain": ("a8", "xdomain", ""), "xserver": ("a8", "xserver", ""), "stardomain": ("a8", "stardomain", ""), "nta": ("vc", "nta", "https://www.nta.co.jp/cpn/campaign/black-friday/"),
+ASP = {"onamae": ("a8", "onamae", ""), "minisforum": ("vctext", "minisforum", ""), "muumuu": ("a8", "muumuu", ""), "dhc": ("vc", "dhc", "https://www.dhc.co.jp/goods/campaign.jsp"), "xdomain": ("a8", "xdomain", ""), "xserver": ("a8", "xserver", ""), "stardomain": ("a8", "stardomain", ""), "nta": ("vc", "nta", "https://www.nta.co.jp/cpn/campaign/black-friday/"),
        "jalan": ("vc", "jalan", "https://www.jalan.net/theme/jalancouponfes/"),      # じゃらんnet (VC programme 2021810, approved for this site 2026-11-20); MyLink code read from the VC tool 2026-11-20; only the programme's own domain
        "expedia": ("vctext", "expedia", ""), "his": ("vc", "his", "https://www.his-j.com/"), "colorfulbox": ("a8", "colorfulbox", ""), "lenovo": ("vctext", "lenovo", ""), "orbis": ("vctext", "orbis", "")}      # expedia: a VC free-text ad (material 2927839, its landing page is the Black Friday page), code read from the VC tool 2026-11-17      # stardomain: approved at A8 (code read from the A8 tool 2026-11-15)
 ENDED_LANDING = {"expedia"}          # material 2927839 lands on the Black Friday page, which read "終了しました" on 2026-12-10; no other issued ad of the programme fits these rows
@@ -91,6 +91,9 @@ PAUSED: dict[str, str] = {}
 
 # Shops with no link, and why (reported to the owner; the test pins that every shop of the calendar is here or has a link).
 NO_LINK = {
+    "ikea": "2026-12-13にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
+    "pckoubou": "2026-12-13にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
+    "dell": "2026-11-12のASP横断の調査でA8とバリューコマースに案件なし。アクセストレードは未確認",
     "xprice": "2026-12-09にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。楽天市場店(rakuten.co.jp/a-price/)は開くことを確認したが、楽天の画面で発行したリンクコードがまだない",
     "kinokuniya": "2026-12-09にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
     "msi": "2026-12-11にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
@@ -304,7 +307,7 @@ def links_for(it: dict) -> list[dict]:
     return out
 
 
-STORE_ASIDE = {"c-nec-saimatsu": "(日程は別に確認)", "c-dospara-memory": "(日程は別に確認)", "c-abcmart-bf": "(日程は別に確認)", "abcmart": "(日程は別に確認)", "newyorker": "(日程は別に確認)", "c-yogibo-bf": "(別の企画)", "c-zoff-bf": "(日程は別に確認)", "c-kojima-bf": "(日程は別に確認)", "c-toysrus-bf": "(日程は別に確認)", "c-jins-bf": "(日程は別に確認)", "c-dospara-bf": "(日程は別に確認)", "c-mouse-bf": "(日程は別に確認)", "c-anker-early": "(日程は別に確認)", "c-ks-bf": "(日程は別に確認)", "c-lowya-bf": "(日程は別に確認)", "c-atcosme-bd": "(日程は別に確認)", "c-dji-bf": "(日程は別に確認)"}      # entries whose dates are not those of the mall store
+STORE_ASIDE = {"c-nec-saimatsu": "(日程は別に確認)", "c-abcmart-yearend": "(日程は別に確認)", "c-mouse-store-bonus": "(日程は別に確認)", "c-dospara-memory": "(日程は別に確認)", "c-abcmart-bf": "(日程は別に確認)", "abcmart": "(日程は別に確認)", "newyorker": "(日程は別に確認)", "c-yogibo-bf": "(別の企画)", "c-zoff-bf": "(日程は別に確認)", "c-kojima-bf": "(日程は別に確認)", "c-toysrus-bf": "(日程は別に確認)", "c-jins-bf": "(日程は別に確認)", "c-dospara-bf": "(日程は別に確認)", "c-mouse-bf": "(日程は別に確認)", "c-anker-early": "(日程は別に確認)", "c-ks-bf": "(日程は別に確認)", "c-lowya-bf": "(日程は別に確認)", "c-atcosme-bd": "(日程は別に確認)", "c-dji-bf": "(日程は別に確認)"}      # entries whose dates are not those of the mall store
 STORE_LABEL = {"yamada": "ヤマダデンキ", "abcmart": "ABC-MART", "newyorker": "NEWYORKER"}      # the mall stores are the company's (ヤマダ電機 楽天市場店 / ヤマダデンキ Yahoo!店), not the web shop the calendar entry names
 ENT_NAME: dict[str, str] = {}      # filled by schedule.py (id -> name) so the labels name the shop
 
