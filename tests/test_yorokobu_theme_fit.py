@@ -81,6 +81,12 @@ class CardPurposeMismatchTest(unittest.TestCase):
             self.assertFalse(self.fits("coin-collecting-care", "コインアルバム", bad), bad)
         self.assertTrue(self.fits("coin-collecting-care", "コインアルバム", "コインアルバム ポケット式 記念硬貨 収集"))
 
+    def test_the_coin_page_takes_small_precise_scales_and_not_kitchen_or_coffee_scales(self):
+        """2026-12-14: coffee drip scales and analog kitchen scales stood under 「精密はかり」; neither can weigh one coin."""
+        for bad in ["コーヒースケール ドリップ タイマー付き 3kg", "アナログ キッチンスケール 500g レトロ はかり", "デジタルスケール キッチン 3kg 料理用", "体重計 はかり"]:
+            self.assertFalse(self.fits("coin-collecting-care", "精密はかり", bad), bad)
+        self.assertTrue(self.fits("coin-collecting-care", "精密はかり", "ポケットスケール 0.01g単位 200g 携帯型"))
+
     def test_the_seed_page_takes_light_blocking_jars_and_not_a_seasoning_pot(self):
         for bad in ["調味料 保存瓶 オイルポット 注ぎ口", "ガラス 保存瓶 密閉 醤油差し", "ガラス瓶 ドレッシング ボトル"]:
             self.assertFalse(self.fits("seed-saving-garden", "遮光保存瓶", bad), bad)
