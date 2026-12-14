@@ -151,6 +151,8 @@ export const GROUPS={
  shakaigoods:{name:'社会福祉士国家試験',word:'マークシート 鉛筆 HB 試験用',also:'アナログ 腕時計 試験用',goods:'当日の鉛筆と時計を探すなら',note:'鉛筆はHBを選びます。時計は、通信や辞書などの機能がないものにしましょう。',agaroot:'ag-sogo'},
  // supplies for the day of the public combined junior and senior high school aptitude tests (2026-12-14)
  chugakugoods:{name:'公立中高一貫校の適性検査',word:'マークシート 鉛筆 HB 試験用',also:'アナログ 腕時計 試験用',goods:'検査当日の鉛筆と時計を探すなら',note:'持ち物と時計の条件は学校ごとに違います。募集要項の指定に合わせてください。'},
+ // supplies for the day of a private school entrance exam (2026-12-14)
+ nyushigoods:{name:'入試',word:'マークシート 鉛筆 HB 試験用',also:'アナログ 腕時計 試験用',goods:'入試当日の鉛筆と時計を探すなら',note:'持ち物の条件は学校ごとに違います。募集要項の指定に合わせてください。'},
  // supplies for the day of the public high school exams (the belongings page, 2026-12-09)
  kokogoods:{name:'公立高校入試',word:'マークシート 鉛筆 HB 試験用',also:'アナログ 腕時計 試験用',goods:'鉛筆と時計を探すなら',note:'鉛筆はHBかBを選びます。時計は、計算や通信の機能がないものにしてください。茨城県は検査室に時計を持ち込めません。'},
  // supplies for the day of the common test (2026-11-28)
