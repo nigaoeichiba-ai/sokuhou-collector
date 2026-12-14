@@ -66,6 +66,8 @@ STORES = {
     "zozo": [("yahoo","https://store.shopping.yahoo.co.jp/zozo/")],
     "sharp": [("amazon_s", "シャープ")],
     "google": [("amazon_s", "Google Pixel")],
+    "dynabook": [("amazon_s", "dynabook")],
+    "xppen": [("amazon_s", "XPPen")],      # A8 の公式ストアは提携済み。発行コードが2行の形で登録の道具が受け付けないため、Amazon の検索リンク(2026-12-14)
     "playstation": [("amazon_s", "PlayStation")],
     "nintendo": [("amazon_s", "Nintendo Switch 2")],
     "levis": [("amazon_s", "リーバイス")],
@@ -91,6 +93,10 @@ PAUSED: dict[str, str] = {}
 
 # Shops with no link, and why (reported to the owner; the test pins that every shop of the calendar is here or has a link).
 NO_LINK = {
+    "steam": "2026-12-14にA8の参加中プログラムを社名で検索して0件。バリューコマース・アクセストレードは未確認",
+    "odakyu": "2026-12-14にA8の参加中プログラムを社名で検索して0件。バリューコマース・アクセストレードは未確認",
+    "mos": "2026-12-14にA8の参加中プログラムを社名で検索して0件。バリューコマース・アクセストレードは未確認",
+    "maarket": "2026-12-14にA8の参加中プログラムを社名で検索して0件。バリューコマース・アクセストレードは未確認",
     "aoyama": "2026-12-13にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
     "ikea": "2026-12-13にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
     "pckoubou": "2026-12-13にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
