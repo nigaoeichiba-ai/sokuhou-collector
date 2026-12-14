@@ -1069,7 +1069,7 @@ def tag_pages(cfg, preview, items, tags: list[str], series: list[dict] | None = 
         head = (f'<h1>「{esc(tag)}」のイラスト</h1><p class="lead">「{esc(tag)}」のキーワードが付いたイラストを、{nseries}つのセットから{len(its)}点集めました。'
                 f'無料・商用OK・クレジット不要。</p>{licence_box()}{hub_facts_box("tag", its, series) if series else ""}')
         pages = paged(cfg, preview, tag_url(tag), its, head, f"{tag}のイラスト 無料・商用OK | {cfg['site_name']}",
-                      f"{tag}のイラスト{len(its)}点。無料・商用OK・登録不要の透明PNG。", [("トップ", "/"), (tag, None)],
+                      f"{tag}のイラスト{len(its)}点。無料・商用OK・登録不要の透明PNG。", [("トップ", "/"), ("キーワード", "/tag/"), (tag, None)],
                       extra_top=related_block(items, tag, tags), og_image=f"/{tag_og_path(tag)}" if rank < TAG_OG_TOP else None)
         if rank < TAG_OG_TOP:
             out[tag_og_path(tag)] = og_bytes(tag_og_items(its), (47, 208, 155))

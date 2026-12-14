@@ -23,6 +23,12 @@ class TagShareImage(unittest.TestCase):
             self.assertRegex(html, rf'<meta property="og:image" content="[^"]*/{re.escape(build.tag_og_path(tag))}"')
             self.assertEqual((self.out / build.tag_og_path(tag)).read_bytes()[8:12], b"WEBP")
 
+    def test_the_breadcrumb_goes_back_to_the_keyword_list(self):
+        items, _ = build.load_data()
+        html = (self.out / build.tag_url(build.tag_list(items)[0]).strip("/") / "index.html").read_text(encoding="utf-8")
+        crumbs = re.search(r'<nav class="crumbs".*?</nav>', html, re.S)
+        self.assertIn('href="/tag/"', crumbs.group(0) if crumbs else "")
+
     def test_the_other_keywords_keep_the_site_image(self):
         items, _ = build.load_data()
         tag = build.tag_list(items)[build.TAG_OG_TOP]
