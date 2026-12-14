@@ -51,6 +51,31 @@ class FakeRun:
 TRANSITION_STILL_TRACKED = ("yorokobu_ask_stats.json",)
 
 
+class LateScheduleTest(unittest.TestCase):
+    """2026-12-14: the delayed GitHub schedule replaced the morning's compare data after the deploy, and the ad patrol failed every evening."""
+
+    def push(self, event, server_day):
+        fake = FakeRun(server={"yorokobu_compare.json": ('{"fetched_at": "%sT05:26:00+09:00", "n": "morning"}' % server_day).encode()})
+        with tempfile.TemporaryDirectory() as td, mock.patch.dict(os.environ, dict(ENV, GITHUB_EVENT_NAME=event)), mock.patch("subprocess.run", fake), \
+                mock.patch.object(privatedata, "DATA", Path(td)), mock.patch.object(privatedata, "WAIT", (0, 0, 0)):
+            (Path(td) / "yorokobu_compare.json").write_text('{"n": "evening"}', encoding="utf-8")
+            self.assertEqual(privatedata.run("push", ["yorokobu_compare.json"]), 0)
+        return fake.server["yorokobu_compare.json"]
+
+    def today(self):
+        from datetime import datetime
+        return datetime.now(privatedata.JST).date().isoformat()
+
+    def test_a_scheduled_run_keeps_the_file_made_today(self):
+        self.assertIn(b"morning", self.push("schedule", self.today()))
+
+    def test_a_scheduled_run_stores_its_data_when_the_morning_run_did_not(self):
+        self.assertIn(b"evening", self.push("schedule", "2000-01-01"))
+
+    def test_the_morning_trigger_and_a_manual_run_always_store(self):
+        self.assertIn(b"evening", self.push("workflow_dispatch", self.today()))
+
+
 class StoreTest(unittest.TestCase):
     def test_without_the_server_secrets_nothing_happens(self):
         with mock.patch.dict(os.environ, {k: "" for k in ENV}):

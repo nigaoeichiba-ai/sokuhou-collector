@@ -13,12 +13,14 @@ nothing happens (a fork, a local run).  The data/ files are git-ignored: they ex
 from __future__ import annotations
 
 import io
+import json
 import os
 import subprocess
 import sys
 import tarfile
 import tempfile
 import time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from sites.yorokobu import privatecontent
@@ -124,12 +126,40 @@ def fetch_bytes(name: str) -> bytes | None:
         return f.read_bytes() if c == 0 and f.is_file() else None
 
 
+# Fetched once a day by the morning trigger; GitHub's own schedule of the same workflow runs many hours late (17:44-19:36 JST seen on 2026-12-11..13) and replaced the data
+# after the site had been built from it: the live /compare/ pages then no longer matched the private data and the ad patrol refused 54 links every evening.
+MORNING_FILES = ("yorokobu_compare.json", "yorokobu_ranking.json")
+JST = timezone(timedelta(hours=9))
+
+
+def _made_today(ssh: list[str], name: str) -> bool:
+    """Does the server already hold this file, made today (JST)?  Anything that cannot be read counts as no, so the fallback schedule still stores its data."""
+    global DATA
+    with tempfile.TemporaryDirectory() as td:
+        keep, DATA = DATA, Path(td)
+        try:
+            if _pull(ssh, [name]) != 0:
+                return False
+            d = json.loads((Path(td) / name).read_text(encoding="utf-8"))
+        except (OSError, ValueError, tarfile.TarError):
+            return False
+        finally:
+            DATA = keep
+    day = str(d.get("fetched_at") or d.get("updated") or "")[:10] if isinstance(d, dict) else ""
+    return day == datetime.now(JST).date().isoformat()
+
+
 def _push(ssh: list[str], names: list[str]) -> int:
     """The files that exist here, in ONE connection: a tar stream unpacked into a side folder, then moved into place (a reader never sees half a file), mode 600; the folder is 700."""
     here = [n for n in names if (DATA / n).exists()]
     for n in names:
         if n not in here:
             print(f"privatedata: {n} is not here; skipped")
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule":
+        kept = [n for n in here if n in MORNING_FILES and _made_today(ssh, n)]
+        for n in kept:
+            print(f"privatedata: {n} of today is already on the server; this late scheduled run does not replace it")
+        here = [n for n in here if n not in kept]
     if not here:
         return 0
     buf = io.BytesIO()
