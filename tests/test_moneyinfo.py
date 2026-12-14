@@ -185,9 +185,9 @@ class MoneyinfoBuildTest(unittest.TestCase):
         import case_articles
         soft = ("case-year-end-expenses", "case-hobby-side-income", "case-side-job-tax-return", "case-side-job-employer-notice")
         where = {"4BGSTF+247PXE+4JGQ+BZ8OY": soft, "4BGSTF+201OOY+35XE+5YJRM": soft,
-                 "0100q8vc00p3as": ("case-first-living", "case-marriage-new-life", "case-university-living-cost", "case-moving-cost-saving"),
+                 "0100q8vc00p3as": ("case-first-living", "case-marriage-new-life", "case-university-living-cost", "case-moving-cost-saving", "case-cohabitation-cost-split"),
                  "0100q7ix00p3as": ("case-first-living", "case-income-plus-1million", "case-household-check-50s",
-                                   "case-family4-saving", "case-single-living-saving", "case-saving-1million-yearly", "case-fixed-cost-review", "case-moving-cost-saving", "case-takehome-200k-living")}
+                                   "case-family4-saving", "case-single-living-saving", "case-saving-1million-yearly", "case-fixed-cost-review", "case-moving-cost-saving", "case-takehome-200k-living", "case-cohabitation-cost-split", "case-takehome-150k-living")}
         self.assertEqual(set(case_articles.ISSUED), set(where))
         for key, slug in where.items():
             for p in self.rel.rglob("*.html"):

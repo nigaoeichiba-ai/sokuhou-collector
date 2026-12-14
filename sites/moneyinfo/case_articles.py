@@ -488,6 +488,36 @@ LINK_ADS.update({
 })
 
 
+# 2026-12-14: cohabitation cost split, take-home 150k living, 500-yen coin saving.
+LINK_ADS.update({
+    "case-cohabitation-cost-split": (
+        ("2人で使う費用を先に出す",
+         "2人で使う費用を書き出すには、紙の家計簿も使えます。費目の欄があるかを見て選んでください。",
+         (_KAKEIBO,)),
+    ),
+    "case-takehome-150k-living": (
+        ("手取り15万円の内訳の例",
+         "自分の支出を費目ごとに書き出すには、紙の家計簿も使えます。書く欄の分け方を見て、続けられるものを選んでください。",
+         (_KAKEIBO,)),
+    ),
+    "case-coin500-saving": (
+        ("続けるためのルール作り",
+         "入れた日と枚数を書き残すには、紙の家計簿も使えます。毎日の記入欄があるかを見て選んでください。",
+         (_KAKEIBO,)),
+    ),
+})
+AT_ADS["case-cohabitation-cost-split"] = (
+    ("同棲を始める前に決めること", "0100q8vc00p3as",
+     "新居への引っ越しは、荷物の量と時期で費用が変わります。物件が決まったら、手配の方法と料金を確認してください。"),
+    ("同棲を始める前に決めること", "0100q7ix00p3as",
+     "自宅のネット回線は、税込の月額総額、解約にかかる費用、開通までの日数を申し込みの前に比べてください。"),
+)
+AT_ADS["case-takehome-150k-living"] = (
+    ("支出を下げる順番", "0100q7ix00p3as",
+     "自宅のネット回線の月額を調べる場合は、税込の月額総額、解約にかかる費用、開通までの日数を申し込みの前に比べてください。"),
+)
+
+
 def link_box(lead, links):
     items = "".join(f"<li>{link}</li>" for link in links)
     return f'<aside class="ad-box" aria-label="広告"><p class="ad-label">PR（広告）</p><p>{escape(lead)}</p><ul>{items}</ul></aside>'
