@@ -75,10 +75,11 @@ class HagakiGuide(unittest.TestCase):
 
     def test_the_guide_says_when_it_was_checked_and_does_not_call_the_return_postcard_exempt(self):
         html = self.read("guide/hagaki-size-ichiran/index.html")
-        self.assertIn("2026年10月28日に、日本郵便", html)
+        self.assertIn("2026年10月28日に確認した内容", html)
         self.assertIn("往復はがきを除く", html)
         self.assertNotIn("大きさの条件は上記の対象外", html)
-        self.assertIn("日本郵便の表で確認", html)
+        for cite in ("日本郵便の料金ページ", "日本郵便のページで", "日本郵便のQ&A", "日本郵便の基本条件"):   # D26: no source names on screen (2026-12-14)
+            self.assertNotIn(cite, html)
 
     def test_five_pages_link_to_it(self):
         for rel in ("guide/nenga-tsukurikata/index.html", "guide/nenga-2027-schedule/index.html", "tool/nenga/index.html", "special/nenga-2027/index.html", "printables/index.html"):
