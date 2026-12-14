@@ -1046,16 +1046,33 @@ def related_block(items: list[dict], tag: str, tags: list[str]) -> str:
                    '商用で使うときの決まりや、年賀状・ぬりえなどの作り方は<a href="/guide/">読みもの</a>にまとめています。</p>')
 
 
+TAG_OG_TOP = 40  # the most used keywords get a share image made from their own pictures
+
+
+def tag_og_path(tag: str) -> str:
+    return f"og/tag-{tag_url(tag).strip('/').rsplit('/', 1)[-1]}.webp"
+
+
+def tag_og_items(its: list[dict]) -> list[dict]:
+    """Up to four pictures for the share image, newest first, one per set so they do not all look alike."""
+    seen: dict[str, dict] = {}
+    for i in its:
+        seen.setdefault(i["series"], i)
+    return list(seen.values())[:4]
+
+
 def tag_pages(cfg, preview, items, tags: list[str], series: list[dict] | None = None) -> dict:
     out = {}
-    for tag in tags:
+    for rank, tag in enumerate(tags):
         its = sorted(tagged(items, tag), key=lambda i: (i["added"], i["id"]), reverse=True)
         nseries = len({i["series"] for i in its})
         head = (f'<h1>「{esc(tag)}」のイラスト</h1><p class="lead">「{esc(tag)}」のキーワードが付いたイラストを、{nseries}つのセットから{len(its)}点集めました。'
                 f'無料・商用OK・クレジット不要。</p>{licence_box()}{hub_facts_box("tag", its, series) if series else ""}')
         pages = paged(cfg, preview, tag_url(tag), its, head, f"{tag}のイラスト 無料・商用OK | {cfg['site_name']}",
                       f"{tag}のイラスト{len(its)}点。無料・商用OK・登録不要の透明PNG。", [("トップ", "/"), (tag, None)],
-                      extra_top=related_block(items, tag, tags))
+                      extra_top=related_block(items, tag, tags), og_image=f"/{tag_og_path(tag)}" if rank < TAG_OG_TOP else None)
+        if rank < TAG_OG_TOP:
+            out[tag_og_path(tag)] = og_bytes(tag_og_items(its), (47, 208, 155))
         out.update(pages)
     return out
 
