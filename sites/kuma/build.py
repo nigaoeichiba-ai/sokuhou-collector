@@ -921,6 +921,7 @@ def next_action_box(cfg: dict, reason: str, *, with_a8: bool = False) -> str:
 NEXT_ACTION_PAGES = {
     "ranking/sightings/index.html": ("出没の多い県の山や郊外へ出かける予定があるなら、出会わないための道具を、先にそろえておくと安心です。", True),
     "ranking/change/index.html": ("去年より出没が増えている県へ出かけるときは、人の存在を知らせる道具と、日が暮れる前に戻る準備を、先に確かめておきたいところです。", False),
+    "ranking/captures/index.html": ("捕獲の多い県の山や郊外へ出かける予定があるなら、人がいると知らせる鈴や撃退スプレー、暗くなっても歩けるライトを、先に確かめておくと安心です。", False),
     "research/winter-months/index.html": ("冬も記録のある県で、雪の中の作業や里山の散歩に出るなら、秋に使った音の出る道具や明かりを、しまわずに手元に置いておくと安心です。", True),
     "research/capture-release/index.html": ("山歩きや野外の作業に出かける日は、人がいると知らせる鈴やラジオと、薄暗くなったとき用の明かりを持っていくのが一般的です。", True),
     "season/index.html": ("出没が増える月に山歩きや野外の作業をするなら、音の出る道具と、薄暗くなっても使える明かりを、前もって用意しておくと安心です。", False),

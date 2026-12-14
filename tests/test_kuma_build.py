@@ -702,6 +702,11 @@ class CapturesPagesTest(unittest.TestCase):
         first = html.split("道府県別(令和7年度の多い順)")[1].split("</tr>")[1]
         self.assertIn("秋田県", first)
 
+    def test_ranking_page_has_the_next_action_box(self):
+        pages = {"ranking/captures/index.html": "<main></main>"}
+        build.add_next_action(pages, {**CFG, "rakuten_affiliate_id": "aaaa1111.bbbb2222.cccc3333.dddd4444", "amazon_tracking_id": "amazonmacs-22"})
+        self.assertIn('class="pr-guide-box next-action"', pages["ranking/captures/index.html"])
+
     def test_ties_share_a_rank(self):
         html = self.read("ranking/captures/index.html")
         self.assertEqual(html.count("<tr><td>28</td>"), 3)  # Nara, Okayama and Shiga all have 2
