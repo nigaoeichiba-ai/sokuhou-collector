@@ -67,6 +67,16 @@ class PartnerBox(unittest.TestCase):
         self.assertEqual(html.index('<aside class="pr-box pr-partner">'), sec_end + len("</section>"))
         self.assertTrue(html.index("<h1") < html.index('class="pr-top"') < html.index("<h2"))
 
+    def test_a_picture_set_with_an_entry_shows_the_box_and_one_without_does_not(self):
+        items, series = build.load_data()
+        for slug, n in (("sheep-profile-wa", 1), ("eto-sheep-wa", 0)):
+            s = next(x for x in series if x["slug"] == slug)
+            html = build.series_page({**BASE, **IDS}, False, s, items, series, False)
+            self.assertEqual(html.count('<aside class="pr-box pr-partner">'), n, slug)
+            self.assertEqual(html.count('class="pr-top"'), n, slug)
+            if n:
+                self.assertIn(REAL, html)
+
     def test_the_words_around_the_code_follow_the_programme_rules(self):
         """No coupons in our text; no programme name words in the heading (search advertising rule); one partner per page."""
         for slug, e in partners.LINKS.items():

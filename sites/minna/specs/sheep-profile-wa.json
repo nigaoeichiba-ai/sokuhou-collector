@@ -1,0 +1,93 @@
+{
+ "slug": "sheep-profile-wa",
+ "holes": ["frame", "banner"],
+ "title": "羊の横顔と小さな和風フレーム",
+ "subject": "羊",
+ "genre": "eto",
+ "touch": "wa",
+ "subject_en": "a sheep ALWAYS SEEN IN SIDE PROFILE (side view, one eye visible), drawn in elegant Japanese wa style: cream-ivory wool (never pure white) made of round curls, one curled gold horn, a calm narrowed eye, a soft vermilion cheek, closed dark ink outline; colours limited to ivory, deep indigo, vermilion and gold; the same sheep design on every sheet; no text, no letters, no numbers",
+ "lead": "横を向いた羊の顔や全身と、横顔を添えた小さな飾り枠の和風素材12点です。未年の年賀状の隅や見出しの横に使えます。",
+ "tags": [
+  "未年",
+  "羊",
+  "ひつじ",
+  "横顔",
+  "羊の横顔",
+  "和風",
+  "年賀状",
+  "お正月",
+  "干支",
+  "フレーム",
+  "ワンポイント",
+  "2027",
+  "令和9年"
+ ],
+ "season": {
+  "from": "10-01",
+  "to": "01-31"
+ },
+ "title_fmt": "{ja}",
+ "items": [
+  [
+   "face-left",
+   "左向きの羊の横顔",
+   "head and neck only, strict side profile facing LEFT, curled gold horn large and clear"
+  ],
+  [
+   "face-right",
+   "右向きの羊の横顔",
+   "head and neck only, strict side profile facing RIGHT, gold horn, a small indigo collar ribbon on the neck"
+  ],
+  [
+   "stand",
+   "横向きに立つ羊",
+   "whole body, strict side view facing left, standing on four short legs"
+  ],
+  [
+   "walk",
+   "歩く羊の横姿",
+   "whole body, strict side view facing right, walking with one front leg raised"
+  ],
+  [
+   "rest",
+   "座る羊の横姿",
+   "whole body, strict side view facing left, lying down with legs folded, relaxed eye closed"
+  ],
+  [
+   "plum",
+   "梅をくわえた羊の横顔",
+   "head and neck only in side profile facing left, holding a short sprig of red plum blossom in the mouth"
+  ],
+  [
+   "round",
+   "丸枠の羊の横顔",
+   "a round medallion: a thick circular border of gold and indigo seigaiha waves, inside it the sheep head in side profile on a solid ivory disc"
+  ],
+  [
+   "seal",
+   "朱印風の羊の横顔",
+   "a solid vermilion rounded square seal shape with an ivory side-profile sheep head silhouette inside, no characters, no text"
+  ],
+  [
+   "frame",
+   "羊の横顔の縦長フレーム",
+   "a portrait frame (2:3) with a double gold and indigo line border, a small sheep head in side profile at the lower left corner and a plum blossom at the upper right, the centre completely empty white"
+  ],
+  [
+   "banner",
+   "羊の横顔の横長枠",
+   "a wide landscape title frame (3:2) with a gold border, two small sheep head profiles facing each other at the left and right ends, the centre completely empty white"
+  ],
+  [
+   "corner",
+   "羊の横顔の角飾り",
+   "an L-shaped corner ornament: a side-profile sheep head at the corner with pine needles and gold cloud shapes extending along two edges"
+  ],
+  [
+   "line",
+   "羊の横姿の飾り罫",
+   "a horizontal divider: three small sheep in side view walking in a row on top of a thin gold wavy line, wide and short shape"
+  ]
+ ],
+ "exclude": []
+}

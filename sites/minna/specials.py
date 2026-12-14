@@ -12,7 +12,7 @@ SPECIALS = [
         "slug": "nenga-2027", "name": "2027年 年賀状(未年)", "title": "2027年(令和9年)未年の年賀状イラスト 無料・商用OK",
         "description": "2027年・令和9年は未年(ひつじ年)です。ひつじのイラスト、お正月の飾り、写真フレーム、ぬりえまで、年賀状に使える透明PNGをそろえています。登録不要・無料・商用OK。",
         "season": {"from": "09-15", "to": "01-31"},
-        "match_series": ["eto-*", "nenga-*", "newyear-*", "coloring-newyear-lineart", "sheep-pose"],
+        "match_series": ["eto-*", "nenga-*", "newyear-*", "coloring-newyear-lineart", "sheep-pose", "sheep-profile-wa"],
         "guides": ["nenga-illust-erabikata", "nenga-tsukurikata", "nenga-2027-schedule", "hagaki-size-ichiran", "kantyu-mimai"],
         "intro": [
             "2027年(令和9年)の干支は未(ひつじ)です。ひつじを主役にした年賀状向けイラスト、門松・鏡餅・初日の出などのお正月素材、写真や一言を入れられるフレームを集めました。背景が透明のPNGなので、年賀状ソフト、Canva、Word、スマートフォンの編集アプリに貼り付けて使えます。",
@@ -35,7 +35,7 @@ SPECIALS = [
         "slug": "hitsuji", "name": "ひつじ", "title": "ひつじのイラスト 無料・透明PNG",
         "description": "ひつじのイラストを、ゆるかわ・和風・ぬりえの3つのタッチでそろえました。手を振る、眠る、感謝を伝える、お正月向けなどのポーズがあります。無料・商用OK。",
         "season": None,
-        "match_series": ["sheep-pose", "eto-sheep-*", "coloring-newyear-lineart"],
+        "match_series": ["sheep-pose", "sheep-profile-wa", "eto-sheep-*", "coloring-newyear-lineart"],
         "intro": [
             "雲のような毛と、巻いた角が特徴のオリジナルのひつじです。複数のポーズや表情があり、SNSの返信画像、スライド、おたより、年賀状に使えます。",
             "2027年は未年(ひつじ年)です。お正月向けのひつじも、同じキャラクターでそろえています。",

@@ -784,6 +784,7 @@ GUIDE_PR = {
 }
 # Sets that readers print (cards, wall displays): the box sits on the set page and on each of its picture pages, right after how to use them.
 SERIES_PR = {
+    "sheep-profile-wa": ("年賀状を自分で刷るときに", [("年賀状向けのプリンター用紙", "年賀状 プリンター用紙"), ("はがきサイズの用紙", "はがき 用紙 インクジェット"), ("プリンターのインク", "プリンター インク 純正")]),
     "shogatsu-kazari-realistic": ("お正月の案内や年賀状を印刷するときに", [("年賀状向けのプリンター用紙", "年賀状 プリンター用紙"), ("はがきサイズの用紙", "はがき 用紙 インクジェット"), ("ラミネートフィルム", "ラミネートフィルム A4")]),
     "tropical-fruits-flat": ("メニューやPOPを印刷するときに", [("A4の厚手用紙", "A4 用紙 厚手"), ("ラミネートフィルム", "ラミネートフィルム A4")]),
     "nenmatsu-oshirase-linecolor": ("休業のお知らせを印刷して貼るときに", [("A4の印刷用紙", "A4 コピー用紙 白"), ("ラミネートフィルム", "ラミネートフィルム A4"), ("厚手の用紙", "A4 用紙 厚手")]),
@@ -1129,7 +1130,7 @@ def series_head_title(s: dict) -> str:
 
 # Sets a visitor uses together, whatever their genre: (heading, slugs or prefix*).  A set of a family links to the others of it (Search Console 2026-11-26: the year-end greeting sets did not
 # link to each other, because the "other sets of the genre" block stops at eight).
-SET_FAMILIES = (("年末年始のあいさつで一緒に使うセット", ("oseibo-reijo-wa", "oseibo-gifts-flat", "nenga-jimai-flat", "mochu-flowers-watercolor", "nenga-frames-*", "eto-sheep-*")),
+SET_FAMILIES = (("年末年始のあいさつで一緒に使うセット", ("oseibo-reijo-wa", "oseibo-gifts-flat", "nenga-jimai-flat", "mochu-flowers-watercolor", "nenga-frames-*", "eto-sheep-*", "sheep-profile-wa")),
                 ("月と季節で選ぶ花のセット", ("birth-flowers-linecolor", "winter-flowers-linecolor")),)
 
 
@@ -1169,12 +1170,12 @@ def series_page(cfg, preview, s: dict, items, series, og: bool, guides=()) -> st
                     ensure_ascii=False)
     body = f"""{crumbs([("トップ", "/"), (g, f"/genre/{s['genre']}/"), (s["title"], None)])}
 <h1>{esc(s['title'])}</h1><p class="lead">{esc(s['lead'])}</p>
-<p class="meta">{len(s['items'])}点 ・ タッチ: <a href="/touch/{s['touch']}/">{esc(t)}</a> ・ ジャンル: <a href="/genre/{s['genre']}/">{esc(g)}</a></p>
+<p class="meta">{len(s['items'])}点 ・ タッチ: <a href="/touch/{s['touch']}/">{esc(t)}</a> ・ ジャンル: <a href="/genre/{s['genre']}/">{esc(g)}</a></p>{partners.top_notice(s['slug'])}
 <p class="dl"><button type="button" class="btn big" data-zip data-name="{s['slug']}" data-files='{esc(files)}'>セットをまとめて保存(ZIP)</button> <span class="memo-note">ブラウザの中でまとめます。ログインは不要です。</span></p>
 {licence_box()}{grid(s['items'])}
 {picks_box(s, items, series)}{set_guide_html(s)}<section style="margin-top:44px"><h2><span class="scribble">用途例</span></h2><ul class="check">{uses_html(s, USES[s['genre']])}</ul></section>
 {series_facts_box(s, series)}
-{pose_note(s)}{series_pr_box(cfg, s['slug'])}{share(cfg, s['url'], s['title'] + '(無料・商用OKのイラスト)')}
+{pose_note(s)}{series_pr_box(cfg, s['slug'])}{partners.box(s['slug'])}{share(cfg, s['url'], s['title'] + '(無料・商用OKのイラスト)')}
 {family_box(s, series)}{('<section style="margin-top:44px"><h2><span class="scribble">他の' + esc(g) + 'のセット</span></h2>' + set_grid(same_genre) + '</section>') if same_genre else ''}
 {guide_box(guides_for(s['genre'], s['touch'], list(guides), series=s['slug']))}
 <script type="application/ld+json">{ld}</script>"""
