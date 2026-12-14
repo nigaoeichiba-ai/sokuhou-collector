@@ -93,6 +93,12 @@ PAUSED: dict[str, str] = {}
 
 # Shops with no link, and why (reported to the owner; the test pins that every shop of the calendar is here or has a link).
 NO_LINK = {
+    "mitsui": "2026-12-15にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。A8は再認証、バリューコマースは自動ログアウトで、管理画面の検索は未確認",
+    "prince": "2026-12-15にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。A8は再認証、バリューコマースは自動ログアウトで、管理画面の検索は未確認",
+    "suneast": "2026-12-15にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。A8は再認証、バリューコマースは自動ログアウトで、管理画面の検索は未確認",
+    "musin": "2026-12-15にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。A8は再認証、バリューコマースは自動ログアウトで、管理画面の検索は未確認",
+    "tedukuri": "2026-12-15にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。A8は再認証、バリューコマースは自動ログアウトで、管理画面の検索は未確認",
+    "yudetaro": "2026-12-15にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。A8は再認証、バリューコマースは自動ログアウトで、管理画面の検索は未確認",
     "steam": "2026-12-14にA8の参加中プログラムを社名で検索して0件。バリューコマース・アクセストレードは未確認",
     "odakyu": "2026-12-14にA8の参加中プログラムを社名で検索して0件。バリューコマース・アクセストレードは未確認",
     "mos": "2026-12-14にA8の参加中プログラムを社名で検索して0件。バリューコマース・アクセストレードは未確認",
@@ -314,7 +320,7 @@ def links_for(it: dict) -> list[dict]:
     return out
 
 
-STORE_ASIDE = {"c-nec-saimatsu": "(日程は別に確認)", "c-abcmart-yearend": "(日程は別に確認)", "c-mouse-store-bonus": "(日程は別に確認)", "c-dospara-memory": "(日程は別に確認)", "c-abcmart-bf": "(日程は別に確認)", "abcmart": "(日程は別に確認)", "newyorker": "(日程は別に確認)", "c-yogibo-bf": "(別の企画)", "c-zoff-bf": "(日程は別に確認)", "c-kojima-bf": "(日程は別に確認)", "c-toysrus-bf": "(日程は別に確認)", "c-jins-bf": "(日程は別に確認)", "c-dospara-bf": "(日程は別に確認)", "c-mouse-bf": "(日程は別に確認)", "c-anker-early": "(日程は別に確認)", "c-ks-bf": "(日程は別に確認)", "c-lowya-bf": "(日程は別に確認)", "c-atcosme-bd": "(日程は別に確認)", "c-dji-bf": "(日程は別に確認)"}      # entries whose dates are not those of the mall store
+STORE_ASIDE = {"c-nec-saimatsu": "(日程は別に確認)", "c-abcmart-yearend": "(日程は別に確認)", "c-mouse-store-bonus": "(日程は別に確認)", "c-dospara-memory": "(日程は別に確認)", "c-abcmart-bf": "(日程は別に確認)", "abcmart": "(日程は別に確認)", "newyorker": "(日程は別に確認)", "c-yogibo-bf": "(別の企画)", "c-zoff-bf": "(日程は別に確認)", "c-kojima-bf": "(日程は別に確認)", "c-kojima-saimatsu": "(日程は別に確認)", "c-toysrus-bf": "(日程は別に確認)", "c-jins-bf": "(日程は別に確認)", "c-dospara-bf": "(日程は別に確認)", "c-mouse-bf": "(日程は別に確認)", "c-anker-early": "(日程は別に確認)", "c-ks-bf": "(日程は別に確認)", "c-lowya-bf": "(日程は別に確認)", "c-atcosme-bd": "(日程は別に確認)", "c-dji-bf": "(日程は別に確認)"}      # entries whose dates are not those of the mall store
 STORE_LABEL = {"yamada": "ヤマダデンキ", "abcmart": "ABC-MART", "newyorker": "NEWYORKER"}      # the mall stores are the company's (ヤマダ電機 楽天市場店 / ヤマダデンキ Yahoo!店), not the web shop the calendar entry names
 ENT_NAME: dict[str, str] = {}      # filled by schedule.py (id -> name) so the labels name the shop
 
