@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-13T21:18:53.041348+00:00",
+ "fetched_at": "2026-12-14T09:33:23.141795+00:00",
  "source": "https://api.jgrants-portal.go.jp/exp/v1/public/subsidies",
  "subsidies": [
   {
@@ -915,6 +915,18 @@
    "title": "【長野県茅野市】消費喚起イベント事業補助金"
   },
   {
+   "acceptance_end_datetime": "2027-01-22T03:00:00.000Z",
+   "acceptance_start_datetime": "2026-12-14T03:00:00.000Z",
+   "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000004HcxpUAC",
+   "id": "a0WfQ000004HcxpUAC",
+   "institution_name": "グローバルサウス未来志向型共創等事業費補助金",
+   "name": "S-00010072",
+   "subsidy_max_limit": 4000000000,
+   "target_area_search": "全国",
+   "target_number_of_employees": "従業員数の制約なし",
+   "title": "令和７年度補正グローバルサウス未来志向型共創等事業費補助金（大型実証 非ＡＳＥＡＮ加盟国：二次公募）"
+  },
+  {
    "acceptance_end_datetime": "2027-03-31T08:00:00.000Z",
    "acceptance_start_datetime": "2026-04-01T00:00:00.000Z",
    "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDYvXMAX",
@@ -1213,18 +1225,6 @@
    "target_area_search": "全国",
    "target_number_of_employees": "300名以下",
    "title": "令和８年度都市ガス分野の災害対応・レジリエンス強化に係る支援事業費補助金"
-  },
-  {
-   "acceptance_end_datetime": "2026-12-14T08:00:00.000Z",
-   "acceptance_start_datetime": "2026-04-01T01:00:00.000Z",
-   "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDXmVMAX",
-   "id": "a0WJ200000CDXmVMAX",
-   "institution_name": "INPIT外国出願補助金（中間手続補助）",
-   "name": "S-00008216",
-   "subsidy_max_limit": 500000,
-   "target_area_search": "全国",
-   "target_number_of_employees": "300名以下",
-   "title": "【令和８年度】INPIT外国出願補助金（中間手続補助）"
   },
   {
    "acceptance_end_datetime": "2027-02-26T08:00:00.000Z",
