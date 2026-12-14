@@ -95,7 +95,7 @@ def ranking_page(page, c: dict, tabs) -> str:
     top = c["ranked"][0]
     body = f"""{crumbs([("全国", "/"), ("ランキング", "/ranking/sightings/"), ("許可捕獲数", None)])}
 <h1>熊の捕獲数ランキング({fy_label(done)}の都道府県別・速報値)</h1>
-<p class="lead">{fy_label(done)}の全国のクマ類の許可捕獲数は{n(nat[done][0])}頭で、{esc(pf.full(top))}が{n(by[top][done][0])}頭で最も多くなっています。このうち駆除(捕殺)された頭数は{n(nat[done][1])}頭です。{fy_label(prev)}の捕獲数は{n(nat[prev][0])}頭で、{fy_label(done)}は{ratio_text(nat[done][0], nat[prev][0])}です。</p>
+<p class="lead">{fy_label(done)}の全国のクマ類の許可捕獲数は{n(nat[done][0])}頭で、{esc(pf.full(top))}が{n(by[top][done][0])}頭で最も多くなっています。このうち駆除(捕殺)された頭数は{n(nat[done][1])}頭です。{fy_label(prev)}の捕獲数は{n(nat[prev][0])}頭で、{fy_label(done)}は{ratio_text(nat[done][0], nat[prev][0])}です。{fy_label(cur)}は、{c['as_of_text']}までの速報値で全国{n(nat[cur][0])}頭、{esc(pf.full(top))}は{n(by[top][cur][0])}頭です。</p>
 {tabs("captures")}
 <h2>全国の推移(平成20年度から)</h2>
 {chart}

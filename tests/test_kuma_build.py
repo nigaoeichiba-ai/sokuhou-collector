@@ -694,6 +694,7 @@ class CapturesPagesTest(unittest.TestCase):
     def test_ranking_page_numbers_and_year_names(self):
         html = self.read("ranking/captures/index.html")
         self.assertIn("令和7年度の全国のクマ類の許可捕獲数は14,741頭で、秋田県が2,691頭で最も多く", html)
+        self.assertRegex(html, "令和8年度は、令和8年7月末までの速報値で全国[0-9,]+頭、秋田県は[0-9,]+頭です。")  # the lead answers for this year too
         self.assertIn("<tr><td>平成20年度</td><td>1,492</td>", html)  # a Heisei year is not called Reiwa 20
         self.assertNotIn("令和20年度", html)
         self.assertIn("令和8年度(暫定)", html)
