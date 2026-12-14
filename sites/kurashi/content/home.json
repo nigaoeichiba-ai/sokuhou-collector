@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "data_basis": "2026年11月15日確認",
  "sources": [
   "nta_2020",
@@ -73,6 +73,15 @@
       }
      ],
      [
+      "2026年12月31日(木)",
+      "{rel:2026-12-31}",
+      "令和3年分(2021年分)の還付申告を出せる最後の日",
+      {
+       "text": "還付申告はいつまで出せるか",
+       "href": "/kakutei-shinkoku/kanpu/"
+      }
+     ],
+     [
       "2027年1月10日(日)",
       "{rel:2027-01-10}",
       "ワンストップ特例で住所などが変わったときの変更届の期限",
@@ -110,6 +119,13 @@
   {
    "h2": "出来事から探す",
    "html": "<p>引越し、出生、退職、結婚、家族の死亡、介護の始まりは、期限が法律で決まっています。<a href=\"/life/\">人生の節目の手続き</a>から、誰が・いつまでに・どこへ出すかを引けます。引越しは<a href=\"/moving/\">引越しの手続き一覧</a>に、提出先と期限を表にしました。</p>"
+  },
+  {
+   "h2": "年賀状の印刷をネットで頼むなら【PR】",
+   "paras": [
+    "年賀状の印刷をネットで頼むときは、会社ごとの注文の締切を先に確かめましょう。印刷と配送にかかる日数を見込んで、投函する日から逆算しましょう。"
+   ],
+   "html": "<p class=\"pr-note\"><strong>【PR】</strong>このリンクは広告（アフィリエイト）です。</p><p><a href=\"https://px.a8.net/svt/ejp?a8mat=4BGH3G+CRMUQI+33J0+15UCEA\" rel=\"nofollow\">喪中・年賀状印刷は年賀状スクウェアで</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www14.a8.net/0.gif?a8mat=4BGH3G+CRMUQI+33J0+15UCEA\" alt=\"\"></p>"
   }
  ],
  "related": [
@@ -131,6 +147,7 @@
   "nengajo-motojitsu",
   "gyosei-yasumi",
   "nenmatsu-shime",
+  "kanpu-r3-end",
   "onestop-henko",
   "shinkoku-start",
   "shinkoku-end"

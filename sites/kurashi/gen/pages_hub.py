@@ -6,7 +6,6 @@ from .common import CHECKED, TODAY_MD, TODAY_YMD, a, d, days, jp, md, page, para
 
 # ---- the dates that more than one page uses (computed once) ------------------------------------------------------------------------------------------
 # e-Tax around the new year (the calendar of usable hours): the days it stops, and the days the text and the calendar files use. Every sentence reads these.
-ETAX_DEC_STOPS = (d(2026, 12, 5), d(2026, 12, 6), d(2026, 12, 12), d(2026, 12, 13))
 ETAX_LAST_DAY = d(2026, 12, 28)                       # usable until 24:00
 ETAX_STOP_FROM, ETAX_YEAR_LAST_STOP = d(2026, 12, 29), d(2026, 12, 31)
 ETAX_STOP_TO = d(2027, 1, 3)
@@ -42,6 +41,7 @@ def home() -> dict:
         [jp(NENGA_NEW_YEAR), n_days(NENGA_NEW_YEAR), "元日に届けるための差し出し日の目安(従来は12月25日)", row_link("年賀状はいつまでに出すか", "/nengajo/")],
         [jp(CLOSED_FROM) + "から", n_days(CLOSED_FROM), f"国の行政機関が{md(CLOSED_TO)}まで休み(窓口は閉まる)", row_link("年末年始の役所・銀行の休み", "/nenmatsu-nenshi/")],
         [jp(YEAR_END), n_days(YEAR_END), "ふるさと納税と医療費は、この日までの分がその年のもの", row_link("ふるさと納税はいつまで", "/furusato/deadline/")],
+        [jp(REFUND_R3_END), n_days(REFUND_R3_END), "令和3年分(2021年分)の還付申告を出せる最後の日", row_link("還付申告はいつまで出せるか", "/kakutei-shinkoku/kanpu/")],
         [jp(ONESTOP_CHANGE), n_days(ONESTOP_CHANGE), "ワンストップ特例で住所などが変わったときの変更届の期限", row_link("ワンストップ特例の期限", "/furusato/one-stop/")],
         [jp(KAKUTEI_START), n_days(KAKUTEI_START), "確定申告の受付開始(法律上の原則の期間)", row_link("確定申告はいつまで", "/kakutei-shinkoku/")],
         [jp(KAKUTEI_END), n_days(KAKUTEI_END), "確定申告と納税の期限(法律上の原則)", row_link("確定申告はいつまで", "/kakutei-shinkoku/")],
@@ -183,7 +183,7 @@ def m12() -> dict:
         [jp(YEAR_END), n_days(YEAR_END), "ふるさと納税の寄附の年内の締め", row_link("ふるさと納税", "/furusato/deadline/")],
         [jp(YEAR_END), n_days(YEAR_END), "医療費控除に入れる支払いの年内の締め(支払った日で年が決まる)", row_link("医療費控除", "/iryouhi-koujo/")],
         [jp(REFUND_R3_END), n_days(REFUND_R3_END), "令和3年分(2021年分)の還付申告を出せる最後の日", row_link("還付申告", "/kakutei-shinkoku/kanpu/")],
-        [jp(PREMIUM_NOV_DUE), n_days(PREMIUM_NOV_DUE), "国民年金保険料の2026年11月分の納付期限(自分で納める人。12月31日が年末年始のため1月4日)", row_link("退職後の年金", "/life/taishoku/")],
+        [jp(PREMIUM_NOV_DUE), n_days(PREMIUM_NOV_DUE), "国民年金保険料の2026年11月分の納付期限(自分で納める人。12月31日は年末年始のため、期限は1月4日。ペイジーによる電子納付は1月1日から3日まで休止)", row_link("退職後の年金", "/life/taishoku/")],
     ]
     return _month(
         "/month/12/", "12月 やること 年末の手続きと期限(2026年版・曜日つき)", "12月のやること。年賀状・年末の休み・年内の締めを日付で",
@@ -206,7 +206,7 @@ def m12() -> dict:
             {"h2": "年内に済ませる理由がある手続き", "paras": [
                 "ふるさと納税と医療費は、1月1日をまたぐと翌年分になります。同じ寄附や支払いでも、年をまたいだだけで申告する年が変わります。",
                 f"銀行の窓口は、12月31日から1月3日が休日と法令で決まっています。現金の準備やお年玉の新札は、{md(d(2026, 12, 30))}までに済ませます。",
-                f"2021年に払った医療費などの還付申告を出し忘れている人は、{md(REFUND_R3_END)}で5年の期間が終わります。税務署の窓口は{md(CLOSED_FROM)}から休みなので、窓口に出すなら{md(d(2026, 12, 28))}までです。e-Taxは{ETAX_STOP_FROM.month}月{ETAX_STOP_FROM.day}日から{ETAX_YEAR_LAST_STOP.day}日まで休止する予定なので、e-Taxで送るなら{md(ETAX_LAST_DAY)}の24時までに済ませましょう。{ETAX_DEC_STOPS[0].month}月{ETAX_DEC_STOPS[0].day}日・{ETAX_DEC_STOPS[1].day}日と{ETAX_DEC_STOPS[2].day}日・{ETAX_DEC_STOPS[3].day}日にも休止が予定されています。",
+                f"2021年分の医療費控除などの還付申告を出し忘れている人は、{md(REFUND_R3_END)}が期限です。税務署の窓口は{md(CLOSED_FROM)}から休みなので、窓口に出すなら{md(d(2026, 12, 28))}までです。e-Taxは{ETAX_STOP_FROM.month}月{ETAX_STOP_FROM.day}日から{ETAX_YEAR_LAST_STOP.day}日まで休止する予定なので、e-Taxで送るなら{md(ETAX_LAST_DAY)}の24時までに済ませましょう。",
                 f"税金を電子で納める人は、{md(ETAX_LAST_DAY)}の時間にも注意が必要です。17時15分から24時まで、受信通知などからインターネットバンキングに移って払う方式が使えない予定です。金融機関のインターネットバンキングにログインして、収納機関番号などを入力すれば、この時間も納められます。"]},
             {"h2": "12月からiDeCoの掛金の上限が上がる", "paras": [
                 "iDeCo(個人型確定拠出年金)は、2026年12月から掛金の上限と加入できる年齢が変わります。自営業者などは、国民年金基金などと合わせた上限が月6万8,000円から7万5,000円になります。会社員と公務員は、企業年金などと合わせて月6万2,000円が上限です。企業年金のない会社員の場合は、月2万3,000円からの引き上げです。",
@@ -224,7 +224,7 @@ def m1() -> dict:
     rows = [
         [jp(REFUND_START), n_days(REFUND_START), "令和8年分の還付申告の期間が始まる日(期限は5年間。国の窓口は1月4日から)", row_link("還付申告", "/kakutei-shinkoku/kanpu/")],
         [jp(d(2027, 1, 3)), n_days(d(2027, 1, 3)), "年賀郵便の配達日(元日と1月3日)", row_link("年賀状", "/nengajo/")],
-        [jp(PREMIUM_NOV_DUE), n_days(PREMIUM_NOV_DUE), "国民年金保険料の2026年11月分の納付期限(自分で納める人。12月31日が年末年始のため1月4日)", row_link("退職後の年金", "/life/taishoku/")],
+        [jp(PREMIUM_NOV_DUE), n_days(PREMIUM_NOV_DUE), "国民年金保険料の2026年11月分の納付期限(自分で納める人。12月31日は年末年始のため、期限は1月4日。ペイジーによる電子納付は1月1日から3日まで休止)", row_link("退職後の年金", "/life/taishoku/")],
         [jp(ONESTOP_CHANGE), n_days(ONESTOP_CHANGE), "ワンストップ特例の申請書の期限(この日の必着とする自治体の例。寄附先の案内で確かめる)", row_link("ワンストップ特例", "/furusato/one-stop/")],
         [jp(ONESTOP_CHANGE), n_days(ONESTOP_CHANGE), "ワンストップ特例の申請後に住所などが変わったときの変更届の期限(法律上の日。寄附先の案内も確かめる)", row_link("ワンストップ特例", "/furusato/one-stop/")],
         [jp(NENGA_SALE_END), n_days(NENGA_SALE_END), "年賀はがきの販売の最終日", row_link("年賀状", "/nengajo/")],

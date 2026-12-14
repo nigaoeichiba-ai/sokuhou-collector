@@ -97,7 +97,7 @@ class EtaxLedger(unittest.TestCase):
     @staticmethod
     def strange_days(sentence: str) -> set:
         from sites.kurashi.gen import pages_hub as hub
-        known = {(x.month, x.day) for x in (*hub.ETAX_DEC_STOPS, hub.ETAX_LAST_DAY, hub.ETAX_STOP_FROM, hub.ETAX_YEAR_LAST_STOP, hub.ETAX_STOP_TO, hub.ETAX_RESUME)} | {(1, 1)}
+        known = {(x.month, x.day) for x in (hub.ETAX_LAST_DAY, hub.ETAX_STOP_FROM, hub.ETAX_YEAR_LAST_STOP, hub.ETAX_STOP_TO, hub.ETAX_RESUME)} | {(1, 1)}
         return {(int(m), int(d)) for m, d in re.findall(r"(\d{1,2})月(\d{1,2})日", sentence)} - known
 
     def test_pages(self):

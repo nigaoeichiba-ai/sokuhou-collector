@@ -32,7 +32,7 @@ CATALOG = [
 
 # the deadlines each page shows (the rows of its own table); a page that is not here has no buttons
 BY_PAGE = {
-    "/": ["nengajo-hikiuke", "nengajo-motojitsu", "gyosei-yasumi", "nenmatsu-shime", "onestop-henko", "shinkoku-start", "shinkoku-end"],
+    "/": ["nengajo-hikiuke", "nengajo-motojitsu", "gyosei-yasumi", "nenmatsu-shime", "kanpu-r3-end", "onestop-henko", "shinkoku-start", "shinkoku-end"],
     "/month/": [c[0] for c in CATALOG],
     "/month/11/": ["nenmatsu-shime"],
     "/month/12/": ["nenkin-12", "etax-nennai", "nengajo-hikiuke", "nengajo-motojitsu", "gyosei-saigo-heijitsu", "gyosei-yasumi", "nenmatsu-shime", "kanpu-r3-end"],
