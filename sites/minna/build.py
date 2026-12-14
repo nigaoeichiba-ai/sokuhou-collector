@@ -1156,7 +1156,7 @@ def family_box(s: dict, series: list[dict]) -> str:
         members = match_series(list(patterns), series)
         others = [x for x in members if x["slug"] != s["slug"]]
         if others and len(others) < len(members):
-            return f'<section style="margin-top:44px"><h2><span class="scribble">{esc(heading)}</span></h2>{set_grid(others[:8])}</section>'
+            return f'<section style="margin-top:44px"><h2><span class="scribble">{esc(heading)}</span></h2>{set_grid(others[:12])}</section>'
     return ""
 
 

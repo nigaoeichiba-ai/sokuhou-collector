@@ -18,6 +18,16 @@ class FamilyBoxTest(unittest.TestCase):
         self.assertNotIn('href="/series/oseibo-reijo-wa/"', html)
         self.assertNotIn('href="/series/cats-flat/"', html)
 
+    def test_no_member_of_a_real_family_is_cut_off_so_the_links_go_both_ways(self):
+        _items, series = B.load_data()
+        for _heading, patterns in B.SET_FAMILIES:
+            members = B.match_series(list(patterns), series)
+            for s in members:
+                html = B.family_box(s, series)
+                for other in members:
+                    if other["slug"] != s["slug"]:
+                        self.assertIn(f'href="{other["url"]}"', html, (s["slug"], other["slug"]))
+
     def test_a_set_outside_every_family_and_a_lonely_member_get_no_block(self):
         self.assertEqual(B.family_box(self.series[3], self.series), "")
         self.assertEqual(B.family_box(self.series[0], [self.series[0], self.series[3]]), "")
