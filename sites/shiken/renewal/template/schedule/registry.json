@@ -1791,6 +1791,10 @@
       "title": "令和9年度 神奈川県公立高等学校入学者選抜 公式日程",
       "url": "https://www.pref.kanagawa.jp/docs/dc4/nyusen/nyusen/r9/r9nyusen-nittei.html"
     },
+    "catalog-koko-niigata-r10": {
+      "title": "令和10年度新潟県公立高等学校入学者選抜の選抜日程について（新潟県 2026年12月11日）",
+      "url": "https://www.pref.niigata.lg.jp/uploaded/attachment/518664.pdf"
+    },
     "catalog-koko-niigata": {
       "title": "令和9年度 新潟県公立高等学校入学者選抜 公式日程",
       "url": "https://www.pref.niigata.lg.jp/uploaded/attachment/513719.pdf"
@@ -3122,7 +3126,7 @@
         "院卒者・大卒程度と試験区分によって、受験資格や二次試験の内容が異なります。まずはご自身が受ける区分を確認しましょう。",
         "インターネット申込は1月20日(水)から2月8日(月)までです。",
         "第1次は2月28日。第2次の筆記は3月21日ですが、教養区分は対象外です。",
-        "人物試験等は4月5日から23日、最終合格発表は5月25日です。教養区分は秋にも実施され、日程は2026年12月中旬に公表される予定です。"
+        "人物試験等は4月5日から23日、最終合格発表は5月25日です。教養区分は秋にも実施され、申込は7月30日から8月23日、第1次は10月3日、最終合格発表は12月16日です。"
       ],
       "family": "komuin-sogo",
       "scope": "国家公務員 総合職（春）・2027年度・春（院卒者／大卒程度）",
@@ -5100,6 +5104,11 @@
       "sourceStatus": "verified",
       "application": [
         {
+          "start": "2026-12-18",
+          "label": "出願サイトへの入力開始（推薦・第一次募集）",
+          "sourceId": "catalog-koko-tokyo"
+        },
+        {
           "start": "2027-01-08",
           "label": "推薦 入学願書受付",
           "sourceId": "catalog-koko-tokyo"
@@ -5180,6 +5189,13 @@
       "category": "school"
     },
     "koko-niigata": {
+      "future": {
+        "name": "新潟県 公立高校入試",
+        "edition": "2028年度（令和10年度）",
+        "status": "published",
+        "sourceId": "catalog-koko-niigata-r10",
+        "note": "2026年12月11日に公表された日程です。一般選抜の出願は2028年2月7日(月)から9日(水)、志願変更は2月15日(火)から17日(木)です。本検査は2月24日(木)と25日(金)、合格発表は3月6日(月)です。"
+      },
       "id": "koko-niigata",
       "name": "新潟県 公立高校入試",
       "short": "新潟県高校入試",
