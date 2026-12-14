@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-10T06:19:32+09:00",
+ "fetched_at": "2026-12-15T06:18:47+09:00",
  "rows": [
   {
    "daily": null,
@@ -115,24 +115,24 @@
   },
   {
    "daily": null,
-   "effective_date": "2025-12-15",
-   "hourly": 1125,
+   "effective_date": "2026-12-15",
+   "hourly": 1187,
    "industry": "鉄鋼業",
    "pref": "宮城",
    "regional_applies": false
   },
   {
    "daily": null,
-   "effective_date": "2025-12-15",
-   "hourly": 1077,
+   "effective_date": "2026-12-15",
+   "hourly": 1138,
    "industry": "電子部品・デバイス・電子回路、電気機械器具、情報通信機械器具製造業",
    "pref": "宮城",
-   "regional_applies": true
+   "regional_applies": false
   },
   {
    "daily": null,
-   "effective_date": "2025-12-15",
-   "hourly": 1101,
+   "effective_date": "2026-12-15",
+   "hourly": 1161,
    "industry": "自動車小売業",
    "pref": "宮城",
    "regional_applies": false
@@ -1387,8 +1387,8 @@
   },
   {
    "daily": null,
-   "effective_date": "2025-12-15",
-   "hourly": 1180,
+   "effective_date": "2026-12-15",
+   "hourly": 1238,
    "industry": "鉄鋼業、非鉄金属製錬・精製業、非鉄金属・同合金圧延業、非鉄金属素形材製造業",
    "pref": "山口",
    "regional_applies": false
@@ -1403,8 +1403,8 @@
   },
   {
    "daily": null,
-   "effective_date": "2025-12-15",
-   "hourly": 1141,
+   "effective_date": "2026-12-15",
+   "hourly": 1205,
    "industry": "輸送用機械器具製造業",
    "pref": "山口",
    "regional_applies": false
