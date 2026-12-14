@@ -1,6 +1,7 @@
 """The table under 「隣の都道府県と比べると」 on each prefecture page."""
 import re
 import unittest
+from pathlib import Path
 
 from sites.saichin import adjacency, build, pref_story
 from tests.test_saichin_pages import SiteFixture
@@ -30,6 +31,10 @@ class NeighbourTableTest(SiteFixture):
         amounts = [int(a.replace(",", "")) for a in re.findall(r"</td><td>([\d,]+)円</td>", pref_story.neighbour_table(self.d, r, build))]
         self.assertEqual(len(amounts), 9)
         self.assertEqual(amounts, sorted(amounts, reverse=True))
+
+    def test_the_table_is_not_forced_wider_than_a_phone(self):
+        css = (Path(build.__file__).parent / "assets" / "style.css").read_text(encoding="utf-8")
+        self.assertRegex(css, r"table\.neighbour\s*\{\s*min-width:0;")
 
 
 if __name__ == "__main__":
