@@ -145,6 +145,18 @@ class KumaSiteTest(unittest.TestCase):
         self.assertIn("令和8年8月末", html)
         self.assertIn("緊急銃猟は9月30日分まで(2026年10月1日更新)", html)
 
+    def test_standing_bear_is_not_described_as_a_threat(self):
+        """2026-12-14: the guide said a standing bear is threatening (and fleeing); the Hokkaido guidance says it is looking around or for a way out."""
+        html = self.read("guide/encounter/index.html")
+        self.assertIn("威嚇の姿勢ではない", html)
+        self.assertNotIn("威嚇してくるのは", html)
+        self.assertNotIn("機関の名前をつけて", html)
+
+    def test_home_does_not_put_deaths_inside_the_emergency_shooting_figure(self):
+        html = self.read("index.html")
+        self.assertNotRegex(html, r"の緊急銃猟</span><b>[^<]*死亡")
+        self.assertIn("の死亡事故</span>", html)
+
     def test_fatal_list_says_what_the_dates_mean(self):
         html = self.read("emergency/index.html")
         self.assertIn("被害者発見日", html)

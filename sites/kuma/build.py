@@ -317,7 +317,8 @@ def index_page(d: dict, cfg: dict, preview: bool) -> str:
 <ul class="hero-facts">
 <li><span>{icon("injury")}{fy_label(done)}の人身被害</span><b>{n(i_done[0])}件・{n(i_done[1])}人(うち死亡{n(i_done[2])}人)</b></li>
 <li><span>{icon("sightings")}{fy_label(cur)}の出没({month_range(d)})</span><b>{n(ytd_cur)}件(前年度の同じ期間は{n(ytd_prev)}件・{ratio_text(ytd_cur, ytd_prev)})</b></li>
-<li><span>{icon("emergency")}{fy_label(cur)}の緊急銃猟</span><b>{n(len(emg['cases']))}件(死亡事故は{n(fatal['deaths'])}人、{jp_date(fatal['as_of'])}現在)</b></li>
+<li><span>{icon("emergency")}{fy_label(cur)}の緊急銃猟</span><b>{n(len(emg['cases']))}件({md(emg['cases'][-1]['date'])}分まで)</b></li>
+<li><span>{icon("injury")}{fy_label(cur)}の死亡事故</span><b>{n(fatal['deaths'])}人({jp_date(fatal['as_of'])}現在)</b></li>
 </ul>
 <a class="btn" href="/ranking/sightings/">都道府県別のランキングを見る</a>
 </section>
