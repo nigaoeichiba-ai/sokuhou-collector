@@ -3,6 +3,9 @@ files changed in the working folder and stopped publish.ps1).  Pinned here on a 
 from __future__ import annotations
 
 import json
+import os
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -20,7 +23,8 @@ class GenRestoreTest(unittest.TestCase):
         (self.root / "content" / "home.json").write_text('{"path": "/", "updated": "2026-11-03"}\n', encoding="utf-8")
         (self.root / "site.json").write_text(json.dumps({"updated": "2026-11-03", "name": "x"}) + "\n", encoding="utf-8")
         self.before = {f.name: f.read_bytes() for f in [*(self.root / "content").glob("*.json"), self.root / "site.json"]}
-        self.patches = [mock.patch.object(gen, "SITE", self.root), mock.patch.object(gen, "_ORIGINAL", {}), mock.patch.object(gen, "all_pages", return_value=[{"path": "/", "updated": "2026-11-15"}]),
+        self.patches = [mock.patch.object(gen, "SITE", self.root), mock.patch.object(gen, "_ORIGINAL", {}), mock.patch.object(gen, "_WRITTEN", {}), mock.patch.object(gen, "BACKUPS", self.root / "backups"),
+                        mock.patch.object(gen, "all_pages", return_value=[{"path": "/", "updated": "2026-11-15"}]),
                         mock.patch.object(gen.atexit, "register")]
         for p in self.patches:
             p.start()
@@ -59,6 +63,40 @@ class GenRestoreTest(unittest.TestCase):
             gen.write()
         self.assertEqual(gen._ORIGINAL, {})
         self.assertEqual(gen.restore(), 0)
+
+    def _killed_run(self):
+        """A real process writes and dies without atexit, as on a time-out or a crash."""
+        code = ("import os, sys; from pathlib import Path; from sites.kaidoki import gen; "
+                "gen.SITE = Path(sys.argv[1]); gen.BACKUPS = gen.SITE / 'backups'; gen.all_pages = lambda: [{'path': '/', 'updated': '2026-11-15'}, {'path': '/new/', 'updated': '2026-11-15'}]; "
+                "gen.write(); os._exit(1)")
+        env = {**os.environ, "GITHUB_ACTIONS": "", "KAIDOKI_KEEP_GEN": ""}
+        done = subprocess.run([sys.executable, "-c", code, str(self.root)], cwd=Path(__file__).resolve().parents[1], env=env, capture_output=True, text=True)
+        self.assertEqual(done.returncode, 1, done.stderr)
+
+    def test_a_killed_run_is_put_back_by_the_next_one(self):
+        self._killed_run()
+        self.assertNotEqual(self._now(), self.before)                  # negative: atexit did not run, the change is there
+        self.assertGreater(gen.heal(), 0)
+        self.assertEqual(self._now(), self.before)
+        self.assertEqual(gen.heal(), 0)                                # the backup is used once
+
+    def test_a_file_edited_after_the_killed_run_is_left_alone(self):
+        self._killed_run()
+        edited = self.root / "content" / "home.json"
+        edited.write_text('{"edited": true}\n', encoding="utf-8")
+        gen.heal()
+        self.assertEqual(edited.read_text(encoding="utf-8"), '{"edited": true}\n')
+        self.assertEqual((self.root / "site.json").read_bytes(), self.before["site.json"])
+
+    def test_the_backup_of_a_running_process_is_not_touched(self):
+        with mock.patch.dict("os.environ", {"GITHUB_ACTIONS": "", "KAIDOKI_KEEP_GEN": ""}):
+            gen.write()
+        changed = self._now()
+        with mock.patch.object(gen.os, "getpid", return_value=0), mock.patch.object(gen, "_alive", return_value=True):
+            self.assertEqual(gen.heal(), 0)
+        self.assertEqual(self._now(), changed)
+        gen.restore()
+        self.assertEqual(list((self.root / "backups").rglob("*.json")), [])
 
 
 if __name__ == "__main__":

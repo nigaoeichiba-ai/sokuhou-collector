@@ -2,13 +2,18 @@
 
     python -m sites.kaidoki.gen           (from sokuhou-collector/)  write
     python -m sites.kaidoki.gen --stale   read only: what has passed since the facts were read, and what is still unannounced
+    python -m sites.kaidoki.gen --restore put back the files a killed run left rewritten
 KAIDOKI_TODAY=2026-11-03 fixes the day (tests).
 """
 from __future__ import annotations
 
 import atexit
+import base64
+import hashlib
 import json
 import os
+import tempfile
+import time
 from pathlib import Path
 
 from .common import CHECKED, TODAY, d, ev_span
@@ -39,7 +44,11 @@ def all_pages() -> list[dict]:
 
 # write() regenerates the tracked files of content/ and site.json for today's date.  A test or a local build must not leave them changed in the working folder (it dirties other sessions' folders and
 # stops publish.ps1): the first write of a process remembers the files as they were and puts them back when the process ends.  In CI (the deploy builds from the regenerated files) or with KAIDOKI_KEEP_GEN=1 they stay.
+# A killed process (time-out, app crash) never reaches atexit (2026-12-14), so the originals also go to a file outside the repository before anything is changed; the next write() (or --restore) puts
+# back every file that still holds exactly what the dead run wrote.  A file edited since is left alone.
 _ORIGINAL: dict[Path, bytes | None] = {}
+_WRITTEN: dict[Path, set[str]] = {}
+BACKUPS = Path(tempfile.gettempdir()) / "kaidoki-gen-backup"
 
 
 def _remember(base: Path) -> None:
@@ -59,6 +68,84 @@ def restore() -> int:
         elif not f.exists() or f.read_bytes() != data:
             f.write_bytes(data)
             n += 1
+    _own_backup().unlink(missing_ok=True)
+    return n
+
+
+def _sig(data: bytes | None) -> str:
+    return "gone" if data is None else hashlib.sha1(data.replace(b"\r\n", b"\n")).hexdigest()
+
+
+def _backup_dir() -> Path:
+    return BACKUPS / hashlib.sha1(str(SITE).encode("utf-8")).hexdigest()[:12]
+
+
+def _own_backup() -> Path:
+    return _backup_dir() / f"{os.getpid()}.json"
+
+
+def _alive(pid: int) -> bool:
+    if os.name != "nt":
+        try:
+            os.kill(pid, 0)
+        except ProcessLookupError:
+            return False
+        except OSError:
+            pass
+        return True
+    import ctypes                                   # os.kill(pid, 0) on Windows is not a probe
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel.OpenProcess.restype = ctypes.c_void_p
+    handle = kernel.OpenProcess(0x1000, False, pid)
+    if not handle:
+        return ctypes.get_last_error() == 5         # access denied: it exists
+    code = ctypes.c_ulong()
+    ok = kernel.GetExitCodeProcess(ctypes.c_void_p(handle), ctypes.byref(code))
+    kernel.CloseHandle(ctypes.c_void_p(handle))
+    return not ok or code.value == 259
+
+
+def _save_backup(new: dict[Path, bytes]) -> None:
+    for f in _ORIGINAL:
+        seen = _WRITTEN.setdefault(f, set())
+        seen.update({_sig(new.get(f)), _sig(b"")})
+        if f.name != "site.json":
+            seen.add("gone")                        # killed between the delete and the write
+    files = {f.relative_to(SITE).as_posix(): {"orig": None if d is None else base64.b64encode(d).decode("ascii"), "wrote": sorted(_WRITTEN[f])} for f, d in _ORIGINAL.items()}
+    try:
+        _backup_dir().mkdir(parents=True, exist_ok=True)
+        _own_backup().write_text(json.dumps({"pid": os.getpid(), "started": time.time(), "files": files}), encoding="utf-8")
+    except OSError as e:
+        print(f"kaidoki gen: no backup written ({e}); a killed run would leave the files changed")
+
+
+def heal() -> int:
+    """Put back what killed runs left behind; returns how many files were changed back."""
+    found = []
+    for b in _backup_dir().glob("*.json"):
+        try:
+            data = json.loads(b.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if data["pid"] == os.getpid() or not _alive(data["pid"]):
+            found.append((data["started"], b, data["files"]))
+    n = 0
+    for _, b, files in sorted(found, key=lambda x: x[0], reverse=True):    # newest first: a killed child is undone before its killed parent
+        for rel, entry in files.items():
+            f = SITE / rel
+            orig = None if entry["orig"] is None else base64.b64decode(entry["orig"])
+            now = f.read_bytes() if f.exists() else None
+            if now == orig or _sig(now) not in entry["wrote"]:
+                continue
+            if orig is None:
+                f.unlink()
+            else:
+                f.parent.mkdir(exist_ok=True)
+                f.write_bytes(orig)
+            n += 1
+        b.unlink(missing_ok=True)
+    if n:
+        print(f"kaidoki gen: put back {n} file(s) that a killed run had left rewritten")
     return n
 
 
@@ -67,6 +154,7 @@ def write() -> int:
     content = SITE / "content"
     content.mkdir(exist_ok=True)
     if not _ORIGINAL and not os.environ.get("GITHUB_ACTIONS") and not os.environ.get("KAIDOKI_KEEP_GEN"):
+        heal()
         _remember(SITE)
         atexit.register(restore)
     targets = []
@@ -78,10 +166,7 @@ def write() -> int:
         for f, _ in targets:
             if f not in _ORIGINAL:
                 _ORIGINAL[f] = f.read_bytes() if f.exists() else None
-    for f in content.glob("*.json"):
-        f.unlink()
-    for f, p in targets:
-        f.write_text(json.dumps(p, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    texts = {f: json.dumps(p, ensure_ascii=False, indent=1) + "\n" for f, p in targets}
     site = json.loads((SITE / "site.json").read_text(encoding="utf-8"))
     site["updated"] = TODAY.isoformat()
     site.update({
@@ -105,7 +190,13 @@ def write() -> int:
         "sources": {"official": {"org": "各主催者・メーカー・業界団体", "table": "主催者の発表と報道", "credit": "各主催者・メーカー・業界団体の発表と報道をもとに作成",
                                  "url": "", "basis": CHECKED, "fetched": CHECKED}},
     })
-    (SITE / "site.json").write_text(json.dumps(site, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    texts[SITE / "site.json"] = json.dumps(site, ensure_ascii=False, indent=2) + "\n"
+    if _ORIGINAL:          # saved before the first change
+        _save_backup({f: t.encode("utf-8") for f, t in texts.items()})
+    for f in content.glob("*.json"):
+        f.unlink()
+    for f, t in texts.items():
+        f.write_text(t, encoding="utf-8")
     return len(pages)
 
 

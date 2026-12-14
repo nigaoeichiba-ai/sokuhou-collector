@@ -1,8 +1,10 @@
 import sys
 
-from . import stale, write
+from . import heal, stale, write
 
-if "--stale" in sys.argv:
+if "--restore" in sys.argv:
+    print(heal(), "files put back")
+elif "--stale" in sys.argv:
     rows = stale()
     print("\n".join(rows) if rows else "確認日から、過ぎた日付も未発表のものもありません")
 else:
