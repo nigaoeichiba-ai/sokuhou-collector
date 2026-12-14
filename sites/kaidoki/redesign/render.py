@@ -857,9 +857,9 @@ def apply(pages: dict, content: list, cfg: dict, spec: dict, site_dir) -> dict:
     if base_head is None:
         raise ValueError("redesign: the /kaden/ page is missing")
     for rel, body_fn, path, title, desc, label in (
-            ("malls/index.html", mall_index_body, "/malls/", "モール・公式ストアから探す", "楽天・Amazon・Yahoo!ショッピングのセール日程と参加条件を、モールごとに見られます。", "モール別"),
+            ("malls/index.html", mall_index_body, "/malls/", "モール・公式ストアから探す", "楽天市場・Amazon・Yahoo!ショッピングのセール日程と参加条件を、モールごとに見られる入口です。各モールの開催中と次の予定、解説、全モールの月間カレンダーへ進めます。", "モール別"),
             *[(f"calendar/{m}/index.html", lambda c, m=m: mall_calendar_body(c, m), schedule.CAL_PATH[m], MALL_CAL_TEXT[m][0], MALL_CAL_TEXT[m][1], "モール別カレンダー") for m in schedule.MALLS],
-            ("articles/index.html", articles_body, "/articles/", "買う前の確認メモ", "セールの日程の読み方と、ポイント・上限・条件の確かめ方をまとめた解説ページの一覧です。", "調査・検証")):
+            ("articles/index.html", articles_body, "/articles/", "買う前の確認メモ", "セールの日程の読み方と、ポイント・上限・条件の確かめ方をまとめた解説ページの一覧です。買う前に見ておきたい点を、ページごとに確認日つきで読めます。", "調査・検証")):
         head = base_head
         head = re.sub(r"<title>.*?</title>", lambda m, t=title: f"<title>{e(t)} | {e(cfg['site_name'])}</title>", head, flags=re.S)
         head = re.sub(r'(<meta name="description" content=")[^"]*(">)', lambda m, d=desc: m.group(1) + e(d) + m.group(2), head)
