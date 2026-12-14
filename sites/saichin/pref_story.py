@@ -130,6 +130,21 @@ def neighbour_story(d: dict, r: dict, k) -> list[str]:
     return out
 
 
+def neighbour_table(d: dict, r: dict, k) -> str:
+    """The prefecture and the ones it shares a land border with, highest first, with each one's difference and effective date."""
+    near = _near(d, r)
+    if not near:
+        return ""
+    body = []
+    for x in sorted([r, *near], key=lambda x: (-x["amount"], x["name"])):
+        own = x["name"] == r["name"]
+        name = f"<b>{k.esc(x['name'])}</b>" if own else f'<a href="/{x["slug"]}/">{k.esc(x["name"])}</a>'
+        diff = "-" if own else k.raise_gap_text(x["amount"] - r["amount"])
+        body.append(f"<tr><td>{name}</td><td>{k.yen(x['amount'])}</td><td>{diff}</td><td>{k.jp_date(x['effective_date'])}</td></tr>")
+    return (f'<div class="tablewrap"><table class="neighbour"><thead><tr><th>都道府県</th><th>最低賃金</th><th>{k.esc(r["name"])}との差</th><th>発効日</th></tr></thead>'
+            f'<tbody>{"".join(body)}</tbody></table></div>')
+
+
 def milestone_story(d: dict, r: dict, k) -> list[str]:
     out = []
     amount = r["amount"]
@@ -601,6 +616,9 @@ def _raise_facts(d: dict, r: dict) -> dict:
     }
 
 
+NEIGHBOUR_HEAD = "隣の都道府県と比べると"
+
+
 def story_block(d: dict, r: dict, k) -> str:
     f = _raise_facts(d, r)
     diff = r["raise"] - f["nat"]
@@ -617,7 +635,7 @@ def story_block(d: dict, r: dict, k) -> str:
     extreme = cur == min(all_dates) or cur == max(all_dates)
     sections = [
         ("順位の歩み", band_story(d, r, k) + rank_story(d, r, k) + rank_move_story(d, r, k) + era_rank_story(d, r, k) + overtake_story(d, r, k) + average_story(d, r, k)),
-        ("隣の都道府県と比べると", neighbour_story(d, r, k) + swap_story(d, r, k) + gap_story(d, r, k) + tie_story(d, r, k) + region_sent + region_history_story(d, r, k) + gap_sent),
+        (NEIGHBOUR_HEAD, neighbour_story(d, r, k) + swap_story(d, r, k) + gap_story(d, r, k) + tie_story(d, r, k) + region_sent + region_history_story(d, r, k) + gap_sent),
         ("節目と引上げ", reach1000_story(d, r, k) + guide + raise_sent + recent_sent + count_story(d, r, k) + raise_top_story(d, r, k) + biggest_year_story(d, r, k)),
         ("県内で働くとき", places_story(d, r, k)),
         ("発効日", dates[:1] if extreme else dates[1:] if len(dates) > 1 and ("すべて" in dates[1] or "なく" in dates[1]) else []),
@@ -629,6 +647,8 @@ def story_block(d: dict, r: dict, k) -> str:
     for head, sentences in sections:
         if sentences:
             parts.append(f"<h3>{head}</h3>\n<p>{''.join(sentences)}</p>")
+            if head == NEIGHBOUR_HEAD:
+                parts.append(neighbour_table(d, r, k))
     return "\n".join(parts) + "\n"
 
 
