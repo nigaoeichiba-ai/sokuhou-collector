@@ -34,7 +34,7 @@
   var RAKPO54 = [2392, 2622, 2852, 3082, 3312, 3542, 3772, 4002, 4232, 4462];                                      // RAKPO と同じ枚数の順(カラー)
   var CURRENT = {
     square: { until: at("2026-12-10T00:00:00"), label: "12月9日(水)23:59", rate: "38%OFF" },
-    shimauma: { until: at("2026-12-14T13:00:00"), label: "12月14日(月)12:59", rate: "8%OFF" },
+    shimauma: { until: at("2026-12-21T13:00:00"), label: "12月21日(月)12:59", rate: "5%OFF" },
     aisatsu: { until: at("2026-12-07T00:00:00"), label: "12月6日(日)24:00", rate: "30%OFF" },
     rakpo: { until: at("2026-12-01T02:00:00"), label: "11月30日(月)26:00", rate: "54%OFF" }
   };
@@ -102,12 +102,13 @@
     var vr = n >= 200 ? 45 : n >= 100 ? 35 : n >= 50 ? 25 : n >= 30 ? 15 : 0;
     var unit = Math.floor(165 * (100 - vr) / 100);
     var smNow = current("shimauma", now);
-    var sm8 = now >= at("2026-12-07T13:00:00");   // 10%OFF は 12/7 12:59 まで、8%OFF は 12/7 13:00〜12/14 12:59(公式の価格表 2026-12-07。30枚 128円/枚)
+    var sm8 = now >= at("2026-12-07T13:00:00");
+    var sm5 = now >= at("2026-12-14T13:00:00");   // 5%OFF は 12/14 13:00〜12/21 12:59(公式の価格表 2026-12-14。30枚 133円/枚)   // 10%OFF は 12/7 12:59 まで、8%OFF は 12/7 13:00〜12/14 12:59(公式の価格表 2026-12-07。30枚 128円/枚)
     if (s) unit = Math.floor(unit * 88 / 100);
-    else if (smNow) unit = Math.floor(unit * (sm8 ? 92 : 90) / 100);
+    else if (smNow) unit = Math.floor(unit * (sm5 ? 95 : sm8 ? 92 : 90) / 100);
     var smRow = row("shimauma", { onSale: s || smNow, postcard: POSTCARD * n, print: unit * n, address: 0, shipping: n <= 108 ? 330 : 880, printQty: n,
       notes: ["1枚あたり印刷代" + unit + "円(枚数割を適用)。送料はゆうパケット330円(108枚まで)、109枚以上はゆうパック880円です"].concat(addr ? ["宛名印刷は無料です。投函代行を選ぶと送料は0円になります(条件は公式ページで確認)"] : []) });
-    if (smNow) { smRow.saleLabel = sm8 ? CURRENT.shimauma.label : "12月7日(月)12:59"; smRow.saleRate = sm8 ? CURRENT.shimauma.rate : "10%OFF"; }
+    if (smNow) { smRow.saleLabel = sm5 ? CURRENT.shimauma.label : sm8 ? "12月14日(月)12:59" : "12月7日(月)12:59"; smRow.saleRate = sm5 ? CURRENT.shimauma.rate : sm8 ? "8%OFF" : "10%OFF"; }
     out.push(smRow);
 
     // 挨拶状ドットコム: 公式表は100枚まで

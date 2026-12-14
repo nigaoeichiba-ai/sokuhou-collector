@@ -112,7 +112,10 @@ class TestNengajoSimCalc(unittest.TestCase):
         self.assertEqual((r5["print"], r5["min"], r5["saleRate"]), (3780, 6660, "10%OFF"))
         self.assertEqual((r6["print"], r6["min"], r6["saleRate"]), (3840, 6720, "8%OFF"))   # the official table read on 12/7 (30 sheets, 128 yen each)
         self.assertEqual(by_id(compute([mk(30, now="2026-12-14T12:59:00+09:00")])[0])["shimauma"]["onSale"], True)
-        self.assertEqual(by_id(compute([mk(30, now="2026-12-14T13:00:00+09:00")])[0])["shimauma"]["onSale"], False)
+        r7 = by_id(compute([mk(30, now="2026-12-14T13:00:00+09:00")])[0])["shimauma"]
+        self.assertEqual((r7["print"], r7["min"], r7["saleRate"]), (3990, 6870, "5%OFF"))   # the official table read on 12/14 after 13:00 (30 sheets, 133 yen each)
+        self.assertEqual(by_id(compute([mk(30, now="2026-12-21T12:59:00+09:00")])[0])["shimauma"]["onSale"], True)
+        self.assertEqual(by_id(compute([mk(30, now="2026-12-21T13:00:00+09:00")])[0])["shimauma"]["onSale"], False)
         r4 = by_id(compute([mk(30, now="2026-12-07T09:00:00+09:00")])[0])["square"]
         self.assertEqual((r4["print"], r4["min"], r4["saleRate"]), (4411, 6961, "38%OFF"))   # the official table read on 12/7 (21-30 sheets, お買い得定番)
         self.assertEqual(by_id(compute([mk(30, now="2026-12-09T23:59:00+09:00")])[0])["square"]["onSale"], True)
