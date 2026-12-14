@@ -799,7 +799,10 @@ def top_picks(cfg: dict, d: dict, key: str, n: int = 4, label: str = "", heading
     if not shown:
         return ""
     cards = "".join(item_card(cfg, it, rank=i + 1, eager=i < 2, must=must) for i, (it, must) in enumerate(shown))       # the first two are what the visitor sees first: not lazy
-    h2 = esc(heading.format(label=label, n=len(shown))) if heading else f'{(esc(label) + "、") if label else ""}種類の違う{len(shown)}点'
+    codes = {it["code"] for it, _ in shown}
+    kinds = sum(1 for idea in pair_items(d, key)[0] if any(it["code"] in codes for it in idea["items"]))
+    common = "種類の違う" if kinds >= 2 else "まず見たい"       # one idea only on the shelf: the cards are not of different kinds
+    h2 = esc(heading.format(label=label, n=len(shown))) if heading else f'{(esc(label) + "、") if label else ""}{common}{len(shown)}点'
     return (f'<section class="top-picks"><div class="sec-title"><span class="tag">まず見たい</span><h2>{h2}</h2></div>'
             f'<ul class="items">{cards}</ul>{freshness(d)}</section>')
 

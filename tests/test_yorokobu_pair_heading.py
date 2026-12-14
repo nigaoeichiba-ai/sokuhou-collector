@@ -36,6 +36,13 @@ class HeadingDataTest(unittest.TestCase):
         self.assertEqual(heading_of(build.top_picks(cfg, d, "k", label="彼女へのクリスマスプレゼント", heading=WANTED[("christmas", "girlfriend")])), "彼女へのクリスマスプレゼント3点")
         self.assertEqual(heading_of(build.top_picks(cfg, d, "k", label="彼女へのクリスマスプレゼント")), "彼女へのクリスマスプレゼント、種類の違う3点")    # without data: the common wording
 
+    def test_one_idea_only_is_not_called_different_kinds(self):
+        items = [{"code": f"s{i}:{i}", "name": f"テスト品{i}", "shop_code": f"s{i}", "rating": 4.5, "reviews": 100, "price": 3000, "url": "https://item.rakuten.co.jp/a/b/",
+                  "image": "https://thumbnail.image.rakuten.co.jp/a.jpg", "available": True, "free_shipping": False, "gift": False, "shop": "店"} for i in range(3)]
+        d = {"pairs": {"k": {"ideas": [{"label": "案", "type": "実用品", "must": ["テスト品"], "items": items}], "tiers": {}}}, "fetched_label": "2026年11月30日", "site_name": "x"}
+        cfg = {"rakuten_affiliate_id": "a.b.c.d", "site_name": "x", "site_url": "https://example.com"}
+        self.assertEqual(heading_of(build.top_picks(cfg, d, "k")), "まず見たい3点")
+
     def test_a_heading_without_the_count_or_saying_popular_stops_the_build(self):
         for bad in ("{label}4点", "{label}、人気の{n}点", "{title}{n}点"):
             with tempfile.TemporaryDirectory() as tmp:
