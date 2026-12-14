@@ -70,5 +70,22 @@ class CapturesTitleTest(unittest.TestCase):
         self.assertIn('content="熊の捕獲数(許可捕獲数)は、令和7年度が全国で14,741頭で、秋田県が2,691頭と最も多く', html)
 
 
+class DeathsDescriptionTest(unittest.TestCase):
+    def data(self, stat):
+        return {"cur": "R08", "done": "R07", "inj_as_of": "R08年11月末", "inj": {"national": {"R08": [0, 0, stat]}}}
+
+    def test_same_number_in_the_later_statistics_is_said_with_their_date(self):
+        from sites.kuma import rankfacts
+        text = rankfacts.deaths_description(self.data(6), {"R08": 6, "R07": 13}, 6, "7月10日")
+        self.assertIn("2026年度が6件です(2026年度の死亡者は2026年11月末の統計でも6人)", text)
+        self.assertNotIn("7月10日時点", text)
+
+    def test_a_different_number_keeps_the_date_of_the_list(self):
+        from sites.kuma import rankfacts
+        text = rankfacts.deaths_description(self.data(8), {"R08": 6, "R07": 13}, 6, "7月10日")
+        self.assertIn("2026年度は7月10日時点で6件です", text)
+        self.assertNotIn("統計でも", text)
+
+
 if __name__ == "__main__":
     unittest.main()

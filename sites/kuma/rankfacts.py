@@ -8,6 +8,8 @@ Sighting counts are never divided by the population: each prefecture counts them
 """
 from __future__ import annotations
 
+import re
+
 from sites.kuma import population as pop_mod
 from sites.kuma.fmt import fy_label, jp_date, n, table
 
@@ -108,6 +110,21 @@ def later_deaths(d: dict, listed: dict[str, int], as_of: str) -> str:
         if stat > total and more:
             out.append("統計の人数が一覧より多いのは、" + "、".join(f"{name}({n(k)}人)" for name, k in more) + "です。日付と場所は、この一覧にはまだありません。")
     return f"<h2>{fy_label(cur)}の死亡者数を人身被害の統計と比べる</h2>\n<p>" + "".join(out) + "</p>"
+
+
+def deaths_description(d: dict, cases: dict, listed_now: int, list_date: str) -> str:
+    """Search result text of /deaths/. The death list is dated months back; when the later injury statistics give the same number
+    for the year in progress, say so (the old date alone reads as stale). `list_date` is the list's date as written on the page."""
+    cur, done = d["cur"], d["done"]
+    w_cur, w_done = 2018 + int(cur[1:]), 2018 + int(done[1:])
+    stat = d["inj"]["national"][cur][2]
+    head = f"熊の死亡事故は、{w_done}年度が{n(cases[done])}件、"
+    if stat == listed_now:
+        when = re.sub(r"R(\d\d)年", lambda m: f"{2018 + int(m.group(1))}年", d["inj_as_of"])
+        head += f"{w_cur}年度が{n(cases[cur])}件です({w_cur}年度の死亡者は{when}の統計でも{n(stat)}人)。"
+    else:
+        head += f"{w_cur}年度は{list_date}時点で{n(cases[cur])}件です。"
+    return head + "日付・場所・人数の一覧と、月別・道府県別の件数を載せています。"
 
 
 def only_this_year(d: dict, zero: list[str]) -> str:

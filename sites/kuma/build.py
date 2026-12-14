@@ -539,7 +539,7 @@ def deaths_list_page(d: dict, cfg: dict, preview: bool) -> str:
 <p>年度ごとの死亡者数の合計は<a href="/ranking/deaths/">死亡者数の都道府県別ランキング</a>(平成20年度から)に、緊急銃猟の実施状況は<a href="/emergency/">緊急銃猟のページ</a>で確認できます。道府県ごとの出没と人身被害は、表の道府県名から各ページへ進めます。山に入る前は<a href="/guide/prepare/">山に入る前の備え</a>を、出会ったときは<a href="/guide/encounter/">出会ったときの行動</a>をお読みください。</p>
 <p class="notice">{freshness(d)}</p>"""
     return page(cfg, preview, path="/deaths/", title=f"熊の死亡事故一覧 {west[done]}・{west[cur]}年度の日付と場所(全{n(total_cases)}件)",
-                description=f"熊の死亡事故は、{west[done]}年度が{n(cases[done])}件、{west[cur]}年度は{jp_date(d['fatal'][cur]['as_of'])}時点で{n(cases[cur])}件です。日付・場所・人数の一覧と月別・道府県別の件数、統計の死亡者数との比較を載せています。", body=body)
+                description=rankfacts_mod.deaths_description(d, cases, sum(listed_now.values()), jp_date(d['fatal'][cur]['as_of'])), body=body)
 
 
 PREF_LIVE = live_mod.LIVE_SOURCES
