@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-14T09:33:23.141795+00:00",
+ "fetched_at": "2026-12-15T15:26:41.140314+00:00",
  "source": "https://api.jgrants-portal.go.jp/exp/v1/public/subsidies",
  "subsidies": [
   {
@@ -241,18 +241,6 @@
    "target_area_search": "全国",
    "target_number_of_employees": "従業員数の制約なし",
    "title": "【経済産業省】ものづくり・商業・サービス生産性向上促進補助金（20次締切）"
-  },
-  {
-   "acceptance_end_datetime": "2026-12-15T08:00:00.000Z",
-   "acceptance_start_datetime": "2026-11-02T08:00:00.000Z",
-   "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000003tCA5UAM",
-   "id": "a0WfQ000003tCA5UAM",
-   "institution_name": "小規模事業者持続化補助金＜一般型 災害支援枠＞",
-   "name": "S-00009997",
-   "subsidy_max_limit": 2000000,
-   "target_area_search": "熊本県",
-   "target_number_of_employees": "20名以下",
-   "title": "⼩規模事業者持続化補助⾦＜⼀般型 災害支援枠（令和8年熊本地震）＞2次公募【商⼯会地区】"
   },
   {
    "acceptance_end_datetime": "2027-03-31T07:00:00.000Z",
@@ -1479,6 +1467,18 @@
    "title": "令和８年度SDGsファイナンス支援事業補助金(ソーシャルボンド/ソーシャルローン)"
   },
   {
+   "acceptance_end_datetime": "2027-02-15T05:00:00.000Z",
+   "acceptance_start_datetime": "2026-12-15T02:00:00.000Z",
+   "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000004PoIfUAK",
+   "id": "a0WfQ000004PoIfUAK",
+   "institution_name": "二酸化炭素排出抑制対策等補助金",
+   "name": "S-00010102",
+   "subsidy_max_limit": 0,
+   "target_area_search": "全国",
+   "target_number_of_employees": "従業員数の制約なし",
+   "title": "令和８年度 国内資源循環体制構築に向けた再エネ関連製品及びベース素材の全体最適化実証事業"
+  },
+  {
    "acceptance_end_datetime": "2027-03-19T11:00:00.000Z",
    "acceptance_start_datetime": "2026-07-01T05:00:00.000Z",
    "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDdABMA1",
@@ -1563,35 +1563,11 @@
    "title": "令和8年度「GX戦略地域制度におけるコンビナート等再生に向けた 事業化促進事業」に係る間接補助事業者の公募（二次公募 コンビナート等再生Pre-FEED補助金）"
   },
   {
-   "acceptance_end_datetime": "2026-12-15T08:00:00.000Z",
-   "acceptance_start_datetime": "2026-11-02T08:00:00.000Z",
-   "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000003iibVUAQ",
-   "id": "a0WfQ000003iibVUAQ",
-   "institution_name": "小規模事業者持続化補助金＜一般型 災害支援枠＞",
-   "name": "S-00009935",
-   "subsidy_max_limit": 2000000,
-   "target_area_search": "熊本県",
-   "target_number_of_employees": "20名以下",
-   "title": "小規模事業者持続化補助金＜一般型 災害支援枠（令和８年熊本地震）＞２次公募【商工会議所地区】"
-  },
-  {
-   "acceptance_end_datetime": "2026-12-15T08:00:00.000Z",
-   "acceptance_start_datetime": "2026-11-05T06:00:00.000Z",
-   "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000003kEuHUAU",
-   "id": "a0WfQ000003kEuHUAU",
-   "institution_name": "小規模事業者持続化補助金＜創業型＞",
-   "name": "S-00009944",
-   "subsidy_max_limit": 2000000,
-   "target_area_search": "全国",
-   "target_number_of_employees": "20名以下",
-   "title": "小規模事業者持続化補助金＜創業型＞ 第４回受付締切"
-  },
-  {
    "acceptance_end_datetime": "2026-12-17T08:00:00.000Z",
    "acceptance_start_datetime": "2026-12-11T01:00:00.000Z",
    "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000003l4EXUAY",
    "id": "a0WfQ000003l4EXUAY",
-   "institution_name": "令和8年度先端医療機器アクセラレーションプロジェクト補助金（継続）",
+   "institution_name": "令和8年度先端医療機器アクセラレーションプロジェクト補助金",
    "name": "S-00009954",
    "subsidy_max_limit": 100000000,
    "target_area_search": "東京都",
@@ -1603,7 +1579,7 @@
    "acceptance_start_datetime": "2026-12-11T01:00:00.000Z",
    "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000003l0m2UAA",
    "id": "a0WfQ000003l0m2UAA",
-   "institution_name": "令和8年度先端医療機器アクセラレーションプロジェクト補助金（継続）",
+   "institution_name": "令和8年度先端医療機器アクセラレーションプロジェクト補助金",
    "name": "S-00009953",
    "subsidy_max_limit": 100000000,
    "target_area_search": "東京都",
@@ -1683,5 +1659,5 @@
    "title": "【農産園芸課向け】都城市農業資材等価格高騰緊急支援事業費補助金（令和８年度）"
   }
  ],
- "total": 140
+ "total": 138
 }
