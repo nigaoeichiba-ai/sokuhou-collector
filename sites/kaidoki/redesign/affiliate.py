@@ -54,6 +54,10 @@ STORES = {
     "yogibo": [("rakuten", "https://www.rakuten.co.jp/yogibo/")],
     "zoff": [("rakuten", "https://www.rakuten.co.jp/zoff/")],
     "kojima": [("rakuten", "https://www.rakuten.co.jp/r-kojima/")],
+    "dreame": [("amazon_s", "Dreame")],
+    "shokz": [("amazon_s", "Shokz")],
+    "suneast": [("amazon_s", "SUNEAST")],
+    "musin": [("amazon_s", "SHANLING")],
     "toysrus": [("rakuten", "https://www.rakuten.co.jp/toysrus/")],
     "jins": [("rakuten", "https://www.rakuten.co.jp/jins/")],
     "dospara": [("rakuten", "https://www.rakuten.co.jp/dospara-r/")],
@@ -93,10 +97,10 @@ PAUSED: dict[str, str] = {}
 
 # Shops with no link, and why (reported to the owner; the test pins that every shop of the calendar is here or has a link).
 NO_LINK = {
+    "doutor": "2026-12-15にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
+    "komeri": "2026-12-15にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
     "mitsui": "2026-12-15にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。A8は再認証、バリューコマースは自動ログアウトで、管理画面の検索は未確認",
     "prince": "2026-12-15にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。A8は再認証、バリューコマースは自動ログアウトで、管理画面の検索は未確認",
-    "suneast": "2026-12-15にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。A8は再認証、バリューコマースは自動ログアウトで、管理画面の検索は未確認",
-    "musin": "2026-12-15にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。A8は再認証、バリューコマースは自動ログアウトで、管理画面の検索は未確認",
     "tedukuri": "2026-12-15にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。A8は再認証、バリューコマースは自動ログアウトで、管理画面の検索は未確認",
     "yudetaro": "2026-12-15にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。A8は再認証、バリューコマースは自動ログアウトで、管理画面の検索は未確認",
     "steam": "2026-12-14にA8の参加中プログラムを社名で検索して0件。バリューコマース・アクセストレードは未確認",
