@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "data_basis": "2026年12月14日現在",
  "sources": [],
  "credit": "メーカーのニュースリリースおよび公式案内（2026年12月14日確認）",
@@ -179,6 +179,14 @@
   },
   {
    "html": "<p><a href=\"https://www.amazon.co.jp/s?k=microSD%20Express&amp;tag=amazonmacs-22\" rel=\"nofollow sponsored noopener\" target=\"_blank\">AmazonでmicroSD Expressを探す</a>（PR）</p>"
+  },
+  {
+   "paras": [
+    "予約先の候補には、ゲオオンラインストアもあります。受付の状況と条件は、予約する前にページで確かめてください。"
+   ]
+  },
+  {
+   "html": "<p>{{ad:a8-geo-online-trend}}（PR）</p>"
   }
  ]
 }
