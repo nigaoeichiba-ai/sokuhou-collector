@@ -518,6 +518,37 @@ AT_ADS["case-takehome-150k-living"] = (
 )
 
 
+# 2026-12-15: rent ratio, envelope budget, saving without a bonus.
+LINK_ADS.update({
+    "case-rent-ratio-takehome": (
+        ("残したい貯金から家賃の上限を逆算する",
+         "今の支出を費目ごとに書き出すには、紙の家計簿も使えます。書く欄の分け方を見て、続けられるものを選んでください。",
+         (_KAKEIBO,)),
+    ),
+    "case-envelope-budget-how-to": (
+        ("手取り20万円で袋の金額を決める例",
+         "費目と袋の金額を書き出すには、紙の家計簿も使えます。費目を自分で足せる欄があるかを見て選んでください。",
+         (_KAKEIBO,)),
+        ("続かないときの直し方",
+         "家計の分け方は、お金の入門書でも調べられます。目次に費目の分け方の説明があるかを見て選んでください。",
+         (_BOOK,)),
+    ),
+    "case-saving-without-bonus": (
+        ("年に数回の出費を月割りで先に分ける",
+         "1年の出費を月ごとに書き出すには、紙の家計簿も使えます。年の予定を書く欄があるかを見て選んでください。",
+         (_KAKEIBO,)),
+    ),
+})
+AT_ADS["case-rent-ratio-takehome"] = (
+    ("部屋を決める前に計算すること", "0100q8vc00p3as",
+     "引っ越しの費用は、荷物の量と時期で変わります。部屋の候補が決まったら、手配の方法と料金を確認してください。"),
+)
+AT_ADS["case-saving-without-bonus"] = (
+    ("固定費と収入の変動への手当て", "0100q7ix00p3as",
+     "自宅のネット回線の月額を調べる場合は、税込の月額総額、解約にかかる費用、開通までの日数を申し込みの前に比べてください。"),
+)
+
+
 def link_box(lead, links):
     items = "".join(f"<li>{link}</li>" for link in links)
     return f'<aside class="ad-box" aria-label="広告"><p class="ad-label">PR（広告）</p><p>{escape(lead)}</p><ul>{items}</ul></aside>'
