@@ -1,0 +1,53 @@
+{
+ "trend-mufg-miriyo-kouza-tesuryo": {
+  "name": "三菱UFJ未利用口座",
+  "crumb": "三菱UFJの未利用口座手数料",
+  "kw": "三菱UFJの未利用口座手数料",
+  "related": [
+   "trend-kojinmuke-kokusai-1111",
+   "trend-password-tsukaimawashi-2026"
+  ],
+  "catfrom": "trend-kojinmuke-kokusai-1111",
+  "alt": "「眠っている口座 案内が来たら？」の文字と、こたつに通帳を並べて封筒を手に首をかしげる男性のイラスト",
+  "todo": [
+   "2026-12-31",
+   "年末に銀行口座を書き出す",
+   "使っていない銀行口座を確かめる",
+   "三菱UFJで2021年7月以降に開いた口座を2年使っていなければ、入出金か解約を決めておきましょう。"
+  ]
+ },
+ "trend-nenmatsu-chosei-fusoku-kurinobe": {
+  "name": "年末調整不足の繰り延べ",
+  "crumb": "年末調整の不足額の繰り延べ",
+  "kw": "年末調整の不足額の繰り延べ",
+  "related": [
+   "trend-nenmatsu-chosei-shorui",
+   "trend-1gatsu-shotokuzei-tedori-2027"
+  ],
+  "catfrom": "trend-nenmatsu-chosei-shorui",
+  "alt": "「12月の手取りが減る 分けて払える？」の文字と、机の明細と電卓を前に頭に手を当てる女性のイラスト",
+  "todo": [
+   "2026-12-25",
+   "年末調整で不足が出るか明細を見る",
+   "12月の給与明細を確かめる",
+   "不足額を引いた手取りが平均の70%未満になりそうなら、早めに会社の給与担当へ相談しましょう。"
+  ]
+ },
+ "trend-morinaga-neage-2027": {
+  "name": "森永値上げ2027",
+  "crumb": "森永製菓の値上げ",
+  "kw": "森永製菓の値上げ",
+  "related": [
+   "trend-meiji-nesage-2027",
+   "trend-yakult-nesage"
+  ],
+  "catfrom": "trend-meiji-nesage-2027",
+  "alt": "「おやつも値上げ 2月から」の文字と、お菓子売り場で値札を指さす男の子と、カゴを持って驚く母親のイラスト",
+  "todo": [
+   "2027-02-01",
+   "森永製菓の値上げは2月1日出荷分から",
+   "よく買う森永の商品を確かめる",
+   "ハイチュウやおっとっとなど75品が対象です。日持ちする物だけ、食べきれる量を1月中に。"
+  ]
+ }
+}
