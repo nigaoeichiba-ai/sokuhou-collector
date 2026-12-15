@@ -47,7 +47,8 @@ def shohizei():
     # the eyecatch stays first and the two ad paragraphs (the last section) stay as issued
     head, ads = d["sections"][0], d["sections"][-1]
     head = dict(head)
-    head["html"] = head["html"].replace("衆院通過、参院で審議中。", "成立して2027年4月から。")
+    import re
+    head["html"] = re.sub(r'alt="[^"]*"', 'alt="「食料品の税率 成立した！」の文字と、スーパーで買い物かごを持ち、レシートを手に笑顔の女性のイラスト"', head["html"])
     body = [
         {"paras": [lead + "期間は2029年3月31日までの2年間です。いま8パーセントの買い物が、すぐに安くなるわけではありません。",
                    "得をするのは「何が1パーセントで、何が対象外か」を先に知っている人。通販の予約や定期購入には、8パーセントのままになる扱いもあります。"]},
