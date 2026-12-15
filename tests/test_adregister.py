@@ -58,6 +58,7 @@ class Form(unittest.TestCase):
         self.assertEqual(adregister.classify(JTB)[0], "valuecommerce")
         self.assertEqual(adregister.classify(AT)[0], "accesstrade")
         self.assertEqual(adregister.classify(A8)[0], "a8")
+        self.assertEqual(adregister.classify(A8.replace("</a><img", "</a>\n<img"))[0], "a8")      # the two lines as the A8 screen gives them
 
     def test_every_change_of_the_form_is_refused(self):
         bad = {
@@ -68,6 +69,10 @@ class Form(unittest.TestCase):
             "a hand-made address": JTB.replace("//ck.jp.ap.valuecommerce.com/servlet/referral?sid=1&pid=2", "https://example.com/?sid=1&pid=2"),
             "an address that is escaped": JTB.replace("&pid", "&amp;pid"),
             "a line break": JTB + "\n",
+            "an a8 with the break in another place": A8.replace('">見本', '">\n見本'),
+            "an a8 with two breaks": A8.replace("</a><img", "</a>\n\n<img"),
+            "an a8 with the break after the picture": A8.replace("</a><img", "</a>\n<img") + "\n",
+            "a valuecommerce with the break between link and picture": JTB.replace("</a>", "\n</a>"),
             "a space around": " " + JTB,
             "a script inside": JTB.replace("</a>", "<script>x()</script></a>"),
             "an at with another rk": AT.replace("rr?rk=0100q8vc00p3as", "rr?rk=0100q8vc00p3zz"),

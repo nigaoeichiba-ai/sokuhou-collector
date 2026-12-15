@@ -1,6 +1,11 @@
 {
  "_about": "The obtained codes themselves, by id (sokuhou/adinject.py inserts them where an article says {{ad:ID}}). The gate still judges every page against ad_code_hashes.json.",
  "codes": {
-  "valuecommerce-jtb-tds": "<a href=\"//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3788020&pid=892766080\" rel=\"nofollow\"><img src=\"//ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=3788020&pid=892766080\" height=\"1\" width=\"1\" border=\"0\">【JTB】東京ディズニーリゾート(R)への旅</a>"
+  "valuecommerce-jtb-tds": "<a href=\"//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3788020&pid=892766080\" rel=\"nofollow\"><img src=\"//ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=3788020&pid=892766080\" height=\"1\" width=\"1\" border=\"0\">【JTB】東京ディズニーリゾート(R)への旅</a>",
+  "a8-aeon-greenbeans-trend": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BGTLP+EWFQ8A+59TM+5YRHE\" rel=\"nofollow\">グリーンビーンズなら毎日のお買い物がもっと便利に。自宅で完結するイオンのネット専用スーパー</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www17.a8.net/0.gif?a8mat=4BGTLP+EWFQ8A+59TM+5YRHE\" alt=\"\">",
+  "a8-kogetsu-trend": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIO5C+DN6S96+4LJ6+63H8I\" rel=\"nofollow\">【公式】京菓子處 鼓月オンラインショップ</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www18.a8.net/0.gif?a8mat=4BIO5C+DN6S96+4LJ6+63H8I\" alt=\"\">",
+  "a8-tamas-trend": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIO5C+DQRDVU+54VA+5YRHE\" rel=\"nofollow\">【tama’s】</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www14.a8.net/0.gif?a8mat=4BIO5C+DQRDVU+54VA+5YRHE\" alt=\"\">",
+  "a8-geo-online-trend": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIQI6+3QK4WA+4J34+5YRHE\" rel=\"nofollow\">【ゲオオンラインストア】</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www15.a8.net/0.gif?a8mat=4BIQI6+3QK4WA+4J34+5YRHE\" alt=\"\">",
+  "a8-trendmicro-virusbuster-trend": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIPPX+E0VR62+3A66+5YRHE\" rel=\"nofollow\">ウイルスバスターのご購入はこちら</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www18.a8.net/0.gif?a8mat=4BIPPX+E0VR62+3A66+5YRHE\" alt=\"\">"
  }
 }

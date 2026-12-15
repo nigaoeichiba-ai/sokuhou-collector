@@ -55,7 +55,7 @@ FORMS = {
     # A8 text link and its counting picture (the same a8mat)
     "a8_text": re.compile(
         r'^<a href="https://px\.a8\.net/svt/ejp\?a8mat=(?P<m>[0-9A-Z+]+)" rel="nofollow">' + _WORDS +
-        r'</a><img border="0" width="1" height="1" src="https://www\d+\.a8\.net/0\.gif\?a8mat=(?P=m)" alt="">$'),
+        r'</a>\n?<img border="0" width="1" height="1" src="https://www\d+\.a8\.net/0\.gif\?a8mat=(?P=m)" alt="">$'),
 }
 
 
@@ -69,8 +69,9 @@ class Unavailable(Exception):
 
 def classify(code: str) -> tuple[str, dict]:
     """(programme, facts) of a code in a form we know, or Reject."""
-    if "\r" in code or "\n" in code:
-        raise Reject("the code has a line break: an obtained code is one line as the screen gave it (paste it exactly, nothing re-wrapped)")
+    if "\r" in code or ("\n" in code and not (code.count("\n") == 1 and "</a>\n<img" in code and FORMS["a8_text"].match(code))):
+        # The A8 screen gives the text link and its counting picture as two lines; that single break between them is part of the code as issued (2026-12-15).  Any other break is refused.
+        raise Reject("the code has a line break: an obtained code is as the screen gave it (paste it exactly, nothing re-wrapped); only the one break A8 puts between the link and its counting picture is allowed")
     if code != code.strip():
         raise Reject("the code has a space before or after it: only the code itself")
     for name, rx in FORMS.items():

@@ -737,6 +737,66 @@
    ],
    "programme": "valuecommerce",
    "added": "2026-12-05"
+  },
+  {
+   "id": "a8-aeon-greenbeans-trend",
+   "advertiser": "aeon-greenbeans",
+   "len": 240,
+   "lead": 17,
+   "sha256": "c5ad4c0d2544ac17c4e294cdf00a5743be7246a4b9184f64c6bb4cd57f606aab",
+   "sites": [
+    "trend"
+   ],
+   "programme": "a8",
+   "added": "2026-12-15"
+  },
+  {
+   "id": "a8-kogetsu-trend",
+   "advertiser": "kogetsu",
+   "len": 215,
+   "lead": 17,
+   "sha256": "a529e4664178835fb53104d4d7ee0c995290be0fb17c18dd8fd8e22569d6c343",
+   "sites": [
+    "trend"
+   ],
+   "programme": "a8",
+   "added": "2026-12-15"
+  },
+  {
+   "id": "a8-tamas-trend",
+   "advertiser": "tamas",
+   "len": 203,
+   "lead": 17,
+   "sha256": "08f3cb8421c7d84433f9b494a05eab632563c8b9c0b2ef68d3033fadae468cf4",
+   "sites": [
+    "trend"
+   ],
+   "programme": "a8",
+   "added": "2026-12-15"
+  },
+  {
+   "id": "a8-geo-online-trend",
+   "advertiser": "geo",
+   "len": 207,
+   "lead": 17,
+   "sha256": "5456b5b6b24cde296f3df2b5e0289af943e1deca38f2746f4f87e30a33055ac2",
+   "sites": [
+    "trend"
+   ],
+   "programme": "a8",
+   "added": "2026-12-15"
+  },
+  {
+   "id": "a8-trendmicro-virusbuster-trend",
+   "advertiser": "trendmicro",
+   "len": 211,
+   "lead": 17,
+   "sha256": "4fb74bed0e486c2941440e81b3c6fdd1f2c14ec81a8dbd7a8f0fb999f794ac62",
+   "sites": [
+    "trend"
+   ],
+   "programme": "a8",
+   "added": "2026-12-15"
   }
  ]
 }
