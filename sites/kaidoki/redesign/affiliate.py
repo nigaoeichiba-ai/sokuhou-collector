@@ -97,6 +97,12 @@ PAUSED: dict[str, str] = {}
 
 # Shops with no link, and why (reported to the owner; the test pins that every shop of the calendar is here or has a link).
 NO_LINK = {
+    "ginzasix": "2026-12-16にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
+    "parco": "2026-12-16にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
+    "roppongihills": "2026-12-16にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
+    "manabe": "2026-12-16にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
+    "crastina": "2026-12-16にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
+    "ninben": "2026-12-16にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
     "doutor": "2026-12-15にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
     "komeri": "2026-12-15にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
     "mitsui": "2026-12-15にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。A8は再認証、バリューコマースは自動ログアウトで、管理画面の検索は未確認",
