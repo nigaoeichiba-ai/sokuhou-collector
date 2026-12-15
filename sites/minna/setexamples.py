@@ -195,6 +195,18 @@ def seijin_card() -> None:
     save(im, "seijin-iwai-message-card-1")
 
 
+def valentine_card() -> None:
+    """The example of the guide /guide/valentine-message-card/: a postcard (100x148mm at 150dpi) with one picture at its own size."""
+    s = "valentine-kawaii"
+    im, d = paper(592, 876)
+    centered(d, "Happy Valentine", 296, 48, font(52, 800), ACCENT)
+    p = pic(s, "valentine-kawaii-choco-heart")
+    put(im, p, 296, 150)
+    centered(d, "○○さんへ\nいつもありがとう。\nチョコを一緒に食べましょう。", 296, 636, font(30, 500), INK, 14)
+    centered(d, "○○より", 296, 806, font(26, 600), SOFT)
+    save(im, "valentine-message-card-1")
+
+
 def silhouette(im: Image.Image, colour=(40, 40, 40)) -> Image.Image:
     """The shape of a picture in one colour (its own alpha, nothing drawn)."""
     out = Image.new("RGBA", im.size, colour + (0,))
@@ -496,6 +508,7 @@ if __name__ == "__main__":
     eto()
     christmas_card()
     seijin_card()
+    valentine_card()
     tropical()
     undokai()
     newyear_eve()
