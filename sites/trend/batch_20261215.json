@@ -1,0 +1,29 @@
+{
+ "trend-kimetsu-crew-set-chusen-2027": {
+  "name": "鬼滅マック抽選2027",
+  "crumb": "鬼滅クルーセットの抽選",
+  "kw": "鬼滅の刃クルーセット",
+  "related": ["trend-mcdonalds-fukubukuro-2027", "trend-chiikawa-seven-serial-2026"],
+  "catfrom": "trend-mcdonalds-fukubukuro-2027",
+  "alt": "",
+  "todo": ["2027-01-06", "鬼滅クルーセットの応募は1月6日まで", "鬼滅クルーセットの抽選に応募する", "12月17日14時からマクドナルド公式アプリで応募できます。1月6日23時59分までです。"]
+ },
+ "trend-super-paypay-matsuri-fuyo-jogen-1218": {
+  "name": "超PayPay祭1218",
+  "crumb": "超PayPay祭の付与上限",
+  "kw": "超PayPay祭の付与上限",
+  "related": ["trend-super-paypay-matsuri-scratch", "trend-yahoo-blackfriday-2026", "trend-winter-bonus-2026"],
+  "catfrom": "trend-super-paypay-matsuri-scratch",
+  "alt": "",
+  "todo": ["2026-12-20", "超PayPay祭は12月18日から20日", "超PayPay祭の買う物を決める", "12月18日0時から20日25時59分まで。欲しい物を先にリストにして、合計額を計算しておきましょう。"]
+ },
+ "trend-famima-minecraft-campaign-2026": {
+  "name": "ファミマイクラ2026",
+  "crumb": "ファミマのマインクラフト",
+  "kw": "ファミマのマインクラフト",
+  "related": ["trend-famima-christmas-cake-2026", "trend-chiikawa-seven-serial-2026"],
+  "catfrom": "trend-famima-christmas-cake-2026",
+  "alt": "",
+  "todo": ["2027-01-04", "ファミマのマインクラフトは1月4日まで", "ファミマのマインクラフトを受け取る", "対象商品を2個同時に買うとグッズ1個。第2弾は12月22日10時からです。"]
+ }
+}
