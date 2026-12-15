@@ -55,6 +55,8 @@ STORES = {
     "zoff": [("rakuten", "https://www.rakuten.co.jp/zoff/")],
     "kojima": [("rakuten", "https://www.rakuten.co.jp/r-kojima/")],
     "dreame": [("amazon_s", "Dreame")],
+    "hayakawa": [("amazon_s", "早川書房")],
+    "kastking": [("amazon_s", "KastKing")],
     "shokz": [("amazon_s", "Shokz")],
     "suneast": [("amazon_s", "SUNEAST")],
     "musin": [("amazon_s", "SHANLING")],
