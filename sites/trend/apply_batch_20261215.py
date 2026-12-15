@@ -35,6 +35,10 @@ def link_html(label):
         with open(os.path.join(prev.CONTENT, "trend-logos-fukubukuro-2027.json"), encoding="utf-8") as fh:
             d = json.load(fh)
         return next(s["html"] for s in d["sections"] if "4BGJFW+4V1M16+3OSK+5ZMCI" in s.get("html", ""))
+    if label == "漫画全巻ドットコム（PR）":
+        # the A8 text as issued, in the form the gate registered (the same as the published /trend-konomanga-2027/)
+        return ('<p><a href="https://px.a8.net/svt/ejp?a8mat=4BGVY1+AKG5QI+1892+631SY" rel="nofollow">漫画全巻ドットコム</a>'
+                '<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BGVY1+AKG5QI+1892+631SY" alt="">（PR）</p>')
     mm = re.match(r"楽天(?:市場|ブックス)で(.+?)を探す（PR）", label)
     if mm:
         # the Rakuten code exactly as the affiliate screen issued it (sokuhou/rakutenlinks.py); only the words are ours
