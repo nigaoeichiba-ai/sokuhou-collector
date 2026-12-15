@@ -283,7 +283,7 @@ def tools_hub_page(d: dict, cfg: dict, preview: bool) -> str:
     B = _b()
     c = d["c"]
     cards = [("/diagnosis/", "sparkle", "あの人はどんなタイプ？", "6つの質問に答えると贈る相手の「タイプ」と合う贈り方が分かります。", c["persona"]),
-             ("/tool/taboo/", "shield-check", "縁起・マナーチェック", "贈る前に気をつけたい言い伝えやマナーが、あるかどうか確かめます。", c["taboo"]),
+             ("/tool/taboo/", "shield-check", "縁起・マナーチェック", "贈る前に気をつけたい言い伝えやマナーが、あるかどうか確認します。", c["taboo"]),
              ("/dock/", "list-checks", "贈り物ドック", "相手のことを入力すると健康診断の結果票のように項目ごとの点数と評価、おすすめの種類を返します。", c.get("ask")),
              ("/ask/", "chat-circle-text", "ほしいものを聞く", "好みやほしいものをそれとなく聞くアンケートを作ってリンクで送ります。結果とおすすめも見られます。", c.get("ask")),
              ("/tool/gacha/", "dice-five", "おまかせ提案", "贈る相手・場面・予算を選ぶと、種類の違う商品を3点、理由つきで提案します。", d.get("gacha")),
