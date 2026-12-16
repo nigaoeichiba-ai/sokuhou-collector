@@ -86,6 +86,7 @@ const AMAZON_LINKS={
  'G検定 公式テキスト':'https://www.amazon.co.jp/s?k=G%E6%A4%9C%E5%AE%9A%20%E5%85%AC%E5%BC%8F%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22',
  '第一級陸上特殊無線技士 過去問':'https://www.amazon.co.jp/s?k=%E7%AC%AC%E4%B8%80%E7%B4%9A%E9%99%B8%E4%B8%8A%E7%89%B9%E6%AE%8A%E7%84%A1%E7%B7%9A%E6%8A%80%E5%A3%AB%20%E9%81%8E%E5%8E%BB%E5%95%8F&tag=amazonmacs-22',
  '測量士補 過去問':'https://www.amazon.co.jp/s?k=%E6%B8%AC%E9%87%8F%E5%A3%AB%E8%A3%9C%20%E9%81%8E%E5%8E%BB%E5%95%8F&tag=amazonmacs-22',
+ '薬剤師国家試験 過去問':'https://www.amazon.co.jp/s?k=%E8%96%AC%E5%89%A4%E5%B8%AB%E5%9B%BD%E5%AE%B6%E8%A9%A6%E9%A8%93%20%E9%81%8E%E5%8E%BB%E5%95%8F&tag=amazonmacs-22',
  '資格試験 テキスト':'https://www.amazon.co.jp/s?k=%E8%B3%87%E6%A0%BC%E8%A9%A6%E9%A8%93%20%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22'
 };
 export const amazonUrl=word=>{const a=AMAZON_LINKS[word];if(!a)throw new Error('no Amazon address for: '+word);return a;};
@@ -148,6 +149,8 @@ export const GROUPS={
  // 2026-12-14
  gkentei:{name:'G検定',word:'資格試験 テキスト',amazon:'G検定 公式テキスト',agaroot:'ag-sogo'},
  rikutoku:{name:'第一級陸上特殊無線技士',word:'資格試験 テキスト',amazon:'第一級陸上特殊無線技士 過去問',agaroot:'ag-sogo'},
+ // 2026-12-16
+ yakuzaishi:{name:'薬剤師国家試験',word:'資格試験 テキスト',amazon:'薬剤師国家試験 過去問'},
  // 2026-12-15
  sokuryo:{name:'測量士・測量士補',word:'資格試験 テキスト',amazon:'測量士補 過去問',agaroot:'ag-sogo'},
  // supplies for the day of the welfare national exams (the admission-ticket page)
