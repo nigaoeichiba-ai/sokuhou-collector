@@ -15,7 +15,8 @@ from datetime import date
 from pathlib import Path
 
 from sokuhou import newsite, seokit, sitecheck
-from sites.kurashi import gen
+from sites.kurashi import gen, newyear
+from sites.kurashi.hooks import today_jst as hooks_today
 from sites.kurashi.gen import common
 from sites.kurashi.gen.pages_life import add_months
 
@@ -133,6 +134,9 @@ class Build(unittest.TestCase):
 
     def test_sitemap_lastmod_is_the_pages_own_day(self):
         updated = {p["path"]: p["updated"] for p in gen.all_pages()}
+        if newyear.active(hooks_today()):          # the holidays page says another thing from 12/29 to 1/4, and its day is that of the switch
+            updated[newyear.PATH] = newyear.START.isoformat()
+            updated["/"] = max(updated["/"], newyear.START.isoformat())
         self.assertEqual(lastmod_problems((self.out / "sitemap.xml").read_text(encoding="utf-8"), updated), [])
         self.assertEqual(updated["/"], max(updated.values()))
         self.assertGreaterEqual(min(updated.values()), "2026-11-17")      # every page changed on 11/17 (style sheet, title)

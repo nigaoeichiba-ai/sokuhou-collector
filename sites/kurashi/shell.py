@@ -115,6 +115,7 @@ def short(t: str, n: int = 22) -> str:
 # where each <h1> may break: "/" marks a boundary. A phone cuts a long Japanese heading inside a word otherwise (word-break:auto-phrase is not in every browser).
 # A heading that is not listed here falls back to the punctuation rule below; tests/test_kurashi_site.py fails for a page heading that is missing.
 H1_BREAKS = {s.replace("/", ""): s.split("/") for s in (
+    "市役所 /年明けいつから。/国の役所は/1月4日(月)から、/市役所は/条例で決まる",
     "14日以内 /数え方。/日付を入れると/最終日と/曜日が出る/(転入届・/出生届・/死亡届)",
     "ふるさと納税 /いつまで。/寄附・/ワンストップ・/確定申告の/期限を/日付で",
     "ふるさと納税 /ワンストップ /期限。/5団体の/条件と、/変更届は/翌年1月10日",

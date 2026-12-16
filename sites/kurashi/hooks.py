@@ -85,8 +85,16 @@ def plain(text: str, today: date) -> str:
 
 
 # ---------------------------------------------------------------- prepare: the home page's "nearest deadlines" sentence and rows follow the day
+def _newyear(site_dir: Path):
+    s = importlib.util.spec_from_file_location("_kurashi_newyear", site_dir / "newyear.py")
+    m = importlib.util.module_from_spec(s)
+    s.loader.exec_module(m)
+    return m
+
+
 def prepare(cfg, spec, pages, site_dir):
     today = today_jst()
+    pages = _newyear(site_dir).apply(pages, today)      # /nenmatsu-nenshi/ from 12/29 to 1/4
     cat = spec.get("deadlines", [])
     for p in pages:         # a page may carry what it says from a later day on (a month that has ended)
         stages = p.pop("later", None) or []
