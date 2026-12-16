@@ -383,6 +383,16 @@ class ConsultArticlesTest(unittest.TestCase):
             self.assertIn(f'href="{slug}.html"', index, slug)       # the top page shows every case the list shows
         self.assertIn('href="case-temporary-appliances.html"', index)
 
+    def test_the_childbirth_case_links_preparation_goods_after_the_first_proposal(self):
+        import case_articles
+        link = case_articles.rakuten_search("出産準備 セット")
+        page = self.page("case-childbirth-leave")
+        self.assertEqual(page.count(link), 1)
+        self.assertEqual(page.count('class="ad-box"'), 1)
+        self.assertIn("PR（広告）", page)
+        self.assertLess(page.index("<h2>ご提案1"), page.index(link))
+        self.assertLess(page.index(link), page.index("<h2>ご提案2"))
+
     def test_the_childbirth_gap_is_the_rounded_real_difference(self):
         text = visible_text(self.page("case-childbirth-leave"))
         self.assertIn("差は月12万6千円ほど", text)                       # 460,900 - 335,000 = 125,900

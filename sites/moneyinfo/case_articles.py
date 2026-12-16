@@ -583,6 +583,14 @@ AT_ADS["case-two-person-living-cost"] = (
 )
 
 
+# 2026-12-16: the childbirth case (affiliate check's proposal): preparation goods, at the end of the savings proposal.
+LINK_ADS["case-childbirth-leave"] = (
+    ("ご提案1",
+     "準備用品の予算を決めるときは、必要な品と値段を先に書き出します。セットで探す場合は、含まれる品と点数、送料を買う前に比べてください。",
+     (rakuten_search("出産準備 セット"),)),
+)
+
+
 def link_box(lead, links):
     items = "".join(f"<li>{link}</li>" for link in links)
     return f'<aside class="ad-box" aria-label="広告"><p class="ad-label">PR（広告）</p><p>{escape(lead)}</p><ul>{items}</ul></aside>'
