@@ -3650,6 +3650,10 @@
             [
               "冬至・ゆず湯のイラスト(12点)",
               "/series/touji-yuzu-kawaii/"
+            ],
+            [
+              "冬至と冬の食べ物の白黒イラスト(12点)",
+              "/series/touji-shirokuro-lineart/"
             ]
           ]
         },
@@ -3713,6 +3717,7 @@
       ],
       "related_series": [
         "touji-yuzu-kawaii",
+        "touji-shirokuro-lineart",
         "frames-year-end-flat"
       ],
       "date": "2026-11-18"

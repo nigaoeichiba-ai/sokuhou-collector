@@ -181,7 +181,7 @@ SPECIALS = [
         "season": {"from": "11-20", "to": "01-15"},
         "guides": ["nenmatsu-junbi-calendar", "nenmatsu-kyugyo-oshirase", "toji-kabocha-yuzuyu", "nanakusa-gayu-shogatsu-gyoji", "omisoka-toshikoshi-soba-annai"],
         "match_series": ["nenmatsu-wa", "nenmatsu-todo-pictogram", "winter-prep-year-end-flat", "year-end-office-faceless", "frames-year-end-flat", "omisoka-toshikoshi-flat",
-                         "newyear-eve-cool-sumi", "touji-yuzu-kawaii", "osechi-wa", "newyear-objects-flat", "newyear-objects-wa", "nanakusa-wa"],
+                         "newyear-eve-cool-sumi", "touji-yuzu-kawaii", "touji-shirokuro-lineart", "osechi-wa", "newyear-objects-flat", "newyear-objects-wa", "nanakusa-wa"],
         "intro": [
             "12月の大掃除から、大晦日、お正月、1月7日の七草までに使える素材を集めました。年末年始休業のお知らせ、給食だよりや園だより、店頭の掲示、会社の案内に使えます。",
             "日程の確認は読みものにまとめています。冬至は2026年12月22日、七草がゆは1月7日です。休業案内の書き方や大掃除の段取りも、あわせて読めます。",
