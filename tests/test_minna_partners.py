@@ -104,7 +104,7 @@ class PartnerBox(unittest.TestCase):
     def test_no_other_page_of_the_site_has_an_a8_link(self):
         out, _ = shared_site()
         found = sorted(p.relative_to(out).as_posix() for p in out.rglob("*.html") if "px.a8.net" in p.read_text(encoding="utf-8"))
-        self.assertEqual(found, ["guide/kantyu-mimai/index.html", "guide/mochu-hagaki/index.html", "guide/nenga-2027-schedule/index.html", "guide/nenga-illust-erabikata/index.html", "guide/nenga-seisaku-nerai/index.html", "guide/nenga-tsukurikata/index.html", "guide/nenmatsu-junbi-calendar/index.html", "series/sheep-profile-wa/index.html"])      # 2026-11-13: the same programme on two more pages about printing the cards
+        self.assertEqual(found, ["guide/kakisonji-hagaki-koukan/index.html", "guide/kantyu-mimai/index.html", "guide/mochu-hagaki/index.html", "guide/nenga-2027-schedule/index.html", "guide/nenga-illust-erabikata/index.html", "guide/nenga-seisaku-nerai/index.html", "guide/nenga-tsukurikata/index.html", "guide/nenmatsu-junbi-calendar/index.html", "series/sheep-profile-wa/index.html"])      # 2026-11-13: the same programme on two more pages about printing the cards
 
     def test_no_price_or_discount_claim_around_the_link_and_no_programme_name_in_the_head(self):
         _items, series = build.load_data()
@@ -120,6 +120,12 @@ class PartnerBox(unittest.TestCase):
             for sec in g["sections"]:
                 if sec.get("partner"):
                     self.assertIn(g["slug"], partners.LINKS)
+
+    def test_every_guide_with_an_entry_has_a_marked_section(self):
+        """An entry alone shows nothing on a guide (2026-12-16: kakisonji-hagaki-koukan went live without its box)."""
+        for g in build.load_guides():
+            if partners.entry(g["slug"]):
+                self.assertTrue(any(sec.get("partner") for sec in g["sections"]), g["slug"])
 
 
 if __name__ == "__main__":
