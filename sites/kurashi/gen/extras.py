@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from datetime import date
 
-from .common import TODAY_MD, d, days, jp, last_day_exclusive, last_day_inclusive, md, plus, rel, wd
+from .common import TODAY_MD, a, d, days, jp, last_day_exclusive, last_day_inclusive, md, para_html, plus, rel, wd
 from .pages_hub import CLOSED_FROM, CLOSED_TO, KAKUTEI_END, KAKUTEI_START, YEAR_END
 
 
@@ -85,8 +85,9 @@ def extras() -> dict[str, list[dict]]:
         "このサイトに出てくる期限を、日数の短い順に並べると、死亡届の7日、出生届と転入届と世帯変更届の14日、自動車の変更登録の15日、任意継続の20日、介護保険の認定の30日です。",
         "月で数える期限は、相続の放棄の3か月、準確定申告の4か月、相続税の10か月で、年で数える期限は、還付申告の5年と相続登記の3年です。",
         "出来事が重なるとき(引越しと退職、結婚と引越しなど)は、起点の日がそれぞれ違うので、日数の短い順に窓口の予定を組みます。"]}]
-    out["/life/birth/"] = [{"h2": "届出の最終日の曜日", "paras": [
-        "最終日が土曜日や日曜日に当たる年もあります。出産の予定日の近くは、最終日の曜日を見込んで、書類の準備を前倒しにします。"]}]
+    out["/life/birth/"] = [{"h2": "届出の最終日の曜日", "html": para_html(
+                "最終日が土曜日や日曜日に当たる年もあります。出産の予定日の近くは、最終日の曜日を見込んで、書類の準備を前倒しにします。生まれた日が早見表にないときは、",
+                a("/method/", "生まれた日を入れて最終日を計算するページ"), "で最終日と曜日が出ます。祝日・年末年始の休みは計算に入りません。")}]
     q = d(2027, 3, 15)
     out["/life/taishoku/"] = [{"h2": "月の途中で退職した場合", "paras": [
         f"退職日が{jp(q)}なら、起点は翌日の{jp(plus(q, 1))}です。国民年金の14日は{jp(plus(q, 14))}までに、任意継続の20日は{jp(plus(q, 20))}までに出せば、どちらの数え方でも間に合います。",
