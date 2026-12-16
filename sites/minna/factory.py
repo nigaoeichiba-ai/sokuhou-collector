@@ -229,8 +229,9 @@ def write_series_json(spec: dict) -> int:
         old = json.loads((lib / "series.json").read_text(encoding="utf-8"))
     data = {"added": old.get("added") or date.today().isoformat(), "slug": spec["slug"], "title": spec["title"], "genre": spec["genre"], "touch": spec["touch"], "lead": spec["lead"], "tags": spec["tags"],
             "subject": spec["subject"], "season": spec["season"], "planned": len(spec["items"]), "items": items}
-    if spec.get("search_title"):
-        data["search_title"] = spec["search_title"]     # the <title> words for search (build.series_head_title): a re-ingest must keep them
+    search_title = spec.get("search_title") or old.get("search_title")     # the <title> words for search (build.series_head_title): a re-ingest must keep them,
+    if search_title:                                                       # also when they were set in series.json only
+        data["search_title"] = search_title
     (lib / "series.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return len(items)
 
@@ -274,7 +275,9 @@ def cmd_ingest(a) -> None:
             done += 1
             touched = True
             print(f"ok {sh['file']} -> {len(pieces)} items")
-        if touched or (lib / "series.json").exists():
+        # only the series that got a sheet in this run, or that were named with --series: a published series.json may carry later edits
+        # (lead, search_title ...) that its old spec does not have, and an ingest for one new set must not write them back
+        if touched or (a.series and (lib / "series.json").exists()):
             write_series_json(s)
     (sheets_dir / "retry.json").write_text(json.dumps(retry, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"ingested {done} sheets; {len(retry)} rejected (see retry.json)")

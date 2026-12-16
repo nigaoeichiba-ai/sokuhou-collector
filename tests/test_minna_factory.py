@@ -175,9 +175,35 @@ class IngestTest(unittest.TestCase):
         factory.SPECS, factory.LIBRARY = self.old
         self.tmp.cleanup()
 
-    def ingest(self):
+    def ingest(self, series=None):
         import argparse
-        factory.cmd_ingest(argparse.Namespace(series=None, sheets_dir=str(self.sheets)))
+        factory.cmd_ingest(argparse.Namespace(series=series, sheets_dir=str(self.sheets), force=False))
+
+    def published_then_edited(self) -> Path:
+        make_sheet().save(self.sheets / "tst-pose__01.png")
+        self.ingest()
+        p = factory.LIBRARY / "tst-pose" / "series.json"
+        d = json.loads(p.read_text(encoding="utf-8"))
+        d["lead"], d["search_title"] = "公開後に直したリード", "検索向けの題"
+        p.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        return p
+
+    def test_an_ingest_for_another_set_leaves_a_published_series_json_alone(self):
+        p = self.published_then_edited()
+        before = p.read_bytes()
+        spec = {"slug": "tst-new", "title": "新しい", "genre": "animals", "touch": "kawaii", "lead": "新しいリード", "subject": "新しい", "tags": ["てすと"],
+                "items": [[f"p{k}", f"ポーズ{k}", f"pose {k}"] for k in range(6)]}
+        (factory.SPECS / "tst-new.json").write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
+        make_sheet().save(self.sheets / "tst-new__01.png")
+        self.ingest()
+        self.assertTrue((factory.LIBRARY / "tst-new" / "series.json").exists())
+        self.assertEqual(p.read_bytes(), before)
+
+    def test_a_named_reingest_keeps_a_search_title_that_the_spec_does_not_have(self):
+        p = self.published_then_edited()
+        self.ingest(series="tst-pose")
+        d = json.loads(p.read_text(encoding="utf-8"))
+        self.assertEqual(d["search_title"], "検索向けの題")
 
     def test_ingest_files_the_items_and_writes_series_json(self):
         make_sheet().save(self.sheets / "tst-pose__01.png")
