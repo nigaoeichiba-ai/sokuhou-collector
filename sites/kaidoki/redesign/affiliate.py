@@ -57,6 +57,7 @@ STORES = {
     "dreame": [("amazon_s", "Dreame")],
     "hayakawa": [("amazon_s", "早川書房")],
     "kastking": [("amazon_s", "KastKing")],
+    "impress": [("amazon_s", "インプレス")],
     "shokz": [("amazon_s", "Shokz")],
     "suneast": [("amazon_s", "SUNEAST")],
     "musin": [("amazon_s", "SHANLING")],
@@ -99,6 +100,12 @@ PAUSED: dict[str, str] = {}
 
 # Shops with no link, and why (reported to the owner; the test pins that every shop of the calendar is here or has a link).
 NO_LINK = {
+    "sbonline": "2026-12-17にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
+    "iijmio": "2026-12-17にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
+    "zagzag": "2026-12-17にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
+    "newt": "2026-12-17にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
+    "denon": "2026-12-17にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
+    "marantz": "2026-12-17にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
     "sekikagu": "2026-12-17にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
     "otsuka": "2026-12-17にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
     "cosmekitchen": "2026-12-17にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
