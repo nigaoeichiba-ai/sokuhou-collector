@@ -1404,9 +1404,20 @@ def meta_cut(text: str, limit: int = 120) -> str:
     return out if len(out) >= 50 else text[:110]
 
 
+def article_table(t: dict | None) -> str:
+    """The optional table of one section of a reading article: {"head": [...], "rows": [[...], ...]}."""
+    if not t:
+        return ""
+    if not t.get("rows") or any(len(r) != len(t["head"]) for r in t["rows"]):
+        raise BuildError(f"article table {t.get('head')}: every row needs one cell per column")
+    head = "".join(f"<th>{esc(x)}</th>" for x in t["head"])
+    rows = "".join("<tr>" + "".join(f"<td>{esc(x)}</td>" for x in r) + "</tr>" for r in t["rows"])
+    return f'<div class="tablewrap"><table class="seas-tbl"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+
+
 def article_page(d: dict, cfg: dict, preview: bool, a: dict) -> str:
     c = d["c"]
-    secs = "".join(f'<section class="g-sec"><h2><span class="scribble">{esc(s["h"])}</span></h2><p>{esc(s["body"])}</p></section>' for s in a["sections"])
+    secs = "".join(f'<section class="g-sec"><h2><span class="scribble">{esc(s["h"])}</span></h2><p>{esc(s["body"])}</p>{article_table(s.get("table"))}</section>' for s in a["sections"])
     checks = ""
     if a["checklist"]:
         checks = ('<section class="g-sec"><h2><span class="scribble">チェックリスト</span></h2><ul class="checklist">'
@@ -1414,7 +1425,8 @@ def article_page(d: dict, cfg: dict, preview: bool, a: dict) -> str:
     faq = "".join(f'<details class="faq"><summary>{esc(f["q"])}</summary><p>{esc(f["a"])}</p></details>' for f in a["faq"])
     live = {t["slug"] for t in d["live_themes"]}
     rel = "".join(f'<li><a href="/theme/{s}/">{esc(c["theme"][s]["title"])}</a></li>' for s in a["themes"] if s in live)
-    ld = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "datePublished": a["date"],
+    modified = {"dateModified": a["updated"]} if a.get("updated") else {}
+    ld = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "datePublished": a["date"], **modified,
                      "inLanguage": "ja", "author": {"@type": "Organization", "name": cfg["site_name"]}}, ensure_ascii=False)
     faq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage",
                          "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in a["faq"]]}, ensure_ascii=False)
@@ -1423,7 +1435,7 @@ def article_page(d: dict, cfg: dict, preview: bool, a: dict) -> str:
     body = f"""{head}
 <div class="crumbs-wrap">{crumbs([("トップ", "/"), ("読みもの", "/read/"), (a["title"], None)])}</div>
 {pr_quiet(cfg) if picks else ""}
-<p class="meta-date">{esc(a["date"])} 公開</p>
+<p class="meta-date">{esc(a["date"])} 公開{f'・{esc(a["updated"])} 更新' if a.get("updated") else ""}</p>
 <article class="guide">{secs}{checks}<section class="g-sec"><h2><span class="scribble">よくある質問</span></h2>{faq}</section></article>
 {picks}
 {share_bar(cfg, f"/read/{a['slug']}/", a["title"], "この記事をだれかに送る")}
