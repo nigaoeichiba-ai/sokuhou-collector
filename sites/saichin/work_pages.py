@@ -94,7 +94,16 @@ def pref_employer(name: str, amount_text: str, effective_text: str) -> str:
         PAYROLL_REASON, HIRING_REASON)
 
 
+def guide_parttime() -> str:
+    """基本の解説を読み終えた人向けの、短時間の求人の節(ママワークスだけ)。コードが無いときは何も出さない。"""
+    if not aff("mamaworks"):
+        return ""
+    return ('<h2>これから働く先を探すとき</h2>\n<div class="jobs-p">パートやアルバイトにも最低賃金は適用されます。求人票の時給を、働く県の額と比べてから応募先を選びます。'
+            '主婦・主夫向けの短時間の仕事を探せる求人サイトの例です。</div>\n' + PR_DIV + aff("mamaworks"))
+
+
 GUIDE_EMPLOYER = {
+    "what-is": guide_parttime,
     "below": lambda: employer_block(
         "事業主の方へ", "時給が最低賃金を下回っていたときは、改定後の額で賃金を計算し直して、差額を払います。", PAYROLL_REASON, HIRING_REASON),
     "excluded": lambda: employer_block(

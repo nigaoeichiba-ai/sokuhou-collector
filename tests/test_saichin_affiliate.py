@@ -10,6 +10,7 @@ A8_CODES = {"mamaworks": "4BEL1J+AAX4YY", "workstaff": "4BEL1J+AFOLT6", "coconal
             "emeao": "4BGR94+A07C2Y", "kyujin": "4BGR94+A3RXPM"}
 # 求人・副業の導線を置いたページ(貼らない所の理由は、公開結果の表に書く)
 PLACES = {
+    "guide/what-is/index.html": ("mamaworks",),
     "guide/wall/index.html": ("mamaworks", "workstaff", "coconala"),
     "guide/raise/index.html": ("mamaworks", "workstaff", "coconala"),
     "guide/monthly/index.html": ("mamaworks", "workstaff"),
