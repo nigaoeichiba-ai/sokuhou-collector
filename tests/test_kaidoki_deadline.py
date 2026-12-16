@@ -146,6 +146,26 @@ class DeadlinePageTest(unittest.TestCase):
         self.assertIn('class="pr-chip"', item)
         self.assertEqual(item.count(AFF.ISSUED["nenga"]), 1)
 
+    NEXT_ACTION_ROWS = {"ふるさと納税の年内の寄附(今年の控除にする最後の日)": "楽天ふるさと納税を見る", "年賀状を元日に届けたいときの差出日の目安": "4BGH3G+CRMSF6+33J0+15OK2A"}
+
+    @staticmethod
+    def _rows_without_their_link(html, wanted):
+        bad = []
+        for title, label in wanted.items():
+            item = html.split(f"<h3>{title}</h3>", 1)[1].split('<div class="dl-item"', 1)[0].split("<h3>", 1)[0]
+            if 'class="pr-chip"' not in item or label not in item:
+                bad.append(title)
+        return bad
+
+    def test_the_donation_and_new_year_card_rows_carry_their_link_on_the_hub(self):
+        """2026-12-16: the links stood only under the groups of /deadline/december/, so /deadline/ showed both rows with no next step."""
+        for p in ("/deadline/", "/deadline/december/"):
+            self.assertEqual(self._rows_without_their_link(self.page(p), self.NEXT_ACTION_ROWS), [], p)
+
+    def test_negative_a_row_without_its_link_is_caught(self):
+        h = '<h3>年賀状を元日に届けたいときの差出日の目安</h3><p>日付</p><div class="dl-item">'
+        self.assertEqual(self._rows_without_their_link(h, {"年賀状を元日に届けたいときの差出日の目安": "4BGH3G+CRMSF6+33J0+15OK2A"}), ["年賀状を元日に届けたいときの差出日の目安"])
+
     def test_a_passed_row_moves_to_the_passed_table_on_a_later_day(self):
         code = ("import os;os.environ['KAIDOKI_TODAY']='2026-12-22';from sites.kaidoki import gen;gen.write();"
                 "import json;d=json.load(open('sites/kaidoki/content/deadline.json',encoding='utf-8'));"
