@@ -185,9 +185,9 @@ class MoneyinfoBuildTest(unittest.TestCase):
         import case_articles
         soft = ("case-year-end-expenses", "case-hobby-side-income", "case-side-job-tax-return", "case-side-job-employer-notice")
         where = {"4BGSTF+247PXE+4JGQ+BZ8OY": soft, "4BGSTF+201OOY+35XE+5YJRM": soft,
-                 "0100q8vc00p3as": ("case-first-living", "case-marriage-new-life", "case-university-living-cost", "case-moving-cost-saving", "case-cohabitation-cost-split", "case-rent-ratio-takehome"),
+                 "0100q8vc00p3as": ("case-first-living", "case-marriage-new-life", "case-university-living-cost", "case-moving-cost-saving", "case-cohabitation-cost-split", "case-rent-ratio-takehome", "case-takehome-250k-living", "case-two-person-living-cost"),
                  "0100q7ix00p3as": ("case-first-living", "case-income-plus-1million", "case-household-check-50s",
-                                   "case-family4-saving", "case-single-living-saving", "case-saving-1million-yearly", "case-fixed-cost-review", "case-moving-cost-saving", "case-takehome-200k-living", "case-cohabitation-cost-split", "case-takehome-150k-living", "case-saving-without-bonus")}
+                                   "case-family4-saving", "case-single-living-saving", "case-saving-1million-yearly", "case-fixed-cost-review", "case-moving-cost-saving", "case-takehome-200k-living", "case-cohabitation-cost-split", "case-takehome-150k-living", "case-saving-without-bonus", "case-takehome-250k-living", "case-two-person-living-cost")}
         self.assertEqual(set(case_articles.ISSUED), set(where))
         for key, slug in where.items():
             for p in self.rel.rglob("*.html"):
@@ -421,7 +421,9 @@ class ConsultArticlesTest(unittest.TestCase):
                   "case-advance-saving-how-to": ("30,000円", 2), "case-emergency-fund-amount": ("900,000円", 2),
                   "case-365day-saving": ("66,795円", 1),
                   "case-rent-ratio-takehome": ("246,000円", 2), "case-envelope-budget-how-to": ("87,000円", 2),
-                  "case-saving-without-bonus": ("100か月", 2)}
+                  "case-saving-without-bonus": ("100か月", 2),
+                  "case-tsumori-saving": ("204,000円", 2), "case-takehome-250k-living": ("140,000円", 3),
+                  "case-two-person-living-cost": ("285,000円", 3)}
         for slug, (needle, boxes) in wanted.items():
             page = self.page(slug)
             self.assertIn(needle, page, slug)

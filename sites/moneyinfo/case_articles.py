@@ -549,6 +549,40 @@ AT_ADS["case-saving-without-bonus"] = (
 )
 
 
+# 2026-12-16: tsumori saving, take-home 250k, two-person living cost.
+_LINE = "自宅のネット回線の月額を調べる場合は、税込の月額総額、解約にかかる費用、開通までの日数を申し込みの前に比べてください。"
+LINK_ADS.update({
+    "case-tsumori-saving": (
+        ("つもり貯金に意味がないと言われる場面",
+         "貯金の目的と家計の分け方は、お金の入門書でも調べられます。目次に貯金の目的の決め方があるかを見て選んでください。",
+         (_BOOK,)),
+        ("続けるための移し方と記録",
+         "差額と移した日を書き残すには、紙の家計簿も使えます。自由に書ける欄があるかを見て選んでください。",
+         (_KAKEIBO,)),
+    ),
+    "case-takehome-250k-living": (
+        ("きついと感じたときに動かす費目",
+         "費目ごとの支出を1か月書き出すには、紙の家計簿も使えます。費目を自分で足せる欄があるかを見て選んでください。",
+         (_KAKEIBO,)),
+    ),
+    "case-two-person-living-cost": (
+        ("二人の数字に置き換える手順",
+         "二人の支出を1冊にまとめるには、紙の家計簿も使えます。費目の欄を自分たちで決められるかを見て選んでください。",
+         (_KAKEIBO,)),
+    ),
+})
+AT_ADS["case-takehome-250k-living"] = (
+    ("家賃で貯金はどれだけ変わるか", "0100q8vc00p3as",
+     "引っ越しの費用は、荷物の量と時期で変わります。部屋の候補が決まったら、手配の方法と料金を確認してください。"),
+    ("きついと感じたときに動かす費目", "0100q7ix00p3as", _LINE),
+)
+AT_ADS["case-two-person-living-cost"] = (
+    ("家賃で総額と貯金はどう変わるか", "0100q8vc00p3as",
+     "二人分の引っ越しは、荷物の量と時期で費用が変わります。物件が決まったら、手配の方法と料金を確認してください。"),
+    ("二人の数字に置き換える手順", "0100q7ix00p3as", _LINE),
+)
+
+
 def link_box(lead, links):
     items = "".join(f"<li>{link}</li>" for link in links)
     return f'<aside class="ad-box" aria-label="広告"><p class="ad-label">PR（広告）</p><p>{escape(lead)}</p><ul>{items}</ul></aside>'
