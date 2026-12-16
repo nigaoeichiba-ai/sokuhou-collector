@@ -26,6 +26,7 @@ from sites.yorokobu import blurb as _blurb, shortname, content as ct  # noqa: E4
 from sites.yorokobu import dataroom  # noqa: E402
 from sites.yorokobu import aboutextra  # noqa: E402
 from sites.yorokobu import picksite  # noqa: E402
+from sites.yorokobu import lastmod  # noqa: E402
 from sites.yorokobu import askpages  # noqa: E402
 from sites.yorokobu import giftcal  # noqa: E402
 from sites.yorokobu import icons  # noqa: E402
@@ -2431,6 +2432,7 @@ def render_site(c: dict, items: dict | None, cfg: dict, out: Path, release: bool
     pages["favorites/index.html"] = minepage.favorites_page(d, cfg, preview)    # one browser's own page: noindex, not in the sitemap
     pages["history/index.html"] = minepage.history_page(d, cfg, preview, today)  # the same kind: gifts the visitor wrote down (this browser only)
     pages.update(standard_files(listed, cfg, preview, d["fetched_date"]))
+    pages["sitemap.xml"] = lastmod.apply(pages["sitemap.xml"], pages, cfg["site_url"])
     pages[".htaccess"] += host_redirect(cfg)
     pages[".htaccess"] += guide_redirects(cfg, c.get("guide_moves") or {}, pages)
     pages.update(asset_pages(HERE / "assets"))
