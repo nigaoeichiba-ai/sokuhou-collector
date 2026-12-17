@@ -63,7 +63,7 @@ export function homeSection(all){
  if(!list.length)return '';
  return `<section id="shikaku-pages" class="catalog-section" aria-labelledby="shikaku-pages-heading"><div class="section-heading"><h2 id="shikaku-pages-heading">資格ごとのくわしい案内</h2><a class="text-link" href="/shikaku/">資格の一覧 ›</a></div><div class="catalog-cards">${list.map(d=>`<a href="/shikaku/${d.slug}/"><span>${esc(d.field)} · ${esc(d.type)}</span><strong>${esc(d.h1)}</strong><b>›</b></a>`).join('')}</div></section>`;
 }
-const shell=(crumbs,eyebrow,h1,intro,body,prefix,art)=>{
+export const shell=(crumbs,eyebrow,h1,intro,body,prefix,art)=>{
  const bc=crumbs.map((c,i)=>i<crumbs.length-1?`<a href="${c.url}">${esc(c.name)}</a>`:`<span aria-current="page">${esc(c.name)}</span>`).join('<span aria-hidden="true">›</span>');
  return `<article class="exam-detail legacy-page shikaku-page" data-theme="cream"><nav class="ed-breadcrumb" aria-label="現在のページ">${bc}</nav><header class="ed-hero"><div><span class="ed-eyebrow">${esc(eyebrow)}</span><h1 id="legacy-title">${esc(h1)}</h1><p class="ed-intro">${intro}</p></div><figure><img src="${prefix}/assets/guide-${art}.webp" width="1536" height="1024" alt="" decoding="async"></figure></header>${body}</article>`;
 };
