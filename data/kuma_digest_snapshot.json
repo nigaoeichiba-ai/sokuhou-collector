@@ -3542,6 +3542,12 @@
     "count": 7,
     "first": "2026-12-07",
     "last": "2026-12-11"
+   },
+   "yamanashi": {
+    "cities": {},
+    "count": 0,
+    "first": null,
+    "last": null
    }
   }
  }
