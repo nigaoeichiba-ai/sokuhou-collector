@@ -591,6 +591,35 @@ LINK_ADS["case-childbirth-leave"] = (
 )
 
 
+# 2026-12-17: take-home 300k, take-home 180k, how many years to 10 million.
+LINK_ADS.update({
+    "case-takehome-300k-living": (
+        ("きついと感じたときに動かす費目",
+         "費目ごとの支出を1か月書き出すには、紙の家計簿も使えます。費目を自分で足せる欄があるかを見て選んでください。",
+         (_KAKEIBO,)),
+    ),
+    "case-takehome-180k-living": (
+        ("きついと感じたときに動かす費目",
+         "費目ごとの支出を1か月書き出すには、紙の家計簿も使えます。費目を自分で足せる欄があるかを見て選んでください。",
+         (_KAKEIBO,)),
+    ),
+    "case-savings-10million-years": (
+        ("いまの貯金と賞与で年数を縮める",
+         "毎月の収支を書き出して積み立てに回せる額を出すには、紙の家計簿も使えます。費目の欄を自分で決められるかを見て選んでください。",
+         (_KAKEIBO,)),
+        ("1000万円までの進め方",
+         "運用の仕組みと損失の出方は、お金の入門書でも調べられます。目次に値下がりの説明があるかを見て選んでください。",
+         (_BOOK,)),
+    ),
+})
+for _slug in ("case-takehome-300k-living", "case-takehome-180k-living"):
+    AT_ADS[_slug] = (
+        ("家賃で貯金はどれだけ変わるか", "0100q8vc00p3as",
+         "引っ越しの費用は、荷物の量と時期で変わります。部屋の候補が決まったら、手配の方法と料金を確認してください。"),
+        ("きついと感じたときに動かす費目", "0100q7ix00p3as", _LINE),
+    )
+
+
 def link_box(lead, links):
     items = "".join(f"<li>{link}</li>" for link in links)
     return f'<aside class="ad-box" aria-label="広告"><p class="ad-label">PR（広告）</p><p>{escape(lead)}</p><ul>{items}</ul></aside>'
