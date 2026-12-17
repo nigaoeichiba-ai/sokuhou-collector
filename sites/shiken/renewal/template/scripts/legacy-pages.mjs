@@ -132,6 +132,7 @@ export const config={
  'kyodai-nyushi-2027':{parent:'/nyushi/',art:'family',related:['ids:kyodai-2027,kyotsu'],live:{scope:'ids:kyodai-2027',types:['deadline','exam','result'],limit:8,heading:'京都大学のこれからの日程'},pr:'kyodai',prAfter:'2月3日の締切までにやること'},
  'yakuzaishi-kokushi-2027':{parent:'/yomimono/',art:'decided',related:[FEATURED],pr:'yakuzaishi',prAfter:'1月14日の締切までにやること',series:'iryo'},
  'oita-koko-nyushi-2027':{parent:'/nyushi/',art:'family',related:['ids:koko-oita'],live:{scope:'ids:koko-oita',types:['deadline','exam','result'],limit:12,heading:'大分県のこれからの日程'},pr:'koko',prAfter:'1月と2月にやること'},
+ 'miyazaki-koko-nyushi-2027':{parent:'/nyushi/',art:'family',related:['ids:koko-miyazaki'],live:{scope:'ids:koko-miyazaki',types:['deadline','exam','result'],limit:12,heading:'宮崎県のこれからの日程'},pr:'koko',prAfter:'2月と3月にやること'},
  'hokudai-nyushi-2027':{parent:'/nyushi/',art:'family',related:['ids:hokudai-zenki-2027,hokudai-koki-2027,kyotsu'],live:{scope:'ids:hokudai-zenki-2027,hokudai-koki-2027',types:['deadline','exam','result'],limit:10,heading:'北海道大学のこれからの日程'},pr:'hokudai',prAfter:'2月3日の締切までにやること'},
  'lasalle-koko-nyushi-2027':{parent:'/nyushi/',art:'family',related:['ids:koko-kagoshima'],pr:'kokoshiritsu',prAfter:'次にやること'},
  'minami-fuzoku-chu-nyushi-2027':{parent:'/nyushi/',art:'family',related:[],pr:'chugakugoods',prAfter:'次にやること',series:'chukou'},
