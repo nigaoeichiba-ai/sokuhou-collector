@@ -1,6 +1,7 @@
 // The page of one junior high school entrance exam (/chugaku/<slug>/) and the list of them (/chugaku/).   (owner 2026-12-10, desk 2026-12-17)
 // One page = one file chugaku/<slug>.json.  Only the days checked against the school's own announcement are written.
 import {readFile,readdir} from 'node:fs/promises';
+import {affiliateSection} from '../dist/affiliate.js';
 import {jpDate} from './legacy-pages.mjs';
 import {shell} from './shikaku-pages.mjs';
 
@@ -43,7 +44,7 @@ export function chugakuMain({d,all,prefix}){
  const crumbs=[{name:'トップ',url:'/'},{name:'中学入試の日程',url:'/chugaku/'},{name:d.name,url:`/chugaku/${d.slug}/`}];
  const facts=`<section class="ed-section"><h2>早わかり</h2><dl class="ed-info">${d.facts.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p class="small-note">${esc(jpDate(d.checked))}に確認した内容です。日付と金額は、出願の前に学校の募集要項でも確かめておきましょう。</p></section>`;
  const toc=`<nav class="ed-section" aria-label="このページの内容"><h2>このページの内容</h2><ul class="ed-link-list">${SECTIONS.map(([k,h])=>`<li><a href="#${k}">${esc(h)}</a></li>`).join('')}<li><a href="#faq">よくある質問</a></li></ul></nav>`;
- const body=SECTIONS.map(([k,h])=>`<section class="ed-section legacy-section" id="${k}"><h2>${esc(h)}</h2>${d.sections[k].html}</section>`).join('');
+ const body=SECTIONS.map(([k,h])=>`<section class="ed-section legacy-section" id="${k}"><h2>${esc(h)}</h2>${d.sections[k].html}</section>${k==='action'?affiliateSection('nyushigoods','pr-'+d.slug):''}`).join('');
  const faq=`<section class="ed-section" id="faq"><h2>よくある質問</h2><div class="faq-static">${d.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>`;
  const others=list(all).filter(x=>x.slug!==d.slug&&x.region===d.region).concat(list(all).filter(x=>x.slug!==d.slug&&x.region!==d.region)).slice(0,6);
  const nav=`${others.length?`<section class="ed-section"><h2>ほかの学校の日程</h2>${cards(others)}</section>`:''}<section class="ed-section"><h2>あわせて読みたい</h2><p><a href="/chugaku/">中学入試の学校の一覧</a>　<a href="/schedule/">掲載している試験の一覧</a>　<a href="/deadlines/">申込の締切が近い試験</a>　<a href="/results/">合格発表の日</a></p></section>`;

@@ -63,6 +63,8 @@ class Chugaku(unittest.TestCase):
                 self.assertIn(f'href="/chugaku/{slug}/"', hub, slug)
                 self.assertIn('href="/chugaku/"', page, slug)
                 self.assertIn("に確認した内容です", page, slug)
+                self.assertIn("【PR】", page, slug)
+                self.assertIn("rakuten.co.jp", page, slug)
                 self.assertIn(f"/chugaku/{slug}/", sitemap, slug)
 
 
