@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-15T15:26:41.140314+00:00",
+ "fetched_at": "2026-12-17T21:19:56.018880+00:00",
  "source": "https://api.jgrants-portal.go.jp/exp/v1/public/subsidies",
  "subsidies": [
   {
@@ -1563,30 +1563,6 @@
    "title": "令和8年度「GX戦略地域制度におけるコンビナート等再生に向けた 事業化促進事業」に係る間接補助事業者の公募（二次公募 コンビナート等再生Pre-FEED補助金）"
   },
   {
-   "acceptance_end_datetime": "2026-12-17T08:00:00.000Z",
-   "acceptance_start_datetime": "2026-12-11T01:00:00.000Z",
-   "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000003l4EXUAY",
-   "id": "a0WfQ000003l4EXUAY",
-   "institution_name": "令和8年度先端医療機器アクセラレーションプロジェクト補助金",
-   "name": "S-00009954",
-   "subsidy_max_limit": 100000000,
-   "target_area_search": "東京都",
-   "target_number_of_employees": "300名以下",
-   "title": "令和８年度先端医療機器アクセラレーションプロジェクト補助事業（継続）"
-  },
-  {
-   "acceptance_end_datetime": "2026-12-17T08:00:00.000Z",
-   "acceptance_start_datetime": "2026-12-11T01:00:00.000Z",
-   "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000003l0m2UAA",
-   "id": "a0WfQ000003l0m2UAA",
-   "institution_name": "令和8年度先端医療機器アクセラレーションプロジェクト補助金",
-   "name": "S-00009953",
-   "subsidy_max_limit": 100000000,
-   "target_area_search": "東京都",
-   "target_number_of_employees": "300名以下",
-   "title": "令和８年度先端医療機器アクセラレーションプロジェクト補助事業（新規）"
-  },
-  {
    "acceptance_end_datetime": "2027-01-29T07:30:00.000Z",
    "acceptance_start_datetime": "2026-10-16T00:00:00.000Z",
    "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDVn4MAH",
@@ -1659,5 +1635,5 @@
    "title": "【農産園芸課向け】都城市農業資材等価格高騰緊急支援事業費補助金（令和８年度）"
   }
  ],
- "total": 138
+ "total": 136
 }
