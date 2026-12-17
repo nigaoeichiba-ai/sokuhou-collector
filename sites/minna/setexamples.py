@@ -207,6 +207,18 @@ def valentine_card() -> None:
     save(im, "valentine-message-card-1")
 
 
+def juken_card() -> None:
+    """The example of the guide /guide/juken-ouen-message-card/: a postcard (100x148mm at 150dpi) with one picture at its own size."""
+    s = "exam-support-loose"
+    im, d = paper(592, 876)
+    centered(d, "○○さんへ", 296, 58, font(40, 700), ACCENT)
+    p = pic(s, "exam-support-loose-sakura")
+    put(im, p, 296, 160)
+    centered(d, "毎日机に向かう姿を\n見ていました。\n当日は自分のペースで\n臨んでね。", 296, 576, font(32, 500), INK, 14)
+    centered(d, "○○より", 296, 806, font(26, 600), SOFT)
+    save(im, "juken-ouen-message-card-1")
+
+
 def silhouette(im: Image.Image, colour=(40, 40, 40)) -> Image.Image:
     """The shape of a picture in one colour (its own alpha, nothing drawn)."""
     out = Image.new("RGBA", im.size, colour + (0,))
@@ -509,6 +521,7 @@ if __name__ == "__main__":
     christmas_card()
     seijin_card()
     valentine_card()
+    juken_card()
     tropical()
     undokai()
     newyear_eve()
