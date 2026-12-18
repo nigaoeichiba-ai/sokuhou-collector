@@ -57,7 +57,7 @@ KINDS = {"confirmed": ("確定", "●", "主催者が発表した日程です。
          "expected": ("例年の予想", "◇", "まだ発表がありません。毎年開かれているので、過去の日付をもとに「ごろ」で示しています。"),
          "regular": ("毎月の定例", "↻", "毎月決まった日に開かれる企画です。"),
          "notice": ("発表予定日", "▲", "主催者が、詳細を公表すると案内した日です。")}
-GROUP_PAGE = {"rsup": "/rakuten/super-sale/", "rmar": "/rakuten/marathon/", "rbf": "/rakuten/black-friday/", "rhat": "/rakuten/hatsuuri/",
+GROUP_PAGE = {"rthanks": "/rakuten/", "rsup": "/rakuten/super-sale/", "rmar": "/rakuten/marathon/", "rbf": "/rakuten/black-friday/", "rhat": "/rakuten/hatsuuri/",
               "apd": "/amazon/prime-day/", "apde": "/amazon/prime-day-early/", "akan": "/amazon/prime-appreciation/", "akane": "/amazon/prime-appreciation/",
               "abf": "/amazon/black-friday/", "abfe": "/amazon/black-friday/", "ashin": "/amazon/sale-calendar/", "ahat": "/amazon/sale-calendar/",
               "ypp": "/yahoo/", "ybaku": "/yahoo/", "ybf": "/yahoo/"}
@@ -745,6 +745,8 @@ EXTRA_CONFIRMED += [
     C("c-marantz-10-2nd", "marantz", "マランツ 10シリーズ 発売2周年記念 ケーブルプレゼント", "2026-12-11", "2027-03-31", _span("2026-12-11", "2027-03-31"), "", src=PRESS2, checked="2026-12-17"),
     C("c-dhc-final-coupon-2026", "dhc", "DHC 2026年ファイナルクーポン", "2026-12-18", "2026-12-20", _span("2026-12-18", "2026-12-20"), "", src=SRC_AD, checked="2026-12-17"),
     C("c-beelicious-dec", "beelicious", "Beelicious 12月大感謝祭(TikTok Shop)", "2026-12-17", "2026-12-24", _span("2026-12-17", "2026-12-24"), "", src="社のリリース(PR TIMES)", checked="2026-12-18"),
+    C("c-amazon-xmas-2026", "amazon", "Amazon クリスマスSale", "2026-12-17", "2026-12-23", _span("2026-12-17", "2026-12-23", "9:00", "23:59"), "/amazon/", src=PRESS2, checked="2026-12-18"),
+    C("c-dell-winter-2026", "dell", "デル ウィンターセール(終了日)", "2026-12-22", "2026-12-22", f"{jpd('2026-12-22')}の6時59分まで(開始日は確認していません)", "", src=SRC_PAGE, checked="2026-12-18"),
     C("c-impress-nenmatsu-1", "impress", "インプレスグループ 年末年始大感謝祭 第1弾(Kindle本)", "2026-12-14", "2026-12-20", _span("2026-12-14", "2026-12-20", tb="23:59"), "", src=PRESS2, checked="2026-12-17"),
 ]
 

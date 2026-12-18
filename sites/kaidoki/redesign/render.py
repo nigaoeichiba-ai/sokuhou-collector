@@ -92,7 +92,7 @@ def prepare(cfg: dict, spec: dict, content: list, site_dir) -> list:
 MALL_ID = {"楽天": "rakuten", "Amazon": "amazon", "Yahoo!ショッピング": "yahoo"}
 MALL_TITLE = {"rakuten": "楽天市場", "amazon": "Amazon", "yahoo": "Yahoo!ショッピング"}
 MALL_PATH = {"rakuten": "/rakuten/", "amazon": "/amazon/sale-calendar/", "yahoo": "/yahoo/"}
-GROUP_PAGE = {"rsup": "/rakuten/super-sale/", "rmar": "/rakuten/marathon/", "rbf": "/rakuten/black-friday/", "rhat": "/rakuten/hatsuuri/",
+GROUP_PAGE = {"rthanks": "/rakuten/", "rsup": "/rakuten/super-sale/", "rmar": "/rakuten/marathon/", "rbf": "/rakuten/black-friday/", "rhat": "/rakuten/hatsuuri/",
               "apd": "/amazon/prime-day/", "apde": "/amazon/prime-day-early/", "akan": "/amazon/prime-appreciation/", "akane": "/amazon/prime-appreciation/",
               "abf": "/amazon/black-friday/", "abfe": "/amazon/black-friday/", "ashin": "/amazon/sale-calendar/", "ahat": "/amazon/sale-calendar/",
               "ypp": "/yahoo/", "ybaku": "/yahoo/", "ybf": "/yahoo/"}
