@@ -396,6 +396,20 @@ class Renewal(unittest.TestCase):
         old = "TOEIC（2027年）の日程と申し込みから当日までの準備をご案内します。確認日と、公表状況を分けて掲載しています。"
         self.assertNotRegex(old, r"申込の締切は20\d\d年")
 
+    def test_the_prefecture_descriptions_name_the_category_of_each_exam_day(self):
+        # SEO watch (2026-12-18): 'the exam day is 2/14' on the Osaka page was the music course's practical test; a day must carry its category name
+        def bare(d: str) -> bool:
+            return bool(re.search(r"試験日は20\d\d年", d))
+        seen = 0
+        for rel, h in self.pages.items():
+            if rel.startswith("exams/koko-"):
+                d = re.search(r'<meta name="description" content="(.*?)"', h).group(1)
+                self.assertFalse(bare(d), f"{rel}: {d}")
+                seen += 1
+        self.assertGreaterEqual(seen, 47)
+        # negative case: the old sentence is recognised
+        self.assertTrue(bare("大阪府 公立高校入試（2027年度）の申込の締切は2027年2月8日(月)まで、試験日は2027年2月14日(日)。"))
+
     def test_the_prefecture_pages_say_nyushi_nittei_and_only_the_dates_they_have(self):
         # Search Console (2026-11-27): '千葉県公立高校入試日程 2027' and the like showed the prefecture pages with no click; their titles lacked 入試日程
         def lacks(rel: str, html: str) -> list[str]:
