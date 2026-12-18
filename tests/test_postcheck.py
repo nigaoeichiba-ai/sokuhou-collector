@@ -68,6 +68,14 @@ class Post(unittest.TestCase):
         rows = postcheck.verify("s", BASE, ["/a/"], site(), expect_texts=["新しい節の見出し"])
         self.assertEqual([r["ok"] for r in rows if r["check"] == "expected-text"], [False])
 
+    def test_an_expected_text_in_a_heading_counts(self):
+        """2026-12-18: the change was a new h2; the page was live and the check said it was not deployed."""
+        page = "<html><head><title>題</title></head><body><h1>大見出し</h1><h2>新しい節の見出し</h2><p>本文</p></body></html>"
+        base = site()
+        fetch = lambda path: (200, page) if path == "/a/" else base(path)
+        rows = postcheck.verify("s", BASE, ["/a/"], fetch, expect_texts=["新しい節の見出し", "無い見出し"])
+        self.assertEqual([r["ok"] for r in rows if r["check"] == "expected-text"], [True, False])
+
     def test_category_lacking_the_page(self):
         self.assertIn(("/a/", "parent"), self.bad(site(**{"/cat/": html('<a href="/b/">b</a>')})))
 

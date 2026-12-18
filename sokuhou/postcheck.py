@@ -148,7 +148,8 @@ def verify(site: str, base: str, pages: list[str], fetch=None, expect_hosts: lis
             n = sum(1 for h in re.findall(r'<a\b[^>]*?href="([^"]+)"', text) if host in h)
             add(path, "expected-ad", n > 0, f"{n} link(s) to {host}" if n else f"NO link to {host}: the change is not on the live page")
         for want in expect_texts or []:         # a word of the change that must be on the live page (--expect-text): a page that still has the old text is not the deployed change (2026-12-02: the check said OK on the old page, twice)
-            add(path, "expected-text", want in " ".join(pg.text), f"「{want}」 is on the live page" if want in " ".join(pg.text) else f"「{want}」 is NOT on the live page: the change is not deployed yet")
+            shown = " ".join([pg.title, *(re.sub(r"<[^>]+>", "", h) for h in re.findall(r"<h[1-6]\b[^>]*>(.*?)</h[1-6]>", text, re.S)), *pg.text])      # headings are kept apart from the body text: a new h2 is part of the change too
+            add(path, "expected-text", want in shown, f"「{want}」 is on the live page" if want in shown else f"「{want}」 is NOT on the live page: the change is not deployed yet")
         urls = [t for h, t in pg.anchor_text if t and linkage.URL_TEXT.match(t.strip())]
         add(path, "link-text", not urls, "no link is worded as a URL" if not urls else "links worded as a URL: " + ", ".join(urls[:3]))
         for ad in (ads if art and path not in linkage.LEGAL else []):       # the content pages only (the gate's own scope: a category names a mall in passing)
