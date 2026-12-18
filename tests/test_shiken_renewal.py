@@ -562,6 +562,10 @@ class Renewal(unittest.TestCase):
         lead = lambda rel: re.search(r'class="ed-own-dates">(.*?)</p>', self.pages[rel]).group(1)
         self.assertNotEqual(lead("exams/koko-aomori/index.html"), lead("exams/koko-osaka/index.html"))
         self.assertIn("最も早い出願の締切", lead("exams/koko-aomori/index.html"))
+        # 2026-12-18: Osaka opened with the music course (2/3); the general selection comes first now
+        osaka = lead("exams/koko-osaka/index.html")
+        if "一般入学者選抜 学力検査" in osaka:
+            self.assertLess(osaka.index("一般入学者選抜 学力検査"), osaka.index("最も早い出願の締切"))
         # negative case: a page that is not a round page is not noindex
         self.assertEqual(robots("exams/gyosei/index.html"), "index,follow")
 
