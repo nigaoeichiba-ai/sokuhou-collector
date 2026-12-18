@@ -93,6 +93,8 @@ def main() -> int:
     ap.add_argument("--strict", action="store_true", help="CI: a test may be skipped only for a reason listed in ALLOWED_SKIPS; any other skip (a missing library, font or tool) fails the run")
     a = ap.parse_args()
     need_the_test_python()
+    from tests import testslots
+    slot = testslots.acquire()      # noqa: F841  held until the run ends: a limit on parallel runs on this PC (memory)
     if a.site in (None, "atomou"):   # atomou's tests build the same 7,800-page site again and again: one build per distinct arguments (it was 45 to 80 minutes in CI)
         from tests import test_atomou_buildcache
         test_atomou_buildcache.install()
