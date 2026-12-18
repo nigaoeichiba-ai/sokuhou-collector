@@ -59,6 +59,7 @@ const AMAZON_LINKS={
  'ITパスポート 参考書':'https://www.amazon.co.jp/s?k=IT%E3%83%91%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%88%20%E5%8F%82%E8%80%83%E6%9B%B8&tag=amazonmacs-22',
  '基本情報技術者 参考書':'https://www.amazon.co.jp/s?k=%E5%9F%BA%E6%9C%AC%E6%83%85%E5%A0%B1%E6%8A%80%E8%A1%93%E8%80%85%20%E5%8F%82%E8%80%83%E6%9B%B8&tag=amazonmacs-22',
  '登録販売者 テキスト':'https://www.amazon.co.jp/s?k=%E7%99%BB%E9%8C%B2%E8%B2%A9%E5%A3%B2%E8%80%85%20%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22',
+ '施工管理技士 過去問':'https://www.amazon.co.jp/s?k=%E6%96%BD%E5%B7%A5%E7%AE%A1%E7%90%86%E6%8A%80%E5%A3%AB%20%E9%81%8E%E5%8E%BB%E5%95%8F&tag=amazonmacs-22',
  '高校入試 過去問':'https://www.amazon.co.jp/s?k=%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%20%E9%81%8E%E5%8E%BB%E5%95%8F&tag=amazonmacs-22',
  '東京大学 過去問':'https://www.amazon.co.jp/s?k=%E6%9D%B1%E4%BA%AC%E5%A4%A7%E5%AD%A6%20%E9%81%8E%E5%8E%BB%E5%95%8F&tag=amazonmacs-22',
  '京都大学 過去問':'https://www.amazon.co.jp/s?k=%E4%BA%AC%E9%83%BD%E5%A4%A7%E5%AD%A6%20%E9%81%8E%E5%8E%BB%E5%95%8F&tag=amazonmacs-22',
@@ -149,6 +150,8 @@ export const GROUPS={
  // 2026-12-14
  gkentei:{name:'G検定',word:'資格試験 テキスト',amazon:'G検定 公式テキスト',agaroot:'ag-sogo'},
  rikutoku:{name:'第一級陸上特殊無線技士',word:'資格試験 テキスト',amazon:'第一級陸上特殊無線技士 過去問',agaroot:'ag-sogo'},
+ // 2026-12-18
+ sekou:{name:'施工管理技士',word:'資格試験 テキスト',amazon:'施工管理技士 過去問'},
  // 2026-12-16
  yakuzaishi:{name:'薬剤師国家試験',word:'資格試験 テキスト',amazon:'薬剤師国家試験 過去問'},
  // 2026-12-15
