@@ -1,0 +1,40 @@
+{
+ "slug": "fuyuyasumi-frames-crayon",
+ "title": "冬休みの手描きフレーム",
+ "subject": "",
+ "genre": "deco",
+ "touch": "crayon",
+ "title_fmt": "{ja}",
+ "lead": "冬休みの過ごし方やお正月遊びを囲んだ、クレヨンの手描きタッチの枠12点です。冬休みのしおり、園や学校のおたより、学童のお知らせ、予定表の飾りに使えます。",
+ "tags": [
+  "冬休み",
+  "フレーム",
+  "枠",
+  "手書き",
+  "お正月遊び",
+  "しおり",
+  "おたより",
+  "学童",
+  "保育"
+ ],
+ "subject_en": "Decorative frames/borders about the Japanese winter school holiday and New Year games, hand-drawn crayon style. Each frame has a large EMPTY centre of plain white so it becomes transparent; each frame is ONE separate piece centred in its cell, landscape or square, with a clear closed darker outline, thick enough to surround text. Small motifs sit on the border and touch it, nothing floating. Light parts (snow, paper, rice cakes) are warm cream (#FFF6E0) or tinted, never pure white. No letters, no numbers, no text, no logos.",
+ "season": {
+  "from": "12-01",
+  "to": "01-20"
+ },
+ "holes": true,
+ "items": [
+  ["kotatsu", "こたつとみかんのフレーム", "a frame with a small kotatsu table, tangerines and a sleeping cat on the border, centre empty"],
+  ["takoage", "凧揚げのフレーム", "a frame with two children flying a kite, the kite string running along the border, centre empty"],
+  ["koma", "こま回しのフレーム", "a frame with spinning tops and coiled strings around the border, centre empty"],
+  ["hanetsuki", "羽根つきのフレーム", "a frame with decorated hagoita paddles and shuttlecocks around the border, centre empty"],
+  ["karuta", "かるた遊びのフレーム", "a frame made of blank picture playing cards with simple animal drawings, centre empty"],
+  ["shukudai", "冬休みの宿題のフレーム", "a frame with a closed notebook, pencils, an eraser and crayons around the border, centre empty"],
+  ["dokusho", "読書のフレーム", "a frame with stacked storybooks, a child reading and a mug of cocoa on the border, centre empty"],
+  ["otetsudai", "大掃除のお手伝いのフレーム", "a frame with a broom, a cloth, a bucket and a child wiping, centre empty"],
+  ["yukiasobi", "雪遊びのフレーム", "a frame with a small snowman, mittens and snowballs on a snowy border, centre empty"],
+  ["hayane", "早寝早起きのフレーム", "a frame with an alarm clock without numerals, a moon, a sun and a pillow around the border, centre empty"],
+  ["sugoroku", "すごろくのフレーム", "a frame made of a sugoroku path of coloured circles with a die and small pawns, centre empty"],
+  ["genki", "手洗いとうがいのフレーム", "a frame with a soap bottle, soap bubbles, a cup and a towel around the border, centre empty"]
+ ]
+}

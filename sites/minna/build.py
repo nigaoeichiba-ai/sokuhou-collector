@@ -786,6 +786,7 @@ GUIDE_PR = {
 }
 # Sets that readers print (cards, wall displays): the box sits on the set page and on each of its picture pages, right after how to use them.
 SERIES_PR = {
+    "fuyuyasumi-frames-crayon": ("冬休みのしおりやおたよりを印刷するときに", [("A4の印刷用紙", "A4 コピー用紙 白"), ("色鉛筆", "色えんぴつ 24色"), ("ラミネートフィルム", "ラミネートフィルム A4")]),
     "touji-shirokuro-lineart": ("おたよりや塗り絵を印刷して配るときに", [("A4の印刷用紙", "A4 コピー用紙 白"), ("色鉛筆", "色えんぴつ 24色"), ("ラミネートフィルム", "ラミネートフィルム A4")]),
     "valentine-kawaii": ("バレンタインのカードを印刷するときに", [("メッセージカード用のA4用紙", "メッセージカード 用紙 A4"), ("はがきサイズの用紙", "はがき 用紙 インクジェット"), ("カード用の封筒", "封筒 カード用")]),
     "sheep-profile-wa": ("年賀状を自分で刷るときに", [("年賀状向けのプリンター用紙", "年賀状 プリンター用紙"), ("はがきサイズの用紙", "はがき 用紙 インクジェット"), ("プリンターのインク", "プリンター インク 純正")]),

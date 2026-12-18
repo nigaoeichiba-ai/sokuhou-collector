@@ -1,0 +1,243 @@
+{
+ "added": "2026-12-18",
+ "slug": "fuyuyasumi-frames-crayon",
+ "title": "冬休みの手描きフレーム",
+ "genre": "deco",
+ "touch": "crayon",
+ "lead": "冬休みの過ごし方やお正月遊びを囲んだ、クレヨンの手描きタッチの枠12点です。冬休みのしおり、園や学校のおたより、学童のお知らせ、予定表の飾りに使えます。",
+ "tags": [
+  "冬休み",
+  "フレーム",
+  "枠",
+  "手書き",
+  "お正月遊び",
+  "しおり",
+  "おたより",
+  "学童",
+  "保育"
+ ],
+ "subject": "",
+ "season": {
+  "from": "12-01",
+  "to": "01-20"
+ },
+ "planned": 12,
+ "items": [
+  {
+   "id": "fuyuyasumi-frames-crayon-kotatsu",
+   "file": "fuyuyasumi-frames-crayon-kotatsu.webp",
+   "title": "こたつとみかんのフレーム",
+   "desc": "こたつとみかんのフレームのクレヨン・手描きイラストです。",
+   "tags": [
+    "冬休み",
+    "フレーム",
+    "枠",
+    "手書き",
+    "冬休みの手描きフレーム",
+    "こたつとみかんのフレーム",
+    "クレヨン・手描き",
+    "フレーム・飾り"
+   ],
+   "w": 508,
+   "h": 467
+  },
+  {
+   "id": "fuyuyasumi-frames-crayon-takoage",
+   "file": "fuyuyasumi-frames-crayon-takoage.webp",
+   "title": "凧揚げのフレーム",
+   "desc": "凧揚げのフレームのクレヨン・手描きイラストです。",
+   "tags": [
+    "冬休み",
+    "フレーム",
+    "枠",
+    "手書き",
+    "冬休みの手描きフレーム",
+    "凧揚げのフレーム",
+    "クレヨン・手描き",
+    "フレーム・飾り"
+   ],
+   "w": 530,
+   "h": 509
+  },
+  {
+   "id": "fuyuyasumi-frames-crayon-koma",
+   "file": "fuyuyasumi-frames-crayon-koma.webp",
+   "title": "こま回しのフレーム",
+   "desc": "こま回しのフレームのクレヨン・手描きイラストです。",
+   "tags": [
+    "冬休み",
+    "フレーム",
+    "枠",
+    "手書き",
+    "冬休みの手描きフレーム",
+    "こま回しのフレーム",
+    "クレヨン・手描き",
+    "フレーム・飾り"
+   ],
+   "w": 500,
+   "h": 465
+  },
+  {
+   "id": "fuyuyasumi-frames-crayon-hanetsuki",
+   "file": "fuyuyasumi-frames-crayon-hanetsuki.webp",
+   "title": "羽根つきのフレーム",
+   "desc": "羽根つきのフレームのクレヨン・手描きイラストです。",
+   "tags": [
+    "冬休み",
+    "フレーム",
+    "枠",
+    "手書き",
+    "冬休みの手描きフレーム",
+    "羽根つきのフレーム",
+    "クレヨン・手描き",
+    "フレーム・飾り"
+   ],
+   "w": 507,
+   "h": 489
+  },
+  {
+   "id": "fuyuyasumi-frames-crayon-karuta",
+   "file": "fuyuyasumi-frames-crayon-karuta.webp",
+   "title": "かるた遊びのフレーム",
+   "desc": "かるた遊びのフレームのクレヨン・手描きイラストです。",
+   "tags": [
+    "冬休み",
+    "フレーム",
+    "枠",
+    "手書き",
+    "冬休みの手描きフレーム",
+    "かるた遊びのフレーム",
+    "クレヨン・手描き",
+    "フレーム・飾り"
+   ],
+   "w": 502,
+   "h": 499
+  },
+  {
+   "id": "fuyuyasumi-frames-crayon-shukudai",
+   "file": "fuyuyasumi-frames-crayon-shukudai.webp",
+   "title": "冬休みの宿題のフレーム",
+   "desc": "冬休みの宿題のフレームのクレヨン・手描きイラストです。",
+   "tags": [
+    "冬休み",
+    "フレーム",
+    "枠",
+    "手書き",
+    "冬休みの手描きフレーム",
+    "冬休みの宿題のフレーム",
+    "クレヨン・手描き",
+    "フレーム・飾り"
+   ],
+   "w": 522,
+   "h": 490
+  },
+  {
+   "id": "fuyuyasumi-frames-crayon-dokusho",
+   "file": "fuyuyasumi-frames-crayon-dokusho.webp",
+   "title": "読書のフレーム",
+   "desc": "読書のフレームのクレヨン・手描きイラストです。",
+   "tags": [
+    "冬休み",
+    "フレーム",
+    "枠",
+    "手書き",
+    "冬休みの手描きフレーム",
+    "読書のフレーム",
+    "クレヨン・手描き",
+    "フレーム・飾り"
+   ],
+   "w": 490,
+   "h": 467
+  },
+  {
+   "id": "fuyuyasumi-frames-crayon-otetsudai",
+   "file": "fuyuyasumi-frames-crayon-otetsudai.webp",
+   "title": "大掃除のお手伝いのフレーム",
+   "desc": "大掃除のお手伝いのフレームのクレヨン・手描きイラストです。",
+   "tags": [
+    "冬休み",
+    "フレーム",
+    "枠",
+    "手書き",
+    "冬休みの手描きフレーム",
+    "大掃除のお手伝いのフレーム",
+    "クレヨン・手描き",
+    "フレーム・飾り"
+   ],
+   "w": 495,
+   "h": 458
+  },
+  {
+   "id": "fuyuyasumi-frames-crayon-yukiasobi",
+   "file": "fuyuyasumi-frames-crayon-yukiasobi.webp",
+   "title": "雪遊びのフレーム",
+   "desc": "雪遊びのフレームのクレヨン・手描きイラストです。",
+   "tags": [
+    "冬休み",
+    "フレーム",
+    "枠",
+    "手書き",
+    "冬休みの手描きフレーム",
+    "雪遊びのフレーム",
+    "クレヨン・手描き",
+    "フレーム・飾り"
+   ],
+   "w": 518,
+   "h": 474
+  },
+  {
+   "id": "fuyuyasumi-frames-crayon-hayane",
+   "file": "fuyuyasumi-frames-crayon-hayane.webp",
+   "title": "早寝早起きのフレーム",
+   "desc": "早寝早起きのフレームのクレヨン・手描きイラストです。",
+   "tags": [
+    "冬休み",
+    "フレーム",
+    "枠",
+    "手書き",
+    "冬休みの手描きフレーム",
+    "早寝早起きのフレーム",
+    "クレヨン・手描き",
+    "フレーム・飾り"
+   ],
+   "w": 494,
+   "h": 482
+  },
+  {
+   "id": "fuyuyasumi-frames-crayon-sugoroku",
+   "file": "fuyuyasumi-frames-crayon-sugoroku.webp",
+   "title": "すごろくのフレーム",
+   "desc": "すごろくのフレームのクレヨン・手描きイラストです。",
+   "tags": [
+    "冬休み",
+    "フレーム",
+    "枠",
+    "手書き",
+    "冬休みの手描きフレーム",
+    "すごろくのフレーム",
+    "クレヨン・手描き",
+    "フレーム・飾り"
+   ],
+   "w": 486,
+   "h": 470
+  },
+  {
+   "id": "fuyuyasumi-frames-crayon-genki",
+   "file": "fuyuyasumi-frames-crayon-genki.webp",
+   "title": "手洗いとうがいのフレーム",
+   "desc": "手洗いとうがいのフレームのクレヨン・手描きイラストです。",
+   "tags": [
+    "冬休み",
+    "フレーム",
+    "枠",
+    "手書き",
+    "冬休みの手描きフレーム",
+    "手洗いとうがいのフレーム",
+    "クレヨン・手描き",
+    "フレーム・飾り"
+   ],
+   "w": 502,
+   "h": 486
+  }
+ ]
+}
