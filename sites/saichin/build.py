@@ -19,7 +19,7 @@ from pathlib import Path
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parents[1]))  # repo root, so `python sites/saichin/build.py` finds `sokuhou`
 
-from sites.saichin import industry_view, ranking_notes, analysis_pages, area_story, articles, charts, content, dataset, history_old, long_history, ogimage, outlook, pref_story, rakuten_widget, trend_pages, work_pages, year_pages, wage as wagelib  # noqa: E402
+from sites.saichin import industry_view, ranking_notes, analysis_pages, area_story, articles, charts, content, dataset, history_old, long_history, ogimage, outlook, pref_story, rakuten_widget, trend_pages, work_pages, year_pages, lastmod, wage as wagelib  # noqa: E402
 from sokuhou.sitekit import asset_files, asset_pages, contact_body, contact_files, form_privacy  # noqa: E402
 from sokuhou.sitekit import ADS_PRIVACY_WITHOUT_ADSENSE, adsense_switched_off, adsense_tag_on, structured_data  # noqa: E402
 from sokuhou.sources import mhlw_minwage  # noqa: E402
@@ -1304,6 +1304,7 @@ def render_site(raw: dict, cfg: dict, out: Path, release: bool = False, wage: di
         + "".join(f"<url><loc>{esc(base + u)}</loc><lastmod>{d['fetched_date']}</lastmod></url>\n" for u in urls)
         + "</urlset>\n"
     )
+    pages["sitemap.xml"] = lastmod.apply(pages["sitemap.xml"], pages, base, lastmod.own_dates(d))
     pages["robots.txt"] = (
         "User-agent: *\nDisallow: /\n" if preview else f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n"
     )
