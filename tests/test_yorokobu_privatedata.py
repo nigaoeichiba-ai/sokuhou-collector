@@ -90,7 +90,8 @@ class StoreTest(unittest.TestCase):
 
     def test_a_push_is_one_connection_into_a_folder_beside_public_html_mode_700_with_files_600(self):
         fake = FakeRun()
-        with tempfile.TemporaryDirectory() as td, mock.patch.dict(os.environ, ENV), mock.patch("subprocess.run", fake), mock.patch.object(privatedata, "DATA", Path(td)),                 mock.patch.object(privatedata, "WAIT", (0, 0, 0)):
+        # not a scheduled run: a scheduled one first looks at the server's file (LateScheduleTest), and CI's own GITHUB_EVENT_NAME must not leak in (it stopped the scheduled deploy)
+        with tempfile.TemporaryDirectory() as td, mock.patch.dict(os.environ, dict(ENV, GITHUB_EVENT_NAME="workflow_dispatch")), mock.patch("subprocess.run", fake), mock.patch.object(privatedata, "DATA", Path(td)),                 mock.patch.object(privatedata, "WAIT", (0, 0, 0)):
             (Path(td) / "yorokobu_compare.json").write_text("{}", encoding="utf-8")
             (Path(td) / "yorokobu_yahoo.json").write_text('{"y": 1}', encoding="utf-8")
             self.assertEqual(privatedata.run("push", ["yorokobu_compare.json", "yorokobu_yahoo.json", "yorokobu_ranking.json"]), 0)
