@@ -53,6 +53,7 @@ export function chugakuMain({d,all,prefix}){
 export function hubMain({all,prefix}){
  const crumbs=[{name:'トップ',url:'/'},{name:'中学入試の日程',url:'/chugaku/'}];
  const body=REGIONS.map(r=>{const l=list(all).filter(d=>d.region===r);return l.length?`<section class="ed-section"><h2>${esc(r)}</h2>${cards(l)}</section>`:'';}).join('')
+  +affiliateSection('nyushigoods','pr-chugaku')
   +`<section class="ed-section"><h2>日程から探す</h2><p><a href="/schedule/">掲載している試験の一覧</a>　<a href="/deadlines/">申込の締切が近い試験</a>　<a href="/results/">合格発表の日</a></p></section>`;
  return {html:shell(crumbs,'中学入試を調べる',HUB.h1,'学校が出した案内で確認できた日程だけを載せています。学校を開くと、出願期間から合格発表まで順に読めます。',body,prefix,'discover'),crumbs};
 }
