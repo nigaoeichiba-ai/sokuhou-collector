@@ -435,7 +435,8 @@ class ConsultArticlesTest(unittest.TestCase):
                   "case-tsumori-saving": ("204,000円", 2), "case-takehome-250k-living": ("140,000円", 3),
                   "case-two-person-living-cost": ("285,000円", 3),
                   "case-takehome-300k-living": ("768,000円", 3), "case-takehome-180k-living": ("120,000円", 3),
-                  "case-savings-10million-years": ("10,080,000円", 2)}
+                  "case-savings-10million-years": ("10,080,000円", 2),
+                  "case-subscription-review": ("111,360円", 2), "case-allowance-ratio-takehome": ("61,000円", 2), "case-special-expense-annual": ("35,834円", 2)}
         for slug, (needle, boxes) in wanted.items():
             page = self.page(slug)
             self.assertIn(needle, page, slug)

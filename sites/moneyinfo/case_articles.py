@@ -620,6 +620,35 @@ for _slug in ("case-takehome-300k-living", "case-takehome-180k-living"):
     )
 
 
+# 2026-12-18: subscription review, allowance ratio, special expenses.
+LINK_ADS.update({
+    "case-subscription-review": (
+        ("サブスクを全部書き出す",
+         "月額の支払いを書き出すには、紙の家計簿も使えます。固定費の欄があるかを見て選んでください。",
+         (_KAKEIBO,)),
+        ("解約の前に確かめることと続け方",
+         "固定費の考え方は、お金の入門書でも調べられます。目次に支出の見直しの説明があるかを見て選んでください。",
+         (_BOOK,)),
+    ),
+    "case-allowance-ratio-takehome": (
+        ("家計の残りから逆算する",
+         "1か月の支出を書き出すには、紙の家計簿も使えます。お小遣いの欄を分けて書けるかを見て選んでください。",
+         (_KAKEIBO,)),
+        ("2人で決めるときの手順",
+         "家計の分け方は、お金の入門書でも調べられます。目次に家計の管理の説明があるかを見て選んでください。",
+         (_BOOK,)),
+    ),
+    "case-special-expense-annual": (
+        ("年間の合計を月割りする",
+         "特別費を月ごとに書き込むには、紙の家計簿も使えます。年間の予定を書く欄があるかを見て選んでください。",
+         (_KAKEIBO,)),
+        ("不足を防ぐ管理の方法",
+         "目的ごとの貯め方は、お金の入門書でも調べられます。目次に貯め方の説明があるかを見て選んでください。",
+         (_BOOK,)),
+    ),
+})
+
+
 def link_box(lead, links):
     items = "".join(f"<li>{link}</li>" for link in links)
     return f'<aside class="ad-box" aria-label="広告"><p class="ad-label">PR（広告）</p><p>{escape(lead)}</p><ul>{items}</ul></aside>'
