@@ -6,7 +6,7 @@ import {jpDate} from './legacy-pages.mjs';
 import {shell} from './shikaku-pages.mjs';
 
 export const SECTIONS=[['schedule','日程と出願'],['eligibility','受験できる人'],['cost','受験料'],['flow','出願と試験の流れ'],['action','今日からやること']];
-export const REGIONS=['北海道・東北','関東','中部','近畿','九州・沖縄'];
+export const REGIONS=['北海道・東北','関東','中部','近畿','中国・四国','九州・沖縄'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const REQUIRED=['slug','name','region','pref','kind','published','checked','title','h1','description','answer','facts','faq'];
 export function problemsOf(slug,d){
