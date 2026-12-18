@@ -245,13 +245,14 @@ class RedesignTest(unittest.TestCase):
             self.assertEqual(affiliate.lines([link]), "")
             self.assertEqual(affiliate.anchor(link), "")
             self.assertNotIn(affiliate.VC_PID["daimaru"], render.genre_partners("fashion"))
-        self.assertIn(affiliate.VC_PID["daimaru"], affiliate.lines([link]))          # not stopped: the link is there
+        with mock.patch.dict(affiliate.PAUSED, {}, clear=True):          # not stopped: the link is there
+            self.assertIn(affiliate.VC_PID["daimaru"], affiliate.lines([link]))
 
-    def test_daimaru_is_back_with_the_obtained_code(self):
-        """2026-12-09: the advertiser asked for the ads again from 12/8; the page carries the code of the VC tool, only the free text is ours."""
+    def test_daimaru_is_stopped_as_the_advertiser_asked(self):
+        """2026-12-18 0:00: listing-stop request (urgent maintenance); no code of the programme on the page."""
         from sites.kaidoki.redesign import affiliate
-        self.assertNotIn("daimaru", affiliate.PAUSED)
-        self.assertIn(affiliate.ISSUED["daimaru"], render.genre_partners("fashion"))
+        self.assertIn("daimaru", affiliate.PAUSED)
+        self.assertNotIn(affiliate.VC_PID["daimaru"], render.genre_partners("fashion"))
 
     def test_negative_a_link_whose_words_are_its_address_is_caught(self):
         self.assertRegex('<a href="https://px.a8.net/x" rel="nofollow">https://example.com/x</a>', self.BARE_URL_TEXT)

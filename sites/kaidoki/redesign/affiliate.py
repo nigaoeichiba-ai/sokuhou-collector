@@ -96,7 +96,8 @@ MALLS = ("rakuten", "amazon", "yahoo")
 # An advertiser who asked us to stop showing its ads: no link, banner or counter of it is written anywhere.  The programme's ids stay where they are;
 # deleting the line here brings the links back once the advertiser says so.
 # 大丸松坂屋(VC 2304640): 2026-11-27から停止、広告主の再開依頼(2026-12-08 0:00から全プログラム)で2026-12-09に再開。
-PAUSED: dict[str, str] = {}
+# 2026-12-18 0:00から再び停止(緊急メンテナンス。広告主の掲載停止依頼、再開日は未定)。
+PAUSED: dict[str, str] = {"daimaru": "広告主の掲載停止依頼(2026-12-18 0:00から、緊急メンテナンス)"}
 
 # Shops with no link, and why (reported to the owner; the test pins that every shop of the calendar is here or has a link).
 NO_LINK = {
