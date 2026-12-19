@@ -273,19 +273,21 @@ class Renewal(unittest.TestCase):
             d = datetime.date.fromisoformat(day)
             return f"{d.year}年{d.month}月{d.day}日（{'月火水木金土日'[d.weekday()]}）"
         deadlines = sorted({r["date"] for r in REGISTRY["rows"] if r["type"] == "deadline"})
-        ahead = [d for d in deadlines if d >= BASE_DAY and d <= "2026-12-19"]
+        ahead = [d for d in deadlines if d >= BASE_DAY]
         past = [d for d in deadlines if d < BASE_DAY and d >= "2026-10-01"]
         d1 = self.pages["deadlines/index.html"]
         self.assertTrue(ahead and past)
         self.assertIn(ja(ahead[0]).split("（")[0], d1)        # a deadline still ahead on the day of the build is listed
         self.assertNotIn(ja(past[-1]), d1)                    # one already past is not
+        # the second build is the day after that deadline (taken from the data: a fixed day here failed as soon as the check days passed it)
+        later = (datetime.date.fromisoformat(ahead[0]) + datetime.timedelta(days=1)).isoformat()
         with tempfile.TemporaryDirectory() as tmp:
-            BUILD.make_site(Path(tmp), "2026-12-20")
+            BUILD.make_site(Path(tmp), later)
             d2 = (Path(tmp) / "deadlines" / "index.html").read_text(encoding="utf-8")
             self.assertNotIn(ja(ahead[0]).split("（")[0], d2)
-            self.assertIn("2026年12月20日", d2)              # the list says from which day it counts
+            self.assertIn(ja(later).split("（")[0], d2)      # the list says from which day it counts
             home = (Path(tmp) / "index.html").read_text(encoding="utf-8")
-            self.assertIn("2026年12月", home)
+            self.assertIn(f"{int(later[:4])}年{int(later[5:7])}月", home)
         self.assertIn(f"{int(BASE_DAY[:4])}年{int(BASE_DAY[5:7])}月", self.pages["index.html"])
 
     def test_a_check_day_after_the_day_of_the_build_is_refused(self):
