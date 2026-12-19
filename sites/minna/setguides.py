@@ -164,4 +164,4 @@ def set_guide_html(s: dict) -> str:
 {points_html}
 <section style="margin-top:44px"><h2><span class="scribble">このセットだけで作った例</span></h2>
 {"".join(ex_html)}
-<p class="memo-note">見本の絵と文字は、このセットの素材と文字だけで作りました。素材は元の大きさのまま(拡大なし)で、日付は空欄です。素材は、このページ上のまとめて保存ボタンや各素材のページから、ずっと無料・商用OK・クレジット不要で保存できます。詳しい条件は<a href="/license/">利用について</a>へ。</p></section>"""
+<p class="memo-note">見本の絵と文字は、このセットの素材と文字だけで作りました。素材は拡大していません(元の大きさのままか、縮めて使っています)。素材は、このページ上のまとめて保存ボタンや各素材のページから、ずっと無料・商用OK・クレジット不要で保存できます。詳しい条件は<a href="/license/">利用について</a>へ。</p></section>"""

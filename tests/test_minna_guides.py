@@ -35,6 +35,11 @@ class GuidesTest(unittest.TestCase):
             for bad in ("None", "TODO", "undefined", "{{"):
                 self.assertNotIn(bad, text, g["slug"])
 
+    def test_every_question_ends_with_a_question_mark(self):
+        for g in self.guides:
+            for q, _ in g.get("faq", []):
+                self.assertTrue(q.endswith("？"), f"{g['slug']}: {q}")
+
     def test_related_series_and_site_wide_links_exist(self):
         for g in self.guides:
             for slug in g.get("related_series", []):

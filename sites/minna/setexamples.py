@@ -36,6 +36,10 @@ def font(size: int, weight: int = 500) -> ImageFont.FreeTypeFont:
     raise SystemExit("Noto Sans JP not found")
 
 
+# a postcard (100x148mm) at 150dpi is 591x874px: the hand-made examples ask for 592x876 and get the true size
+POSTCARD = {(592, 876): (591, 874), (876, 592): (874, 591)}
+
+
 def pic(slug: str, item: str, scale: float = 1.0) -> Image.Image:
     im = Image.open(LIB / slug / f"{item}.webp").convert("RGBA")
     if scale != 1.0:
@@ -45,6 +49,7 @@ def pic(slug: str, item: str, scale: float = 1.0) -> Image.Image:
 
 
 def paper(w: int, h: int) -> tuple[Image.Image, ImageDraw.ImageDraw]:
+    w, h = POSTCARD.get((w, h), (w, h))
     im = Image.new("RGBA", (w, h), (255, 255, 255, 255))
     d = ImageDraw.Draw(im)
     d.rectangle([0, 0, w - 1, h - 1], outline=(214, 214, 214, 255), width=2)
@@ -420,7 +425,7 @@ def zoo() -> None:
     save(im, f"{s}-2")
 
 
-PRESETS = {"hagaki": (592, 876), "landscape": (876, 592), "square": (592, 592), "wide": (1168, 592)}      # postcard 100x148mm at 150dpi, its landscape, a square, a wide strip
+PRESETS = {"hagaki": (591, 874), "landscape": (874, 591), "square": (592, 592), "wide": (1168, 592)}      # postcard 100x148mm at 150dpi, its landscape, a square, a wide strip
 COLOURS = {"ink": INK, "soft": SOFT, "accent": ACCENT}
 
 

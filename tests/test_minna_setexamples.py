@@ -55,7 +55,7 @@ class DeclarativeExamples(unittest.TestCase):
                 "poster": {"type": "poster", "size": "hagaki", "title": {"text": "予定"}, "rows": items[:3], "scale": 0.2}}[kind]
 
     def test_each_type_draws_a_page_of_the_asked_size_with_something_on_it(self):
-        sizes = {"card": (592, 876), "grid": (592, 876), "strip": (1168, 592), "poster": (592, 876)}
+        sizes = {"card": (591, 874), "grid": (591, 874), "strip": (1168, 592), "poster": (591, 874)}
         for kind, size in sizes.items():
             im = setexamples.render_spec("koala-pose", self.spec(kind))
             self.assertEqual(im.size, size, kind)
@@ -90,7 +90,7 @@ class DeclarativeExamples(unittest.TestCase):
                 done = setexamples.render_slug("koala-x")
             self.assertEqual(done, ["koala-x-1"])
             self.assertEqual(sorted(p.name for p in out.iterdir()), ["koala-x-1.webp"])
-            self.assertEqual(Image.open(out / "koala-x-1.webp").size, (592, 876))
+            self.assertEqual(Image.open(out / "koala-x-1.webp").size, (591, 874))
 
 
 if __name__ == "__main__":

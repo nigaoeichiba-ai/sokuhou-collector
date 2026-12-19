@@ -284,7 +284,7 @@ def series_facts_box(s: dict, series: list[dict]) -> str:
             ("大きさ", f"幅{span_text([i['w'] for i in its])}、高さ{span_text([i['h'] for i in its])}"),
             ("よく出る色", common_colors(its)),
             ("まとめて保存", f"ZIPで約{zip_mb:.1f}MB(PNG・透明な背景)"),
-            ("タッチ", f"{touch_name(s['touch'])}。同じタッチのセットはほかに{len(same_touch)}あります" if same_touch else touch_name(s["touch"])),
+            ("タッチ", f"{touch_name(s['touch'])}。同じタッチのセットはほかに{len(same_touch)}セットあります" if same_touch else touch_name(s["touch"])),
             ("追加した日", s["added"])]
     return f'<section style="margin-top:44px"><h2><span class="scribble">このセットのデータ</span></h2>{facts_dl(rows)}</section>'
 
