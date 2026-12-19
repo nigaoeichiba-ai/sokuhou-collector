@@ -315,7 +315,13 @@ def hub_facts_box(kind: str, its: list[dict], series: list[dict]) -> str:
     return f'<section style="margin-top:28px"><h2><span class="scribble">この一覧のデータ</span></h2>{facts_dl(rows)}</section>'
 
 
-PDF_SIZES = {"a4": (1654, 2339, 200.0), "hagaki": (1181, 1748, 300.0)}     # pixels and dpi: A4 and a postcard (100 x 148 mm)
+PDF_SIZES = {"a4": (1654, 2339, 200.0), "hagaki": (1181, 1748, 300.0), "reijo": (1181, 1748, 300.0)}     # pixels and dpi: A4 and a postcard (100 x 148 mm)
+
+
+# The thank-you card set also gets a writing sheet: the picture small at the lower left of a postcard, the rest left white to write on
+# (2026-12-19, competitor check for "お歳暮 お礼状 イラスト 無料": the pages above us offer ready postcard templates).
+REIJO_SET = "oseibo-reijo-wa"
+PDF_LABELS = {"a4": "A4で印刷(PDF)", "hagaki": "はがきサイズで印刷(PDF)", "reijo": "余白つきはがき台紙(PDF)"}
 
 
 def pdf_kinds(it: dict) -> list[str]:
@@ -325,6 +331,8 @@ def pdf_kinds(it: dict) -> list[str]:
         kinds.append("a4")
     if it["genre"] in ("eto", "deco") and it["touch"] != "lineart":
         kinds.append("hagaki")
+    if it["id"].startswith(REIJO_SET + "-"):
+        kinds.append("reijo")
     return kinds
 
 
@@ -336,9 +344,10 @@ def pdf_bytes(webp: Path, kind: str) -> bytes:
     def make():
         im = Image.open(webp).convert("RGBA")
         page = Image.new("RGB", (w, h), "white")
-        sc = min(w * 0.86 / im.width, h * 0.86 / im.height)
+        sc = min(w * 0.40 / im.width, h * 0.27 / im.height) if kind == "reijo" else min(w * 0.86 / im.width, h * 0.86 / im.height)
         im = im.resize((max(1, int(im.width * sc)), max(1, int(im.height * sc))), Image.LANCZOS)
-        page.paste(im, ((w - im.width) // 2, (h - im.height) // 2), im)
+        at = (int(w * 0.08), h - int(w * 0.08) - im.height) if kind == "reijo" else ((w - im.width) // 2, (h - im.height) // 2)
+        page.paste(im, at, im)
         buf = io.BytesIO()
         page.save(buf, format="PDF", resolution=dpi, quality=88)
         return buf.getvalue()
@@ -1183,6 +1192,27 @@ def picks_box(s: dict, items: list[dict], series: list[dict]) -> str:
     return f'<section style="margin-top:44px"><h2><span class="scribble">{esc(heading)}</span></h2><p>{esc(note)}</p>{grid(found)}{link}</section>' if found else ""
 
 
+# The visible heading of sets whose own name does not say "イラスト": the words people search (the <title> already has them).
+SET_HEADINGS = {REIJO_SET: "お歳暮のお礼状イラスト(和風12点)",
+                "birth-flowers-linecolor": "12か月の誕生花イラスト(1月〜12月の花)",
+                "christmas-watercolor": "クリスマスの水彩イラスト(サンタ・ツリー・リース)"}
+
+
+def reijo_note(s: dict) -> str:
+    if s["slug"] != REIJO_SET:
+        return ""
+    return '<p>お礼状の文面は<a href="/guide/oseibo-orei-jo/">お歳暮のお礼状の書き方</a>に例文があります。手書きで仕上げるときは、<a href="#daishi">余白つきのはがき台紙</a>を印刷してください。</p>'
+
+
+def reijo_box(s: dict) -> str:
+    if s["slug"] != REIJO_SET:
+        return ""
+    links = "".join(f'<li><a href="/files/{i["id"]}-reijo.pdf" download="{i["id"]}-reijo.pdf">{esc(i["title"])}の台紙(PDF)</a></li>' for i in s["items"])
+    return ('<section id="daishi" style="margin-top:44px"><h2><span class="scribble">余白つきのはがき台紙(PDF)</span></h2>'
+            '<p>はがきの大きさ(100×148mm)の左下に絵を1点置き、ほかは白いままにしてあります。印刷してから、文面を手で書いてください。'
+            f'会員登録は要らず、無料で使えます。</p><ul class="check">{links}</ul></section>')
+
+
 def series_page(cfg, preview, s: dict, items, series, og: bool, guides=()) -> str:
     base = cfg["site_url"].rstrip("/")
     g, t = genre_name(s["genre"]), touch_name(s["touch"])
@@ -1192,11 +1222,11 @@ def series_page(cfg, preview, s: dict, items, series, og: bool, guides=()) -> st
                      "hasPart": [{"@type": "ImageObject", "contentUrl": f"{base}/files/{i['id']}.png", "name": i["title"], "license": f"{base}/license/", "acquireLicensePage": f"{base}/license/"} for i in s["items"][:20]]},
                     ensure_ascii=False)
     body = f"""{crumbs([("トップ", "/"), (g, f"/genre/{s['genre']}/"), (s["title"], None)])}
-<h1>{esc(s['title'])}</h1><p class="lead">{esc(s['lead'])}</p>
+<h1>{esc(SET_HEADINGS.get(s['slug'], s['title']))}</h1><p class="lead">{esc(s['lead'])}</p>{reijo_note(s)}
 <p class="meta">{len(s['items'])}点 ・ タッチ: <a href="/touch/{s['touch']}/">{esc(t)}</a> ・ ジャンル: <a href="/genre/{s['genre']}/">{esc(g)}</a></p>{partners.top_notice(s['slug'])}
 <p class="dl"><button type="button" class="btn big" data-zip data-name="{s['slug']}" data-files='{esc(files)}'>セットをまとめて保存(ZIP)</button> <span class="memo-note">ブラウザの中でまとめます。ログインは不要です。</span></p>
 {licence_box()}{grid(s['items'])}
-{picks_box(s, items, series)}{set_guide_html(s)}<section style="margin-top:44px"><h2><span class="scribble">用途例</span></h2><ul class="check">{uses_html(s, USES[s['genre']])}</ul></section>
+{reijo_box(s)}{picks_box(s, items, series)}{set_guide_html(s)}<section style="margin-top:44px"><h2><span class="scribble">用途例</span></h2><ul class="check">{uses_html(s, USES[s['genre']])}</ul></section>
 {series_facts_box(s, series)}
 {pose_note(s)}{series_pr_box(cfg, s['slug'])}{partners.box(s['slug'])}{share(cfg, s['url'], s['title'] + '(無料・商用OKのイラスト)')}
 {family_box(s, series)}{('<section style="margin-top:44px"><h2><span class="scribble">他の' + esc(g) + 'のセット</span></h2>' + set_grid(same_genre) + '</section>') if same_genre else ''}
@@ -1291,7 +1321,7 @@ def illust_page(cfg, preview, it: dict, items, series, guides=()) -> str:
 <p class="meta">「<a href="{s['url']}">{esc(s['title'])}</a>」{len(s['items'])}点のうちの1点です。{esc(use_line)}</p>
 {shichigosan_line(it)}<p class="dl"><a class="btn big" href="/files/{it['id']}.png" download="{it['id']}.png">PNG(透明)をダウンロード</a>
 <a class="btn btn-sub" href="/files/{it['id']}.webp" download="{it['id']}.webp">WebP</a>
-{''.join(f'<a class="btn btn-sub" href="/files/{it["id"]}-{k}.pdf" download="{it["id"]}-{k}.pdf">{"A4で印刷(PDF)" if k == "a4" else "はがきサイズで印刷(PDF)"}</a>' for k in pdf_kinds(it))}
+{''.join(f'<a class="btn btn-sub" href="/files/{it["id"]}-{k}.pdf" download="{it["id"]}-{k}.pdf">{PDF_LABELS[k]}</a>' for k in pdf_kinds(it))}
 {f'<a class="btn btn-sub" href="/tool/nurie/?id={it["id"]}">オンラインで塗る</a>' if it["touch"] == "lineart" else ""}
 {f'<a class="btn btn-sub" href="/tool/nenga/?id={it["id"]}">この絵で年賀状をつくる</a>' if it["genre"] == "eto" and it["touch"] != "lineart" else ""}
 <button class="btn btn-sub fav-big" type="button" data-fav="{it['id']}" aria-pressed="false">♡ お気に入り</button></p>
