@@ -219,6 +219,18 @@ def juken_card() -> None:
     save(im, "juken-ouen-message-card-1")
 
 
+def christmas_party() -> None:
+    """The example of the guide /guide/christmas-kai-kazari-card/: a postcard notice with the holly border and the watercolour tree."""
+    s = "christmas-watercolor"
+    im, d = paper(592, 876)
+    centered(d, "クリスマス会のお知らせ", 296, 44, font(40, 700), ACCENT)
+    put(im, pic(s, "christmas-watercolor-garland"), 296, 112)
+    put(im, pic(s, "christmas-watercolor-tree", 0.75), 296, 258)
+    centered(d, "12月○日(○)○時から\n集会所で開きます", 296, 668, font(34, 600), INK, 14)
+    centered(d, "○○子ども会", 296, 800, font(26, 600), SOFT)
+    save(im, "christmas-kai-kazari-card-1")
+
+
 def silhouette(im: Image.Image, colour=(40, 40, 40)) -> Image.Image:
     """The shape of a picture in one colour (its own alpha, nothing drawn)."""
     out = Image.new("RGBA", im.size, colour + (0,))
@@ -522,6 +534,7 @@ if __name__ == "__main__":
     seijin_card()
     valentine_card()
     juken_card()
+    christmas_party()
     tropical()
     undokai()
     newyear_eve()
