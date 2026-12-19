@@ -6,6 +6,7 @@ watch_report.md (the issue body) and watch.json, and always exits 0: the workflo
 What it checks (every threshold was set against the live data of 2026-10-15):
   - each site's top page answers 200 and has an <h1>;
   - each sitemap.xml's newest lastmod is at most 2 days old (the data sites are rebuilt by Actions every day: a stale sitemap = collection or deploy stopped);
+    saichin-sokuho.com instead: "as_of" of its published data file, the day its build fetched the ministry's table (its lastmod is the day a page's content changed, which may be weeks ago);
   - yorokobu-present.com/picks/ shows today's or yesterday's date (written by the owner's PC every morning: a stale one = the PC routines stopped);
   - the owner's account made a commit to main in the last 36 hours (the routines commit every day; the bot's data commits do not count);
   - (2026-10-16) a change that touches a site is live within 2 hours: each site publishes the commit it was built from (/deployed-sha.txt); the commits after it that
@@ -28,6 +29,8 @@ JST = dt.timezone(dt.timedelta(hours=9))
 SITES = ["saichin-sokuho.com", "kuma-sokuho.com", "yorokobu-present.com", "minna-no-illust.com"]
 SITEMAP_MAX_AGE_DAYS = 2
 PICKS_MAX_AGE_DAYS = 1
+# sites whose lastmod says when a page's content changed, not when the site was last built: read the date the build itself publishes (2026-12-20, issue #79)
+DATA_STAMPS = {"saichin-sokuho.com": ("/data/minimum-wage.json", "as_of")}
 HUMAN_COMMIT_MAX_HOURS = 36
 BOT_NAMES = ("sokuhou-bot", "github-actions[bot]")
 REPO = "nigaoeichiba-ai/sokuhou-collector"
@@ -61,6 +64,13 @@ def fetch(url: str, headers: dict | None = None, tries: int = 2) -> str:
 def newest_lastmod(sitemap: str) -> dt.date | None:
     days = re.findall(r"<lastmod>\s*(\d{4}-\d{2}-\d{2})", sitemap)
     return max((dt.date.fromisoformat(d) for d in days), default=None)
+
+
+def data_stamp(text: str, key: str) -> dt.date | None:
+    try:
+        return dt.date.fromisoformat(str(json.loads(text)[key])[:10])
+    except (ValueError, KeyError, TypeError):
+        return None
 
 
 def newest_japanese_date(html: str) -> dt.date | None:
@@ -188,16 +198,19 @@ def check(now: dt.datetime, get=fetch, commits=None, deploy=None) -> dict:
         except OSError as e:
             out["problems"].append(f"{site}: トップページが開きません({e})")
             continue
+        path, key = DATA_STAMPS.get(site, ("/sitemap.xml", None))
+        what = "公開データの取得日" if key else "sitemap の最新の日付"
         try:
-            newest = newest_lastmod(get(f"https://{site}/sitemap.xml"))
+            text = get(f"https://{site}{path}")
+            newest = data_stamp(text, key) if key else newest_lastmod(text)
             if newest is None:
-                out["unverified"].append(f"{site}: sitemap.xml に日付(lastmod)がなく、更新の新しさを確認できませんでした")
+                out["unverified"].append(f"{site}: {path} に日付がなく、更新の新しさを確認できませんでした")
             elif (today - newest).days > SITEMAP_MAX_AGE_DAYS:
-                out["problems"].append(f"{site}: sitemap の最新の日付が {newest}({(today - newest).days}日前)です。毎日の自動更新か公開が止まっている可能性があります")
+                out["problems"].append(f"{site}: {what}が {newest}({(today - newest).days}日前)です。毎日の自動更新か公開が止まっている可能性があります")
             else:
-                out["ok"].append(f"{site}: sitemap の最新の日付は {newest}")
+                out["ok"].append(f"{site}: {what}は {newest}")
         except OSError as e:
-            out["unverified"].append(f"{site}: sitemap.xml を読めませんでした({e})")
+            out["unverified"].append(f"{site}: {path} を読めませんでした({e})")
 
     try:
         newest = newest_japanese_date(get("https://yorokobu-present.com/picks/"))

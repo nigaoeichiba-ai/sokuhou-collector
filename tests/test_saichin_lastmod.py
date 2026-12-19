@@ -19,6 +19,11 @@ class SitemapLastmodTest(SiteFixture):
         self.assertIn("/", days)
         self.assertNotIn("/privacy/", days)
 
+    def test_a_title_change_of_a_prefecture_page_shows_in_lastmod(self):
+        days = self.dates()[1]
+        for path in ("/saitama/", "/hyogo/"):
+            self.assertGreaterEqual(days[path], "2026-12-19")
+
     def test_negative_one_date_for_every_page_is_reported(self):
         sitemap = "".join(f"<url><loc>https://saichin-sokuho.com/p{i}/</loc><lastmod>2026-12-18</lastmod></url>" for i in range(25))
         self.assertIn("すべて 2026-12-18", lastmod.same_day_problem(sitemap))

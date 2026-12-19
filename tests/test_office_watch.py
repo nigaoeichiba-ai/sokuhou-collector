@@ -20,10 +20,12 @@ def sitemap(day):
     return f"<urlset><url><loc>https://x/</loc><lastmod>{day}</lastmod></url></urlset>"
 
 
-def make_get(sitemap_day="2026-10-15", picks_day="2026年10月15日", top=GOOD_TOP, broken=()):
+def make_get(sitemap_day="2026-10-15", picks_day="2026年10月15日", top=GOOD_TOP, broken=(), as_of="2026-10-15"):
     def get(url, headers=None, tries=2):
         if any(b in url for b in broken):
             raise OSError("boom")
+        if url.endswith("/data/minimum-wage.json"):
+            return '{"as_of": "%s"}' % as_of
         if url.endswith("/sitemap.xml"):
             return sitemap(sitemap_day)
         if url.endswith("/picks/"):
@@ -44,6 +46,15 @@ class OfficeWatchTest(unittest.TestCase):
     def test_stale_sitemap_is_a_problem(self):
         r = w.check(NOW, get=make_get(sitemap_day="2026-10-10"), commits=HUMAN)
         self.assertTrue(any("sitemap" in p for p in r["problems"]))
+
+    def test_saichin_is_judged_by_the_data_date_not_by_lastmod(self):
+        old = w.check(NOW, get=make_get(as_of="2026-10-10"), commits=HUMAN)
+        self.assertEqual([p.split(":")[0] for p in old["problems"]], ["saichin-sokuho.com"])
+
+        def get(url, headers=None, tries=2):       # an old lastmod of saichin alone is not a problem
+            day = "2026-10-01" if url == "https://saichin-sokuho.com/sitemap.xml" else "2026-10-15"
+            return make_get(sitemap_day=day)(url)
+        self.assertEqual(w.check(NOW, get=get, commits=HUMAN)["problems"], [])
 
     def test_stale_picks_page_means_pc_stopped(self):
         r = w.check(NOW, get=make_get(picks_day="2026年10月12日"), commits=HUMAN)
@@ -67,7 +78,7 @@ class OfficeWatchTest(unittest.TestCase):
         self.assertEqual(len([p for p in r["problems"] if "h1" in p]), 4)
 
     def test_unreadable_things_are_never_counted_as_fine(self):
-        r = w.check(NOW, get=make_get(broken=("/sitemap.xml", "/picks/")), commits=None)
+        r = w.check(NOW, get=make_get(broken=("/sitemap.xml", "/minimum-wage.json", "/picks/")), commits=None)
         self.assertEqual(r["problems"], [])
         self.assertEqual(len(r["unverified"]), 6)  # 4 sitemaps + picks + commit list
 

@@ -22,6 +22,8 @@ CHANGED = {
     "year": "2026-12-07",      # /history/<年度>/
     "/guide/what-is/": "2026-12-17",
     "/guide/below/": "2026-12-07",
+    "/saitama/": "2026-12-19",   # 題を金額先頭にした試行
+    "/hyogo/": "2026-12-19",     # テスト: test_saichin_lastmod
 }
 DATA_FY = 2026   # CHANGED の日付を決めたときの、最新の年度
 
@@ -39,7 +41,7 @@ def own_dates(d: dict) -> dict[str, str]:
         day = max(CHANGED["pref"], eff) if eff <= today else CHANGED["pref"]
         if r["history"][-1]["fy"] > DATA_FY:   # 新しい年度の額が入った: 取得日がいちばん確かな日
             day = today
-        out[f"/{r['slug']}/"] = day
+        out[f"/{r['slug']}/"] = max(day, CHANGED.get(f"/{r['slug']}/", ""))
         out[f"/area/{r['region_slug']}/"] = CHANGED["area"]
     for h in d["rows"][0]["history"]:
         out[f"/history/{h['fy']}/"] = CHANGED["year"]
