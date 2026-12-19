@@ -649,6 +649,37 @@ LINK_ADS.update({
 })
 
 
+# 2026-12-19: food at 1000 yen a day, take-home 220k, how long 5 million yen lasts.
+LINK_ADS.update({
+    "case-food-1000yen-per-day": (
+        ("1週間7000円の分け方",
+         "1週間の食費を書き出すには、紙の家計簿も使えます。食費を週ごとに合計できる欄があるかを見て選んでください。",
+         (_KAKEIBO,)),
+        ("続かないときに見直すところ",
+         "家計全体の割り振りは、お金の入門書でも調べられます。目次に支出の配分の説明があるかを見て選んでください。",
+         (_BOOK,)),
+    ),
+    "case-takehome-220k-living": (
+        ("きついと感じたときに動かす費目",
+         "費目ごとの支出を1か月書き出すには、紙の家計簿も使えます。費目を自分で足せる欄があるかを見て選んでください。",
+         (_KAKEIBO,)),
+    ),
+    "case-savings-5million-years": (
+        ("急な出費の分を分けて計算する",
+         "使うお金と残すお金の分け方は、お金の入門書でも調べられます。目次に貯金の分け方の説明があるかを見て選んでください。",
+         (_BOOK,)),
+        ("取り崩す前に書き出す支出",
+         "毎月と年払いの支出を書き出すには、紙の家計簿も使えます。年払いを書く欄があるかを見て選んでください。",
+         (_KAKEIBO,)),
+    ),
+})
+AT_ADS["case-takehome-220k-living"] = (
+    ("きついと感じたときに動かす費目", "0100q7ix00p3as", _LINE),
+    ("引っ越す前に確かめる費用", "0100q8vc00p3as",
+     "引っ越しの費用は、荷物の量と時期で変わります。部屋の候補が決まったら、手配の方法と料金を確認してください。"),
+)
+
+
 def link_box(lead, links):
     items = "".join(f"<li>{link}</li>" for link in links)
     return f'<aside class="ad-box" aria-label="広告"><p class="ad-label">PR（広告）</p><p>{escape(lead)}</p><ul>{items}</ul></aside>'

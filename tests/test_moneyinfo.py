@@ -185,9 +185,9 @@ class MoneyinfoBuildTest(unittest.TestCase):
         import case_articles
         soft = ("case-year-end-expenses", "case-hobby-side-income", "case-side-job-tax-return", "case-side-job-employer-notice")
         where = {"4BGSTF+247PXE+4JGQ+BZ8OY": soft, "4BGSTF+201OOY+35XE+5YJRM": soft,
-                 "0100q8vc00p3as": ("case-first-living", "case-marriage-new-life", "case-university-living-cost", "case-moving-cost-saving", "case-cohabitation-cost-split", "case-rent-ratio-takehome", "case-takehome-250k-living", "case-two-person-living-cost", "case-takehome-300k-living", "case-takehome-180k-living"),
+                 "0100q8vc00p3as": ("case-first-living", "case-marriage-new-life", "case-university-living-cost", "case-moving-cost-saving", "case-cohabitation-cost-split", "case-rent-ratio-takehome", "case-takehome-250k-living", "case-two-person-living-cost", "case-takehome-300k-living", "case-takehome-180k-living", "case-takehome-220k-living"),
                  "0100q7ix00p3as": ("case-first-living", "case-income-plus-1million", "case-household-check-50s",
-                                   "case-family4-saving", "case-single-living-saving", "case-saving-1million-yearly", "case-fixed-cost-review", "case-moving-cost-saving", "case-takehome-200k-living", "case-cohabitation-cost-split", "case-takehome-150k-living", "case-saving-without-bonus", "case-takehome-250k-living", "case-two-person-living-cost", "case-takehome-300k-living", "case-takehome-180k-living")}
+                                   "case-family4-saving", "case-single-living-saving", "case-saving-1million-yearly", "case-fixed-cost-review", "case-moving-cost-saving", "case-takehome-200k-living", "case-cohabitation-cost-split", "case-takehome-150k-living", "case-saving-without-bonus", "case-takehome-250k-living", "case-two-person-living-cost", "case-takehome-300k-living", "case-takehome-180k-living", "case-takehome-220k-living")}
         self.assertEqual(set(case_articles.ISSUED), set(where))
         for key, slug in where.items():
             for p in self.rel.rglob("*.html"):
@@ -436,7 +436,7 @@ class ConsultArticlesTest(unittest.TestCase):
                   "case-two-person-living-cost": ("285,000円", 3),
                   "case-takehome-300k-living": ("768,000円", 3), "case-takehome-180k-living": ("120,000円", 3),
                   "case-savings-10million-years": ("10,080,000円", 2),
-                  "case-subscription-review": ("111,360円", 2), "case-allowance-ratio-takehome": ("61,000円", 2), "case-special-expense-annual": ("35,834円", 2)}
+                  "case-subscription-review": ("111,360円", 2), "case-allowance-ratio-takehome": ("61,000円", 2), "case-special-expense-annual": ("35,834円", 2), "case-food-1000yen-per-day": ("30,000円", 2), "case-takehome-220k-living": ("129,000円", 3), "case-savings-5million-years": ("33か月", 2)}
         for slug, (needle, boxes) in wanted.items():
             page = self.page(slug)
             self.assertIn(needle, page, slug)
