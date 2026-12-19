@@ -547,10 +547,20 @@ def pref_page(d: dict, r: dict, cfg: dict, preview: bool) -> str:
 </nav>"""
     return finish(layout(
         cfg, preview, path=f"/{r['slug']}/",
-        title=f"{r['name']}の最低賃金 推移グラフと一覧 {r['long'][0]['label']}〜{d['label']}({yen(r['amount'])})",
+        title=pref_title(d, r),
         description=f"{r['name']}の最低賃金の推移を、{r['long'][0]['label']}から{r['long'][-1]['label']}まで{len(r['long'])}年度分、一覧表とグラフで掲載。{d['label']}は{yen(r['amount'])}(+{r['raise']}円)、発効日は{jp_date(r['effective_date'])}。上がり率・全国加重平均との差・順位も載せています。",
         body=body,
     ), d)
+
+
+# 2026-12-19: trial on two pages with many impressions and no clicks (the amount first, so that a phone shows it); compare in Search Console before widening
+AMOUNT_FIRST_TITLES = {"saitama", "hyogo"}
+
+
+def pref_title(d: dict, r: dict) -> str:
+    if r["slug"] in AMOUNT_FIRST_TITLES:
+        return f"{r['name']}の最低賃金は{yen(r['amount'])}({d['label']})｜{r['long'][0]['label']}からの推移"
+    return f"{r['name']}の最低賃金 推移グラフと一覧 {r['long'][0]['label']}〜{d['label']}({yen(r['amount'])})"
 
 
 def area_hub_page(d: dict, cfg: dict, preview: bool) -> str:
@@ -917,7 +927,7 @@ def cite_page(d: dict, cfg: dict, preview: bool) -> str:
 <h2>数字の出どころ</h2>
 <ul>
 <li>各都道府県の最低賃金と発効日、全国加重平均: 厚生労働省「地域別最低賃金の全国一覧」の、「平成14年度から令和8年度までの地域別最低賃金改定状況」(Excel)。</li>
-<li>昭和52〜平成13年度の各都道府県の額と、昭和53年度からの全国加重平均(各都道府県のページと推移のページに載せています): 同省の審議会資料(2003年)「地域別最低賃金に関するデータ(時間額)」。平成14年度と平成15年度の額は、上の「全国一覧」と47都道府県すべてで一致することを、ページを作るたびに確かめています。</li>
+<li>昭和52〜平成13年度の各都道府県の額と、昭和53年度からの全国加重平均: 同省の審議会資料(2003年)「地域別最低賃金に関するデータ(時間額)」。この額は各都道府県のページと推移のページに載せています。平成14年度と平成15年度の額は、上の「全国一覧」と47都道府県すべてで一致することを、ページを作るたびに確かめています。</li>
 <li>平均賃金との比べ方(賃金の実態のページ): 厚生労働省「賃金構造基本統計調査」(政府統計の総合窓口 e-Stat)。</li>
 <li>最低賃金の対象になる賃金の決まり: 最低賃金法と、厚生労働省の最低賃金制度の説明。</li>
 </ul>
