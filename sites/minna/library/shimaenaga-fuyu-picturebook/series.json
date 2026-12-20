@@ -1,0 +1,232 @@
+{
+ "added": "2026-12-20",
+ "slug": "shimaenaga-fuyu-picturebook",
+ "title": "シマエナガの冬と寒中見舞いのイラスト",
+ "genre": "shimaenaga",
+ "touch": "picturebook",
+ "lead": "赤いマフラーと青いマフラーを着けたシマエナガ2羽を描いた、背景が透明のPNG素材12点セットです。文字は入っておらず、寒中見舞いや冬のおたより、掲示物などに配置できます。",
+ "tags": [
+  "シマエナガ",
+  "冬",
+  "寒中見舞い",
+  "雪",
+  "鳥",
+  "絵本風",
+  "おたより",
+  "はがき"
+ ],
+ "subject": "",
+ "season": {
+  "from": "12-01",
+  "to": "02-10"
+ },
+ "planned": 12,
+ "items": [
+  {
+   "id": "shimaenaga-fuyu-picturebook-yukidaruma",
+   "file": "shimaenaga-fuyu-picturebook-yukidaruma.webp",
+   "title": "雪だるまを作るシマエナガ",
+   "desc": "雪だるまを作るシマエナガの絵本風イラストです。",
+   "tags": [
+    "シマエナガ",
+    "冬",
+    "寒中見舞い",
+    "雪",
+    "シマエナガの冬と寒中見舞いのイラスト",
+    "雪だるまを作るシマエナガ",
+    "絵本風"
+   ],
+   "w": 510,
+   "h": 340
+  },
+  {
+   "id": "shimaenaga-fuyu-picturebook-kotatsu",
+   "file": "shimaenaga-fuyu-picturebook-kotatsu.webp",
+   "title": "こたつとみかんのシマエナガ",
+   "desc": "こたつとみかんのシマエナガの絵本風イラストです。",
+   "tags": [
+    "シマエナガ",
+    "冬",
+    "寒中見舞い",
+    "雪",
+    "シマエナガの冬と寒中見舞いのイラスト",
+    "こたつとみかんのシマエナガ",
+    "絵本風"
+   ],
+   "w": 491,
+   "h": 376
+  },
+  {
+   "id": "shimaenaga-fuyu-picturebook-cocoa",
+   "file": "shimaenaga-fuyu-picturebook-cocoa.webp",
+   "title": "温かい飲み物のシマエナガ",
+   "desc": "温かい飲み物のシマエナガの絵本風イラストです。",
+   "tags": [
+    "シマエナガ",
+    "冬",
+    "寒中見舞い",
+    "雪",
+    "シマエナガの冬と寒中見舞いのイラスト",
+    "温かい飲み物のシマエナガ",
+    "絵本風"
+   ],
+   "w": 412,
+   "h": 369
+  },
+  {
+   "id": "shimaenaga-fuyu-picturebook-sori",
+   "file": "shimaenaga-fuyu-picturebook-sori.webp",
+   "title": "そりで遊ぶシマエナガ",
+   "desc": "そりで遊ぶシマエナガの絵本風イラストです。",
+   "tags": [
+    "シマエナガ",
+    "冬",
+    "寒中見舞い",
+    "雪",
+    "シマエナガの冬と寒中見舞いのイラスト",
+    "そりで遊ぶシマエナガ",
+    "絵本風"
+   ],
+   "w": 503,
+   "h": 414
+  },
+  {
+   "id": "shimaenaga-fuyu-picturebook-mafuraa",
+   "file": "shimaenaga-fuyu-picturebook-mafuraa.webp",
+   "title": "長いマフラーを分け合うシマエナガ",
+   "desc": "長いマフラーを分け合うシマエナガの絵本風イラストです。",
+   "tags": [
+    "シマエナガ",
+    "冬",
+    "寒中見舞い",
+    "雪",
+    "シマエナガの冬と寒中見舞いのイラスト",
+    "長いマフラーを分け合うシマエナガ",
+    "絵本風"
+   ],
+   "w": 501,
+   "h": 317
+  },
+  {
+   "id": "shimaenaga-fuyu-picturebook-tsubaki",
+   "file": "shimaenaga-fuyu-picturebook-tsubaki.webp",
+   "title": "椿の枝のシマエナガ",
+   "desc": "椿の枝のシマエナガの絵本風イラストです。",
+   "tags": [
+    "シマエナガ",
+    "冬",
+    "寒中見舞い",
+    "雪",
+    "シマエナガの冬と寒中見舞いのイラスト",
+    "椿の枝のシマエナガ",
+    "絵本風"
+   ],
+   "w": 504,
+   "h": 408
+  },
+  {
+   "id": "shimaenaga-fuyu-picturebook-nanten",
+   "file": "shimaenaga-fuyu-picturebook-nanten.webp",
+   "title": "南天とシマエナガ",
+   "desc": "南天とシマエナガの絵本風イラストです。",
+   "tags": [
+    "シマエナガ",
+    "冬",
+    "寒中見舞い",
+    "雪",
+    "シマエナガの冬と寒中見舞いのイラスト",
+    "南天とシマエナガ",
+    "絵本風"
+   ],
+   "w": 467,
+   "h": 385
+  },
+  {
+   "id": "shimaenaga-fuyu-picturebook-ume",
+   "file": "shimaenaga-fuyu-picturebook-ume.webp",
+   "title": "梅のつぼみとシマエナガ",
+   "desc": "梅のつぼみとシマエナガの絵本風イラストです。",
+   "tags": [
+    "シマエナガ",
+    "冬",
+    "寒中見舞い",
+    "雪",
+    "シマエナガの冬と寒中見舞いのイラスト",
+    "梅のつぼみとシマエナガ",
+    "絵本風"
+   ],
+   "w": 495,
+   "h": 348
+  },
+  {
+   "id": "shimaenaga-fuyu-picturebook-yuki-usagi",
+   "file": "shimaenaga-fuyu-picturebook-yuki-usagi.webp",
+   "title": "雪うさぎとシマエナガ",
+   "desc": "雪うさぎとシマエナガの絵本風イラストです。",
+   "tags": [
+    "シマエナガ",
+    "冬",
+    "寒中見舞い",
+    "雪",
+    "シマエナガの冬と寒中見舞いのイラスト",
+    "雪うさぎとシマエナガ",
+    "絵本風"
+   ],
+   "w": 464,
+   "h": 344
+  },
+  {
+   "id": "shimaenaga-fuyu-picturebook-hagaki",
+   "file": "shimaenaga-fuyu-picturebook-hagaki.webp",
+   "title": "はがきを持つシマエナガ",
+   "desc": "はがきを持つシマエナガの絵本風イラストです。",
+   "tags": [
+    "シマエナガ",
+    "冬",
+    "寒中見舞い",
+    "雪",
+    "はがき",
+    "シマエナガの冬と寒中見舞いのイラスト",
+    "はがきを持つシマエナガ",
+    "絵本風"
+   ],
+   "w": 514,
+   "h": 319
+  },
+  {
+   "id": "shimaenaga-fuyu-picturebook-post",
+   "file": "shimaenaga-fuyu-picturebook-post.webp",
+   "title": "ポストとシマエナガ",
+   "desc": "ポストとシマエナガの絵本風イラストです。",
+   "tags": [
+    "シマエナガ",
+    "冬",
+    "寒中見舞い",
+    "雪",
+    "シマエナガの冬と寒中見舞いのイラスト",
+    "ポストとシマエナガ",
+    "絵本風"
+   ],
+   "w": 481,
+   "h": 471
+  },
+  {
+   "id": "shimaenaga-fuyu-picturebook-frame",
+   "file": "shimaenaga-fuyu-picturebook-frame.webp",
+   "title": "雪の結晶の枠とシマエナガ",
+   "desc": "雪の結晶の枠とシマエナガの絵本風イラストです。",
+   "tags": [
+    "シマエナガ",
+    "冬",
+    "寒中見舞い",
+    "雪",
+    "シマエナガの冬と寒中見舞いのイラスト",
+    "雪の結晶の枠とシマエナガ",
+    "絵本風"
+   ],
+   "w": 525,
+   "h": 464
+  }
+ ],
+ "search_title": "シマエナガの冬と寒中見舞いのイラスト12点｜無料・商用利用可"
+}

@@ -1,0 +1,39 @@
+{
+ "slug": "shimaenaga-fuyu-picturebook",
+ "title": "シマエナガの冬と寒中見舞いのイラスト",
+ "subject": "",
+ "genre": "shimaenaga",
+ "touch": "picturebook",
+ "title_fmt": "{ja}",
+ "lead": "赤いマフラーと青いマフラーを着けたシマエナガ2羽を描いた、背景が透明のPNG素材12点セットです。文字は入っておらず、寒中見舞いや冬のおたより、掲示物などに配置できます。",
+ "tags": [
+  "シマエナガ",
+  "冬",
+  "寒中見舞い",
+  "雪",
+  "鳥",
+  "絵本風",
+  "おたより",
+  "はがき"
+ ],
+ "subject_en": "The same two original mascot birds as in the reference image: very round, fluffy Japanese long-tailed tits (shima-enaga) with a CREAM-WHITE body (never pure white), grey wing tips, a long dark tail and small round dark eyes; one wears a RED muffler, the other a BLUE muffler. Redraw them in a children's picture-book style (do not copy the reference's sparkles, motion lines or yellow tail ribbons). Every white or cream thing (birds, snow, snowman, paper) is CREAM-tinted and has a closed, clearly darker warm-brown outline so it can be cut out from a pure white background. Each picture is one compact scene with all parts touching or very close together. No falling snow dots scattered around, no ground shadow, no letters, no numbers, no text, no logos.",
+ "season": {
+  "from": "12-01",
+  "to": "02-10"
+ },
+ "holes": ["frame"],
+ "items": [
+  ["yukidaruma", "雪だるまを作るシマエナガ", "both birds patting a small cream snowman that wears a tiny green bucket hat"],
+  ["kotatsu", "こたつとみかんのシマエナガ", "both birds snuggled in a small kotatsu table with a checked quilt, a mandarin orange on the table top"],
+  ["cocoa", "温かい飲み物のシマエナガ", "the red-muffler bird holding a warm mug of cocoa with a few small steam wisps attached to the mug"],
+  ["sori", "そりで遊ぶシマエナガ", "both birds riding together on a small wooden sled on a little mound of cream snow with an outline"],
+  ["mafuraa", "長いマフラーを分け合うシマエナガ", "both birds side by side, cuddled together with their muffler ends intertwined, eyes closed happily"],
+  ["tsubaki", "椿の枝のシマエナガ", "the red-muffler bird perched on a camellia branch with two red camellia flowers and dark green leaves"],
+  ["nanten", "南天とシマエナガ", "the blue-muffler bird perched on a nandina branch with clusters of red berries"],
+  ["ume", "梅のつぼみとシマエナガ", "both birds perched on a plum branch with a few pink blossoms and round buds"],
+  ["yuki-usagi", "雪うさぎとシマエナガ", "the blue-muffler bird next to a Japanese snow rabbit (cream snow body, green leaf ears, red berry eyes) on a small black tray"],
+  ["hagaki", "はがきを持つシマエナガ", "both birds holding one large blank cream postcard between them; the postcard has a small camellia flower in one corner and is otherwise empty"],
+  ["post", "ポストとシマエナガ", "the red-muffler bird perched on a red Japanese round post box capped with a little cream snow, the blue-muffler bird below holding a blank envelope"],
+  ["frame", "雪の結晶の枠とシマエナガ", "a horizontal wreath-like frame made of pale blue snowflakes and small green sprigs connected to each other, the two birds sitting at the bottom edge, the middle of the frame left completely empty"]
+ ]
+}
