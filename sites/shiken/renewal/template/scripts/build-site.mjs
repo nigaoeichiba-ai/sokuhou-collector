@@ -20,6 +20,7 @@ import {fillTsuikensa} from './tsuikensa.mjs';
 import {apacheConfig} from './apache-config.mjs';
 import {loadShikaku,shikakuMain,hubMain,homeSection,HUB} from './shikaku-pages.mjs';
 import {loadChugaku,chugakuMain,hubMain as chugakuHub,homeSection as chugakuHome,HUB as CHUB} from './chugaku-pages.mjs';
+import {loadKoukou,koukouMain,hubMain as koukouHub,homeSection as koukouHome,HUB as KHUB} from './koukou-pages.mjs';
 import {listedEdition} from '../dist/current-round.js';
 
 const run=promisify(execFile);
@@ -28,7 +29,7 @@ export const origin='https://shiken-nittei.com';
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function listFiles(dir,prefix=''){const files=[];for(const entry of await readdir(dir,{withFileTypes:true})){const rel=prefix+entry.name;if(entry.isDirectory())files.push(...await listFiles(path.join(dir,entry.name),rel+'/'));else files.push(rel);}return files.sort();}
-async function sourceRevision(){const files={};for(const f of await listFiles(path.join(rootDir,'dist')))files['dist/'+f]=sha(await readFile(path.join(rootDir,'dist',f)));for(const f of await listFiles(path.join(rootDir,'legacy')))files['legacy/'+f]=sha(await readFile(path.join(rootDir,'legacy',f)));for(const f of await listFiles(path.join(rootDir,'shikaku')).catch(()=>[]))files['shikaku/'+f]=sha(await readFile(path.join(rootDir,'shikaku',f)));for(const f of await listFiles(path.join(rootDir,'chugaku')).catch(()=>[]))files['chugaku/'+f]=sha(await readFile(path.join(rootDir,'chugaku',f)));for(const f of ['scripts/shikaku-pages.mjs','scripts/chugaku-pages.mjs','scripts/build-site.mjs','scripts/render-pages.mjs','scripts/legacy-pages.mjs','scripts/tsuikensa.mjs','scripts/apache-config.mjs','package-lock.json'])files[f]=sha(await readFile(path.join(rootDir,f)));return digest(files);}
+async function sourceRevision(){const files={};for(const f of await listFiles(path.join(rootDir,'dist')))files['dist/'+f]=sha(await readFile(path.join(rootDir,'dist',f)));for(const f of await listFiles(path.join(rootDir,'legacy')))files['legacy/'+f]=sha(await readFile(path.join(rootDir,'legacy',f)));for(const f of await listFiles(path.join(rootDir,'shikaku')).catch(()=>[]))files['shikaku/'+f]=sha(await readFile(path.join(rootDir,'shikaku',f)));for(const f of await listFiles(path.join(rootDir,'chugaku')).catch(()=>[]))files['chugaku/'+f]=sha(await readFile(path.join(rootDir,'chugaku',f)));for(const f of await listFiles(path.join(rootDir,'koukou')).catch(()=>[]))files['koukou/'+f]=sha(await readFile(path.join(rootDir,'koukou',f)));for(const f of ['scripts/shikaku-pages.mjs','scripts/chugaku-pages.mjs','scripts/koukou-pages.mjs','scripts/build-site.mjs','scripts/render-pages.mjs','scripts/legacy-pages.mjs','scripts/tsuikensa.mjs','scripts/apache-config.mjs','package-lock.json'])files[f]=sha(await readFile(path.join(rootDir,f)));return digest(files);}
 
 // exam id -> the newest 4 indexable articles whose "ids:" related list names it
 export function articlesByExam(legacy,pageConfig){
@@ -84,6 +85,12 @@ export async function buildSite(out){
   wrap(chugakuHub({all:chugaku,prefix}),{pathname:'/chugaku/',title:CHUB.title,description:CHUB.description,h1:CHUB.h1});
   for(const d of Object.values(chugaku))wrap(chugakuMain({d,all:chugaku,prefix}),{pathname:`/chugaku/${d.slug}/`,title:d.title,description:d.description,kind:'article',h1:d.h1,published:d.published,modified:d.checked});
  }
+ // one page per high school exam (koukou/<slug>.json) and their list
+ const koukou=await loadKoukou(root);
+ if(Object.keys(koukou).length){
+  wrap(koukouHub({all:koukou,prefix}),{pathname:'/koukou/',title:KHUB.title,description:KHUB.description,h1:KHUB.h1});
+  for(const d of Object.values(koukou))wrap(koukouMain({d,all:koukou,prefix}),{pathname:`/koukou/${d.slug}/`,title:d.title,description:d.description,kind:'article',h1:d.h1,published:d.published,modified:d.checked});
+ }
  for(const key of ['about','contact','privacy','thanks']){const p=siteWide[key];wrap(siteWideMain(key,prefix),{pathname:key==='thanks'?'/contact/thanks.html':`/${key}/`,title:p.title,description:p.description,noindex:p.noindex});}
  // ---- every page: title, description, robots, canonical, social tags, structured data ----------------------------------------
  const sitemap=[];const checked=Object.fromEntries(registry.exams.map(e=>[e.id,registry.meta[e.id].checkedAt]));
@@ -108,9 +115,10 @@ export async function buildSite(out){
    // six, or every article of the newest day when there are more (no page of that day is left off the top page)
    const recent=dated.slice(0,Math.max(6,dated.filter(([,d])=>d.published===dated[0][1].published).length));
    if(recent.length)document.querySelector('#catalog-section')?.insertAdjacentHTML('beforebegin',`<section id="new-articles" class="catalog-section" aria-labelledby="new-articles-heading"><div class="section-heading"><h2 id="new-articles-heading">新しい特集</h2><a class="text-link" href="/yomimono/">特集の一覧 ›</a></div><div class="catalog-cards">${recent.map(([slug,d])=>`<a href="/${slug}/"><span>${escape(d.published.replace(/^(\d+)-0?(\d+)-0?(\d+)$/,'$1年$2月$3日'))}</span><strong>${escape(d.h1)}</strong><b>›</b></a>`).join('')}</div></section>`);}
-  if(p.pathname==='/')document.querySelector('#catalog-section')?.insertAdjacentHTML('beforebegin',homeSection(shikaku)+chugakuHome(chugaku,today));
+  if(p.pathname==='/')document.querySelector('#catalog-section')?.insertAdjacentHTML('beforebegin',homeSection(shikaku)+chugakuHome(chugaku,today)+koukouHome(koukou,today));
   // the lists a reader starts from also lead to the qualification pages
   if(Object.keys(chugaku).length&&['/schedule/','/yomimono/'].includes(p.pathname))document.querySelector('main article')?.insertAdjacentHTML('beforeend','<section class="ed-section"><h2>中学入試の学校別の日程</h2><p><a href="/chugaku/">学校ごとの出願期間・試験日・受験料を読む</a></p></section>');
+  if(Object.keys(koukou).length&&['/schedule/','/yomimono/'].includes(p.pathname))document.querySelector('main article')?.insertAdjacentHTML('beforeend','<section class="ed-section"><h2>高校入試の学校別の日程</h2><p><a href="/koukou/">学校ごとの出願期間・試験日・受験料を読む</a></p></section>');
   if(Object.keys(shikaku).length&&['/schedule/','/yomimono/'].includes(p.pathname))document.querySelector('main article')?.insertAdjacentHTML('beforeend','<section class="ed-section"><h2>資格ごとのくわしい案内</h2><p><a href="/shikaku/">資格の一覧から、日程・費用・仕事への生かし方を読む</a></p></section>');
   const shells={};for(const sid of ['home-page','guide-page','exam-page']){const element=document.getElementById(sid);if(element?.hasAttribute('hidden')&&element.innerHTML){shells[sid]=element.innerHTML;element.innerHTML='';}}
   if(Object.keys(shells).length){const script=document.createElement('script');script.type='application/json';script.id='page-shells';script.textContent=JSON.stringify(shells).replaceAll('<','\\u003c');document.body.appendChild(script);}
