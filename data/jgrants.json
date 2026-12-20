@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-18T21:20:08.660960+00:00",
+ "fetched_at": "2026-12-20T21:18:53.143548+00:00",
  "source": "https://api.jgrants-portal.go.jp/exp/v1/public/subsidies",
  "subsidies": [
   {
@@ -133,18 +133,6 @@
    "target_area_search": "東京都",
    "target_number_of_employees": "従業員数の制約なし",
    "title": "令和６年度こどもDX推進に向けた医療機関等におけるマイナンバーカード利活用推進事業補助金"
-  },
-  {
-   "acceptance_end_datetime": "2028-09-01T14:59:00.000Z",
-   "acceptance_start_datetime": "2024-09-12T15:00:00.000Z",
-   "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ20000088TQ4MAM",
-   "id": "a0WJ20000088TQ4MAM",
-   "institution_name": null,
-   "name": "S-00005298",
-   "subsidy_max_limit": 3000000,
-   "target_area_search": "東京都",
-   "target_number_of_employees": "300名以下",
-   "title": "令和6年度【2年目申請用】ES（社員満足度）向上による若手人材確保・定着事業助成金"
   },
   {
    "acceptance_end_datetime": "2026-12-28T14:59:00.000Z",
@@ -1599,5 +1587,5 @@
    "title": "【農産園芸課向け】都城市農業資材等価格高騰緊急支援事業費補助金（令和８年度）"
   }
  ],
- "total": 133
+ "total": 132
 }
