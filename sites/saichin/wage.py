@@ -61,8 +61,10 @@ def view(wage: dict, d: dict) -> dict:
             "hours": w["scheduled_hours"], "hourly": hr, "annual": annual(w["total_cash_k"], w["bonus_k"]),
             "min_then": h["amount"], "min_then_label": h["label"], "min_then_fy": h["fy"],
             "ratio": h["amount"] / hr,
+            "gap_k": round(w["male"]["scheduled_pay_k"] - w["female"]["scheduled_pay_k"], 1),
+            "female_share": w["female"]["scheduled_pay_k"] / w["male"]["scheduled_pay_k"],
         }
-    for key, field in (("pay_rank", "pay_k"), ("hourly_rank", "hourly"), ("annual_rank", "annual"), ("ratio_rank", "ratio")):
+    for key, field in (("pay_rank", "pay_k"), ("hourly_rank", "hourly"), ("annual_rank", "annual"), ("ratio_rank", "ratio"), ("gap_rank", "gap_k")):
         ranks = _rank({n: v[field] for n, v in rows.items()})
         for n, v in rows.items():
             v[key] = ranks[n]
@@ -78,6 +80,8 @@ def view(wage: dict, d: dict) -> dict:
         "pay_k": n["scheduled_pay_k"], "male_k": n["male"]["scheduled_pay_k"], "female_k": n["female"]["scheduled_pay_k"],
         "hours": n["scheduled_hours"], "hourly": hr, "annual": annual(n["total_cash_k"], n["bonus_k"]),
         "min_then": round(avg_by_fy[fy_then]), "ratio": round(avg_by_fy[fy_then]) / hr,
+        "gap_k": round(n["male"]["scheduled_pay_k"] - n["female"]["scheduled_pay_k"], 1),
+        "female_share": n["female"]["scheduled_pay_k"] / n["male"]["scheduled_pay_k"],
     }
     return {"year_label": wage["year_label"], "year": year, "min_then_label": next(iter(rows.values()))["min_then_label"],
             "rows": rows, "national": national, "source_page": wage.get("source_page") or SOURCE_PAGE}

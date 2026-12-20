@@ -124,7 +124,7 @@ class WagePagesTest(unittest.TestCase):
         return (self.out / rel).read_text(encoding="utf-8")
 
     def test_new_pages_exist_and_are_in_the_sitemap(self):
-        for kind in ("wage", "ratio"):
+        for kind in ("wage", "ratio", "gender"):
             self.assertIn(f"ranking/{kind}/index.html", self.files)
             self.assertIn(f"https://saichin-sokuho.com/ranking/{kind}/", self.read("sitemap.xml"))
 
@@ -135,9 +135,9 @@ class WagePagesTest(unittest.TestCase):
         self.assertNotIn("/ranking/wage/", (self.plain / "ranking" / "high" / "index.html").read_text(encoding="utf-8"))
 
     def test_every_ranking_page_has_all_tabs_when_wage_is_present(self):
-        for kind in ("high", "low", "raise", "wage", "ratio"):
+        for kind in ("high", "low", "raise", "wage", "ratio", "gender"):
             html = self.read(f"ranking/{kind}/index.html")
-            for k in ("high", "low", "raise", "wage", "ratio"):
+            for k in ("high", "low", "raise", "wage", "ratio", "gender"):
                 self.assertIn(f'href="/ranking/{k}/"', html, (kind, k))
             self.assertEqual(html.count('class="on"'), 1, kind)
 
@@ -155,6 +155,21 @@ class WagePagesTest(unittest.TestCase):
         pcts = [float(x) for x in re.findall(r'<td>(\d+\.\d)%</td>', html)]
         self.assertEqual(len(pcts), 47)
         self.assertEqual(pcts, sorted(pcts, reverse=True))
+
+    def test_gender_gap_ranking_matches_the_source_figures(self):
+        html = self.read("ranking/gender/index.html")
+        raw = {p["name"]: p for p in wage_raw()["prefectures"]}
+        rows = re.findall(r'<tr><td class="rk">(\d+)</td><td><a href="/[a-z]+/">([^<]+)</a></td><td>(-?[\d.]+)万円</td><td>([\d.]+)万円</td><td>([\d.]+)万円</td><td>([\d.]+)%</td></tr>', html)
+        self.assertEqual(len(rows), 47)
+        gaps = [float(r[2]) for r in rows]
+        self.assertEqual(gaps, sorted(gaps, reverse=True))
+        for rank, name, gap, male, female, share in rows:
+            m, f = raw[name]["male"]["scheduled_pay_k"], raw[name]["female"]["scheduled_pay_k"]
+            self.assertAlmostEqual(float(gap), (m - f) / 10, delta=0.051, msg=name)
+            self.assertEqual(male, f"{m / 10:.1f}")
+            self.assertEqual(female, f"{f / 10:.1f}")
+            self.assertEqual(share, f"{f / m * 100:.1f}")
+        self.assertIn("同じ仕事での賃金差を表す数字ではありません", html)
 
     def test_prefecture_page_section(self):
         html = self.read("tokyo/index.html")

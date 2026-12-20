@@ -625,6 +625,7 @@ def area_page(d: dict, slug: str, rname: str, shorts: list[str], cfg: dict, prev
 WAGE_RANKINGS = {
     "wage": ("平均賃金の高い順", "平均賃金(時給換算)が高い順"),
     "ratio": ("最低賃金の比率順", "最低賃金が平均賃金に近い順"),
+    "gender": ("男女の賃金差の大きい順", "男女の所定内給与の差が大きい順"),
 }
 
 
@@ -667,8 +668,8 @@ def wage_notes(d: dict) -> str:
 def wage_ranking_page(d: dict, kind: str, cfg: dict, preview: bool) -> str:
     w = d["wage"]
     short, long_ = WAGE_RANKINGS[kind]
-    field = {"wage": "hourly", "ratio": "ratio"}[kind]
-    rank_key = {"wage": "hourly_rank", "ratio": "ratio_rank"}[kind]
+    field = {"wage": "hourly", "ratio": "ratio", "gender": "gap_k"}[kind]
+    rank_key = {"wage": "hourly_rank", "ratio": "ratio_rank", "gender": "gap_rank"}[kind]
     by_slug = {r["name"]: r for r in d["rows"]}
     ordered = sorted(w["rows"].items(), key=lambda kv: (-kv[1][field], kv[0]))
     if kind == "wage":
@@ -678,6 +679,15 @@ def wage_ranking_page(d: dict, kind: str, cfg: dict, preview: bool) -> str:
             f'<td>{v["pay_k"] / 10:.1f}万円</td><td>{man(v["annual"])}</td></tr>' for n, v in ordered)
         lead = (f"{w['year_label']}の賃金統計から、47都道府県を、平均賃金(月の所定内給与を所定内実労働時間で割った時給換算)が高い順に並べています。"
                 f"全国は{yen(w['national']['hourly'])}です。")
+    elif kind == "gender":
+        nat = w["national"]
+        head = "<th>順位</th><th>都道府県</th><th>男女の差(月)</th><th>男性</th><th>女性</th><th>女性は男性の</th>"
+        lines = "".join(
+            f'<tr><td class="rk">{v[rank_key]}</td><td><a href="/{by_slug[n]["slug"]}/">{esc(n)}</a></td><td>{v["gap_k"] / 10:.1f}万円</td>'
+            f'<td>{v["male_k"] / 10:.1f}万円</td><td>{v["female_k"] / 10:.1f}万円</td><td>{v["female_share"] * 100:.1f}%</td></tr>' for n, v in ordered)
+        lead = (f"{w['year_label']}の賃金統計から、一般労働者の6月の所定内給与(月額)について、男性と女性の差が大きい順に47都道府県を並べています。"
+                f"全国では、男性{nat['male_k'] / 10:.1f}万円、女性{nat['female_k'] / 10:.1f}万円で、差は{nat['gap_k'] / 10:.1f}万円(女性は男性の{nat['female_share'] * 100:.1f}%)です。"
+                "差には、年齢・勤続年数・働く業種や職種の違いも含まれます。同じ仕事での賃金差を表す数字ではありません。")
     else:
         head = (f"<th>順位</th><th>都道府県</th><th>最低賃金÷平均賃金</th><th>最低賃金({esc(w['min_then_label'])})</th><th>平均賃金(時給換算)</th>")
         lines = "".join(
