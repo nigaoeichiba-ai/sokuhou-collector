@@ -680,6 +680,32 @@ AT_ADS["case-takehome-220k-living"] = (
 )
 
 
+# 2026-12-20: 50,000 yen a month, short before payday, 2 million yen in a year.
+LINK_ADS.update({
+    "case-saving-50k-monthly": (
+        ("毎月5万円で貯まる額と目標までの期間",
+         "目標の額と使う時期を書き出したら、お金の扱い方は本で調べられます。目次に目的別の分け方の説明があるかを見て選んでください。",
+         (_BOOK,)),
+        ("毎月5万円を続ける分け方",
+         "分けた残りを費目ごとに記録するには、紙の家計簿も使えます。費目の欄を自分で決められるかを見て選んでください。",
+         (_KAKEIBO,)),
+    ),
+    "case-short-before-payday": (
+        ("次の給料日までを繰り返さない分け方",
+         "週の上限を書いて残りを追うには、紙の家計簿も使えます。週ごとに合計できる欄があるかを見て選んでください。",
+         (_KAKEIBO,)),
+    ),
+    "case-saving-2million-one-year": (
+        ("12か月の進め方と届かないときの直し方",
+         "毎月の貯金額と残高を記録するには、紙の家計簿も使えます。年間の推移を書く欄があるかを見て選んでください。",
+         (_KAKEIBO,)),
+    ),
+})
+AT_ADS["case-saving-2million-one-year"] = (
+    ("固定費と収入の両方で近づく", "0100q7ix00p3as", _LINE),
+)
+
+
 def link_box(lead, links):
     items = "".join(f"<li>{link}</li>" for link in links)
     return f'<aside class="ad-box" aria-label="広告"><p class="ad-label">PR（広告）</p><p>{escape(lead)}</p><ul>{items}</ul></aside>'
