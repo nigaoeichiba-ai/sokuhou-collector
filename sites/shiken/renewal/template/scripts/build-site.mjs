@@ -108,7 +108,7 @@ export async function buildSite(out){
    // six, or every article of the newest day when there are more (no page of that day is left off the top page)
    const recent=dated.slice(0,Math.max(6,dated.filter(([,d])=>d.published===dated[0][1].published).length));
    if(recent.length)document.querySelector('#catalog-section')?.insertAdjacentHTML('beforebegin',`<section id="new-articles" class="catalog-section" aria-labelledby="new-articles-heading"><div class="section-heading"><h2 id="new-articles-heading">新しい特集</h2><a class="text-link" href="/yomimono/">特集の一覧 ›</a></div><div class="catalog-cards">${recent.map(([slug,d])=>`<a href="/${slug}/"><span>${escape(d.published.replace(/^(\d+)-0?(\d+)-0?(\d+)$/,'$1年$2月$3日'))}</span><strong>${escape(d.h1)}</strong><b>›</b></a>`).join('')}</div></section>`);}
-  if(p.pathname==='/')document.querySelector('#catalog-section')?.insertAdjacentHTML('beforebegin',homeSection(shikaku)+chugakuHome(chugaku));
+  if(p.pathname==='/')document.querySelector('#catalog-section')?.insertAdjacentHTML('beforebegin',homeSection(shikaku)+chugakuHome(chugaku,today));
   // the lists a reader starts from also lead to the qualification pages
   if(Object.keys(chugaku).length&&['/schedule/','/yomimono/'].includes(p.pathname))document.querySelector('main article')?.insertAdjacentHTML('beforeend','<section class="ed-section"><h2>中学入試の学校別の日程</h2><p><a href="/chugaku/">学校ごとの出願期間・試験日・受験料を読む</a></p></section>');
   if(Object.keys(shikaku).length&&['/schedule/','/yomimono/'].includes(p.pathname))document.querySelector('main article')?.insertAdjacentHTML('beforeend','<section class="ed-section"><h2>資格ごとのくわしい案内</h2><p><a href="/shikaku/">資格の一覧から、日程・費用・仕事への生かし方を読む</a></p></section>');

@@ -43,9 +43,31 @@ export const HUB={
  h1:'中学入試の学校別の日程',
  description:'中学入試の出願期間、試験日、合格発表、受験料を、学校ごとにまとめています。学校が出した案内で確認できた内容だけを、確認した日つきで載せています。気になる学校を開くと、日程を順に読めます。'
 };
-export function homeSection(all){
+// The next day on which the school stops taking applications, read from its 出願期間 line.  A day that opens a period (…〜, …から) is not one.
+// A month without a year belongs to the school year of the day the page was checked (April to March).
+export function nextClosing(d,today){
+ const [cy,cm]=d.checked.split('-').map(Number),base=cm>=4?cy:cy-1;
+ const days=[];
+ for(const [label,value] of d.facts||[]){
+  if(!/^(出願期間|出願の締切|WEB出願|Web出願|願書.*受付|出願書類の(提出|受付))/.test(label))continue;
+  const text=String(value);let month=0,year=0;
+  for(const m of text.matchAll(/(?:(\d{4})年)?(?:(\d{1,2})月)?(\d{1,2})日(\([日月火水木金土・祝]+\))?/g)){
+   if(m[2]){month=Number(m[2]);year=m[1]?Number(m[1]):month>=4?base:base+1;}
+   else if(!month||!m[4])continue;
+   // a day followed by 〜 or から opens a period; "9時から16時" on one day is that day's opening hours, not a period
+   const rest=text.slice(m.index+m[0].length);
+   if(/^\s*(?:(?:午前|午後)?\d{1,2}(?:時(?:\d{1,2}分)?|:\d\d)|正午)?\s*(?:〜|～|から)(?!\s*(?:\d{1,2}(?:時|:)|正午))/.test(rest))continue;
+   days.push(`${year}-${String(month).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}`);
+  }
+ }
+ return days.filter(x=>x>=today).sort()[0]||null;
+}
+// The top page shows the schools whose applications close soonest; a school that takes no more applications is not shown.
+export function homeSection(all,today){
  const l=list(all);if(!l.length)return '';
- return `<section id="chugaku-pages" class="catalog-section" aria-labelledby="chugaku-pages-heading"><div class="section-heading"><h2 id="chugaku-pages-heading">中学入試の学校別の日程</h2><a class="text-link" href="/chugaku/">学校の一覧 ›</a></div><div class="catalog-cards">${l.slice(0,6).map(d=>`<a href="/chugaku/${d.slug}/"><span>${esc(d.pref)} · ${esc(d.kind)}</span><strong>${esc(d.h1)}</strong><b>›</b></a>`).join('')}</div></section>`;
+ const open=l.map(d=>({d,c:nextClosing(d,today)})).filter(x=>x.c).sort((a,b)=>a.c.localeCompare(b.c)||a.d.slug.localeCompare(b.d.slug)).slice(0,6);
+ const cardsHtml=open.map(({d,c})=>`<a href="/chugaku/${d.slug}/"><span>${esc(d.pref)} · 出願の締切 ${Number(c.slice(5,7))}月${Number(c.slice(8))}日</span><strong>${esc(d.h1)}</strong><b>›</b></a>`).join('');
+ return `<section id="chugaku-pages" class="catalog-section" aria-labelledby="chugaku-pages-heading"><div class="section-heading"><h2 id="chugaku-pages-heading">中学入試の締切が近い学校</h2><a class="text-link" href="/chugaku/">学校の一覧 ›</a></div>${cardsHtml?`<div class="catalog-cards">${cardsHtml}</div>`:''}</section>`;
 }
 export function chugakuMain({d,all,prefix}){
  const crumbs=[{name:'トップ',url:'/'},{name:'中学入試の日程',url:'/chugaku/'},{name:d.name,url:`/chugaku/${d.slug}/`}];

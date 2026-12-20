@@ -50,6 +50,25 @@ class Chugaku(unittest.TestCase):
             for w in ("確かめ", "分かります", "見ます"):
                 self.assertNotIn(w, text, slug)
 
+    def test_the_top_page_lists_the_schools_that_close_soonest_and_no_closed_one(self):
+        js = r"""
+import {pathToFileURL} from 'node:url';
+const m=await import(pathToFileURL(process.argv[1]));
+const s=(slug,v,label='出願期間')=>({slug,pref:'x',h1:slug,checked:'2026-12-20',facts:[[label,v]]});
+const all={a:s('later','2027年1月5日(火)まで'),b:s('closed','2026年12月1日(火)〜12月19日(土)'),c:s('soon','2026年12月1日(火)10時〜12月22日(火)17時'),
+ d:s('two','前期は2026年11月30日(月)正午〜12月18日(金)、後期は2027年1月25日(月)〜1月28日(木)'),e:s('oneday','2027年1月8日(金)9時から16時','出願の締切')};
+const html=m.homeSection(all,'2026-12-20');
+console.log(JSON.stringify([[...html.matchAll(/href="\/chugaku\/([a-z]+)\/"/g)].map(x=>x[1]),m.nextClosing(all.d,'2026-12-20'),m.nextClosing(all.b,'2026-12-20'),m.nextClosing(all.b,'2026-12-19')]));
+"""
+        r = subprocess.run(["node", "--input-type=module", "-e", js, str(TEMPLATE / "scripts" / "chugaku-pages.mjs")], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr[-800:])
+        order, two, closed, last_day = json.loads(r.stdout)
+        self.assertEqual(order, ["soon", "later", "oneday", "two"])
+        self.assertNotIn("closed", order)          # the negative case: a school that takes no more applications is left out
+        self.assertEqual(two, "2027-01-28")        # the day 1月25日 opens the second period and is not a closing day
+        self.assertIsNone(closed)
+        self.assertEqual(last_day, "2026-12-19")   # still open on its last day
+
     def test_the_built_site_has_pages_list_home_link_and_back_links(self):
         with tempfile.TemporaryDirectory() as tmp:
             r = subprocess.run(["python", str(ROOT / "sites" / "shiken" / "build.py"), "--release", "--out", tmp], capture_output=True, text=True, encoding="utf-8")
