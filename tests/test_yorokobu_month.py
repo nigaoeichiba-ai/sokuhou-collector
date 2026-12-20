@@ -111,3 +111,16 @@ class MonthReadsTest(unittest.TestCase):
         c = content.load()
         self.assertTrue(set(build.THEME_MONTHS) <= {t["slug"] for t in c["themes"]})
         self.assertTrue(set(build.ARTICLE_MONTHS) <= {a["slug"] for a in c["articles"]})
+
+    def test_every_season_theme_has_a_month_or_is_listed_as_left_out(self):
+        c = content.load()
+        season = {t["slug"] for t in c["themes"] if t.get("group") == "season"}
+        missing = season - set(build.THEME_MONTHS) - build.SEASON_THEMES_WITHOUT_MONTH
+        self.assertEqual(missing, set(), "season themes with no month: add them to THEME_MONTHS (or to SEASON_THEMES_WITHOUT_MONTH)")
+        self.assertTrue(build.SEASON_THEMES_WITHOUT_MONTH <= season)
+        self.assertFalse(build.SEASON_THEMES_WITHOUT_MONTH & set(build.THEME_MONTHS))
+
+    def test_the_check_catches_a_season_theme_without_a_month(self):
+        season = {"rainy-season-care", "brand-new-season-theme"}
+        missing = season - set(build.THEME_MONTHS) - build.SEASON_THEMES_WITHOUT_MONTH
+        self.assertEqual(missing, {"brand-new-season-theme"})

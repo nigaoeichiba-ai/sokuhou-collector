@@ -72,7 +72,14 @@ THEME_MONTHS = {
     "rainy-season-care": (6, 7), "typhoon-ready": (8, 9, 10), "pollen-season-outing": (2, 3, 4), "summer-carry-light": (7, 8, 9),
     "night-walk-return": (11, 12, 1), "desk-cold-hands": (12, 1, 2), "closet-humidity-care": (6, 7), "dry-room-winter": (12, 1, 2),
     "cold-drink-dry-desk": (7, 8, 9), "snowy-entry-reset": (12, 1, 2), "rainy-dog-walk": (6, 7),
+    "winter-windowsill-plants": (12, 1, 2), "frosty-car-morning": (12, 1, 2), "snow-shoveling-morning": (12, 1, 2),
+    "winter-glove-home-base": (12, 1, 2), "gloves-on-winter-errands": (12, 1, 2), "doorway-draft-winter": (12, 1, 2),
+    "frozen-water-pipe-prep": (12, 1, 2), "winter-coat-static-care": (12, 1, 2), "cane-umbrella-rainy-day": (6, 7),
+    "rainy-car-umbrella-space": (6, 7), "sudden-rain-laundry-rescue": (6, 7), "autumn-leaf-cleanup": (10, 11),
+    "summer-balcony-plant-shade": (7, 8), "west-facing-room-summer": (7, 8),
 }
+# season-group themes whose month is not clear from the title, so they are left off the month pages on purpose
+SEASON_THEMES_WITHOUT_MONTH = {"windy-balcony-laundry", "seasonal-decoration-storage", "balcony-slippers-weather"}
 ARTICLE_MONTHS = {
     "storm-readiness-gift": (8, 9, 10), "retirement-sendoff-gift-light": (2, 3), "teacher-lesson-thanks-gift": (3,),
     "adult-exam-support-gift": (1, 2), "new-neighbor-greeting-gift": (3, 4),
