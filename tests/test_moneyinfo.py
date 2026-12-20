@@ -185,7 +185,7 @@ class MoneyinfoBuildTest(unittest.TestCase):
         import case_articles
         soft = ("case-year-end-expenses", "case-hobby-side-income", "case-side-job-tax-return", "case-side-job-employer-notice")
         where = {"4BGSTF+247PXE+4JGQ+BZ8OY": soft, "4BGSTF+201OOY+35XE+5YJRM": soft,
-                 "0100q8vc00p3as": ("case-first-living", "case-marriage-new-life", "case-university-living-cost", "case-moving-cost-saving", "case-cohabitation-cost-split", "case-rent-ratio-takehome", "case-takehome-250k-living", "case-two-person-living-cost", "case-takehome-300k-living", "case-takehome-180k-living", "case-takehome-220k-living"),
+                 "0100q8vc00p3as": ("case-first-living", "case-marriage-new-life", "case-university-living-cost", "case-moving-cost-saving", "case-cohabitation-cost-split", "case-rent-ratio-takehome", "case-takehome-250k-living", "case-two-person-living-cost", "case-takehome-300k-living", "case-takehome-180k-living", "case-takehome-220k-living", "case-temporary-appliances"),
                  "0100q7ix00p3as": ("case-saving-2million-one-year", "case-first-living", "case-income-plus-1million", "case-household-check-50s",
                                    "case-family4-saving", "case-single-living-saving", "case-saving-1million-yearly", "case-fixed-cost-review", "case-moving-cost-saving", "case-takehome-200k-living", "case-cohabitation-cost-split", "case-takehome-150k-living", "case-saving-without-bonus", "case-takehome-250k-living", "case-two-person-living-cost", "case-takehome-300k-living", "case-takehome-180k-living", "case-takehome-220k-living")}
         self.assertEqual(set(case_articles.ISSUED), set(where))
@@ -403,8 +403,9 @@ class ConsultArticlesTest(unittest.TestCase):
         self.assertEqual(page.count("<table>"), 2)
         for needle in ("326万5,305円", "398万1,590円", "月6万2千円", "2026年12月8日", "hero-saving-accounts-comparison.webp"):
             self.assertIn(needle, page)
-        for banned in ("〔アフィリ", "金融庁", "厚生労働省", "国税庁", "PR（広告）"):
+        for banned in ("〔アフィリ", "金融庁", "厚生労働省", "国税庁"):
             self.assertNotIn(banned, visible_text(page))
+        self.assertEqual(page.count("PR（広告）"), 2)      # the two designed boxes (2026-12-21), each with the PR mark
         for name in ("index", "cases"):
             self.assertIn('href="case-saving-accounts-comparison.html"', self.page(name))
 

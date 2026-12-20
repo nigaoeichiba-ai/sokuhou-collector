@@ -706,6 +706,64 @@ AT_ADS["case-saving-2million-one-year"] = (
 )
 
 
+# 2026-12-21: the six articles that had no partner link (the desk's request).  Only issued Rakuten search codes and the two AccessTrade ads are used.
+_NOTE = rakuten_search("燃費 記録 ノート 車")
+_CARE = rakuten_search("介護保険 入門 本")
+_NISA = rakuten_search("新NISA 入門 本")
+_SETS = rakuten_search("新生活 家電セット")
+_FOOD = rakuten_search("家計簿 食費")
+LINK_ADS.update({
+    "case-car-household-budget": (
+        ("これから必要になるお金と時期",
+         "給油の日付と金額、走った距離を書き残すには、車用の燃費記録ノートも使えます。給油ごとの金額を書く欄があるかを見て選んでください。",
+         (_NOTE,)),
+        ("ご提案",
+         "税金・保険・車検などの年払いを書き出すには、紙の家計簿も使えます。年払いを書く欄があるかを見て選んでください。",
+         (_KAKEIBO,)),
+    ),
+    "case-deposit-types": (
+        ("使う時期で分ける目安",
+         "使う時期ごとの金額を書き分けるには、紙の家計簿も使えます。目的別の欄が作れるかを見て選んでください。",
+         (_KAKEIBO,)),
+        ("定期預金を選ぶときの注意",
+         "預金の種類と使う時期の考え方は、お金の入門書でも調べられます。目次に預金と運用の違いの説明があるかを見て選んでください。",
+         (_BOOK,)),
+    ),
+    "case-parent-care": (
+        ("これから必要になるお金と時期",
+         "毎月の介護費用を書き分けるには、紙の家計簿も使えます。費目を自分で足せる欄があるかを見て選んでください。",
+         (_KAKEIBO,)),
+        ("ご提案3",
+         "介護の制度と自己負担の仕組みは、介護保険の入門書でも調べられます。目次に自己負担の説明があるかを見て選んでください。",
+         (_CARE,)),
+    ),
+    "case-saving-accounts-comparison": (
+        ("月3万円を10年間積み立てた場合",
+         "毎月3万円を積み立てる余力があるかを確かめるには、紙の家計簿も使えます。月ごとの収支を書く欄があるかを見て選んでください。",
+         (_KAKEIBO,)),
+        ("会社員3つのモデルケース",
+         "NISAやiDeCoの仕組みと損失の出方は、入門書でも調べられます。目次に値下がりの説明があるかを見て選んでください。",
+         (_NISA, _BOOK)),
+    ),
+    "case-temporary-appliances": (
+        ("家電セットは必要な品だけの見積もりと比べる",
+         "赴任先に置く品を決めたあと、セットの内容と価格を調べるときは、楽天市場の検索も使えます。必要な品がそろっているかを見て選んでください。",
+         (_SETS,)),
+    ),
+    "case-weeknight-dinner": (
+        ("次の行動",
+         "夕食費を1か月書き出すには、紙の家計簿も使えます。食費を日ごとに書く欄があるかを見て選んでください。",
+         (_FOOD,)),
+    ),
+})
+AT_ADS["case-temporary-appliances"] = (
+    ("赴任先にある物から調べる", "0100q8vc00p3as",
+     "赴任先へ運ぶ荷物の一覧ができたら、手配の方法と料金を調べます。作業の内容と追加料金の条件も、申し込みの前に確認してください。"),
+)
+# these two are built from sections (article()), not from a manuscript: their boxes are put in by the same function
+SECTION_AD_SLUGS = ("case-temporary-appliances", "case-weeknight-dinner")
+
+
 def link_box(lead, links):
     items = "".join(f"<li>{link}</li>" for link in links)
     return f'<aside class="ad-box" aria-label="広告"><p class="ad-label">PR（広告）</p><p>{escape(lead)}</p><ul>{items}</ul></aside>'
@@ -752,5 +810,5 @@ def article(case):
 <figure class="model-hero"><img src="assets/{visual}.webp" alt="{escape(case["alt"], quote=True)}" width="1200" height="{396 if slug == 'article' else 600}"><figcaption>イメージです。</figcaption></figure>
 <section class="model-points"><h2>この記事の要点</h2><ul>{points}</ul><p>料金の確認日 {checked}</p></section>
 <nav class="guide-toc" aria-label="目次"><h2>目次</h2><ol>{toc}</ol></nav>
-{profile}{body}{ad_html(slug)}{quote}
+{profile}{with_ads(slug, body) if slug in SECTION_AD_SLUGS else body}{ad_html(slug)}{quote}
 <footer class="model-back"><h2>次に確認すること</h2><div class="related-grid">{related}</div><a href="cases.html#readable-cases">ほかのモデルケースを読む ›</a></footer></article></main>'''
