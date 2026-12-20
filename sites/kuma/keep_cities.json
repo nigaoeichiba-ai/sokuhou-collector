@@ -1,6 +1,6 @@
 {
- "measured": "2026-12-14",
- "window": "2026-10-04..2026-12-12",
+ "measured": "2026-12-21",
+ "window": "2026-10-04..2026-12-18",
  "rule": "municipality pages with at least 1 click or 50 impressions in Search Console in the window (page hashes only; no counts)",
  "cities": [
   "01611d",
@@ -25,6 +25,7 @@
   "9f7e6d",
   "a17c3b",
   "a6154e",
+  "ac16ce",
   "b9663e",
   "ba767b",
   "c590da",
