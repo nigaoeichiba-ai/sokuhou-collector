@@ -87,6 +87,23 @@ class PrefTitleYearsTest(unittest.TestCase):
         self.assertEqual(build.fy_span("R08", "R09"), "令和8・9年度")
 
 
+@unittest.skipUnless(HAVE_PYPDF, "pypdf is not installed")
+class PrefTitleCapturesTest(unittest.TestCase):
+    def test_capture_count_is_named_only_on_pages_that_show_it(self):
+        from sokuhou.sources import env_capture_kuma
+        raw = raw_data()
+        raw["notices"] = env_kuma.parse_notices((FIX / "env_kuma_effort12.html").read_text(encoding="utf-8"))
+        caps = env_capture_kuma.parse_captures((FIX / "env_kuma_capture.pdf").read_bytes())
+        for captures, shown in ((caps, True), (None, False)):     # negative: no capture table, no promise in the title
+            with tempfile.TemporaryDirectory() as tmp:
+                build.render_site(raw, CFG, Path(tmp), release=True, captures=captures)
+                html = (Path(tmp) / "akita" / "index.html").read_text(encoding="utf-8")
+            title = html.split("<title>")[1].split("</title>")[0]
+            description = html.split('<meta name="description" content="')[1].split('"')[0]
+            self.assertEqual("捕獲数" in title, shown, title)
+            self.assertEqual("捕獲数(駆除数)" in description, shown, description)
+
+
 class DeathsDescriptionTest(unittest.TestCase):
     def data(self, stat):
         return {"cur": "R08", "done": "R07", "inj_as_of": "R08年11月末", "inj": {"national": {"R08": [0, 0, stat]}}}
