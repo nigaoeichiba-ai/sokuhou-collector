@@ -649,6 +649,11 @@ def no_bear_page(d: dict, r: dict, cfg: dict, preview: bool) -> str:
                 description=f"{r['name']}は、環境省の資料で、ツキノワグマの生息地から除かれている県です。出没件数の表に数値がない理由と、近くの都県の出没件数をまとめています。", body=body)
 
 
+def fy_span(done: str, cur: str) -> str:
+    """Both fiscal years a prefecture page shows, for its title and h1: 'R07', 'R08' -> '令和7・8年度'."""
+    return f"令和{int(done[1:])}・{int(cur[1:])}年度"
+
+
 def pref_page(d: dict, r: dict, cfg: dict, preview: bool, links: dict) -> str:
     if has_no_bears(d, r):
         return no_bear_page(d, r, cfg, preview)
@@ -696,7 +701,7 @@ def pref_page(d: dict, r: dict, cfg: dict, preview: bool, links: dict) -> str:
         rel = (f'<h2>{esc(r["region"])}のほかの道府県</h2>\n<div class="rel-grid">' + "".join(
             f'<a href="/{x["slug"]}/">{esc(x["name"])}<span>{n(x["total"][done]) + "件" if x["has"] else "-"}</span></a>' for x in mates) + "</div>\n")
     body = f"""{crumbs([("全国", "/"), ("ランキング", "/ranking/sightings/"), (r["name"], None)])}
-<h1>{esc(r['name'])}のクマ出没({fy_label(done)}・環境省の速報値)</h1>
+<h1>{esc(r['name'])}のクマ出没({fy_span(done, cur)}・環境省の速報値)</h1>
 <button class="btn-ghost" type="button" data-mypref-toggle data-slug="{r['slug']}" data-name="{esc(r['name'])}" aria-pressed="false" hidden>この県を「マイ都道府県」にする</button>
 <p class="lead">{"".join(preffacts_mod.lead(d, r))}</p>
 {fatal_answer(d, r)}{sight}
@@ -714,7 +719,7 @@ def pref_page(d: dict, r: dict, cfg: dict, preview: bool, links: dict) -> str:
 <ul class="pref-nav">{nav}</ul>
 <div class="next-box"><h2>次に見る</h2><ul><li><a href="/ranking/sightings/">{icon("chart")}出没件数ランキング</a></li><li><a href="/trend/">{icon("calendar")}月別の推移</a></li><li><a href="/season/">{icon("calendar")}何月に多いか(都道府県別)</a></li><li><a href="/emergency/">{icon("emergency")}緊急銃猟</a></li><li><a href="/guide/">{icon("guide")}クマへの対処法</a></li></ul></div>
 <p class="notice">{freshness(d)}</p>"""
-    return page(cfg, preview, scripts=True, path=f"/{r['slug']}/", title=f"{r['name']}の熊(クマ)による死亡事故・出没件数・人身被害({fy_label(done)}・環境省の速報値)",
+    return page(cfg, preview, scripts=True, path=f"/{r['slug']}/", title=f"{r['name']}の熊(クマ)による死亡事故・出没件数・人身被害({fy_span(done, cur)}・環境省の速報値)",
                 description=f"{fatal_summary(d, r)}出没件数(月別)、人身被害、緊急銃猟の数字をまとめています。環境省の速報値をもとにしています。", body=body)
 
 

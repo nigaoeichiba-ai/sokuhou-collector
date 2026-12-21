@@ -22,6 +22,8 @@ CHANGED = {
     "year": "2026-12-07",      # /history/<年度>/
     "/guide/what-is/": "2026-12-17",
     "/guide/below/": "2026-12-07",
+    "/guide/wall/": "2026-12-21",   # 出典の団体名を本文から外した
+    "/guide/raise/": "2026-12-21",
     "/saitama/": "2026-12-19",   # 題を金額先頭にした試行
     "/hyogo/": "2026-12-19",     # テスト: test_saichin_lastmod
 }

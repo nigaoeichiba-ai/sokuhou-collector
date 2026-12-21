@@ -70,6 +70,23 @@ class CapturesTitleTest(unittest.TestCase):
         self.assertIn('content="熊の捕獲数(許可捕獲数)は、令和7年度が全国で14,741頭で、秋田県が2,691頭と最も多く', html)
 
 
+class PrefTitleYearsTest(unittest.TestCase):
+    def test_the_prefecture_title_and_h1_name_both_years_the_page_shows(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raw = raw_data()
+            raw["notices"] = env_kuma.parse_notices((FIX / "env_kuma_effort12.html").read_text(encoding="utf-8"))
+            build.render_site(raw, CFG, Path(tmp), release=True)
+            html = (Path(tmp) / "akita" / "index.html").read_text(encoding="utf-8")
+        for tag in ("title", "h1"):
+            text = html.split(f"<{tag}>")[1].split(f"</{tag}>")[0]
+            self.assertIn("令和7・8年度の速報値", text)
+            self.assertNotIn("(令和7年度の速報値)", text)     # negative: the old one-year form
+
+
+    def test_the_span_follows_the_data_years(self):
+        self.assertEqual(build.fy_span("R08", "R09"), "令和8・9年度")
+
+
 class DeathsDescriptionTest(unittest.TestCase):
     def data(self, stat):
         return {"cur": "R08", "done": "R07", "inj_as_of": "R08年11月末", "inj": {"national": {"R08": [0, 0, stat]}}}

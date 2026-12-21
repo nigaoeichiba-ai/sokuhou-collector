@@ -53,6 +53,14 @@ class WallGuideTest(SiteFixture):
             self.assertNotIn(url, page)   # 出典のリンクは画面に出さない(2026-11-15)
         self.assertEqual(g["sources"][0][1], "https://www.nenkin.go.jp/oshirase/taisetu/jigyosho/2026/202610/100104.html")
 
+    def test_neither_guide_names_where_a_fact_came_from(self):
+        named = re.compile(r"[(（](?:日本年金機構|厚生労働省)[^)）]*[)）]|(?:日本年金機構|厚生労働省)(?:の説明では|は、)")
+        self.assertTrue(named.search("撤廃されました(日本年金機構)。"))     # negative: the wording removed on 2026-12-21 is caught
+        self.assertTrue(named.search("厚生労働省の説明では、週の"))
+        for slug in ("wall", "raise"):
+            body = self.read(f"guide/{slug}/index.html").split("<footer")[0]
+            self.assertIsNone(named.search(body), f"{slug}: {named.search(body)}")
+
     def test_the_arithmetic_of_the_ministrys_1016_yen(self):
         self.assertEqual(-(-88_000 * 12 // (20 * 52)), 1016)           # 8.8万円 x 12 months / (20 hours x 52 weeks), rounded up: the Ministry's 1,016 yen
         self.assertAlmostEqual(1016 * 20 * 52 / 10000, 105.66, places=2)   # about 1.06 million yen a year
