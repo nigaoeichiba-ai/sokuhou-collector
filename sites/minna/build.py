@@ -765,6 +765,7 @@ def printables_hub(cfg, preview, year: int, themes: list[dict], items: list[dict
 
 # ------------------------------------------------------------------ affiliate boxes (only when the owner's ids are in config.json; always marked as advertising)
 GUIDE_PR = {
+    "hinamatsuri-kazari-annai": ("ひな祭りの飾りと案内を印刷するときに", [("メッセージカード用のA4用紙", "メッセージカード 用紙 A4"), ("飾り用の厚手の用紙", "A4 用紙 厚手"), ("ラミネートフィルム", "ラミネートフィルム A4")]),
     "christmas-kai-kazari-card": ("クリスマス会の飾りとカードを印刷するときに", [("メッセージカード用のA4用紙", "メッセージカード 用紙 A4"), ("ラミネートフィルム", "ラミネートフィルム A4"), ("カード用の封筒", "封筒 カード用")]),
     "juken-ouen-message-card": ("応援カードを印刷して渡すときに", [("メッセージカード用のA4用紙", "メッセージカード 用紙 A4"), ("はがきサイズの用紙", "はがき 用紙 インクジェット"), ("カード用の封筒", "封筒 カード用")]),
     "valentine-message-card": ("カードを手作りするときに", [("メッセージカード用のA4用紙", "メッセージカード 用紙 A4"), ("はがきサイズの用紙", "はがき 用紙 インクジェット"), ("カード用の封筒", "封筒 カード用")]),
@@ -1194,7 +1195,7 @@ def picks_box(s: dict, items: list[dict], series: list[dict]) -> str:
 
 
 # The visible heading of sets whose own name does not say "イラスト": the words people search (the <title> already has them).
-SET_HEADINGS = {REIJO_SET: "お歳暮のお礼状イラスト(和風12点)",
+SET_HEADINGS = {"sheep-profile-wa": "羊の横顔イラストと和風の飾り枠", "sheep-watercolor": "水彩の羊イラストと年賀状モチーフ", REIJO_SET: "お歳暮のお礼状イラスト(和風12点)",
                 "birth-flowers-linecolor": "12か月の誕生花イラスト(1月〜12月の花)",
                 "christmas-watercolor": "クリスマスの水彩イラスト(サンタ・ツリー・リース)"}
 
