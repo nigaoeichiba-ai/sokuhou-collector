@@ -934,12 +934,20 @@ NEXT_ACTION_PAGES = {
 }
 
 
-def add_next_action(pages: dict, cfg: dict) -> None:
-    """The ranking and season pages, and the research note about winter, end with a 「次の行動」 box (the pages about deaths and injuries never get one)."""
+def add_next_action(pages: dict, cfg: dict, d: dict | None = None) -> None:
+    """The ranking, season and prefecture pages, and the research notes, end with a 「次の行動」 box (the pages whose subject is deaths and injuries never get one)."""
     for rel, (reason, with_a8) in NEXT_ACTION_PAGES.items():
         t = pages.get(rel)
         if t and "</main>" in t and "next-action" not in t:
             pages[rel] = t.replace("</main>", next_action_box(cfg, reason, with_a8=with_a8) + "</main>", 1)
+    # the prefecture pages (report desk, 2026-12-21): at the very end of the page, away from the deaths / injuries text and the sighting tables.
+    # A prefecture the ministry leaves out of the bears' range gets none: there is no gear to look for there.
+    for r in (d or {}).get("rows", []):
+        rel = f"{r['slug']}/index.html"
+        t = pages.get(rel)
+        if t and not has_no_bears(d, r) and "</main>" in t and "next-action" not in t:
+            reason = f"{r['name']}の山や林に出かける予定があるなら、人がいると知らせる鈴と、薄暗くなっても使える明かりを、先に確かめておくと安心です。"
+            pages[rel] = t.replace("</main>", next_action_box(cfg, reason) + "</main>", 1)
 
 
 def a8_goods_sections() -> str:
@@ -1256,7 +1264,7 @@ def render_site(raw: dict, cfg: dict, out: Path, release: bool = False, links: d
         input_note="",
         finish=lambda s: s))
     pages["about/index.html"] = pages["about/index.html"].replace("<h2>免責事項</h2>", about_mod.editorial_html(any_live) + "<h2>免責事項</h2>", 1)
-    add_next_action(pages, cfg)
+    add_next_action(pages, cfg, d)
     add_research_links(pages, d)
     pages.update(standard_files(pages, cfg, preview, max([d["fetched_date"]] + [src["fetched_date"] for src in d.get("live_prefs", [])])))   # the newest of the ministry and the municipal sources
     pages[".htaccess"] += retired_mod.htaccess_lines(pages)

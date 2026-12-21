@@ -152,3 +152,14 @@ class RealBuild(unittest.TestCase):
         for rel in ("deaths/index.html", "ranking/deaths/index.html", "ranking/injuries/index.html", "trend/index.html", "emergency/index.html"):
             self.assertNotIn("next-action", self.read(rel), rel)
             self.assertNotIn("pr-guide-box", self.read(rel), rel)
+
+    def test_prefecture_pages_end_with_the_box_except_where_no_bears_live(self):
+        t = self.read("akita/index.html")
+        box = re.search(r'<aside class="pr-guide-box next-action">.*?</aside>', t, re.S)
+        self.assertIsNotNone(box)
+        self.assertGreater(box.start(), t.index("<h2>人身被害</h2>"))
+        self.assertEqual(adcodes.problems(box.group(0)), [])
+        none = [p.parent.name for p in self.out.glob("*/index.html") if "生息していないとされる根拠" in p.read_text(encoding="utf-8")]
+        self.assertTrue(none)                                   # negative: a prefecture without bears gets no box
+        for slug in none:
+            self.assertNotIn("next-action", self.read(f"{slug}/index.html"), slug)
