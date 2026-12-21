@@ -322,10 +322,12 @@ class BuildTest(unittest.TestCase):
     def test_what_changed_since_yesterday_is_shown_with_true_numbers(self):
         html = self.read("ranking/f20/index.html")
         self.assertIn("きのうより順位を上げた", html)
-        self.assertIn("前日より5つ順位アップ(現在1位)", html)
+        self.assertIn("前日より5位アップ(現在1位)", html)
+        self.assertNotRegex(html, r"\d+つ順位")
         hub = self.read("ranking/index.html")
         self.assertIn("きのうより順位を上げた商品", hub)
-        self.assertIn("20代女性で前日より5つ順位アップ", hub)
+        self.assertIn("20代女性で前日より5位アップ", hub)
+        self.assertNotRegex(hub, r"\d+つ順位")
 
     def test_daily_necessities_are_not_shown(self):
         self.assertNotIn("トイレットペーパー", self.read("ranking/f20/index.html"))

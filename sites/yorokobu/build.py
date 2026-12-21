@@ -576,7 +576,7 @@ def pr_foot(cfg: dict, amazon: bool = False, rakuten: bool = True, others: tuple
     """The full notice at the bottom of a page; it names each programme only when the page really has a link to it (`others`: the names of further programmes whose links the page carries)."""
     amazon = amazon and bool(cfg.get("amazon_tracking_id"))
     names = "・".join((["楽天アフィリエイト"] if rakuten or not amazon else []) + (["Amazonアソシエイト"] if amazon else []) + list(others))
-    prices = '掲載している価格・レビューは楽天市場の情報です。Amazonの価格はリンク先でご確認ください。' if amazon and rakuten else ""
+    prices = '掲載している価格・レビューは楽天市場の情報です。価格は変わることがあるので、購入前にリンク先でご確認ください。' if amazon and rakuten else ""
     return ('<aside class="pr-foot"><b>広告について</b>このページには広告(' + names + ')のリンクが含まれます。リンク先で購入されると運営者に報酬が支払われることがあります。商品の選び方は、<a href="/policy/">編集方針</a>に書いています。' + prices
             + (amazon_disclosure(cfg) if amazon else "") + '</aside>')
 
@@ -1754,7 +1754,7 @@ def ranking_hub_page(d: dict, cfg: dict, preview: bool) -> str:
                     f'<p class="sec-lead">その世代・性別でよく売れている商品です(日用品や贈り物に向かない商品は除いています)。</p><ul class="tiles wide">{people_tiles}</ul></section>') if people_tiles else ""
     rise = ""
     if rv["risers"]:
-        rows = [(it, f'{lab}で前日より{g}つ順位アップ', "急上昇") for lab, slug, it, g in rv["risers"]]
+        rows = [(it, f'{lab}で前日より{g}位アップ', "急上昇") for lab, slug, it, g in rv["risers"]]
         rise = (f'<section style="margin-top:44px"><h2><span class="scribble">きのうより順位を上げた商品</span></h2>'
                 f'<p class="sec-lead">年代・性別ごとのランキングで、前日より順位が上がった商品のなかから上がり幅の大きい順に並べています。</p>'
                 f'{ranking_grid(cfg, rows)}</section>')
@@ -1787,7 +1787,7 @@ def ranking_page(d: dict, cfg: dict, preview: bool, slug: str) -> str:
     blocks = ""
     if sg["risers"]:
         blocks += (f'<section style="margin-top:40px"><h2><span class="scribble">きのうより順位を上げた</span></h2>'
-                   f'{ranking_grid(cfg, [(it, f"前日より{g}つ順位アップ(現在{it["rank"]}位)", "急上昇") for it, g in sg["risers"]])}</section>')
+                   f'{ranking_grid(cfg, [(it, f"前日より{g}位アップ(現在{it["rank"]}位)", "急上昇") for it, g in sg["risers"]])}</section>')
     if sg["entered"]:
         blocks += (f'<section style="margin-top:40px"><h2><span class="scribble">はじめてのランクイン</span></h2>'
                    f'<p class="sec-lead">前日のランキング上位{sg["depth"]}位にある、贈り物向きの商品には入っていなかった商品です。</p>'
