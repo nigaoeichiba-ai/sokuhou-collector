@@ -576,7 +576,7 @@ def pr_foot(cfg: dict, amazon: bool = False, rakuten: bool = True, others: tuple
     """The full notice at the bottom of a page; it names each programme only when the page really has a link to it (`others`: the names of further programmes whose links the page carries)."""
     amazon = amazon and bool(cfg.get("amazon_tracking_id"))
     names = "・".join((["楽天アフィリエイト"] if rakuten or not amazon else []) + (["Amazonアソシエイト"] if amazon else []) + list(others))
-    prices = '掲載している価格・レビューは楽天市場の情報です。価格は変わることがあるので、購入前にリンク先でご確認ください。' if amazon and rakuten else ""
+    prices = '掲載している価格・レビューは楽天市場の情報で、購入するときには変わっていることがあります。Amazonの価格はリンク先でご確認ください。' if amazon and rakuten else ""
     return ('<aside class="pr-foot"><b>広告について</b>このページには広告(' + names + ')のリンクが含まれます。リンク先で購入されると運営者に報酬が支払われることがあります。商品の選び方は、<a href="/policy/">編集方針</a>に書いています。' + prices
             + (amazon_disclosure(cfg) if amazon else "") + '</aside>')
 

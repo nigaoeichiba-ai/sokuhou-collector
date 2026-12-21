@@ -297,7 +297,7 @@ class FooterNoticeTest(unittest.TestCase):
         cfg = {**CFG, "amazon_tracking_id": "amazonmacs-22"}
         self.assertNotIn("Amazon", build.pr_foot(cfg))
         self.assertNotIn("掲載している価格", build.pr_foot(cfg))
-        self.assertIn("価格は変わることがあるので、購入前にリンク先でご確認ください", build.pr_foot(cfg, amazon=True, rakuten=True))
+        self.assertIn("購入するときには変わっていることがあります。Amazonの価格はリンク先でご確認ください", build.pr_foot(cfg, amazon=True, rakuten=True))
         self.assertIn("Amazonアソシエイト", build.pr_foot(cfg, amazon=True))
         page = build.page(cfg, False, path="/x/", title="t", description="d", body='<p class="pr-quiet">PR</p><a href="https://www.amazon.co.jp/s?k=a&tag=amazonmacs-22">a</a>')
         self.assertIn("Amazonアソシエイト", page)
