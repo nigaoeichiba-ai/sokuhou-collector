@@ -45,13 +45,21 @@ def pages() -> list[dict]:
     rs_past = f"{md(rs['start'])}の{hm(rs['start_t'])}から{md(rs['end'])}の1時59分まで"
     rm_done = phase(BY_ID["rmar-2026-11"]) == "done"
     rb_done = phase(BY_ID["rbf-2026"]) == "done"
+    # 楽天大感謝祭: the lead answers "楽天セールいつ" with it until it ends (found 2026-12-21: while it ran, the lead said only that the next rounds were unannounced)
+    t_next = next_sentence("rthanks", "楽天大感謝祭", "") if phase(BY_ID["rthanks-2026-12"]) != "done" else ""
+    lead = m_next + s_next
+    if t_next:
+        both_unannounced = not upcoming("rmar") and not upcoming("rsup")
+        lead = t_next + ("お買い物マラソンとスーパーSALEの次の回は未発表です。" if both_unannounced else m_next + s_next)
+    thanks_secs = [S("楽天大感謝祭2026はいつからいつまで", t_next,
+                     "エントリーが必要です。受付は12月17日(木)10時からです。ショップ買いまわりは1ショップ税込1,000円以上の買い物が対象で、買いまわり特典の上限は7,000ポイント(期間限定)です。期間中にエントリーすれば、エントリー前の買い物も買いまわりの対象になります。")] if t_next else []
 
     top = page(
         "/rakuten/", "analysis", "/calendar/", "楽天 セール いつ", "楽天セールいつ?次のお買い物マラソンとスーパーSALEの日程",
         "楽天セールいつ?次の日程と年間の並び",
         "楽天市場の次のセール日程と、2025年から2026年に実際にあった開催日を並べました。お買い物マラソン、スーパーSALE、ブラックフライデー、初売りの違いもまとめています。",
-        m_next + s_next,
-        [
+        lead,
+        thanks_secs + [
             S("いまの日程", m_next,
               s_next + (f"2026年12月のスーパーSALEは、{md(rs['end'])}の1時59分に終わりました。" if rs_done else "エントリーは11月28日(土)10時から受け付けています。"),
               table=T("楽天のこれからのセール", COLS, rakuten_up)),
