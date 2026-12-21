@@ -764,6 +764,37 @@ AT_ADS["case-temporary-appliances"] = (
 SECTION_AD_SLUGS = ("case-temporary-appliances", "case-weeknight-dinner")
 
 
+# 2026-12-21: 100,000 yen a month, take-home 170k, weekly food budget.
+LINK_ADS.update({
+    "case-saving-100k-monthly": (
+        ("毎月10万円で貯まる額と目標までの期間",
+         "目標の額と使う時期を書き出したら、お金の扱い方は本で調べられます。目次に目的別の分け方の説明があるかを見て選んでください。",
+         (_BOOK,)),
+        ("続かないときの分け方と下げ方",
+         "分けた残りを費目ごとに記録するには、紙の家計簿も使えます。費目の欄を自分で決められるかを見て選んでください。",
+         (_KAKEIBO,)),
+    ),
+    "case-takehome-170k-living": (
+        ("きついと感じたときに動かす費目",
+         "費目ごとの支出を1か月書き出すには、紙の家計簿も使えます。費目を自分で足せる欄があるかを見て選んでください。",
+         (_KAKEIBO,)),
+    ),
+    "case-weekly-food-budget": (
+        ("週7000円の分け方の例",
+         "今週の食費を書き出すには、紙の家計簿も使えます。食費を日ごとに書く欄があるかを見て選んでください。",
+         (_FOOD,)),
+        ("週の途中で足りなくしないための記録",
+         "手取りから食費に使う額を決め直すときは、支出の配分をお金の入門書でも調べられます。目次に配分の説明があるかを見て選んでください。",
+         (_BOOK,)),
+    ),
+})
+AT_ADS["case-takehome-170k-living"] = (
+    ("きついと感じたときに動かす費目", "0100q7ix00p3as", _LINE),
+    ("引っ越す前に確かめる費用", "0100q8vc00p3as",
+     "引っ越しの費用は、荷物の量と時期で変わります。部屋の候補が決まったら、手配の方法と料金を確認してください。"),
+)
+
+
 def link_box(lead, links):
     items = "".join(f"<li>{link}</li>" for link in links)
     return f'<aside class="ad-box" aria-label="広告"><p class="ad-label">PR（広告）</p><p>{escape(lead)}</p><ul>{items}</ul></aside>'
