@@ -9,6 +9,8 @@ from __future__ import annotations
 import json
 import os
 import re
+import subprocess
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -228,6 +230,27 @@ class Renewal(unittest.TestCase):
         self.assertEqual(links_without_rel('<a href="https://px.a8.net/svt/ejp?a8mat=A" rel="nofollow sponsored noopener" target="_blank">年賀状印刷</a>'), [])
 
     # ---- the pages the guides did not reach are still reached
+    @unittest.skipUnless(shutil.which("node"), "node is not installed")
+    def test_home_cards_skip_the_days_already_past(self):
+        """2026-12-21: the cards under the calendar still showed the 5th, 12th and 15th"""
+        script = """
+import {upcomingPrep} from './calendar.js';
+const rows={'2026-12':[['a','2026-12-05','prep'],['b','2026-12-27','prep'],['c','2026-12-31','deadline']],'2027-01':[['d','2027-01-05','prep'],['e','2027-01-17','prep'],['f','2027-01-24','prep']]};
+const of=m=>(rows[m]||[]).map(([id,date,kind])=>({id,date,kind}));
+console.log(JSON.stringify([upcomingPrep(of,'2026-12-21').map(r=>r.id),upcomingPrep(of,'2026-12-05').map(r=>r.id)]));
+"""
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder)
+            for name in ("calendar.js", "data.js"):
+                text = (self.out / "assets/t" / name).read_text(encoding="utf-8")
+                (target / name).write_text(re.sub(r"\.js\?v=[^'\"]+", ".js", text), encoding="utf-8")
+            (target / "package.json").write_text('{"type":"module"}', encoding="utf-8")
+            (target / "run.js").write_text(script, encoding="utf-8")
+            done = subprocess.run(["node", "run.js"], cwd=folder, capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertEqual(json.loads(done.stdout), [["b", "d", "e"], ["a", "b", "d"]])
+        self.assertIn("upcomingPrep(recordsForMonth,today)", (self.out / "assets/t/app.js").read_text(encoding="utf-8"))
+
     def test_no_page_is_an_orphan(self):
         linked = set()
         for rel, html in self.pages.items():

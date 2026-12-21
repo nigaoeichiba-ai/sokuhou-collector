@@ -38,4 +38,11 @@ export function makeICS(items,stamp=new Date()) {
   lines.push('END:VCALENDAR');return lines.map(foldLine).join('\r\n')+'\r\n';
 }
 
+// The home cards: preparations from today on. Days already past are skipped, running into the following months when needed.
+export function upcomingPrep(recordsForMonth,today,count=3) {
+  const found=[];
+  for(let month=clampMonth(today.slice(0,7)),i=0;i<4&&found.length<count&&isSupportedMonth(month);month=addMonths(month,1),i++)found.push(...recordsForMonth(month).filter(r=>r.kind==='prep'&&r.date>=today).sort((a,b)=>a.date.localeCompare(b.date)));
+  return found.slice(0,count);
+}
+
 export function isSupportedMonth(month){return /^\d{4}-(0[1-9]|1[0-2])$/.test(month)&&month>=MIN_MONTH&&month<=MAX_MONTH;}
