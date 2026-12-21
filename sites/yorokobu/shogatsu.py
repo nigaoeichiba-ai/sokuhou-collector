@@ -331,6 +331,23 @@ def hook(occasion: str, known: set[str] | None = None) -> str:
     return f'<section class="seas-hook" style="margin-top:44px"><h2><span class="scribble">{esc(h["title"])}</span></h2><p>{esc(h["text"])}</p><ul class="plain">{links}</ul></section>'
 
 
+def in_season(today: date) -> bool:
+    """From the start of October to the middle of January."""
+    return today.month >= 10 or (today.month == 1 and today.day <= 15)
+
+
+# A reading piece about taking something to a home: in the season it leads on to the New Year visit pages (Search Console 2026-12-20: 「お年賀 実家」 ranked 57th).
+ARTICLE_WORDS = ("実家", "帰省", "手土産", "年始", "お年賀")
+
+
+def article_hook(article: dict, today: date) -> str:
+    """The homecoming block for a reading piece about a visit; nothing out of season, for another subject, or for a household in mourning (no New Year greeting there)."""
+    text = article["title"] + article["lead"]
+    if not in_season(today) or "喪中" in text or not any(w in text for w in ARTICLE_WORDS):
+        return ""
+    return hook("homecoming")
+
+
 def hub_row() -> tuple[str, str, str, str]:
     """The landing page as a row of the 新着 strip: (date, path, title, kind)."""
     data = load()
@@ -339,7 +356,7 @@ def hub_row() -> tuple[str, str, str, str]:
 
 def home_band(today: date) -> str:
     """A block on the home page from the start of October to the middle of January (the season of the New Year feature); empty the rest of the year."""
-    if not (today.month >= 10 or (today.month == 1 and today.day <= 15)):
+    if not in_season(today):
         return ""
     data = load()
     h = data["hub"]

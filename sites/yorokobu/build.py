@@ -1445,6 +1445,7 @@ def article_page(d: dict, cfg: dict, preview: bool, a: dict) -> str:
 {pr_quiet(cfg) if picks else ""}
 <p class="meta-date">{esc(a["date"])} 公開{f'・{esc(a["updated"])} 更新' if a.get("updated") else ""}</p>
 <article class="guide">{secs}{checks}<section class="g-sec"><h2><span class="scribble">よくある質問</span></h2>{faq}</section></article>
+{shogatsu.article_hook(a, d["today"])}
 {picks}
 {share_bar(cfg, f"/read/{a['slug']}/", a["title"], "この記事をだれかに送る")}
 {related_section([("関連する記事", "".join(f'<li><a href="{esc(u)}">{esc(t)}</a></li>' for u, t in a.get("related", [])))])}
