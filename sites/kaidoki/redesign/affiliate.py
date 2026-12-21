@@ -30,8 +30,7 @@ A8_MAT = {"xdomain": ("4BGJFW+4W8GGY+CO4+15ORS2", "www15"), "xserver": ("4BEHX9+
           # read from the A8 tool (media 007, text materials) on 2026-11-15
           "muumuu": ("4BGJFW+5U65YA+348+1BNJ9E", "www16"), "mixhost": ("4BGJFW+6FLRQA+3JTE+5YJRM", "www10"), "lolipop": ("4BGJFW+30D1IA+348+5YZ76", "www14"),
           "sakura": ("4BGJFW+30YH42+D8Y+67RK2", "www12"), "happy": ("4BGOWL+1PBVSY+5MMG+5YZ76", "www13"), "stardomain": ("4BGJFW+5CWLEQ+1WTI+C0B9U", "www16"), "nenga": ("4BGH3G+CRMSF6+33J0+15OK2A", "www15"), "onamae": ("4BECH2+C50BFM+50+2HHVNM", "www12"),
-          "colorfulbox": ("4BGTLP+F5D7J6+42SG+5YRHE", "www10"),
-          "geo": ("4BIQI6+3QK44I+4J34+5YRHE", "www12")}      # approved 2026-11-25
+          "colorfulbox": ("4BGTLP+F5D7J6+42SG+5YRHE", "www10")}      # approved 2026-11-25
 
 YAHOO_GUIDE = "https://shopping.yahoo.co.jp/promotion/campaign/guide/"
 RAKUTEN_EVENT = {"/rakuten/super-sale/": "https://event.rakuten.co.jp/campaign/supersale/", "/rakuten/marathon/": "https://event.rakuten.co.jp/campaign/point-up/marathon/",
@@ -87,12 +86,12 @@ STORES = {
     "motorola": [("amazon_s", "motorola スマートフォン")],
 }
 # The shops of an ASP programme that is already ours (the programme's own landing page).
-ASP = {"onamae": ("a8", "onamae", ""), "geo": ("a8", "geo", ""), "minisforum": ("vctext", "minisforum", ""), "muumuu": ("a8", "muumuu", ""), "dhc": ("vc", "dhc", "https://www.dhc.co.jp/goods/campaign.jsp"), "xdomain": ("a8", "xdomain", ""), "xserver": ("a8", "xserver", ""), "stardomain": ("a8", "stardomain", ""), "nta": ("vc", "nta", "https://www.nta.co.jp/cpn/campaign/black-friday/"),
+ASP = {"onamae": ("a8", "onamae", ""), "minisforum": ("vctext", "minisforum", ""), "muumuu": ("a8", "muumuu", ""), "dhc": ("vc", "dhc", "https://www.dhc.co.jp/goods/campaign.jsp"), "xdomain": ("a8", "xdomain", ""), "xserver": ("a8", "xserver", ""), "stardomain": ("a8", "stardomain", ""), "nta": ("vc", "nta", "https://www.nta.co.jp/cpn/campaign/black-friday/"),
        "jalan": ("vc", "jalan", "https://www.jalan.net/theme/jalancouponfes/"),      # じゃらんnet (VC programme 2021810, approved for this site 2026-11-20); MyLink code read from the VC tool 2026-11-20; only the programme's own domain
        "expedia": ("vctext", "expedia", ""), "his": ("vc", "his", "https://www.his-j.com/"), "colorfulbox": ("a8", "colorfulbox", ""), "lenovo": ("vctext", "lenovo", ""), "orbis": ("vctext", "orbis", "")}      # expedia: a VC free-text ad (material 2927839, its landing page is the Black Friday page), code read from the VC tool 2026-11-17      # stardomain: approved at A8 (code read from the A8 tool 2026-11-15)
 ENDED_LANDING = {"expedia"}          # material 2927839 lands on the Black Friday page, which read "終了しました" on 2026-12-10; no other issued ad of the programme fits these rows
 ASP_BY_ID = {"c-xs-init": "xbiz", "c-expedia-nenmatsu": "expedia_nenmatsu"}                                  # エックスサーバー Business = the XServerビジネス programme
-ASP_NAME = {"geo": "ゲオオンラインストア", "minisforum": "MINISFORUM", "expedia_nenmatsu": "エクスペディア", "his": "HIS", "colorfulbox": "ColorfulBox", "orbis": "オルビス", "happy": "家電レンタルみんなのHappy", "lenovo": "Lenovo公式オンラインストア", "expedia": "エクスペディア", "jalan": "じゃらんnet", "nta": "日本旅行", "dhc": "DHC", "xdomain": "XServerドメイン", "xserver": "エックスサーバー", "xbiz": "XServerビジネス", "alpen": "スポーツデポ・アルペン", "oisix": "Oisix", "muumuu": "ムームードメイン", "mixhost": "mixhost", "lolipop": "ロリポップ！", "sakura": "さくらのレンタルサーバ", "stardomain": "スタードメイン", "onamae": "お名前.com", "nenga": "年賀状スクエア"}
+ASP_NAME = {"minisforum": "MINISFORUM", "expedia_nenmatsu": "エクスペディア", "his": "HIS", "colorfulbox": "ColorfulBox", "orbis": "オルビス", "happy": "家電レンタルみんなのHappy", "lenovo": "Lenovo公式オンラインストア", "expedia": "エクスペディア", "jalan": "じゃらんnet", "nta": "日本旅行", "dhc": "DHC", "xdomain": "XServerドメイン", "xserver": "エックスサーバー", "xbiz": "XServerビジネス", "alpen": "スポーツデポ・アルペン", "oisix": "Oisix", "muumuu": "ムームードメイン", "mixhost": "mixhost", "lolipop": "ロリポップ！", "sakura": "さくらのレンタルサーバ", "stardomain": "スタードメイン", "onamae": "お名前.com", "nenga": "年賀状スクエア"}
 MALLS = ("rakuten", "amazon", "yahoo")
 # An advertiser who asked us to stop showing its ads: no link, banner or counter of it is written anywhere.  The programme's ids stay where they are;
 # deleting the line here brings the links back once the advertiser says so.
@@ -188,7 +187,7 @@ NO_LINK = {
     "gap": "A8の提携一覧(A8_PROGRAMS.md)に載っていない。3つのASPの管理画面での検索と、モール公式店の確認(Gap・ウエルシアは楽天の店のURLが404)は不足(2026-11-25追加)",
     "welcia": "A8の提携一覧(A8_PROGRAMS.md)に載っていない。3つのASPの管理画面での検索と、モール公式店の確認(Gap・ウエルシアは楽天の店のURLが404)は不足(2026-11-25追加)",
     "tsuruha": "A8の提携一覧(A8_PROGRAMS.md)に載っていない。3つのASPの管理画面での検索と、モール公式店の確認(Gap・ウエルシアは楽天の店のURLが404)は不足(2026-11-25追加)",
-    "greenbeans": "A8.net は提携済み(2026-12-15)。掲載中の企画が終わっているので、次の企画を載せるときにこのカレンダー用の発行コードを取る",
+    "greenbeans": "A8.net に申請して審査中(2026-11-25)。承認されるまで広告は置かない",
     "shiseido": "直営ストアの案件は VC・A8の保存一覧・アクセストレードで見つからない(2026-11-25 窓口が確認)",
     "omsystem": "2026-11-26にA8・バリューコマース・アクセストレードで検索(読むだけ)。A8にOM SYSTEMのプログラムがあるが未提携(申請していない)。VC・ATは見つからない",
     "owndays": "2026-11-26にA8・バリューコマース・アクセストレードで検索(読むだけ)。提携済みはなく、案件は見つからない",
@@ -205,6 +204,7 @@ NO_LINK = {
     "fmv": "2026-11-26にA8・バリューコマース・アクセストレードで検索(読むだけ)。A8にFMV Storeのプログラムがあるが未提携(申請していない)。VC・ATは見つからない",
     "ark": "2026-12-10に提携の控え(A8_PROGRAMS.md・advertisers.json)を調べて該当なし。ASPの管理画面は未検索",
     "rmobile": "2026-12-10に提携の控え(A8_PROGRAMS.md・advertisers.json)を調べて該当なし。ASPの管理画面は未検索",
+    "geo": "2026-12-10に提携の控え(A8_PROGRAMS.md・advertisers.json)を調べて該当なし。ASPの管理画面は未検索",
     "tfal": "2026-11-26にA8・バリューコマース・アクセストレードで検索(読むだけ)。提携済みはなく、案件は見つからない",
     "apita": "2026-11-27にアクセストレードで「アピタ」「ピアゴ」を検索して該当なし。A8の提携一覧に載っていない。バリューコマースは未確認",
     "seven": "2026-11-27にアクセストレードで「セブン」を検索して該当なし(出た8件は別の事業者)。A8の提携一覧に載っていない。バリューコマースは未確認",
@@ -305,7 +305,6 @@ ISSUED: dict[str, str] = {
     'stardomain': '<a href="https://px.a8.net/svt/ejp?a8mat=4BGJFW+5CWLEQ+1WTI+C0B9U" rel="nofollow">スタードメイン</a>\n<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BGJFW+5CWLEQ+1WTI+C0B9U" alt="">',
     'nenga': '<a href="https://px.a8.net/svt/ejp?a8mat=4BGH3G+CRMSF6+33J0+15OK2A" rel="nofollow">当日出荷☆喪中・年賀状印刷は年賀状スクウェアで</a>\n<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BGH3G+CRMSF6+33J0+15OK2A" alt="">',
     'onamae': '<a href="https://px.a8.net/svt/ejp?a8mat=4BECH2+C50BFM+50+2HHVNM" rel="nofollow">お名前.com</a>\n<img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BECH2+C50BFM+50+2HHVNM" alt="">',
-    'geo': '<a href="https://px.a8.net/svt/ejp?a8mat=4BIQI6+3QK44I+4J34+5YRHE" rel="nofollow">【ゲオオンラインストア】</a>\n<img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BIQI6+3QK44I+4J34+5YRHE" alt="">',
     'colorfulbox': '<a href="https://px.a8.net/svt/ejp?a8mat=4BGTLP+F5D7J6+42SG+5YRHE" rel="nofollow">ColorfulBox</a>\n<img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BGTLP+F5D7J6+42SG+5YRHE" alt="">',
     'alpen': '<a href="https://px.a8.net/svt/ejp?a8mat=4BGJFW+4V1L9E+3OSK+5YJRM" rel="nofollow">【最短翌日配送】スポーツデポの公式オンラインストア</a>\n<img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BGJFW+4V1L9E+3OSK+5YJRM" alt="">',
     'oisix': '<A HREF="https://px.a8.net/svt/ejp?a8mat=4BGJFW+6PQ50I+3RK+2T8BZM" rel="nofollow">Ｏｉｓｉｘ（おいしっくす）</a>\n<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BGJFW+6PQ50I+3RK+2T8BZM" alt="">',
