@@ -35,13 +35,15 @@
    "october-halves",
    "october-towns",
    "half-by-date",
-   "winter-months"
+   "winter-months",
+   "spring-autumn"
   ],
   "/trend/": [
    "weekly-peak",
    "week-direction",
    "weekly-comovement",
-   "spread-vs-volume"
+   "spread-vs-volume",
+   "spring-autumn"
   ],
   "/live/": [
    "hour-of-day",
