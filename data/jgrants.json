@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-20T21:18:53.143548+00:00",
+ "fetched_at": "2026-12-21T21:19:57.563977+00:00",
  "source": "https://api.jgrants-portal.go.jp/exp/v1/public/subsidies",
  "subsidies": [
   {
@@ -207,7 +207,7 @@
    "title": "デジタル証券（セキュリティトークン）市場拡大促進事業補助金"
   },
   {
-   "acceptance_end_datetime": "2027-01-15T14:59:00.000Z",
+   "acceptance_end_datetime": "2026-12-31T14:59:00.000Z",
    "acceptance_start_datetime": "2026-04-24T05:00:00.000Z",
    "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDWZ9MAP",
    "id": "a0WJ200000CDWZ9MAP",
@@ -1503,6 +1503,18 @@
    "title": "令和8年度「GX戦略地域制度におけるコンビナート等再生に向けた 事業化促進事業」に係る間接補助事業者の公募（二次公募 コンビナート等再生Pre-FEED補助金）"
   },
   {
+   "acceptance_end_datetime": "2027-03-31T08:00:00.000Z",
+   "acceptance_start_datetime": "2026-04-01T00:00:00.000Z",
+   "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000004YQPBUA4",
+   "id": "a0WfQ000004YQPBUA4",
+   "institution_name": "旭川市 IT・デザイン関連企業 進出支援補助金",
+   "name": "S-00010144",
+   "subsidy_max_limit": 0,
+   "target_area_search": "北海道",
+   "target_number_of_employees": "従業員数の制約なし",
+   "title": "旭川市 IT・デザイン関連企業 進出支援補助金"
+  },
+  {
    "acceptance_end_datetime": "2027-01-29T07:30:00.000Z",
    "acceptance_start_datetime": "2026-10-16T00:00:00.000Z",
    "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDVn4MAH",
@@ -1549,18 +1561,6 @@
    "target_area_search": "全国",
    "target_number_of_employees": "従業員数の制約なし",
    "title": "令和８年度_グリーンスローモビリティ等導入促進事業（三次公募）"
-  },
-  {
-   "acceptance_end_datetime": "2026-12-21T08:00:00.000Z",
-   "acceptance_start_datetime": "2026-11-30T01:00:00.000Z",
-   "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000003xRGzUAM",
-   "id": "a0WfQ000003xRGzUAM",
-   "institution_name": "INPIT外国出願補助金",
-   "name": "S-00010008",
-   "subsidy_max_limit": 3000000,
-   "target_area_search": "全国",
-   "target_number_of_employees": "300名以下",
-   "title": "【令和９年度・第１回】INPIT外国出願補助金"
   },
   {
    "acceptance_end_datetime": "2027-03-31T14:59:00.000Z",
