@@ -76,7 +76,7 @@ THEME_MONTHS = {
     "winter-glove-home-base": (12, 1, 2), "gloves-on-winter-errands": (12, 1, 2), "doorway-draft-winter": (12, 1, 2),
     "frozen-water-pipe-prep": (12, 1, 2), "winter-coat-static-care": (12, 1, 2), "cane-umbrella-rainy-day": (6, 7),
     "rainy-car-umbrella-space": (6, 7), "sudden-rain-laundry-rescue": (6, 7), "autumn-leaf-cleanup": (10, 11),
-    "summer-balcony-plant-shade": (7, 8), "west-facing-room-summer": (7, 8),
+    "summer-balcony-plant-shade": (7, 8), "west-facing-room-summer": (7, 8), "humidifier-cleaning-storage": (3, 4), "outdoor-unit-snow-prep": (11, 12),
 }
 # season-group themes whose month is not clear from the title, so they are left off the month pages on purpose
 SEASON_THEMES_WITHOUT_MONTH = {"windy-balcony-laundry", "seasonal-decoration-storage", "balcony-slippers-weather"}
