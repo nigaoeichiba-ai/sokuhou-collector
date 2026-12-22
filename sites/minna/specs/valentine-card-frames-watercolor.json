@@ -1,0 +1,39 @@
+{
+ "slug": "valentine-card-frames-watercolor",
+ "title": "バレンタインのメッセージカード枠",
+ "subject": "",
+ "genre": "deco",
+ "touch": "watercolor",
+ "title_fmt": "{ja}",
+ "lead": "バレンタインのメッセージカードや手紙に使える、水彩タッチの枠12点です。中央が透明なので、手書きの言葉やお礼を書き込めます。友だち・家族・先生へのカードにも合います。",
+ "tags": [
+  "バレンタイン",
+  "フレーム",
+  "枠",
+  "メッセージカード",
+  "手書き",
+  "手紙",
+  "女の子",
+  "友チョコ"
+ ],
+ "subject_en": "Decorative frames/borders for Valentine's Day message cards, soft watercolour style. Each frame has a large EMPTY centre of plain white so it becomes transparent; each frame is ONE separate piece centred in its cell, landscape or square, with a clear closed darker outline thick enough to surround handwritten text. Small motifs sit on the border and touch it, nothing floating. Light parts (paper, lace, cream, marshmallow) are warm cream (#FFF6E0) or tinted, never pure white. No letters, no numbers, no text, no logos.",
+ "season": {
+  "from": "01-10",
+  "to": "02-16"
+ },
+ "holes": true,
+ "items": [
+  ["heart", "ハートの枠", "a frame made of a ring of soft pink and red hearts of different sizes, centre empty"],
+  ["rose", "バラの枠", "a frame of small pink roses with green leaves around the border, centre empty"],
+  ["chocolate", "チョコレートの枠", "a frame made of chocolate squares, a few heart-shaped chocolates and a small ribbon on the border, centre empty"],
+  ["ribbon", "リボンの枠", "a frame formed by a wide pink ribbon tied in a bow at one corner, centre empty"],
+  ["lace", "レースの枠", "a frame of cream lace edging with small hearts at the corners, centre empty"],
+  ["letter", "ラブレターの枠", "a frame made from a blank envelope outline with a heart seal and tiny hearts flying around its border, centre empty"],
+  ["cookie", "クッキーの枠", "a frame of heart-shaped cookies with icing dots and sprinkles on the border, centre empty"],
+  ["strawberry", "いちごの枠", "a frame of strawberries, white blossoms and green leaves around the border, centre empty"],
+  ["cupcake", "カップケーキの枠", "a frame with small cupcakes topped with cream and cherries at the corners, joined by a thin pink garland, centre empty"],
+  ["bear", "くまとハートの枠", "a frame with a small cute brown bear holding a heart at one corner and hearts along the border, centre empty"],
+  ["macaron", "マカロンの枠", "a frame of pastel macarons in pink, cream and mint stacked along the border, centre empty"],
+  ["gift", "プレゼントの枠", "a frame with small wrapped gift boxes with ribbons at the corners, joined by a thin garland of hearts, centre empty"]
+ ]
+}

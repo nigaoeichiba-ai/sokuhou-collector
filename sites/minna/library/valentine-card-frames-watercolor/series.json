@@ -1,0 +1,242 @@
+{
+ "added": "2026-12-22",
+ "slug": "valentine-card-frames-watercolor",
+ "title": "バレンタインのメッセージカード枠",
+ "genre": "deco",
+ "touch": "watercolor",
+ "lead": "バレンタインのメッセージカードや手紙に使える、水彩タッチの枠12点です。中央が透明なので、手書きの言葉やお礼を書き込めます。友だち・家族・先生へのカードにも合います。",
+ "tags": [
+  "バレンタイン",
+  "フレーム",
+  "枠",
+  "メッセージカード",
+  "手書き",
+  "手紙",
+  "女の子",
+  "友チョコ"
+ ],
+ "subject": "",
+ "season": {
+  "from": "01-10",
+  "to": "02-16"
+ },
+ "planned": 12,
+ "items": [
+  {
+   "id": "valentine-card-frames-watercolor-heart",
+   "file": "valentine-card-frames-watercolor-heart.webp",
+   "title": "ハートの枠",
+   "desc": "ハートの枠のやわらか水彩イラストです。",
+   "tags": [
+    "バレンタイン",
+    "フレーム",
+    "枠",
+    "メッセージカード",
+    "バレンタインのメッセージカード枠",
+    "ハートの枠",
+    "やわらか水彩",
+    "フレーム・飾り"
+   ],
+   "w": 516,
+   "h": 437
+  },
+  {
+   "id": "valentine-card-frames-watercolor-rose",
+   "file": "valentine-card-frames-watercolor-rose.webp",
+   "title": "バラの枠",
+   "desc": "バラの枠のやわらか水彩イラストです。",
+   "tags": [
+    "バレンタイン",
+    "フレーム",
+    "枠",
+    "メッセージカード",
+    "バレンタインのメッセージカード枠",
+    "バラの枠",
+    "やわらか水彩",
+    "フレーム・飾り"
+   ],
+   "w": 493,
+   "h": 425
+  },
+  {
+   "id": "valentine-card-frames-watercolor-chocolate",
+   "file": "valentine-card-frames-watercolor-chocolate.webp",
+   "title": "チョコレートの枠",
+   "desc": "チョコレートの枠のやわらか水彩イラストです。",
+   "tags": [
+    "バレンタイン",
+    "フレーム",
+    "枠",
+    "メッセージカード",
+    "バレンタインのメッセージカード枠",
+    "チョコレートの枠",
+    "やわらか水彩",
+    "フレーム・飾り"
+   ],
+   "w": 515,
+   "h": 424
+  },
+  {
+   "id": "valentine-card-frames-watercolor-ribbon",
+   "file": "valentine-card-frames-watercolor-ribbon.webp",
+   "title": "リボンの枠",
+   "desc": "リボンの枠のやわらか水彩イラストです。",
+   "tags": [
+    "バレンタイン",
+    "フレーム",
+    "枠",
+    "メッセージカード",
+    "バレンタインのメッセージカード枠",
+    "リボンの枠",
+    "やわらか水彩",
+    "フレーム・飾り"
+   ],
+   "w": 510,
+   "h": 428
+  },
+  {
+   "id": "valentine-card-frames-watercolor-lace",
+   "file": "valentine-card-frames-watercolor-lace.webp",
+   "title": "レースの枠",
+   "desc": "レースの枠のやわらか水彩イラストです。",
+   "tags": [
+    "バレンタイン",
+    "フレーム",
+    "枠",
+    "メッセージカード",
+    "バレンタインのメッセージカード枠",
+    "レースの枠",
+    "やわらか水彩",
+    "フレーム・飾り"
+   ],
+   "w": 510,
+   "h": 404
+  },
+  {
+   "id": "valentine-card-frames-watercolor-letter",
+   "file": "valentine-card-frames-watercolor-letter.webp",
+   "title": "ラブレターの枠",
+   "desc": "ラブレターの枠のやわらか水彩イラストです。",
+   "tags": [
+    "バレンタイン",
+    "フレーム",
+    "枠",
+    "メッセージカード",
+    "バレンタインのメッセージカード枠",
+    "ラブレターの枠",
+    "やわらか水彩",
+    "フレーム・飾り"
+   ],
+   "w": 505,
+   "h": 380
+  },
+  {
+   "id": "valentine-card-frames-watercolor-cookie",
+   "file": "valentine-card-frames-watercolor-cookie.webp",
+   "title": "クッキーの枠",
+   "desc": "クッキーの枠のやわらか水彩イラストです。",
+   "tags": [
+    "バレンタイン",
+    "フレーム",
+    "枠",
+    "メッセージカード",
+    "バレンタインのメッセージカード枠",
+    "クッキーの枠",
+    "やわらか水彩",
+    "フレーム・飾り"
+   ],
+   "w": 495,
+   "h": 395
+  },
+  {
+   "id": "valentine-card-frames-watercolor-strawberry",
+   "file": "valentine-card-frames-watercolor-strawberry.webp",
+   "title": "いちごの枠",
+   "desc": "いちごの枠のやわらか水彩イラストです。",
+   "tags": [
+    "バレンタイン",
+    "フレーム",
+    "枠",
+    "メッセージカード",
+    "バレンタインのメッセージカード枠",
+    "いちごの枠",
+    "やわらか水彩",
+    "フレーム・飾り"
+   ],
+   "w": 503,
+   "h": 394
+  },
+  {
+   "id": "valentine-card-frames-watercolor-cupcake",
+   "file": "valentine-card-frames-watercolor-cupcake.webp",
+   "title": "カップケーキの枠",
+   "desc": "カップケーキの枠のやわらか水彩イラストです。",
+   "tags": [
+    "バレンタイン",
+    "フレーム",
+    "枠",
+    "メッセージカード",
+    "バレンタインのメッセージカード枠",
+    "カップケーキの枠",
+    "やわらか水彩",
+    "フレーム・飾り"
+   ],
+   "w": 471,
+   "h": 394
+  },
+  {
+   "id": "valentine-card-frames-watercolor-bear",
+   "file": "valentine-card-frames-watercolor-bear.webp",
+   "title": "くまとハートの枠",
+   "desc": "くまとハートの枠のやわらか水彩イラストです。",
+   "tags": [
+    "バレンタイン",
+    "フレーム",
+    "枠",
+    "メッセージカード",
+    "バレンタインのメッセージカード枠",
+    "くまとハートの枠",
+    "やわらか水彩",
+    "フレーム・飾り"
+   ],
+   "w": 494,
+   "h": 404
+  },
+  {
+   "id": "valentine-card-frames-watercolor-macaron",
+   "file": "valentine-card-frames-watercolor-macaron.webp",
+   "title": "マカロンの枠",
+   "desc": "マカロンの枠のやわらか水彩イラストです。",
+   "tags": [
+    "バレンタイン",
+    "フレーム",
+    "枠",
+    "メッセージカード",
+    "バレンタインのメッセージカード枠",
+    "マカロンの枠",
+    "やわらか水彩",
+    "フレーム・飾り"
+   ],
+   "w": 507,
+   "h": 390
+  },
+  {
+   "id": "valentine-card-frames-watercolor-gift",
+   "file": "valentine-card-frames-watercolor-gift.webp",
+   "title": "プレゼントの枠",
+   "desc": "プレゼントの枠のやわらか水彩イラストです。",
+   "tags": [
+    "バレンタイン",
+    "フレーム",
+    "枠",
+    "メッセージカード",
+    "バレンタインのメッセージカード枠",
+    "プレゼントの枠",
+    "やわらか水彩",
+    "フレーム・飾り"
+   ],
+   "w": 492,
+   "h": 406
+  }
+ ]
+}
