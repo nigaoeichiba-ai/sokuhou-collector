@@ -798,10 +798,31 @@
      "place": "上板町",
      "prefecture": "徳島県",
      "species": "イノシシ"
+    },
+    {
+     "date": "2026-12-12",
+     "no": 54,
+     "place": "大木町",
+     "prefecture": "福岡県",
+     "species": "イノシシ"
+    },
+    {
+     "date": "2026-12-15",
+     "no": 55,
+     "place": "五條市",
+     "prefecture": "奈良県",
+     "species": "ツキノワグマ"
+    },
+    {
+     "date": "2026-12-19",
+     "no": 56,
+     "place": "下北山村",
+     "prefecture": "奈良県",
+     "species": "ツキノワグマ"
     }
    ],
    "fy_start": 2026,
-   "updated": "2026-12-14"
+   "updated": "2026-12-22"
   }
  },
  "fatal": {
@@ -972,7 +993,7 @@
    ]
   }
  },
- "fetched_at": "2026-12-14T18:33:20.562320+09:00",
+ "fetched_at": "2026-12-23T06:18:47.691520+09:00",
  "injuries": {
   "as_of": "R08年11月末",
   "national": {
