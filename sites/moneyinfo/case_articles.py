@@ -795,6 +795,31 @@ AT_ADS["case-takehome-170k-living"] = (
 )
 
 
+# 2026-12-22: take-home 160k, cooking vs eating out, homecoming cost.
+LINK_ADS.update({
+    "case-takehome-160k-living": (
+        ("きついと感じたときに動かす費目",
+         "費目ごとの支出を1か月書き出すには、紙の家計簿も使えます。費目を自分で足せる欄があるかを見て選んでください。",
+         (_KAKEIBO,)),
+    ),
+    "case-cooking-vs-eating-out": (
+        ("外食を何回にするか決める順番",
+         "外食と自炊の回数と金額を書き出すには、紙の家計簿も使えます。食費を日ごとに書く欄があるかを見て選んでください。",
+         (_FOOD,)),
+    ),
+    "case-homecoming-cost": (
+        ("月割りで先に取り分ける",
+         "帰省用の月割り額を書き込むには、紙の家計簿も使えます。目的別の欄が作れるかを見て選んでください。",
+         (_KAKEIBO,)),
+    ),
+})
+AT_ADS["case-takehome-160k-living"] = (
+    ("きついと感じたときに動かす費目", "0100q7ix00p3as", _LINE),
+    ("引っ越す前に確かめる費用", "0100q8vc00p3as",
+     "引っ越しの費用は、荷物の量と時期で変わります。部屋の候補が決まったら、手配の方法と料金を確認してください。"),
+)
+
+
 def link_box(lead, links):
     items = "".join(f"<li>{link}</li>" for link in links)
     return f'<aside class="ad-box" aria-label="広告"><p class="ad-label">PR（広告）</p><p>{escape(lead)}</p><ul>{items}</ul></aside>'
