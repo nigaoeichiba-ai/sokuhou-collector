@@ -139,6 +139,13 @@ def source_problems(html: str, apply_urls: set[str] | None = None) -> list[str]:
     return out
 
 
+def result_articles_missing(pages: dict[str, str]) -> list[str]:
+    """Articles about results and announcement days that the results page does not link to (they are found through it)."""
+    main = re.search(r"<main.*?</main>", pages["results/index.html"], re.S).group(0)
+    slugs = [f.stem for f in (TEMPLATE / "legacy").glob("*.json") if re.search(r"goukaku-happyo|hakuhyo", f.stem)]
+    return sorted(s for s in slugs if f"{s}/index.html" in pages and f'href="/{s}/"' not in main)
+
+
 class Renewal(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -152,6 +159,13 @@ class Renewal(unittest.TestCase):
         cls.tmp.cleanup()
 
     # --- the Rakuten search links of the two pages (issued on the affiliate screen, 2026-12-03) ------------------------------------
+    def test_results_page_links_every_result_article(self):
+        pages = read_pages(self.out)
+        self.assertEqual(result_articles_missing(pages), [])
+        broken = dict(pages)
+        broken["results/index.html"] = broken["results/index.html"].replace('href="/takken-hakuhyo/"', 'href="/takken/"')
+        self.assertEqual(result_articles_missing(broken), ["takken-hakuhyo"])
+
     def test_the_ouyou_and_suken_pages_carry_the_issued_rakuten_codes(self):
         from sokuhou import rakutenlinks as R
         for slug, word in (("ouyou-joho-2027-moshikomi", "応用情報技術者 参考書"), ("suken-2027-1-3gatsu-moshikomi", "数学検定 問題集")):

@@ -214,7 +214,7 @@ export const config={
  'nendo':{parent:'/yomimono/',art:'decided',related:[FEATURED],pr:'komuin'},
  'nyushi':{parent:'/',art:'family',children:'/nyushi/',childrenHeading:'入試のくわしい解説',related:['ids:kyotsu,kyotsu-tsuishi-2027,todai-2027,kyodai-2027,hokudai-zenki-2027'],live:{scope:['cat:university','cat:school'],types:['deadline','exam','result'],limit:24,heading:'これから先の入試の日程'},pr:'kyotsu'},
  'postmark':{parent:'/yomimono/',art:'decided',related:['ids:takken,gyosei,sharoshi,kangoshi,nurse,kaigo'],pr:'postmark'},
- 'results':{parent:'/schedule/',art:'prepared',today:true,related:[],live:{scope:'all',types:['result'],limit:30,heading:'これから先の合格発表・結果の日'},pr:'shikaku'},
+ 'results':{parent:'/schedule/',art:'prepared',today:true,related:[],live:{scope:'all',types:['result'],limit:30,heading:'これから先の合格発表・結果の日'},reading:{match:/(goukaku-happyo|hakuhyo)/,heading:'合格発表についての記事'},pr:'shikaku'},
  'schedule':{parent:'/',art:'discover',related:[],list:'all',children:'/schedule/',childrenHeading:'試験ごとのまとめと、日付の一覧',pr:'shikaku'},
  'takken-junbi':{parent:'/yomimono/',art:'decided',related:['ids:takken'],pr:'takken'},
  'yama':{parent:'/schedule/',art:'compare',related:[FEATURED],live:{scope:'all',types:['exam'],limit:30,heading:'これから先の試験日'},pr:'shikaku'},
@@ -263,6 +263,12 @@ function childrenSection(legacy,parent,heading,self){
  if(!items.length)return '';
  return `<section class="ed-section"><h2>${esc(heading)}</h2><div class="ed-card-grid">${items.map(d=>`<div class="ed-card"><h3><a href="/${d.slug}/">${esc(d.h1)}</a></h3><p>${esc(d.answer)}</p></div>`).join('')}</div></section>`;
 }
+// the articles about results and announcement days, listed on the results page (they had only 2 or 3 links each, 2026-12-22)
+function readingSection(legacy,reading,self){
+ const items=Object.values(legacy).filter(d=>config[d.slug]&&d.kind==='article'&&d.slug!==self&&reading.match.test(d.slug)).sort((a,b)=>(b.published||'').localeCompare(a.published||'')||a.slug.localeCompare(b.slug));
+ if(!items.length)return '';
+ return `<section class="ed-section"><h2>${esc(reading.heading)}</h2><ul class="links">${items.map(d=>`<li><a href="/${d.slug}/">${esc(d.h1)}</a></li>`).join('')}</ul></section>`;
+}
 // 「関連するページ」: 同じ広告の組・同じ試験を扱う記事どうしを結ぶ。両方向に同じ組になるように、組を先に決める(1記事あたり4件まで)。
 function relatedPairs(legacy){
  const slugs=Object.keys(legacy).filter(s=>config[s]&&legacy[s].kind==='article').sort();
@@ -295,7 +301,7 @@ export function legacyMain({slug,data,registry,today,prefix,legacy}){
  const at=c.prAfter?data.sections.findIndex(s=>(s.h2||'').startsWith(c.prAfter)):-1;
  if(c.prAfter&&at<0)throw new Error(`${slug}: no section starts with "${c.prAfter}" (prAfter)`);
  const sections=data.sections.map((s,i)=>`<section class="ed-section legacy-section">${s.h2?`<h2>${esc(s.h2)}</h2>`:''}${tok(s.html)}</section>${i===at?pr:''}`).join('');
- const live=(c.today?todaySection(registry,today):'')+(c.live?liveSection(registry,c.live,today):'');
+ const live=(c.today?todaySection(registry,today):'')+(c.live?liveSection(registry,c.live,today):'')+(c.reading?readingSection(legacy,c.reading,slug):'');
  const list=c.list?listSection(registry,c.list):'';
  const articles=c.children?childrenSection(legacy,c.children,c.childrenHeading||'あわせて読みたい',slug):'';
  const related=(c.related||[]).length?relatedSection(registry,c.related):'';
