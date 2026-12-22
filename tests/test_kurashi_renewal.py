@@ -251,6 +251,17 @@ console.log(JSON.stringify([upcomingPrep(of,'2026-12-21').map(r=>r.id),upcomingP
         self.assertEqual(json.loads(done.stdout), [["b", "d", "e"], ["a", "b", "d"]])
         self.assertIn("upcomingPrep(recordsForMonth,today)", (self.out / "assets/t/app.js").read_text(encoding="utf-8"))
 
+    def test_dated_words_are_dropped_after_their_day(self):
+        import importlib.util
+        from datetime import date
+        spec = importlib.util.spec_from_file_location("_kurashi_hooks_until", Path(__file__).resolve().parents[1] / "sites/kurashi/hooks.py")
+        hooks = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(hooks)
+        text = "年内は28日まで。{until:2026-12-26|26日はメンテナンス。}"
+        self.assertEqual(hooks.plain(text, date(2026, 12, 26)), "年内は28日まで。26日はメンテナンス。")
+        self.assertEqual(hooks.plain(text, date(2026, 12, 27)), "年内は28日まで。")
+        self.assertEqual(hooks.resolve(text, date(2026, 12, 27)), "年内は28日まで。")
+
     def test_no_page_is_an_orphan(self):
         linked = set()
         for rel, html in self.pages.items():

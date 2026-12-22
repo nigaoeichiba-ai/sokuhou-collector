@@ -29,6 +29,7 @@ ICON16 = '<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-
 ICON48 = '<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">'
 
 MARK = re.compile(r"\{(days|rel|weeks):(\d{4}-\d\d-\d\d)(?:\|([^}]*))?\}|\{(today|todayy)\}")
+UNTIL = re.compile(r"\{until:(\d{4}-\d\d-\d\d)\|([^{}]*)\}")     # words that are shown through that day only
 STALE: list[str] = []          # a count that would be negative (a deadline that has passed): the page needs this season's review
 
 
@@ -62,6 +63,10 @@ def count_text(kind: str, iso: str, past: str, today: date) -> str:
     return str(n // 7 if kind == "weeks" else n)
 
 
+def drop_past(text: str, today: date) -> str:
+    return UNTIL.sub(lambda m: m.group(2) if today <= date.fromisoformat(m.group(1)) else "", text)
+
+
 def resolve(text: str, today: date) -> str:
     """markers -> <span class="nd" data-k=.. data-d=..>text</span> (the text is what the build day gives)"""
     def one(m: re.Match) -> str:
@@ -72,7 +77,7 @@ def resolve(text: str, today: date) -> str:
         kind, iso, past = m.group(1), m.group(2), m.group(3) or ""
         extra = f' data-p="{html.escape(past, quote=True)}"' if past else ""
         return f'<span class="nd" data-k="{kind}" data-d="{iso}"{extra}>{count_text(kind, iso, past, today)}</span>'
-    return MARK.sub(one, text)
+    return MARK.sub(one, drop_past(text, today))
 
 
 def plain(text: str, today: date) -> str:
@@ -81,7 +86,7 @@ def plain(text: str, today: date) -> str:
         if m.group(4):
             return f"{today.year}年{today.month}月{today.day}日" if m.group(4) == "todayy" else f"{today.month}月{today.day}日"
         return count_text(m.group(1), m.group(2), m.group(3) or "", today)
-    return MARK.sub(one, text)
+    return MARK.sub(one, drop_past(text, today))
 
 
 # ---------------------------------------------------------------- prepare: the home page's "nearest deadlines" sentence and rows follow the day

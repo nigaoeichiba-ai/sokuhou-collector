@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from . import checks
 from .common import CHECKED, TODAY_MD, TODAY_YMD, a, d, days, jp, md, page, para_html, plus, rel, row_link, weeks, wd
-from .pages_hub import (CLOSED_FROM, CLOSED_TO, ETAX_LAST_DAY, ETAX_RESUME, ETAX_STOP_FROM, ETAX_STOP_TO, ETAX_YEAR_LAST_STOP, KAKUTEI_END, KAKUTEI_PHONE_SUNDAY, KAKUTEI_PREV_END, KAKUTEI_START, NENGA_NEW_YEAR, NENGA_OLD_END, NENGA_OLD_START, NENGA_SALE,
+from .pages_hub import (CLOSED_FROM, CLOSED_TO, ETAX_LAST_DAY, ETAX_MAINT_NOTE, ETAX_RESUME, ETAX_STOP_FROM, ETAX_STOP_TO, ETAX_YEAR_LAST_STOP, KAKUTEI_END, KAKUTEI_PHONE_SUNDAY, KAKUTEI_PREV_END, KAKUTEI_START, NENGA_NEW_YEAR, NENGA_OLD_END, NENGA_OLD_START, NENGA_SALE,
                         NENGA_SALE_END, NENGA_START, ONESTOP_CHANGE, ONESTOP_PAPER_LATE, REFUND_START, SHOHIZEI_END, YEAR_END)
 
 
@@ -265,7 +265,7 @@ def nenmatsu_nenshi() -> dict:
                 "2026年末に窓口へ行く予定があるなら、行き先ごとに休みの日と、年内の最後の日を表で引けます。閉まっている間に出せる方法があるものは、右の列で引けます。"],
              "table": {"caption": "年末年始の窓口とサービス(2026年12月〜2027年1月)", "cols": ["窓口・サービス", "年末年始の扱い", "年内の最後の日・閉まっている間の方法"], "rows": [
                  ["税務署", "土曜・日曜・祝日と、12月29日から1月3日は閉庁", f"窓口は{md(d(2026, 12, 28))}まで。閉庁中も、時間外収受箱への投函や、郵便・信書便での送付ができる。e-Taxは次の行の休止日に注意"],
-                 ["e-Tax(国税の電子申告)", f"{ETAX_STOP_FROM.month}月{ETAX_STOP_FROM.day}日から{ETAX_STOP_TO.month}月{ETAX_STOP_TO.day}日は休止の予定", f"年内は{md(ETAX_LAST_DAY)}の24時まで。{md(ETAX_RESUME)}は8時30分から使える予定。{md(ETAX_LAST_DAY)}の17時15分から24時は、受信通知などからネットバンキングに移って払う方式が使えない予定(ネットバンキングにログインして番号を入力する方法は使える)"],
+                 ["e-Tax(国税の電子申告)", f"{ETAX_STOP_FROM.month}月{ETAX_STOP_FROM.day}日から{ETAX_STOP_TO.month}月{ETAX_STOP_TO.day}日は休止の予定", f"{ETAX_MAINT_NOTE}年内は{md(ETAX_LAST_DAY)}の24時まで。{md(ETAX_RESUME)}は8時30分から使える予定。{md(ETAX_LAST_DAY)}の17時15分から24時は、受信通知などからネットバンキングに移って払う方式が使えない予定(ネットバンキングにログインして番号を入力する方法は使える)"],
                  ["年金事務所", "土曜・日曜・祝日と、12月29日から1月3日は休業", f"窓口は{md(d(2026, 12, 28))}まで(平日の受付は午前8時30分から午後5時15分)"],
                  ["国民年金保険料の電子納付(ペイジー)", "1月1日から3日まで休止", f"年内は{md(YEAR_END)}まで(時間は金融機関で確認)。休止の間は、ねんきんネットを使う納付書なしの納付も止まる"],
                  ["法務局", "国の行政機関で、12月29日から1月3日は休み", f"窓口は{md(d(2026, 12, 28))}まで"],
@@ -273,7 +273,7 @@ def nenmatsu_nenshi() -> dict:
                  ["銀行", "12月31日から1月3日は休日", f"窓口は{md(d(2026, 12, 30))}が年内の最後の営業日"],
                  ["マイナポータル(電子申請)", "12月29日(火)11時30分から13時30分と、1月4日(月)2時から7時は停止の予定。12月28日(月)23時から29日(火)8時は、パスポートの申請など一部の機能が停止の予定", "国民年金の種別変更の届出や保険料の免除申請などは、停止の時間を避けて送る。時間は変わったり延びたりすることがある"],
                  ["コンビニの証明書交付", "毎日6時30分から23時まで(市区町村で時間が違うことがある)", "年末年始に使えるかは、市区町村の案内で確認する"],
-                 ["郵便の配達", "普通扱いの郵便物(書留や速達などを付けないもの)と普通扱いのゆうメールは、12月26日(土)・27日(日)と1月2日(土)は配達休み。12月28日(月)〜31日(木)、1月1日(金)、1月3日(日)は配達あり", "普通扱いの年内最後の配達日は12月31日(木)。速達、書留、レターパック、ゆうパック、ゆうパケットは12月26日〜1月3日も毎日配達。届くのが遅れることがある"],
+                 ["郵便の配達", "普通扱いの郵便物(書留や速達などを付けないもの)と普通扱いのゆうメールは、12月26日(土)・27日(日)と1月2日(土)は配達休み。12月28日(月)〜31日(木)、1月1日(金)、1月3日(日)は配達あり", "普通扱いの年内最後の配達日は12月31日(木)。速達、書留、レターパック、ゆうパック、ゆうパケットは12月26日〜1月3日も毎日配達。12月23日〜1月4日に引き受ける分は、半日〜1日ほど届くのが遅れるおそれ。沖縄県と奄美あての船で運ぶ分は、12月25日〜1月11日の引受分が最大8日ほど遅れるおそれ"],
                  ["郵便局の窓口", "12月25日(金)まで平常どおり。12月26日〜1月3日に営業する局と時間は、都道府県別の営業時間表で確認(郵便の窓口と時間外窓口(ゆうゆう窓口)で時間が違う)", "貯金・保険の窓口での取り扱いは、年内は12月30日(水)まで、年明けは1月4日(月)から"],
                  [row_link("年賀状", "/nengajo/"), f"引受開始は{md(NENGA_START)}。年賀郵便は元日と1月3日に配達", f"元日に届けるための差し出し日の目安は{md(NENGA_NEW_YEAR)}。郵便局の窓口の時間は局ごと"]],
               "note": "表にない窓口の年末年始の時間は、行き先の案内で確認してください。"}},

@@ -10,6 +10,8 @@ ETAX_LAST_DAY = d(2026, 12, 28)                       # usable until 24:00
 ETAX_STOP_FROM, ETAX_YEAR_LAST_STOP = d(2026, 12, 29), d(2026, 12, 31)
 ETAX_STOP_TO = d(2027, 1, 3)
 ETAX_RESUME = d(2027, 1, 4)                           # from 8:30
+# the certificate renewal (e-Tax notice of 2026-12-21): 0:00-10:00 on the 26th; {until:} drops the words after that day
+ETAX_MAINT_NOTE = "{until:2026-12-26|12月26日(土)の0時から10時も、メンテナンスで使えない予定です。}"
 PENSION_DEC_PAY = d(2026, 12, 15)                     # the December pension payment (the 15th of even months)
 NENGA_SALE = d(2026, 11, 2)
 NENGA_SALE_END = d(2027, 1, 15)
@@ -178,7 +180,7 @@ def m12() -> dict:
         [jp(NENGA_START), n_days(NENGA_START), "年賀状の引受開始。これより前に出した分は、通常郵便として年内に届く", row_link("年賀状", "/nengajo/")],
         [jp(NENGA_NEW_YEAR), n_days(NENGA_NEW_YEAR), "元日に届けるための差し出し日の目安", row_link("年賀状", "/nengajo/")],
         [jp(d(2026, 12, 28)), n_days(d(2026, 12, 28)), "国の行政機関の最後の平日(窓口で手続きするならこの日まで)", row_link("年末年始の休み", "/nenmatsu-nenshi/")],
-        [jp(ETAX_LAST_DAY), n_days(ETAX_LAST_DAY), "e-Taxで年内に送るならこの日の24時まで(29日から31日は休止の予定)", row_link("還付申告", "/kakutei-shinkoku/kanpu/")],
+        [jp(ETAX_LAST_DAY), n_days(ETAX_LAST_DAY), "e-Taxで年内に送るならこの日の24時まで(29日から31日は休止の予定{until:2026-12-26|。26日の0時から10時もメンテナンス})", row_link("還付申告", "/kakutei-shinkoku/kanpu/")],
         [f"{jp(CLOSED_FROM)}〜{md(CLOSED_TO)}", n_days(CLOSED_FROM), "国の行政機関は休み。銀行は12月31日〜1月3日が休日", row_link("年末年始の休み", "/nenmatsu-nenshi/")],
         [jp(YEAR_END), n_days(YEAR_END), "ふるさと納税の寄附の年内の締め", row_link("ふるさと納税", "/furusato/deadline/")],
         [jp(YEAR_END), n_days(YEAR_END), "医療費控除に入れる支払いの年内の締め(支払った日で年が決まる)", row_link("医療費控除", "/iryouhi-koujo/")],
@@ -206,7 +208,7 @@ def m12() -> dict:
             {"h2": "年内に済ませる理由がある手続き", "paras": [
                 "ふるさと納税と医療費は、1月1日をまたぐと翌年分になります。同じ寄附や支払いでも、年をまたいだだけで申告する年が変わります。",
                 f"銀行の窓口は、12月31日から1月3日が休日と法令で決まっています。現金の準備やお年玉の新札は、{md(d(2026, 12, 30))}までに済ませます。",
-                f"2021年分の医療費控除などの還付申告を出し忘れている人は、{md(REFUND_R3_END)}が期限です。税務署の窓口は{md(CLOSED_FROM)}から休みなので、窓口に出すなら{md(d(2026, 12, 28))}までです。e-Taxは{ETAX_STOP_FROM.month}月{ETAX_STOP_FROM.day}日から{ETAX_YEAR_LAST_STOP.day}日まで休止する予定なので、e-Taxで送るなら{md(ETAX_LAST_DAY)}の24時までに済ませましょう。",
+                f"2021年分の医療費控除などの還付申告を出し忘れている人は、{md(REFUND_R3_END)}が期限です。税務署の窓口は{md(CLOSED_FROM)}から休みなので、窓口に出すなら{md(d(2026, 12, 28))}までです。e-Taxは{ETAX_STOP_FROM.month}月{ETAX_STOP_FROM.day}日から{ETAX_YEAR_LAST_STOP.day}日まで休止する予定なので、e-Taxで送るなら{md(ETAX_LAST_DAY)}の24時までに済ませましょう。{ETAX_MAINT_NOTE}",
                 f"税金を電子で納める人は、{md(ETAX_LAST_DAY)}の時間にも注意が必要です。17時15分から24時まで、受信通知などからインターネットバンキングに移って払う方式が使えない予定です。金融機関のインターネットバンキングにログインして、収納機関番号などを入力すれば、この時間も納められます。"]},
             {"h2": "12月からiDeCoの掛金の上限が上がる", "paras": [
                 "iDeCo(個人型確定拠出年金)は、2026年12月から掛金の上限と加入できる年齢が変わります。自営業者などは、国民年金基金などと合わせた上限が月6万8,000円から7万5,000円になります。会社員と公務員は、企業年金などと合わせて月6万2,000円が上限です。企業年金のない会社員の場合は、月2万3,000円からの引き上げです。",
