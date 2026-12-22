@@ -1129,7 +1129,7 @@
       "aliases": "2027年度 香川県 公立高校入試",
       "field": "高校入試",
       "edition": "2027年度",
-      "page": "https://www.pref.kagawa.lg.jp/documents/15088/nyusinittei9.pdf",
+      "page": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/020/813/nyusinittei9.pdf",
       "description": "学校・課程・選抜方法で必要な手続きが異なります。中学校への提出期限は、県の締切より早いことがあります。",
       "category": "school"
     },
@@ -1889,11 +1889,11 @@
     },
     "catalog-koko-kagawa": {
       "title": "令和9年度 香川県公立高等学校入学者選抜 公式日程",
-      "url": "https://www.pref.kagawa.lg.jp/documents/15088/nyusinittei9.pdf"
+      "url": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/020/813/nyusinittei9.pdf"
     },
     "catalog-koko-kagawa-extra-0": {
       "title": "令和9年度香川県公立高等学校入学者選抜実施細目・10ページ、18ページ",
-      "url": "https://www.pref.kagawa.lg.jp/documents/15088/saimoku9.pdf"
+      "url": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/020/813/saimoku9.pdf"
     },
     "catalog-koko-ehime": {
       "title": "令和9年度 愛媛県公立高等学校入学者選抜 公式日程",
@@ -6123,7 +6123,7 @@
       "field": "高校入試",
       "edition": "2027年度",
       "checkedAt": "2026-11-15",
-      "sourceUrl": "https://www.pref.kagawa.lg.jp/documents/15088/nyusinittei9.pdf",
+      "sourceUrl": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/020/813/nyusinittei9.pdf",
       "sourceTitle": "令和9年度 香川県公立高等学校入学者選抜 公式日程",
       "sourceStatus": "verified",
       "application": [
@@ -6131,7 +6131,7 @@
           "start": "2026-12-01",
           "time": "09:00",
           "label": "自己推薦・一般 入学願書登録開始",
-          "sourceUrl": "https://www.pref.kagawa.lg.jp/documents/15088/saimoku9.pdf",
+          "sourceUrl": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/020/813/saimoku9.pdf",
           "sourceTitle": "令和9年度香川県公立高等学校入学者選抜実施細目・10ページ、18ページ",
           "sourceId": "catalog-koko-kagawa-extra-0"
         },
@@ -6139,7 +6139,7 @@
           "start": "2027-01-21",
           "time": "09:00",
           "label": "自己推薦 入学願書受付開始（中学校経由）",
-          "sourceUrl": "https://www.pref.kagawa.lg.jp/documents/15088/saimoku9.pdf",
+          "sourceUrl": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/020/813/saimoku9.pdf",
           "sourceTitle": "令和9年度香川県公立高等学校入学者選抜実施細目・10ページ、18ページ",
           "sourceId": "catalog-koko-kagawa-extra-0"
         },
@@ -6147,7 +6147,7 @@
           "start": "2027-02-12",
           "time": "09:00",
           "label": "一般 入学願書受付開始（中学校経由）",
-          "sourceUrl": "https://www.pref.kagawa.lg.jp/documents/15088/saimoku9.pdf",
+          "sourceUrl": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/020/813/saimoku9.pdf",
           "sourceTitle": "令和9年度香川県公立高等学校入学者選抜実施細目・10ページ、18ページ",
           "sourceId": "catalog-koko-kagawa-extra-0"
         }
@@ -11768,7 +11768,7 @@
       "label": "自己推薦・志願者の願書登録締切",
       "note": "入学願書の登録期間最終日時。登録後、支払い・在学中学校長への提出等が必要です。",
       "time": "23:59",
-      "sourceUrl": "https://www.pref.kagawa.lg.jp/documents/15088/saimoku9.pdf",
+      "sourceUrl": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/020/813/saimoku9.pdf",
       "sourceTitle": "令和9年度香川県公立高等学校入学者選抜実施細目・10ページ、18ページ",
       "exam": "koko-kagawa",
       "sourceId": "catalog-koko-kagawa-extra-0",
@@ -11781,7 +11781,7 @@
       "label": "自己推薦・学校経由の願書受付締切",
       "note": "中学校長の承認等を経た入学願書・調査書を高校へ提出する期限。本人の登録締切とは異なります。",
       "time": "16:00",
-      "sourceUrl": "https://www.pref.kagawa.lg.jp/documents/15088/saimoku9.pdf",
+      "sourceUrl": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/020/813/saimoku9.pdf",
       "sourceTitle": "令和9年度香川県公立高等学校入学者選抜実施細目・10ページ、18ページ",
       "exam": "koko-kagawa",
       "sourceId": "catalog-koko-kagawa-extra-0",
@@ -11794,7 +11794,7 @@
       "label": "自己推薦・出願関係書類受付締切",
       "note": "高校への必要書類到着期限。本人の登録だけで出願は完了しません。",
       "time": "16:00",
-      "sourceUrl": "https://www.pref.kagawa.lg.jp/documents/15088/saimoku9.pdf",
+      "sourceUrl": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/020/813/saimoku9.pdf",
       "sourceTitle": "令和9年度香川県公立高等学校入学者選抜実施細目・10ページ、18ページ",
       "exam": "koko-kagawa",
       "sourceId": "catalog-koko-kagawa-extra-0",
@@ -11807,7 +11807,7 @@
       "label": "一般・志願者の願書登録締切",
       "note": "入学願書の登録期間最終日時。登録後、支払い・在学（出身）中学校長への提出等が必要です。",
       "time": "23:59",
-      "sourceUrl": "https://www.pref.kagawa.lg.jp/documents/15088/saimoku9.pdf",
+      "sourceUrl": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/020/813/saimoku9.pdf",
       "sourceTitle": "令和9年度香川県公立高等学校入学者選抜実施細目・10ページ、18ページ",
       "exam": "koko-kagawa",
       "sourceId": "catalog-koko-kagawa-extra-0",
@@ -11820,7 +11820,7 @@
       "label": "一般・学校経由の願書受付締切",
       "note": "中学校長の承認等を経た入学願書・調査書を高校へ提出する期限。本人の登録締切とは異なります。",
       "time": "16:00",
-      "sourceUrl": "https://www.pref.kagawa.lg.jp/documents/15088/saimoku9.pdf",
+      "sourceUrl": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/020/813/saimoku9.pdf",
       "sourceTitle": "令和9年度香川県公立高等学校入学者選抜実施細目・10ページ、18ページ",
       "exam": "koko-kagawa",
       "sourceId": "catalog-koko-kagawa-extra-0",
@@ -11833,7 +11833,7 @@
       "label": "一般・出願関係書類受付締切",
       "note": "高校への必要書類到着期限。本人の登録だけで出願は完了しません。",
       "time": "16:00",
-      "sourceUrl": "https://www.pref.kagawa.lg.jp/documents/15088/saimoku9.pdf",
+      "sourceUrl": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/020/813/saimoku9.pdf",
       "sourceTitle": "令和9年度香川県公立高等学校入学者選抜実施細目・10ページ、18ページ",
       "exam": "koko-kagawa",
       "sourceId": "catalog-koko-kagawa-extra-0",
