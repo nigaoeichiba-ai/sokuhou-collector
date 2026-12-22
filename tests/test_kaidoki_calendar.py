@@ -68,7 +68,7 @@ class DataTest(unittest.TestCase):
         self.assertIn("2026-12-25", by["r-yah-5"]["days"])
         self.assertEqual([x for x in by["r-rak-w"]["days"] if x.startswith("2027-02")], ["2027-02-01"])
         self.assertNotIn("2026-10-05", by["r-rak-50"]["days"])               # the months before the check are not listed as monthly days
-        self.assertEqual(by["r-yah-kan"]["days"], ["2026-12-11", "2026-12-22"])
+        self.assertEqual(by["r-yah-kan"]["days"], ["2026-12-11", "2026-12-22", "2027-01-11", "2027-01-22"])   # the official guide read 2026-12-23
 
     def test_no_price_of_a_product_no_commission(self):
         for it in self.items:

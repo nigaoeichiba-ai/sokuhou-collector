@@ -59,6 +59,8 @@ STORES = {
     "kastking": [("amazon_s", "KastKing")],
     "impress": [("amazon_s", "インプレス")],
     "shokz": [("amazon_s", "Shokz")],
+    "ecoflow": [("amazon_s", "EcoFlow")],
+    "bluetti": [("amazon_s", "BLUETTI")],
     "suneast": [("amazon_s", "SUNEAST")],
     "musin": [("amazon_s", "SHANLING")],
     "toysrus": [("rakuten", "https://www.rakuten.co.jp/toysrus/")],
@@ -101,6 +103,11 @@ PAUSED: dict[str, str] = {"daimaru": "広告主の掲載停止依頼(2026-12-18 
 
 # Shops with no link, and why (reported to the owner; the test pins that every shop of the calendar is here or has a link).
 NO_LINK = {
+    "hamster": "2026-12-23追加。A8の提携一覧(A8_PROGRAMS.md)に載っていない。3つのASPの管理画面での検索と、モール公式店の確認は未実施",
+    "plst": "2026-12-23追加。A8の提携一覧(A8_PROGRAMS.md)に載っていない。3つのASPの管理画面での検索と、モール公式店の確認は未実施",
+    "ymobile": "2026-12-23追加。A8の提携一覧(A8_PROGRAMS.md)に載っていない。3つのASPの管理画面での検索と、モール公式店の確認は未実施",
+    "aeonmall": "2026-12-23追加。A8の提携一覧(A8_PROGRAMS.md)に載っていない。3つのASPの管理画面での検索と、モール公式店の確認は未実施",
+    "muji": "2026-11-12のASP調査表で案件が見つからない。2026-12-23追加",
     "tsukumo": "2026-12-20にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
     "tiger": "2026-12-20にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
     "lion": "2026-12-19にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
