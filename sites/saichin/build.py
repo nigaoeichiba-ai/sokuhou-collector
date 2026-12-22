@@ -705,6 +705,21 @@ def wage_ranking_page(d: dict, kind: str, cfg: dict, preview: bool) -> str:
                          description=f"{w['year_label']}賃金構造基本統計調査をもとに、{long_}に47都道府県を並べました。定義と読み方も説明します。", body=body), d)
 
 
+# 題を直した2県は、12/26 の比較が終わるまで本文を変えない(2026-12-22)。12/27 からは自動で全県に出る。
+GAP_LINE_HELD = {"埼玉県", "兵庫県"}
+GAP_LINE_HELD_UNTIL = "2026-12-27"
+
+
+def gender_gap_line(w: dict, name: str, today: str) -> str:
+    """One sentence on the prefecture's male-female pay gap, with the way into the 47-prefecture ranking."""
+    if name in GAP_LINE_HELD and today < GAP_LINE_HELD_UNTIL:
+        return ""
+    v, n = w["rows"][name], w["national"]
+    return (f'<p>男性と女性の所定内給与の差は月{v["gap_k"] / 10:.1f}万円です(全国は{n["gap_k"] / 10:.1f}万円)。'
+            f'差が大きい順では47都道府県の{v["gap_rank"]}位です。同じ仕事どうしを比べた数字ではありません。'
+            f'ほかの県は<a href="/ranking/gender/">男女の賃金差ランキング</a>で比べられます。</p>')
+
+
 def wage_section(d: dict, r: dict) -> str:
     """Block for a prefecture page: how its pay compares with the nation, and where the minimum wage sits."""
     w = d["wage"]
@@ -719,7 +734,8 @@ def wage_section(d: dict, r: dict) -> str:
 <tr><td>年収相当</td><td>{man(v['annual'])}</td><td>{man(n['annual'])}</td></tr>
 <tr><td>最低賃金({esc(w['min_then_label'])})</td><td>{yen(v['min_then'])}</td><td>{yen(n['min_then'])}(全国加重平均)</td></tr>
 <tr><td>最低賃金÷平均賃金</td><td>{pct(v['ratio'])}(全国{v['ratio_rank']}位)</td><td>{pct(n['ratio'])}</td></tr>
-</tbody><tfoot><tr><td colspan="3">一般労働者の6月分の賃金です。読み方は<a href="/ranking/wage/">平均賃金のランキング</a>に書いています。</td></tr></tfoot></table></div>"""
+</tbody><tfoot><tr><td colspan="3">一般労働者の6月分の賃金です。読み方は<a href="/ranking/wage/">平均賃金のランキング</a>に書いています。</td></tr></tfoot></table></div>
+{gender_gap_line(w, r['name'], date.today().isoformat())}"""
 
 
 def ranking_page(d: dict, kind: str, cfg: dict, preview: bool) -> str:

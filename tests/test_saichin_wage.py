@@ -179,6 +179,19 @@ class WagePagesTest(unittest.TestCase):
         self.assertIn("678.0万円", html)
         self.assertIn("<tr><td>最低賃金(令和6年度)</td><td>1,163円</td>", html)
 
+    def test_prefecture_page_links_to_the_gender_gap_ranking_with_its_own_figures(self):
+        raw = {p["name"]: p for p in wage_raw()["prefectures"]}["東京都"]
+        html = self.read("tokyo/index.html")
+        gap = (raw["male"]["scheduled_pay_k"] - raw["female"]["scheduled_pay_k"]) / 10
+        self.assertIn(f"男性と女性の所定内給与の差は月{gap:.1f}万円です", html)
+        self.assertIn('<a href="/ranking/gender/">男女の賃金差ランキング</a>', html)
+
+    def test_gap_line_is_held_for_the_two_title_trials_only_until_the_comparison_day(self):
+        from sites.saichin import build
+        w = {"rows": {"埼玉県": {"gap_k": 80.0, "gap_rank": 5}}, "national": {"gap_k": 81.0}}
+        self.assertEqual(build.gender_gap_line(w, "埼玉県", "2026-12-26"), "")
+        self.assertIn("/ranking/gender/", build.gender_gap_line(w, "埼玉県", "2026-12-27"))
+
     def test_definitions_page_states_what_the_numbers_are(self):
         html = self.read("ranking/ratio/index.html")
         for text in ("一般労働者", "6月分", "超過労働給与額", "標本誤差", "厚生労働省が作成したものではありません"):

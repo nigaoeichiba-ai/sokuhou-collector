@@ -17,7 +17,8 @@ from sites.saichin import content
 
 # 型を最後に直した日(git の記録から)。
 CHANGED = {
-    "pref": "2026-12-14",      # 隣県の表
+    "pref": "2026-12-22",      # 男女の賃金差の1行
+    "pref_before_gap_line": "2026-12-14",   # 隣県の表
     "area": "2026-12-09",      # 1,500円に届く年度の表
     "year": "2026-12-07",      # /history/<年度>/
     "/guide/what-is/": "2026-12-17",
@@ -40,7 +41,9 @@ def own_dates(d: dict) -> dict[str, str]:
     out: dict[str, str] = {}
     for r in d["rows"]:
         eff = r["effective_date"]
-        day = max(CHANGED["pref"], eff) if eff <= today else CHANGED["pref"]
+        held = r["slug"] in ("saitama", "hyogo") and today < "2026-12-27"   # 男女差の1行がまだ出ていない(build.GAP_LINE_HELD)
+        base = CHANGED["pref_before_gap_line"] if held else CHANGED["pref"]
+        day = max(base, eff) if eff <= today else base
         if r["history"][-1]["fy"] > DATA_FY:   # 新しい年度の額が入った: 取得日がいちばん確かな日
             day = today
         out[f"/{r['slug']}/"] = max(day, CHANGED.get(f"/{r['slug']}/", ""))
