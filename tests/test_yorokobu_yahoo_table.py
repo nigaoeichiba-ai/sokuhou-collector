@@ -50,6 +50,13 @@ class ViewTest(unittest.TestCase):
         self.assertEqual(y["n"], 7)
         self.assertTrue(all("ディノス" not in r["shop"] and "喜信堂" not in r["shop"] for r in y["rows"]))
 
+    def test_an_item_whose_address_is_not_the_referral_link_is_left_out(self):
+        # seen on /compare/baked-sweets/ (2026-12-22): the API gave LOHACO's own address even with affiliate_type=vc
+        direct = {**yitem(8, shop="LOHACO by アスクル"), "url": "https://lohaco.yahoo.co.jp/store/h-lohaco/item/ru38201/"}
+        y = self.y([yitem(i) for i in range(1, 8)] + [direct, {**yitem(9), "url": "https://store.shopping.yahoo.co.jp/shop9/item9.html"}])
+        self.assertEqual(y["n"], 7)
+        self.assertTrue(all(compare.y_affiliate(r["url"]) for r in y["rows"]))
+
     def test_at_most_three_products_of_one_shop(self):
         items = [{**yitem(i), "shop_code": "big", "shop": "大きな店"} for i in range(1, 7)] + [yitem(i) for i in range(7, 12)]
         y = self.y(items)

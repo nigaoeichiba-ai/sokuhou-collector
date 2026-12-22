@@ -17,6 +17,7 @@ out Amazon's price must not claim to be one of all shops.  The page says so and 
 from __future__ import annotations
 
 import json
+import re
 import statistics
 from datetime import datetime
 from pathlib import Path
@@ -32,6 +33,13 @@ YAHOO_DATA = ROOT / "data" / "yorokobu_yahoo.json"
 Y_MIN_ITEMS, Y_MIN_SHOPS, Y_MAX_ROWS = 5, 3, 10
 YW_PRICE, YW_REVIEW, YW_SHIP = 45, 45, 10                  # the Yahoo! table's own score: the parts both malls have (Yahoo! has no gift-wrapping flag), so it is not comparable with the Rakuten score
 Y_MAX_AGE_DAYS = 2                                          # a Yahoo! file older than this next to the Rakuten file is not shown
+Y_VC_LINK = re.compile(r"(?:https?:)?//ck\.jp\.ap\.valuecommerce\.com/servlet/referral\?[^\s\"']*vc_url=")     # the only Yahoo! product address the site shows
+
+
+def y_affiliate(url: str) -> bool:
+    """True when the address is the programme's referral link.  The API returns some shops' items (LOHACO: lohaco.yahoo.co.jp) with their own address even with affiliate_type=vc; such an
+    item is not shown, and no link is put together by hand for it."""
+    return bool(Y_VC_LINK.match(url or ""))
 Y_BARRED = ("デルコンピュータ", "n-garden", "喜信堂", "モロゾフ", "園芸ネット", "ディノス", "オットージャパン", "セシール")   # the programme bars these stores' MyLinks (Morozoff: a set text only) or their images
 CREDIT = ('<!-- Begin Yahoo! JAPAN Web Services Attribution Snippet -->' + chr(10) +
           '<span style="margin:15px 15px 15px 15px"><a href="https://developer.yahoo.co.jp/sitemap/">Web Services by Yahoo! JAPAN</a></span>' + chr(10) +
@@ -129,7 +137,7 @@ def y_view(raw: dict | None, rakuten_raw: dict, g: dict, filters: dict) -> dict 
         return None
     items, seen, per = [], set(), {}
     for it in raw.get("groups", {}).get(g["slug"], []):
-        if it["code"] in seen or any(b in it["shop"] for b in Y_BARRED) or not usable(it, filters, g.get("recipient"), relaxed=True) or not relevance.fits_head(it["name"], g["words"]):
+        if it["code"] in seen or not y_affiliate(it["url"]) or any(b in it["shop"] for b in Y_BARRED) or not usable(it, filters, g.get("recipient"), relaxed=True) or not relevance.fits_head(it["name"], g["words"]):
             continue
         if per.get(it["shop_code"], 0) >= PER_SHOP:
             continue
