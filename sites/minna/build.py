@@ -1207,7 +1207,7 @@ SET_HEADINGS = {"sheep-profile-wa": "羊の横顔イラストと和風の飾り�
 def reijo_note(s: dict) -> str:
     if s["slug"] != REIJO_SET:
         return ""
-    return '<p>お礼状の文面は<a href="/guide/oseibo-orei-jo/">お歳暮のお礼状の書き方</a>に例文があります。手書きで仕上げるときは、<a href="#daishi">余白つきのはがき台紙</a>を印刷してください。</p>'
+    return '<p>お礼状の文面は<a href="/guide/oseibo-orei-jo/">お歳暮のお礼状の書き方</a>に例文があります。手書きで仕上げるときは、<a href="#daishi">余白つきのはがき台紙</a>を印刷してください。</p><p>次の準備には<a href="/special/nenga-2027/">2027年の年賀状イラスト</a>と<a href="/guide/kantyu-mimai/">寒中見舞いの書き方</a>もご利用ください。</p>'
 
 
 def reijo_box(s: dict) -> str:
@@ -1300,6 +1300,10 @@ def shichigosan_line(it: dict) -> str:
     return '<p class="meta">七五三のイラストは<a href="/special/shichigosan/">七五三の特集</a>に、準備の手順は<a href="/guide/shichigosan-guide/">七五三の準備ガイド</a>にまとめています。</p>\n'
 
 
+# <title> words for single pictures that Search Console shows for a phrase their own name does not hold (2026-12-23: 「羊 横顔 イラスト」). The h1 stays the picture's name.
+ITEM_TITLES = {"cool-sheep-pop-head": "羊の横顔イラスト(右向き・ポップ)"}
+
+
 def illust_page(cfg, preview, it: dict, items, series, guides=()) -> str:
     base = cfg["site_url"].rstrip("/")
     s = series_of(it, series)
@@ -1353,7 +1357,7 @@ def illust_page(cfg, preview, it: dict, items, series, guides=()) -> str:
 {guide_box(guides_for(it['genre'], it['touch'], list(guides), series=it['series']))}
 <script type="application/ld+json">{ld}</script>"""
     ig = itemguides.meta(it["id"]) or {}
-    return page(cfg, preview, path=f"/illust/{it['id']}/", title=f"{ig.get('title') or illust_page_title(it, items, s) + ' 無料・商用OKのイラスト'} | {cfg['site_name']}",
+    return page(cfg, preview, path=f"/illust/{it['id']}/", title=f"{ig.get('title') or (ITEM_TITLES[it['id']] + ' 無料・商用OK' if it['id'] in ITEM_TITLES else illust_page_title(it, items, s) + ' 無料・商用OKのイラスト')} | {cfg['site_name']}",
                 description=ig.get("description") or illust_description(it, s, t, idx), body=body, og_image=f"/thumbs/{it['id']}.webp")
 
 
