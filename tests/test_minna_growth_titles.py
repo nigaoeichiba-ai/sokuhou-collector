@@ -1,6 +1,9 @@
 """みんなのイラスト: titles and links added from Search Console (2026-12-23)."""
 import unittest
 
+from sites.minna import build
+from sokuhou import rakutenlinks
+
 from tests.test_minna_sitecache import shared_site
 
 
@@ -16,6 +19,12 @@ class GrowthTitles(unittest.TestCase):
 
     def test_other_pictures_keep_the_usual_title(self):
         self.assertIn(" 無料・商用OKのイラスト | ", self.read("illust", "sheep-loose-bow"))
+
+    def test_sheep_side_view_page_offers_the_new_year_printing_box(self):
+        cfg = {"site_url": "https://minna-no-illust.com", "rakuten_affiliate_id": "aaaa.bbbb.cccc.dddd", "rakuten_tracking_id": "minna"}   # the shared build has no ids
+        html = build.series_pr_box(cfg, "cool-sheep-pop")
+        self.assertIn("年賀状を自分で刷る", html)
+        self.assertEqual(rakutenlinks.problems(html), [])
 
     def test_oseibo_set_leads_to_the_next_season(self):
         html = self.read("series", "oseibo-reijo-wa")
