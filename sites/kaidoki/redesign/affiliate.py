@@ -60,7 +60,7 @@ STORES = {
     "impress": [("amazon_s", "インプレス")],
     "shokz": [("amazon_s", "Shokz")],
     "ecoflow": [("amazon_s", "EcoFlow")],
-    "bluetti": [("amazon_s", "BLUETTI")],
+    "bluetti": [("amazon_s", "BLUETTI")], "switchbot": [("amazon_s", "SwitchBot")],
     "suneast": [("amazon_s", "SUNEAST")],
     "musin": [("amazon_s", "SHANLING")],
     "toysrus": [("rakuten", "https://www.rakuten.co.jp/toysrus/")],

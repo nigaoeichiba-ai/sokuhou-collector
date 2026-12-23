@@ -49,7 +49,7 @@ ENT = {"rakuten": ("楽天市場", "楽", "mall"), "amazon": ("Amazon", "A", "ma
        "mitsuioutlet": ("三井アウトレットパーク", "井", "store"), "lalaport": ("ららぽーと", "ら", "store"), "premiumoutlets": ("プレミアム・アウトレット", "プ", "store"), "muumuu": ("ムームードメイン", "ム", "web"),
        "dospara": ("ドスパラ", "ス", "ec"), "mouse": ("マウスコンピューター", "マ", "brand"), "hp": ("日本HP", "H", "brand"), "anker": ("Anker", "ア", "brand"), "ksdenki": ("ケーズデンキオンラインショップ", "ケ", "ec"),
        "au": ("au", "a", "ec"), "newyorker": ("NEWYORKER", "N", "brand"), "squareenix": ("スクウェア・エニックス", "ス", "brand"), "capcom": ("カプコン", "カ", "brand"), "sega": ("セガ・アトラス", "セ", "brand"), "bandainamco": ("バンダイナムコエンターテインメント", "バ", "brand"), "lowya": ("LOWYA", "ロ", "brand"), "atcosme": ("@cosme", "コ", "ec"), "dji": ("DJI", "D", "brand"), "kayanoya": ("茅乃舎", "茅", "brand"), "balmuda": ("バルミューダ", "バ", "brand"), "apita": ("アピタ・ピアゴ", "ア", "store"), "seven": ("セブン-イレブン", "7", "store"), "famima": ("ファミリーマート", "フ", "store"), "dennys": ("デニーズ", "デ", "store"), "abcmart": ("ABC-MART", "A", "brand"), "microsoft": ("Microsoft Store", "M", "brand"), "samsung": ("Samsung", "サ", "brand"), "fmv": ("FMV Store", "F", "brand"), "nintendo": ("Nintendo Store", "任", "brand"), "yoshinoya": ("吉野家", "吉", "store"), "gindako": ("築地銀だこ", "銀", "store"), "decencia": ("ディセンシア", "デ", "brand"), "iittala": ("イッタラ・アラビア公式オンライン", "イ", "brand"), "levis": ("リーバイス", "L", "brand"), "jbl": ("JBL", "J", "brand"), "minisforum": ("MINISFORUM", "M", "brand"), "tfal": ("ティファール", "テ", "brand"), "wacoal": ("ワコールウェブストア", "ワ", "brand"), "xprice": ("XPRICE", "X", "ec"), "global": ("GLOBAL(吉田金属工業)", "包", "brand"), "kinokuniya": ("紀伊國屋書店", "紀", "ec"), "ark": ("アーク", "ア", "ec"), "yamaha": ("ヤマハ", "ヤ", "brand"), "rmobile": ("楽天モバイル", "モ", "ec"), "geo": ("ゲオ", "ゲ", "store"), "aladdin": ("アラジン", "ラ", "brand"), "motorola": ("モトローラ公式ストア", "モ", "brand"), "msi": ("MSI", "M", "brand"), "frontier": ("FRONTIER", "F", "ec"), "nell": ("NELL", "N", "brand"), "mtg": ("MTG ONLINESHOP", "M", "brand"), "xppen": ("XPPen", "X", "brand"), "steam": ("Steam", "S", "ec"), "odakyu": ("小田急百貨店", "小", "ec"), "mos": ("モスバーガー", "モ", "store"), "dynabook": ("Dynabook Direct", "ダ", "brand"), "maarket": ("MAARKET", "M", "ec"), "mitsui": ("三井アウトレットパーク", "三", "store"), "prince": ("軽井沢・プリンスショッピングプラザ", "プ", "store"), "suneast": ("SUNEAST", "S", "brand"), "musin": ("MUSIN", "M", "brand"), "tedukuri": ("手づくりタウン", "手", "ec"), "yudetaro": ("ゆで太郎", "ゆ", "store"), "dreame": ("Dreame", "D", "brand"), "shokz": ("Shokz", "S", "brand"), "komeri": ("コメリ", "コ", "ec"), "doutor": ("ドトール", "ド", "store"), "sekikagu": ("関家具", "関", "ec"), "otsuka": ("大塚家具", "大", "store"), "cosmekitchen": ("コスメキッチン", "キ", "ec"), "hamazushi": ("はま寿司", "は", "store"), "sharkninja": ("SharkNinja", "S", "brand"), "yaman": ("ヤーマン", "ヤ", "brand"), "sbonline": ("ソフトバンクオンラインショップ", "ソ", "ec"), "iijmio": ("IIJmio", "I", "web"), "zagzag": ("ザグザグ", "ザ", "store"), "newt": ("NEWT", "N", "web"), "denon": ("デノン", "デ", "brand"), "marantz": ("マランツ", "マ", "brand"), "impress": ("インプレス", "イ", "brand"), "ginzasix": ("GINZA SIX", "G", "store"), "parco": ("パルコ", "パ", "store"), "roppongihills": ("六本木ヒルズ", "六", "store"), "manabe": ("マナベインテリアハーツ", "マ", "ec"), "crastina": ("クラスティーナ", "ク", "ec"), "ninben": ("にんべん", "に", "store"), "hayakawa": ("早川書房", "早", "ec"), "kastking": ("KastKing", "K", "brand"), "takaq": ("タカキュー", "タ", "brand"), "kuvings": ("Kuvings", "K", "brand"), "broccoli": ("ブロッコリー", "ブ", "brand"), "pikii": ("Pikii", "P", "brand"), "lion": ("ライオン", "ラ", "brand"), "tsukumo": ("ツクモ", "ツ", "ec"), "tiger": ("タイガー魔法瓶", "タ", "brand"), "beelicious": ("Beelicious", "B", "brand")}
-ENT.update({"muji": ("無印良品", "無", "brand"), "ecoflow": ("EcoFlow", "E", "brand"), "bluetti": ("BLUETTI", "B", "brand"), "hamster": ("ハムスター", "ハ", "brand"),
+ENT.update({"switchbot": ("SwitchBot", "S", "brand"), "muji": ("無印良品", "無", "brand"), "ecoflow": ("EcoFlow", "E", "brand"), "bluetti": ("BLUETTI", "B", "brand"), "hamster": ("ハムスター", "ハ", "brand"),
             "plst": ("PLST", "P", "brand"), "ymobile": ("ワイモバイル", "Y", "ec"), "aeonmall": ("イオンモール", "イ", "store")})
 AFF.ENT_NAME.update({k: v[0] for k, v in ENT.items()})
 MALL_OF = {"楽天": "rakuten", "Amazon": "amazon", "Yahoo!ショッピング": "yahoo"}
@@ -702,28 +702,28 @@ EXTRA_CONFIRMED += [
 
 # 2026-12-16 の更新
 EXTRA_CONFIRMED += [
-    C("c-lalaport-countdown", "lalaport", "ららぽーと カウントダウンセール", "2026-12-26", "2026-12-31", _span("2026-12-26", "2026-12-31"), "", src=PRESS2, checked="2026-12-16", note="施設によって内容が違います。"),
-    C("c-lalaport-bargain-2027", "lalaport", "ららぽーとバーゲン 2027", "2027-01-01", "2027-01-11", _span("2027-01-01", "2027-01-11"), "", src=PRESS2, checked="2026-12-16", note="施設によって内容が違います。"),
-    C("c-premium-newyear-2027", "premiumoutlets", "プレミアム・アウトレット New Year Sale", "2027-01-01", "2027-01-03", _span("2027-01-01", "2027-01-03"), "", src=PRESS2, checked="2026-12-16", note="施設によって内容が違います。"),
-    C("c-premium-bargain-2027", "premiumoutlets", "Premium Outlets Bargain", "2027-01-15", "2027-01-24", _span("2027-01-15", "2027-01-24"), "", src=PRESS2, checked="2026-12-16", note="施設によって内容が違います。"),
-    C("c-parco-bazar-2027", "parco", "パルコグランバザール 2027冬", "2027-01-02", "2027-01-11", _span("2027-01-02", "2027-01-11"), "", src=PRESS2, checked="2026-12-16", note="施設によって内容が違います。"),
-    C("c-ginzasix-sale-2027", "ginzasix", "GINZA SIX SALE", "2027-01-03", "2027-01-11", _span("2027-01-03", "2027-01-11"), "", src=SRC_PAGE, checked="2026-12-16"),
-    C("c-roppongi-sale-2027", "roppongihills", "六本木ヒルズセール 2027 WINTER", "2027-01-02", "2027-01-11", _span("2027-01-02", "2027-01-11"), "", src=PRESS2, checked="2026-12-16"),
+    C("c-lalaport-countdown", "lalaport", "ららぽーと カウントダウンセール", "2026-12-26", "2026-12-31", _span("2026-12-26", "2026-12-31"), "", src=PRESS2, checked="2026-12-24", note="施設によって内容が違います。"),
+    C("c-lalaport-bargain-2027", "lalaport", "ららぽーとバーゲン 2027", "2027-01-01", "2027-01-11", _span("2027-01-01", "2027-01-11"), "", src=PRESS2, checked="2026-12-24", note="施設によって内容が違います。"),
+    C("c-premium-newyear-2027", "premiumoutlets", "プレミアム・アウトレット New Year Sale", "2027-01-01", "2027-01-03", _span("2027-01-01", "2027-01-03"), "", src=PRESS2, checked="2026-12-24", note="施設によって内容が違います。"),
+    C("c-premium-bargain-2027", "premiumoutlets", "Premium Outlets Bargain", "2027-01-15", "2027-01-24", _span("2027-01-15", "2027-01-24"), "", src=PRESS2, checked="2026-12-24", note="施設によって内容が違います。"),
+    C("c-parco-bazar-2027", "parco", "パルコグランバザール 2027冬", "2027-01-02", "2027-01-11", _span("2027-01-02", "2027-01-11"), "", src=PRESS2, checked="2026-12-24", note="施設によって内容が違います。"),
+    C("c-ginzasix-sale-2027", "ginzasix", "GINZA SIX SALE", "2027-01-03", "2027-01-11", _span("2027-01-03", "2027-01-11"), "", src=SRC_PAGE, checked="2026-12-24"),
+    C("c-roppongi-sale-2027", "roppongihills", "六本木ヒルズセール 2027 WINTER", "2027-01-02", "2027-01-11", _span("2027-01-02", "2027-01-11"), "", src=PRESS2, checked="2026-12-24"),
     C("c-manabe-saimatsu", "manabe", "マナベ 歳末売り尽くしセール2026", "2026-12-12", "2026-12-21", _span("2026-12-12", "2026-12-21"), "", src=SRC_PAGE, checked="2026-12-16"),
-    C("c-crastina-nenmatsu", "crastina", "クラスティーナ 家具の年末セール", "2026-12-01", "2026-12-28", _span("2026-12-01", "2026-12-28"), "", src=SRC_PAGE, checked="2026-12-16"),
-    C("c-ninben-fukubukuro", "ninben", "にんべん 日本橋本店 2027年福袋の事前予約", "2026-12-01", "2026-12-31", _span("2026-12-01", "2026-12-31"), "", src=SRC_PAGE, checked="2026-12-16"),
+    C("c-crastina-nenmatsu", "crastina", "クラスティーナ 家具の年末セール", "2026-12-01", "2026-12-28", _span("2026-12-01", "2026-12-28"), "", src=SRC_PAGE, checked="2026-12-24"),
+    C("c-ninben-fukubukuro", "ninben", "にんべん 日本橋本店 2027年福袋の事前予約", "2026-12-01", "2026-12-31", _span("2026-12-01", "2026-12-31"), "", src=SRC_PAGE, checked="2026-12-24"),
 ]
 
 # 2026-12-16 の更新(2回目)
 EXTRA_CONFIRMED += [
-    C("c-uniqlo-nenmatsu", "uniqlo", "ユニクロ年末祭", "2026-12-18", "2026-12-31", _span("2026-12-18", "2026-12-31"), "", src=PRESS2, checked="2026-12-16"),
-    C("c-uniqlo-shinnen", "uniqlo", "ユニクロ新年祭", "2027-01-01", "2027-01-07", _span("2027-01-01", "2027-01-07"), "", src=PRESS2, checked="2026-12-16"),
-    C("c-hp-nenmatsu", "hp", "日本HP 年末大感謝祭(終了日)", "2026-12-25", "2026-12-25", f"{jpd('2026-12-25')}の12時59分まで(開始日は確認していません)", "", src=SRC_PAGE, checked="2026-12-16"),
-    C("c-hayakawa-relay", "hayakawa", "ハヤカワ 年末年始リレーセール", "2026-12-11", "2027-01-21", _span("2026-12-11", "2027-01-21"), "", src=SRC_PAGE, checked="2026-12-16"),
+    C("c-uniqlo-nenmatsu", "uniqlo", "ユニクロ年末祭", "2026-12-18", "2026-12-31", _span("2026-12-18", "2026-12-31"), "", src=PRESS2, checked="2026-12-24"),
+    C("c-uniqlo-shinnen", "uniqlo", "ユニクロ新年祭", "2027-01-01", "2027-01-07", _span("2027-01-01", "2027-01-07"), "", src=PRESS2, checked="2026-12-24"),
+    C("c-hp-nenmatsu", "hp", "日本HP 年末大感謝祭(終了日)", "2026-12-25", "2026-12-25", f"{jpd('2026-12-25')}の12時59分まで(開始日は確認していません)", "", src=SRC_PAGE, checked="2026-12-24"),
+    C("c-hayakawa-relay", "hayakawa", "ハヤカワ 年末年始リレーセール", "2026-12-11", "2027-01-21", _span("2026-12-11", "2027-01-21"), "", src=SRC_PAGE, checked="2026-12-24"),
     C("c-kastking-nenmatsu", "kastking", "KastKing 2026クリスマス＆年末感謝セール", "2026-12-15", "2026-12-23", _span("2026-12-15", "2026-12-23"), "", src=SRC_PAGE, checked="2026-12-16"),
-    C("c-musin-fukubukuro", "musin", "MUSIN福袋2027の販売", "2026-12-18", "2027-01-05", _span("2026-12-18", "2027-01-05", "12:00", "12:00"), "", src=SRC_PAGE, checked="2026-12-16"),
-    C("c-xserver-vps-shokai2x", "xserver", "XServer VPSクラウドなど 紹介特典2倍キャンペーン", "2026-12-02", "2027-03-31", _span("2026-12-02", "2027-03-31", "11:00", "23:59"), "", src=SRC_PAGE, checked="2026-12-16"),
-    C("c-nta-sanyo-wester", "nta", "日本旅行 こころに響く日本の旅 山陽 WESTERポイントキャンペーン", "2026-10-26", "2027-03-29", _span("2026-10-26", "2027-03-29"), "", src="広告主(日本旅行)の案内", checked="2026-12-16"),
+    C("c-musin-fukubukuro", "musin", "MUSIN福袋2027の販売", "2026-12-18", "2027-01-05", _span("2026-12-18", "2027-01-05", "12:00", "12:00"), "", src=SRC_PAGE, checked="2026-12-24"),
+    C("c-xserver-vps-shokai2x", "xserver", "XServer VPSクラウドなど 紹介特典2倍キャンペーン", "2026-12-02", "2027-03-31", _span("2026-12-02", "2027-03-31", "11:00", "23:59"), "", src=SRC_PAGE, checked="2026-12-24"),
+    C("c-nta-sanyo-wester", "nta", "日本旅行 こころに響く日本の旅 山陽 WESTERポイントキャンペーン", "2026-10-26", "2027-03-29", _span("2026-10-26", "2027-03-29"), "", src="広告主(日本旅行)の案内", checked="2026-12-24"),
 ]
 
 # 2026-12-17 の更新
@@ -826,6 +826,24 @@ EXTRA_CONFIRMED += [
 ]
 
 
+# 2026-12-24: 年末年始の追加(公式ページ、または独立した2媒体)
+EXTRA_CONFIRMED += [
+    C("c-amazon-nenmatsu-point-2026", "amazon", "Amazon 年末ポイント祭り", "2026-12-17", "2026-12-30", _span("2026-12-17", "2026-12-30", "09:00", "23:59"), "", src=PRESS2, checked="2026-12-24", note="対象の商品で、ポイントが多く付く企画です。"),
+    C("c-amazon-doublepoint-1226", "amazon", "Amazon ダブルポイント祭り", "2026-12-26", "2026-12-27", _span("2026-12-26", "2026-12-27", "00:00", "23:59"), "", src=PRESS2, checked="2026-12-24", note="対象の商品を条件の金額まで買うと、ポイントが2倍になる企画です。条件はAmazonの案内にあります。"),
+    C("c-switchbot-nenmatsu-2027", "switchbot", "SwitchBot 年末年始おトク祭", "2026-12-25", "2027-01-07", _span("2026-12-25", "2027-01-07", "00:00", "23:59"), "", src=SRC_OFFICIAL, checked="2026-12-24", note="対象はスマートロックやロボット掃除機などです。"),
+    C("y-kaidoki-days-0103", "yahoo", "Yahoo!ショッピング 買いどきクーポンDays(1月3日)", "2027-01-03", "2027-01-03", jpd("2027-01-03", True), "/yahoo/", src=_YG, checked="2026-12-24", note="注文金額の条件があり、対象のストアがあります。"),
+    C("y-kaidoki-days-0105", "yahoo", "Yahoo!ショッピング 買いどきクーポンDays(1月5日)", "2027-01-05", "2027-01-05", jpd("2027-01-05", True), "/yahoo/", src=_YG, checked="2026-12-24", note="注文金額の条件があり、対象のストアがあります。"),
+    C("y-kaidoki-days-0110", "yahoo", "Yahoo!ショッピング 買いどきクーポンDays(1月10日)", "2027-01-10", "2027-01-10", jpd("2027-01-10", True), "/yahoo/", src=_YG, checked="2026-12-24", note="注文金額の条件があり、対象のストアがあります。"),
+    C("y-bakugai-0129", "yahoo", "Yahoo!ショッピング 爆買WEEK", "2027-01-29", "2027-01-31", _span("2027-01-29", "2027-01-31", "00:00", "23:59"), "/yahoo/", src=_YG, checked="2026-12-24", note="内容は公式のお得ガイドで順に示されます。"),
+    C("y-week-daily-0203", "yahoo", "Yahoo!ショッピング 週替わりクーポン(インテリア・日用品・2月)", "2027-02-03", "2027-02-09", _span("2027-02-03", "2027-02-09", "00:00", "23:59"), "/yahoo/", src=_YG, checked="2026-12-24", note="対象はストアと商品が決まっています。"),
+    C("y-week-food-0210", "yahoo", "Yahoo!ショッピング 週替わりクーポン(食品・2月)", "2027-02-10", "2027-02-16", _span("2027-02-10", "2027-02-16", "00:00", "23:59"), "/yahoo/", src=_YG, checked="2026-12-24", note="対象はストアと商品が決まっています。"),
+    C("y-week-fashion-0217", "yahoo", "Yahoo!ショッピング 週替わりクーポン(ファッション・2月)", "2027-02-17", "2027-02-23", _span("2027-02-17", "2027-02-23", "00:00", "23:59"), "/yahoo/", src=_YG, checked="2026-12-24", note="対象はストアと商品が決まっています。"),
+    C("y-week-kaden-0224", "yahoo", "Yahoo!ショッピング 週替わりクーポン(家電・2月)", "2027-02-24", "2027-03-02", _span("2027-02-24", "2027-03-02", "00:00", "23:59"), "/yahoo/", src=_YG, checked="2026-12-24", note="対象はストアと商品が決まっています。"),
+    C("c-atcosme-store-hatsuuri-2027", "atcosme", "@cosme TOKYO・OSAKA 初売り2027(店舗)", "2027-01-01", "2027-01-05", _span("2027-01-01", "2027-01-05"), "", src=SRC_OFFICIAL, checked="2026-12-24", note="OSAKAは1月2日からです。"),
+    C("c-joshin-fukubukuro-300k-2027", "joshin", "Joshin 税込30万円の福袋(終了日)", "2027-01-11", "2027-01-11", f"{jpd('2027-01-11')}まで(開始日は確認していません)", "", src=SRC_PAGE, checked="2026-12-24", note="店舗の企画で、Joshin webは対象外です。全店の合計で数に限りがあります。"),
+]
+
+
 EXPECTED = [
     X("x-rsup-2027-03", "rakuten", "楽天スーパーSALE 2027年3月", "3月4日(木)20時ごろから3月11日(木)1時59分ごろまで", "/rakuten/super-sale/",
       ["2024年から2026年まで、3月は4日20時から11日1時59分"], s="2027-03-04"),
@@ -855,8 +873,8 @@ EXPECTED = [
       ["2025年は、7月1日から27日", "2026年は、6月26日12時から7月12日"], month="2027-07"),
 ]
 
-for _x in EXPECTED:                                                          # 2027 の予想は 2026-12-10 に、新しい発表がないか見直した(Yahoo! お得ガイド・About Amazon・検索)
-    _x["checked"] = "2026-12-10"
+for _x in EXPECTED:                                                          # 2027 の予想は 2026-12-24 に、新しい発表がないか見直した(Yahoo! お得ガイド・About Amazon・検索)
+    _x["checked"] = "2026-12-24"
 
 NOTICES = [
     N("n-ybf-2026", "yahoo", "ブラックフライデー 2026 の条件・上限などを事前公開", "2026-11-16", "11月16日(月)12時", "/yahoo/", "報道(スマートウォッチライフ)",
@@ -873,10 +891,10 @@ REGULAR = [
     R("r-yah-5", "yahoo", "5のつく日", "毎月5・15・25日", "/yahoo/", "2026年9月5日から、期間限定PayPayポイントの上限が、1人あたりの額で決まっています。額は、公式のお得ガイドにあります。2026年11月25日は、ブラックフライデーのため開かれません。",
       "Yahoo!ショッピングの公式ページ(お得ガイド)", pattern=[5, 15, 25], skip=["2026-11-25"]),
     R("r-yah-29", "yahoo", "ニクの日キャンペーン", "原則毎月29日", "/yahoo/", "不定期の開催で、中止になる月があります。", "Yahoo!ショッピングの公式ページ(お得ガイド)", pattern=[29]),
-    R("r-yah-sun", "yahoo", "プレミアムな日曜日", "公式が日付を挙げている日", "/yahoo/", "公式は、2026年12月の6日・13日・27日と、2027年1月の3日・10日・17日・24日を挙げています。", "Yahoo!ショッピングの公式ページ(お得ガイド)",
-      days=["2026-12-06", "2026-12-13", "2026-12-27", "2027-01-03", "2027-01-10", "2027-01-17", "2027-01-24"]),
-    R("r-yah-kan", "yahoo", "ヤフショ感謝デー", "公式が日付を挙げている日", "/yahoo/", "公式は、2026年12月の11日・22日と、2027年1月の11日・22日を挙げています。エントリーが必要です。", "Yahoo!ショッピングの公式ページ(お得ガイド)",
-      days=["2026-12-11", "2026-12-22", "2027-01-11", "2027-01-22"]),
+    R("r-yah-sun", "yahoo", "プレミアムな日曜日", "公式が日付を挙げている日", "/yahoo/", "公式は、2026年12月の6日・13日・27日と、2027年1月の3日・10日・17日・24日、2月の7日を挙げています。", "Yahoo!ショッピングの公式ページ(お得ガイド)",
+      days=["2026-12-06", "2026-12-13", "2026-12-27", "2027-01-03", "2027-01-10", "2027-01-17", "2027-01-24", "2027-02-07"]),
+    R("r-yah-kan", "yahoo", "ヤフショ感謝デー", "公式が日付を挙げている日", "/yahoo/", "公式は、2026年12月の11日・22日と、2027年1月の11日・22日、2月の11日・22日を挙げています。エントリーが必要です。", "Yahoo!ショッピングの公式ページ(お得ガイド)",
+      days=["2026-12-11", "2026-12-22", "2027-01-11", "2027-01-22", "2027-02-11", "2027-02-22"]),
 ]
 
 
