@@ -229,6 +229,8 @@ def m1() -> dict:
         [jp(PREMIUM_NOV_DUE), n_days(PREMIUM_NOV_DUE), "国民年金保険料の2026年11月分の納付期限(自分で納める人。12月31日は年末年始のため、期限は1月4日。ペイジーによる電子納付は1月1日から3日まで休止)", row_link("退職後の年金", "/life/taishoku/")],
         [jp(ONESTOP_CHANGE), n_days(ONESTOP_CHANGE), "ワンストップ特例の申請書の期限(この日の必着とする自治体の例。寄附先の案内で確かめる)", row_link("ワンストップ特例", "/furusato/one-stop/")],
         [jp(ONESTOP_CHANGE), n_days(ONESTOP_CHANGE), "ワンストップ特例の申請後に住所などが変わったときの変更届の期限(法律上の日。寄附先の案内も確かめる)", row_link("ワンストップ特例", "/furusato/one-stop/")],
+        [jp(d(2027, 1, 13)), n_days(d(2027, 1, 13)), "22時〜翌朝6時は郵便のシステム保守。郵便局アプリ(全機能)、Webゆうびん・e内容証明、e発送サービスの送り状登録が使えない(時間は前後することがある)。使う予定は前もって済ませる", row_link("1月の予定", "/month/1/")],
+        [jp(d(2027, 1, 15)), n_days(d(2027, 1, 15)), "22時〜翌朝6時は郵便のシステム保守。郵便追跡、配達の申込み、Web集荷、はこぽすへの再配達申込、郵便局アプリ、Webゆうびん・e内容証明などが使えない(時間は前後することがある)。急ぐ手続きは前もって", row_link("1月の予定", "/month/1/")],
         [jp(NENGA_SALE_END), n_days(NENGA_SALE_END), "年賀はがきの販売の最終日", row_link("年賀状", "/nengajo/")],
         [f"{jp(KYOTSU[0])}・{md(KYOTSU[1])}", n_days(KYOTSU[0]), "大学入学共通テストの本試験(令和9年度)", row_link("共通テストの日程", "/month/1/")],
         [f"{jp(KYOTSU_RETEST[0])}・{md(KYOTSU_RETEST[1])}", n_days(KYOTSU_RETEST[0]), "追・再試験", row_link("共通テストの日程", "/month/1/")],
