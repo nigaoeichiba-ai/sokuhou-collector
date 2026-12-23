@@ -2,7 +2,7 @@
 import collections
 import unittest
 
-from sites.yorokobu import build, content, features
+from sites.yorokobu import build, content, features, shogatsu
 
 
 class TitlesTest(unittest.TestCase):
@@ -32,6 +32,26 @@ class DescriptionTest(unittest.TestCase):
         self.assertIn("目安", a["seo_description"])
         self.assertTrue(a["seo_description"].endswith("。"))
         self.assertLessEqual(len(a["seo_description"]), 120)
+
+
+class SearchIntentTest(unittest.TestCase):                                   # 2026-12-23: 「新築祝い 友人」 ranked 4th with no click; 「寒中見舞い いつから」 had no link to its own article
+    c = content.load()
+
+    def test_the_housewarming_snippet_answers_the_friend_question(self):
+        o = next(x for x in self.c["occasions"] if x["slug"] == "housewarming")
+        self.assertTrue(o["seo_title"].startswith("友人への新築祝い"))
+        self.assertTrue(o["seo_description"].startswith("友人への新築祝いは5,000〜10,000円"))
+        budget = self.c["etiquette"]["housewarming"]["budget"]
+        self.assertEqual(next(b["range"] for b in budget if b["to"].startswith("友人")), "5,000〜10,000円")
+
+    def test_the_kanchu_article_is_linked_from_the_pages_next_to_it(self):
+        linked = [a["slug"] for a in shogatsu.load()["articles"] if any(u == "/shogatsu/kanchu-mimai/" for u, _ in a["related"])]
+        for slug in ("mochu-kanchu", "itsumade", "giri-jikka"):
+            self.assertIn(slug, linked)
+
+    def test_a_missing_link_would_be_caught(self):                            # negative: the old lists had no link at all
+        old = [{"slug": "mochu-kanchu", "related": [["/nenga/", "x"]]}]
+        self.assertEqual([a["slug"] for a in old if any(u == "/shogatsu/kanchu-mimai/" for u, _ in a["related"])], [])
 
 
 class InternalLinksTest(unittest.TestCase):
