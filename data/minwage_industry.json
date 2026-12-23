@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-21T06:18:46+09:00",
+ "fetched_at": "2026-12-24T06:18:50+09:00",
  "rows": [
   {
    "daily": null,
@@ -1427,8 +1427,8 @@
   },
   {
    "daily": null,
-   "effective_date": "2026-01-01",
-   "hourly": 1134,
+   "effective_date": "2026-12-24",
+   "hourly": 1191,
    "industry": "はん用機械器具、生産用機械器具、業務用機械器具製造業",
    "pref": "徳島",
    "regional_applies": false
