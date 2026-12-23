@@ -224,6 +224,17 @@ def juken_card() -> None:
     save(im, "juken-ouen-message-card-1")
 
 
+def sotsugyo_card() -> None:
+    """The example of the guide /guide/sotsugyo-message-card/: a postcard (100x148mm at 150dpi) with the graduation frame at its own size."""
+    s = "spring-frames-watercolor"
+    im, d = paper(592, 876)
+    centered(d, "○○さんへ", 296, 58, font(40, 700), ACCENT)
+    put(im, pic(s, "spring-frames-watercolor-sotsugyo"), 296, 120)
+    centered(d, "ご卒業おめでとうございます。\n新しい場所でも\nお元気で。", 296, 656, font(32, 500), INK, 14)
+    centered(d, "○○より", 296, 806, font(26, 600), SOFT)
+    save(im, "sotsugyo-message-card-1")
+
+
 def christmas_party() -> None:
     """The example of the guide /guide/christmas-kai-kazari-card/: a postcard notice with the holly border and the watercolour tree."""
     s = "christmas-watercolor"
@@ -539,6 +550,7 @@ if __name__ == "__main__":
     seijin_card()
     valentine_card()
     juken_card()
+    sotsugyo_card()
     christmas_party()
     tropical()
     undokai()
