@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-21T21:19:57.563977+00:00",
+ "fetched_at": "2026-12-23T21:18:56.381881+00:00",
  "source": "https://api.jgrants-portal.go.jp/exp/v1/public/subsidies",
  "subsidies": [
   {
@@ -1287,18 +1287,6 @@
    "title": "［第十三回］事業再構築補助金_促進上乗せ措置（交付申請等）"
   },
   {
-   "acceptance_end_datetime": "2026-12-23T03:00:00.000Z",
-   "acceptance_start_datetime": "2026-10-05T01:00:00.000Z",
-   "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000003cAFxUAM",
-   "id": "a0WfQ000003cAFxUAM",
-   "institution_name": "二酸化炭素排出抑制対策事業費等補助金",
-   "name": "S-00009905",
-   "subsidy_max_limit": 0,
-   "target_area_search": "全国",
-   "target_number_of_employees": "従業員数の制約なし",
-   "title": "交通システムの省CO2 化に向けた設備整備事業（鉄道事業等におけるネットワーク型低炭素化促進事業）（三次公募）"
-  },
-  {
    "acceptance_end_datetime": "2027-03-31T08:00:00.000Z",
    "acceptance_start_datetime": "2026-04-01T00:00:00.000Z",
    "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDZz6MAH",
@@ -1551,18 +1539,6 @@
    "title": "【応募事業者】令和８年度 プラスチック等資源循環システム構築実証事業　＜四次公募＞"
   },
   {
-   "acceptance_end_datetime": "2026-12-23T03:00:00.000Z",
-   "acceptance_start_datetime": "2026-10-27T01:00:00.000Z",
-   "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000003rYGLUA2",
-   "id": "a0WfQ000003rYGLUA2",
-   "institution_name": "二酸化炭素排出抑制対策事業費等補助金",
-   "name": "S-00009992",
-   "subsidy_max_limit": 0,
-   "target_area_search": "全国",
-   "target_number_of_employees": "従業員数の制約なし",
-   "title": "令和８年度_グリーンスローモビリティ等導入促進事業（三次公募）"
-  },
-  {
    "acceptance_end_datetime": "2027-03-31T14:59:00.000Z",
    "acceptance_start_datetime": "2025-10-29T00:00:00.000Z",
    "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDVm7MAH",
@@ -1587,5 +1563,5 @@
    "title": "【農産園芸課向け】都城市農業資材等価格高騰緊急支援事業費補助金（令和８年度）"
   }
  ],
- "total": 132
+ "total": 130
 }
