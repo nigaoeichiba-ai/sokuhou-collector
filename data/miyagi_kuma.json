@@ -1,9 +1,9 @@
 {
- "as_of": "2026-12-22",
+ "as_of": "2026-12-23",
  "credit": "出典:宮城県「令和8年度クマ目撃等情報」を加工して作成",
  "dates_after_as_of": 0,
  "dates_after_as_of_by_month": {},
- "fetched_at": "2026-12-23T06:19:38.124735+09:00",
+ "fetched_at": "2026-12-24T06:19:36.538796+09:00",
  "fy_current": "R08",
  "monthly": {
   "R08": {
@@ -11985,7 +11985,7 @@
   }
  ],
  "source": "miyagi",
- "source_file": "https://www.pref.miyagi.jp/documents/64667/koukaiyou_20261222.xlsx",
+ "source_file": "https://www.pref.miyagi.jp/documents/64667/koukaiyou_20261223.xlsx",
  "source_page": "https://www.pref.miyagi.jp/soshiki/sizenhogo/r8kumamokugeki.html",
  "update_note": "宮城県が、市町村からの報告を取りまとめて、更新します(ほぼ毎日)"
 }
