@@ -82,6 +82,7 @@ class Ctx:
     amazon_ids: frozenset[str] = frozenset()
     undecided: list[str] = field(default_factory=list)      # Amazon search / page addresses with the tag: counted, not stopped (owner decision D45)
     held: list[str] = field(default_factory=list)            # ValueCommerce ads whose ad space has no obtained original: held, not judged (owner decision D46; sokuhou/adcodes.py HELD)
+    yahoo_direct: list[str] = field(default_factory=list)   # <a href> straight to Yahoo! Shopping / LOHACO / PayPay Mall, not through a ValueCommerce address: SHADOW, counted only (owner decision 2026-12-23)
     spaces: frozenset[str] = frozenset()
     site: str = ""                                            # the site being judged (only yorokobu may carry a link the Rakuten API gave)
     api: frozenset[str] = frozenset()                         # yorokobu only: the affiliateUrl values of its private data, as the API gave them
@@ -187,13 +188,36 @@ def _href(text: str, span: tuple[int, int]) -> str:
     return m.group(1).replace("&amp;", "&") if m else ""
 
 
+YAHOO_DIRECT_HOSTS = ("shopping.yahoo.co.jp", "lohaco.yahoo.co.jp", "paypaymall.yahoo.co.jp")
+YAHOO_DIRECT_STOPS = False      # SHADOW (owner 2026-12-23): False = only counted and printed.  To stop a build on a direct link, set this to True (one place); do it only when every site counts 0.
+
+
+def yahoo_direct_links(text: str) -> list[int]:
+    """Line numbers of <a href> that go straight to Yahoo! Shopping / LOHACO / PayPay Mall (a link the programme cannot count).  A ValueCommerce address (ck./ad.jp.ap.valuecommerce.com)
+    is not one, even when the shop address is inside it (vc_url=...): only the host of the href itself is looked at."""
+    out = []
+    for m in TAG_RE.finditer(text):
+        if m.group(1).lower() != "a":
+            continue
+        h = re.search(r"""\bhref\s*=\s*(?:"([^"]*)"|'([^']*)')""", m.group(2), re.I)
+        if not h:
+            continue
+        href = (h.group(1) or h.group(2) or "").replace("&amp;", "&").strip()
+        host = urlparse(("https:" + href) if href.startswith("//") else href).hostname or ""
+        if any(host == d or host.endswith("." + d) for d in YAHOO_DIRECT_HOSTS):
+            out.append(text.count("\n", 0, m.start()) + 1)
+    return out
+
+
 def judge(text: str, page: str, ctx: Ctx | None = None) -> tuple[list[Problem], int]:
     """(problems, number of accepted places) of one file."""
     from sokuhou import adcodes, rakutenlinks
     ctx = ctx or Ctx.load()
     text = _lf(text)
+    direct = [Problem(page, n, "yahoo-direct", "a link straight to Yahoo! Shopping / LOHACO / PayPay Mall, not through the ValueCommerce address: no sale is counted") for n in yahoo_direct_links(text)]
+    ctx.yahoo_direct += [f"{page}:{p.line}" for p in direct]
     from sokuhou import adinject
-    marks = [Problem(page, text.count(chr(10), 0, i) + 1, "mark", "a {{ad:ID}} mark was not replaced by its registered code (a typo in the id, or the build did not insert it)") for i in adinject.leftovers(text)]
+    marks = (direct if YAHOO_DIRECT_STOPS else []) + [Problem(page, text.count(chr(10), 0, i) + 1, "mark", "a {{ad:ID}} mark was not replaced by its registered code (a typo in the id, or the build did not insert it)") for i in adinject.leftovers(text)]
     found = traces(text)
     if not found:
         return marks, 0
@@ -305,7 +329,7 @@ def check_dir(root: Path, ctx: Ctx | None = None, site: str | None = None) -> tu
         p, n = judge(f.read_bytes().decode("utf-8", errors="replace"), f.relative_to(root).as_posix(), ctx)
         problems += p
         good += n
-    return problems, {"files": len(files), "originals": good, "held": len(ctx.held), "undecided": len(ctx.undecided)}
+    return problems, {"files": len(files), "originals": good, "held": len(ctx.held), "undecided": len(ctx.undecided), "yahoo_direct": list(ctx.yahoo_direct)}
 
 
 def check_pages(pages: dict, ctx: Ctx | None = None, site: str | None = None) -> list[Problem]:
@@ -396,8 +420,11 @@ def site_of_script() -> str | None:
 
 
 def report(site: str, problems: list[Problem], info: dict, limit: int = 40, stops: bool = True) -> str:
-    head = (f"ADGATE site={site} enforced={'yes' if stops else 'no'} files={info['files']} verbatim={info['originals']} held_valuecommerce={info.get('held', 0)} undecided_amazon={info.get('undecided', 0)} "
+    head = (f"ADGATE site={site} enforced={'yes' if stops else 'no'} files={info['files']} verbatim={info['originals']} held_valuecommerce={info.get('held', 0)} undecided_amazon={info.get('undecided', 0)} yahoo_direct_shadow={len(info.get('yahoo_direct', ()))} "
             f"refused={len(problems)} pages={len({p.page for p in problems})}")
+    yd = info.get("yahoo_direct") or []
+    if yd:
+        head += f"\nSHADOW (not stopped): {len(yd)} link(s) go straight to Yahoo!/LOHACO/PayPay Mall without ValueCommerce, so no sale is counted: " + ", ".join(yd[:20])
     if not problems:
         return head + "\naffiliate-link gate: every affiliate link is an obtained original or an allowed form"
     verdict = ("STOP - {n} place(s) in {f} file(s) are not allowed. Put the obtained code back, or take the link out." if stops else
@@ -464,7 +491,7 @@ def check_live(base: str, ctx: Ctx | None = None, fetch=None, workers: int = 8, 
                     if urlparse(full).netloc == host and full not in seen:
                         seen.add(full)
                         todo.append(full)
-    return problems, {"files": files, "originals": good}
+    return problems, {"files": files, "originals": good, "yahoo_direct": list(ctx.yahoo_direct)}
 
 
 # ------------------------------------------------------------------------------------------------------------------ which sites, and the seal
