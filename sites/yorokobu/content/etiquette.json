@@ -84,6 +84,44 @@
         {"name": "三越伊勢丹 お中元の贈り物マナーガイド", "url": "https://www.mistore.jp/gifts/chugen/chugen_manner", "year": 2026},
         {"name": "大丸松坂屋 お中元のマナー", "url": "https://www.daimaru-matsuzakaya.jp/ochugen/contents5/", "year": 2026}
       ]
+    },
+    {
+      "slug": "housewarming",
+      "budget": [
+        {
+          "to": "友人・知人",
+          "range": "5,000〜10,000円",
+          "note": "新築祝いの目安です。付き合いの深さや地域で変わります。"
+        },
+        {
+          "to": "親族",
+          "range": "10,000〜50,000円",
+          "note": "両親へは30,000円からとする案内もあります。"
+        }
+      ],
+      "timing": "新築祝いは完成の知らせを聞いてから半月ほどの間に贈ります。お披露目に招かれた場合は持参するか前日までに届けます。",
+      "noshi": {
+        "applicable": true,
+        "omote": "御新築御祝/御祝",
+        "mizuhiki": "紅白の蝶結び",
+        "note": "マンションや中古住宅を買った人には「御新居御祝」とします。"
+      },
+      "cautions": [
+        "ストーブやキャンドルなど火を連想させるものは避けます。",
+        "赤一色の品も火を思わせるため避けたほうが無難です。"
+      ],
+      "return_gift": "お披露目に招いてもてなすことがお返しにあたります。招かなかった人からお祝いをもらったら金額の3分の1から半分ほどの内祝いを贈ります。",
+      "confidence": "high",
+      "sources": [
+        {
+          "name": "三越伊勢丹 地鎮祭・新築祝いのマナー",
+          "url": "https://www.mistore.jp/miguide/manner/oiwai/index10.html"
+        },
+        {
+          "name": "松坂屋名古屋店 各種お祝い",
+          "url": "https://www.matsuzakaya.co.jp/nagoya/shikitari/oiwai_others.html"
+        }
+      ]
     }
   ]
 }
