@@ -103,6 +103,7 @@ PAUSED: dict[str, str] = {"daimaru": "広告主の掲載停止依頼(2026-12-18 
 
 # Shops with no link, and why (reported to the owner; the test pins that every shop of the calendar is here or has a link).
 NO_LINK = {
+    "docomo": "2026-12-24追加。A8の提携一覧での確認と、ほかのASPの管理画面の検索は未実施",
     "hamster": "2026-12-23追加。A8の提携一覧(A8_PROGRAMS.md)に載っていない。3つのASPの管理画面での検索と、モール公式店の確認は未実施",
     "plst": "2026-12-23追加。A8の提携一覧(A8_PROGRAMS.md)に載っていない。3つのASPの管理画面での検索と、モール公式店の確認は未実施",
     "ymobile": "2026-12-23追加。A8の提携一覧(A8_PROGRAMS.md)に載っていない。3つのASPの管理画面での検索と、モール公式店の確認は未実施",
