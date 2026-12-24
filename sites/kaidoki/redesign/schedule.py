@@ -755,7 +755,7 @@ EXTRA_CONFIRMED += [
 EXTRA_CONFIRMED += [
     C("c-nintendo-paidy-cashback", "nintendo", "Nintendo Store あと払い(ペイディ) キャッシュバック", "2026-12-01", "2026-12-20", _span("2026-12-01", "2026-12-20", "00:00", "23:59"), "", src=SRC_PAGE, checked="2026-12-17"),
     C("c-samsung-holiday-2026", "samsung", "Samsungオンラインショップ Holidayキャンペーン", "2026-12-16", "2027-01-07", _span("2026-12-16", "2027-01-07", "10:00", "15:00"), "", src=SRC_PAGE, checked="2026-12-25"),
-    C("c-yaman-yearend-2026", "yaman", "ヤーマン YEAR END SALE", "2026-12-01", "2026-12-27", _span("2026-12-01", "2026-12-27"), "", src=SRC_PAGE, checked="2026-12-17"),
+    C("c-yaman-yearend-2026", "yaman", "ヤーマン YEAR END SALE", "2026-12-01", "2026-12-27", _span("2026-12-01", "2026-12-27"), "", src=SRC_PAGE, checked="2026-12-25"),
 ]
 
 # 2026-12-19 の更新
