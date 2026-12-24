@@ -566,9 +566,11 @@ def brand_block(it: dict, at: datetime) -> str:
     title = f'<a href="{e(it["href"])}">{e(it["title"])}</a>' if it.get("href") else e(it["title"])
     note = f'<p class="sale-note">{e(it["note"])}</p>' if it.get("note") else ""
     more = (link(it["href"], "対象・条件を見る") if it.get("href") else "")
+    # a LOHACO sale sits under Yahoo!ショッピング, but the page names LOHACO, so it links to LOHACO itself
+    links = affiliate.product_links({"slug": "", "crumb": ""}, {"name": "", "aff": [LOHACO_LINK]}) if it["title"].startswith("LOHACO") else affiliate.links_for(it)
     return (f'<article class="sale-block" data-mall="{e(it["mall"])}" data-status="{e(st)}" data-start="{e(it["s"])}" data-end="{e(it["e"])}"><span class="ribbon{soon}">{e(st)}</span>'
             f'<h3 class="sale-name">{title}</h3><p class="sale-date">{e(it["when"])}</p>{note}<span class="tag">{e(name)}</span>' + (f'<span class="tag">確認日 {e(checked)}</span>' if checked else "")
-            + f'<br>{more}{affiliate.lines(affiliate.links_for(it))}</article>')
+            + f'<br>{more}{affiliate.lines(links)}</article>')
 
 
 def genre_sale_items(ctx: "Ctx", gid: str) -> tuple[list[dict], list[dict]]:
