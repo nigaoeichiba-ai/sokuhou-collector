@@ -1,6 +1,6 @@
 """A temporary notice: some applications in Mynaportal are stopped after an unauthorized access (from 2026-12-19, seen on Mynaportal's own notice page).
 
-REMOVE when they are back: set SEEN = None, run `python -m sites.kurashi.gen`, publish. While SEEN is set, the daily routine looks at
+REMOVE when they are back: restore the two sentences in ../guides/moving.json (the 転出届 note and the first section), set SEEN = None, run `python -m sites.kurashi.gen`, publish. While SEEN is set, the daily routine looks at
 https://myna.go.jp/html/info/index.html first and moves SEEN to the day it read the page.
 """
 from __future__ import annotations
