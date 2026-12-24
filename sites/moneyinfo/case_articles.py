@@ -851,6 +851,37 @@ AT_ADS["case-takehome-190k-living"] = (
 )
 
 
+# 2026-12-24: take-home 140k, 80k yen a month, 500k yen in a year.
+LINK_ADS.update({
+    "case-takehome-140k-living": (
+        ("毎月の支出を見直す順番",
+         "費目ごとの支出を1か月書き出すには、紙の家計簿も使えます。費目を自分で足せる欄があるかを見て選んでください。",
+         (_KAKEIBO,)),
+    ),
+    "case-saving-80k-monthly": (
+        ("手取り30万円で8万円を残す内訳の例",
+         "固定費と変動費を書き出すには、紙の家計簿も使えます。項目を自分で足せる欄があるかを見て選んでください。",
+         (_KAKEIBO,)),
+        ("給料日に先に分ける",
+         "先に分ける方法は、お金の入門書でも調べられます。目次に先取り貯金の説明があるかを見て選んでください。",
+         (_BOOK,)),
+    ),
+    "case-saving-500k-one-year": (
+        ("月4万2千円を家計から出す内訳の例",
+         "削る項目と金額を書き出すには、紙の家計簿も使えます。固定費と変動費を分けて書けるかを見て選んでください。",
+         (_KAKEIBO,)),
+    ),
+})
+AT_ADS["case-takehome-140k-living"] = (
+    ("毎月の支出を見直す順番", "0100q7ix00p3as", _LINE),
+    ("家賃を変えると残る額はどうなるか", "0100q8vc00p3as",
+     "引っ越しの費用は、荷物の量と時期で変わります。部屋の候補が決まったら、手配の方法と料金を確認してください。"),
+)
+AT_ADS["case-saving-500k-one-year"] = (
+    ("月4万2千円を家計から出す内訳の例", "0100q7ix00p3as", _LINE),
+)
+
+
 def link_box(lead, links):
     items = "".join(f"<li>{link}</li>" for link in links)
     return f'<aside class="ad-box" aria-label="広告"><p class="ad-label">PR（広告）</p><p>{escape(lead)}</p><ul>{items}</ul></aside>'
