@@ -1,24 +1,52 @@
-"""A temporary notice: the websites of the National Tax Agency are stopped (seen 2026-12-10 on the agency's own notice page).
+"""A temporary notice: some applications in Mynaportal are stopped after an unauthorized access (from 2026-12-19, seen on Mynaportal's own notice page).
 
-REMOVE when the sites are back: set SEEN = None, run `python -m sites.kurashi.gen`, publish. The daily routine looks at https://www.nta.go.jp/ first
-while SEEN is set (the failed fetch stays open in the private fetch log until then).
+REMOVE when they are back: set SEEN = None, run `python -m sites.kurashi.gen`, publish. While SEEN is set, the daily routine looks at
+https://myna.go.jp/html/info/index.html first and moves SEEN to the day it read the page.
 """
 from __future__ import annotations
 
-SEEN = None  # the sites are back: restarted 2026-12-12 around 19:00 (the agency's own notice, read 2026-12-13)
-PAGES = ("/nenmatsu-chosei/", "/month/12/", "/kakutei-shinkoku/junbi/", "/kakutei-shinkoku/kanpu/")
-EXTRA = {"/nenmatsu-chosei/": "年末調整の用紙は、勤務先から配られたものを使いましょう。"}
+from . import checks
+from .common import a, para_html
+
+SEEN = "2026-12-24"  # the day the notice page was last read (stopped, no date for the restart)
+PAGES = ("/", "/moving/", "/moving/tenshutsu/", "/nenmatsu-nenshi/")
+
+STOPPED = "12月19日に、マイナポータルの引越しの申請が停止しました。転出届のオンライン提出と、転入・転居の来庁予定の連絡は利用できません。復旧の時期は未定です。"
+BY_MAIL = "急ぐ場合は、市区町村の窓口で手続きしてください。転出届は郵送で出す方法もあるので、市区町村の案内で確認してください。"
+ROW_NAME = "マイナポータル(電子申請)"
+ROW = [ROW_NAME,
+       "12月19日から一部の機能が停止中。引越しの申請、手続き・電子申請、公金受取口座の登録・変更、パスポートや年金の申請などが使えない。復旧の時期は未定",
+       "急ぐ手続きは窓口などから申請する。市区町村の窓口は12月29日から1月3日が休みの自治体が多い。転出届は郵送の方法もある"]
+OLD_PARA = "引っ越しの転出届は、マイナンバーカードがあればマイナポータルから出せます。"
+
+
+def heading() -> str:
+    return f"マイナポータルの一部機能が停止中です({checks.label(SEEN)}確認)"
 
 
 def add(page: dict) -> None:
-    """put the notice right after the first section of the pages that send a reader to the agency's site"""
-    if not SEEN or page["path"] not in PAGES:
+    """put the notice on the pages that send a reader to Mynaportal, and rewrite the lines that say it can be used"""
+    path = page["path"]
+    if not SEEN or path not in PAGES:
         return
-    page["sections"].insert(1, {
-        "h2": f"国税庁のホームページは一時停止中です({SEEN}確認)",
-        "paras": [
-            f"2026年12月9日から、国税庁のホームページとe-Taxのホームページが停止しています。不審な通信が見つかったため、機器のメンテナンスをしていると案内されています。{SEEN}の時点で、再開の日は示されていません。",
-            "停止中も、e-Taxを利用できる時間内なら、ログイン、申告書や申請書の送信、確定申告書等作成コーナーの利用ができます。ただし、12月12日(土)午前0時から12月14日(月)午前8時30分までは、定期メンテナンスのためe-Taxを利用できません。",
-            EXTRA.get(page["path"], "") + "制度の説明や様式をインターネットで調べる予定だった人は、再開を待ちましょう。急ぐときは、税務署に聞けます。",
-        ],
-    })
+    if path == "/moving/tenshutsu/":
+        page["sections"].insert(0, {"h2": heading(), "paras": [
+            STOPPED + "転出届は引っ越しの前に出す手続きです。" + BY_MAIL,
+            "停止中は、送った申請が「やること」に表示されないか、「処理中」と表示される場合があります。自治体によっては、12月18日午後5時頃以降の申請は、申請が完了していても内容を確認できません。その間に送った人は、市区町村に問い合わせてください。"]})
+    elif path == "/moving/":
+        page["sections"].insert(0, {"h2": heading(), "html": para_html(
+            STOPPED + BY_MAIL + "引っ越しの前の手続きは、", a("/moving/tenshutsu/", "転出届の期限と出し方"), "で確かめられます。")})
+    elif path == "/":
+        page["sections"].insert(1, {"h2": heading(), "html": para_html(
+            "マイナポータルの引越しなどの申請が停止しています。急ぐ手続きは窓口などから申請してください。引っ越し前の人は、",
+            a("/moving/tenshutsu/", "転出届の出し方と停止中の注意"), "を読んでください。")})
+    else:
+        rows = [r for s in page["sections"] for r in (s.get("table") or {}).get("rows", [])]
+        next(r for r in rows if r[0] == ROW_NAME)[:] = ROW
+        for s in page["sections"]:
+            paras = s.get("paras") or []
+            for i, text in enumerate(paras):
+                if text.startswith(OLD_PARA):
+                    paras[i] = STOPPED + "転出届は郵送で出す方法もあります。窓口や郵送での手続き方法は、市区町村に確認してください。転入届は新しい住所の窓口に出すので、閉庁の間は動きません。"
+                    return
+        raise AssertionError("the paragraph about the online moving-out notice is gone: update sites/kurashi/gen/outage.py")
