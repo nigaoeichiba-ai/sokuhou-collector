@@ -1,0 +1,87 @@
+{
+ "slug": "ehomaki-scenes-loose",
+ "title": "恵方巻きを食べる場面のイラスト",
+ "subject": "",
+ "genre": "food",
+ "touch": "loose",
+ "title_fmt": "{ja}",
+ "subject_en": "Loose hand-drawn scenes of eating and making ehomaki (thick sushi rolls eaten at Setsubun). Show people actually holding and eating whole uncut rolls, family and child-safe. Outlines are closed and darker than the fill; light parts (rice, plates, paper, aprons) are warm cream (#FFF6E0) or tinted, never pure white. No letters, no text, no numbers, no logos, no compass lettering.",
+ "lead": "恵方巻きを丸かじりする子どもや大人、家族や祖父母の食事の姿、巻きすで作る場面を描いた12点です。節分のおたよりや売り場の案内に使えます。",
+ "tags": [
+  "恵方巻き",
+  "恵方巻",
+  "節分",
+  "丸かじり",
+  "手作り",
+  "食事",
+  "手書き"
+ ],
+ "season": {
+  "from": "01-10",
+  "to": "02-04"
+ },
+ "priority": 1,
+ "items": [
+  [
+   "kaburitsuki",
+   "恵方巻きを丸かじりする女の子",
+   "a little girl holding one whole thick sushi roll with both hands and taking a big bite, eyes closed happily"
+  ],
+  [
+   "boy",
+   "恵方巻きをほおばる男の子",
+   "a little boy with cheeks full, holding a half-eaten whole sushi roll with both hands"
+  ],
+  [
+   "adult",
+   "恵方巻きを食べる大人の女性",
+   "an adult woman quietly eating a whole sushi roll, eyes closed, holding it with both hands"
+  ],
+  [
+   "man",
+   "恵方巻きを食べる大人の男性",
+   "an adult man eating a whole sushi roll in silence, eyes closed"
+  ],
+  [
+   "family",
+   "家族で同じ方角を向いて食べる",
+   "a family of three standing side by side all facing the same direction, each silently eating a whole sushi roll"
+  ],
+  [
+   "grandparents",
+   "祖父母と恵方巻き",
+   "an elderly couple sitting at a low table, each holding a sushi roll"
+  ],
+  [
+   "rolling",
+   "巻きすで巻く",
+   "two hands rolling a thick sushi roll with a bamboo rolling mat, fillings visible at the end"
+  ],
+  [
+   "child-cooking",
+   "恵方巻きを手作りする子ども",
+   "a child in an apron and headscarf spreading rice on a sheet of nori on a bamboo mat at a table"
+  ],
+  [
+   "ingredients",
+   "恵方巻きの具材",
+   "small plates of sushi roll fillings: egg omelette strips, cucumber sticks, eel, shiitake mushroom, kanpyo gourd strips"
+  ],
+  [
+   "shop",
+   "店で恵方巻きを売る",
+   "a shop clerk in an apron behind a counter holding out a boxed sushi roll with both hands"
+  ],
+  [
+   "animals",
+   "恵方巻きを食べる猫と犬",
+   "a cat and a dog sitting side by side, each holding one sushi roll in their paws and eating"
+  ],
+  [
+   "oni",
+   "恵方巻きを食べる鬼",
+   "a small friendly red oni with two horns and a tiger-skin loincloth sitting and eating a whole sushi roll"
+  ]
+ ],
+ "exclude": []
+}
