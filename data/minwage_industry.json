@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-24T06:18:50+09:00",
+ "fetched_at": "2026-12-25T06:17:48+09:00",
  "rows": [
   {
    "daily": null,
@@ -1619,8 +1619,8 @@
   },
   {
    "daily": null,
-   "effective_date": "2025-12-25",
-   "hourly": 1176,
+   "effective_date": "2026-12-25",
+   "hourly": 1238,
    "industry": "鉄鋼業",
    "pref": "大分",
    "regional_applies": false
