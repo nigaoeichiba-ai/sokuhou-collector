@@ -38,8 +38,8 @@ def add(page: dict) -> None:
             STOPPED + BY_MAIL + "引っ越しの前の手続きは、", a("/moving/tenshutsu/", "転出届の期限と出し方"), "で確かめられます。")})
     elif path == "/":
         page["sections"].insert(1, {"h2": heading(), "html": para_html(
-            "マイナポータルの引越しなどの申請が停止しています。急ぐ手続きは窓口などから申請してください。引っ越し前の人は、",
-            a("/moving/tenshutsu/", "転出届の出し方と停止中の注意"), "を読んでください。")})
+            "マイナポータルの引越しなどの申請が停止しています。急ぐ手続きは窓口などから申請してください。引っ越し前の確認には、",
+            a("/moving/tenshutsu/", "転出届の出し方と停止中の注意"), "を使えます。")})
     else:
         rows = [r for s in page["sections"] for r in (s.get("table") or {}).get("rows", [])]
         next(r for r in rows if r[0] == ROW_NAME)[:] = ROW
