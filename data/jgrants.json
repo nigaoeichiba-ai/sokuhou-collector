@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-23T21:18:56.381881+00:00",
+ "fetched_at": "2026-12-24T21:17:55.284869+00:00",
  "source": "https://api.jgrants-portal.go.jp/exp/v1/public/subsidies",
  "subsidies": [
   {
@@ -1299,18 +1299,6 @@
    "title": "【愛知県大府市】2026年度大府市カーボンニュートラル推進生産設備導入支援補助金（ユーティリティ設備）"
   },
   {
-   "acceptance_end_datetime": "2026-12-24T14:59:00.000Z",
-   "acceptance_start_datetime": "2026-06-04T01:00:00.000Z",
-   "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDa1bMAD",
-   "id": "a0WJ200000CDa1bMAD",
-   "institution_name": "脱炭素成長型経済構造移行推進対策費補助金（業務用建築物の脱炭素改修加速化事業）",
-   "name": "S-00009263",
-   "subsidy_max_limit": 1000000000,
-   "target_area_search": "全国",
-   "target_number_of_employees": "従業員数の制約なし",
-   "title": "令和８年度 脱炭素成長型経済構造移行推進対策費補助金 （業務用建築物の脱炭素改修加速化事業）"
-  },
-  {
    "acceptance_end_datetime": "2028-03-31T08:00:00.000Z",
    "acceptance_start_datetime": "2026-04-03T08:00:00.000Z",
    "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDdtMMAT",
@@ -1563,5 +1551,5 @@
    "title": "【農産園芸課向け】都城市農業資材等価格高騰緊急支援事業費補助金（令和８年度）"
   }
  ],
- "total": 130
+ "total": 129
 }
