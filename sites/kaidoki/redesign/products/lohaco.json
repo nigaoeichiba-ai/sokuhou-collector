@@ -53,8 +53,10 @@
    "tag": "企画 2",
    "icon": "🧺",
    "headline": {
-    "text": "終了しました",
-    "note": "2026年12月2日12:00まで"
+    "pre": "4グループ以上で",
+    "big": "15%",
+    "post": "OFF",
+    "note": "3グループで10%、2グループで5%"
    },
    "rows": [
     [
@@ -63,24 +65,24 @@
     ],
     [
      "期間",
-     "2026年11月4日12:00〜12月2日12:00（終了しました）"
+     "2026年12月2日12:00〜2027年1月6日12:00"
     ],
     [
      "条件",
-     "Yahoo! JAPAN IDでのログインが必要。クーポンの獲得は不要で、ほかの企画と併用できる（Yahoo!ショッピング発行のクーポンは併用できない）。値引き対象外のグループは、グループ数の数え方にだけ入る"
+     "クーポンの獲得は不要で、ほかの企画と併用できる（Yahoo!ショッピング発行のクーポンは併用できない）。値引き対象外のグループは、グループ数の数え方にだけ入る"
     ]
    ],
-   "checked": "2026年12月24日",
+   "checked": "2026年12月25日",
    "links": [
     [
      "くらし応援まとめ割（LOHACO）",
-     "https://lohaco.yahoo.co.jp/coupon/others/YjY5MTEwZGRlZWI1OThkNDFkZmM1YzY1NDEx/"
+     "https://lohaco.yahoo.co.jp/coupon/others/YWJiNjQ1ZGMxZDIxY2U5ZWVlMDdmMWI1ZjRl/"
     ]
    ],
    "aff": [
     {
      "k": "yahoo",
-     "url": "https://lohaco.yahoo.co.jp/coupon/others/YjY5MTEwZGRlZWI1OThkNDFkZmM1YzY1NDEx/",
+     "url": "https://lohaco.yahoo.co.jp/coupon/others/YWJiNjQ1ZGMxZDIxY2U5ZWVlMDdmMWI1ZjRl/",
      "label": "Yahoo!ショッピングのLOHACOのページを見る"
     }
    ]
@@ -90,8 +92,10 @@
    "tag": "企画 3",
    "icon": "🧼",
    "headline": {
-    "text": "終了しました",
-    "note": "2026年11月30日まで"
+    "pre": "対象商品で",
+    "big": "10%",
+    "post": "OFF",
+    "note": "クーポンの獲得が必要"
    },
    "rows": [
     [
@@ -100,24 +104,24 @@
     ],
     [
      "期間",
-     "2026年11月30日22:00まで（終了しました）"
+     "2026年12月31日22:00まで"
     ],
     [
      "条件",
-     "クーポンの獲得が必要。詳しい条件は、買う前に確認が必要"
+     "クーポンの獲得が必要。商品の合計金額が3,000円以上"
     ]
    ],
-   "checked": "2026年12月24日",
+   "checked": "2026年12月25日",
    "links": [
     [
-     "クーポン一覧（LOHACO）",
-     "https://lohaco.yahoo.co.jp/coupon/"
+     "ライオンの対象商品 10%OFFクーポン（LOHACO）",
+     "https://lohaco.yahoo.co.jp/coupon/others/MDc4ODFiMzk1YzYyNWU4NzI5NjVjYzY2NzQy/"
     ]
    ],
    "aff": [
     {
      "k": "yahoo",
-     "url": "https://lohaco.yahoo.co.jp/coupon/",
+     "url": "https://lohaco.yahoo.co.jp/coupon/others/MDc4ODFiMzk1YzYyNWU4NzI5NjVjYzY2NzQy/",
      "label": "Yahoo!ショッピングのLOHACOのページを見る"
     }
    ]
