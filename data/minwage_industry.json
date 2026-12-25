@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-25T06:17:48+09:00",
+ "fetched_at": "2026-12-26T06:18:48+09:00",
  "rows": [
   {
    "daily": null,
@@ -843,11 +843,11 @@
   },
   {
    "daily": null,
-   "effective_date": "2025-12-16",
-   "hourly": 1146,
+   "effective_date": "2026-12-26",
+   "hourly": 1208,
    "industry": "輸送用機械器具製造業",
    "pref": "愛知",
-   "regional_applies": true
+   "regional_applies": false
   },
   {
    "daily": null,
