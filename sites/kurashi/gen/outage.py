@@ -8,7 +8,7 @@ from __future__ import annotations
 from . import checks
 from .common import a, para_html
 
-SEEN = "2026-12-24"  # the day the notice page was last read (stopped, no date for the restart)
+SEEN = "2026-12-25"  # the day the notice page was last read (stopped, no date for the restart)
 PAGES = ("/", "/moving/", "/moving/tenshutsu/", "/nenmatsu-nenshi/")
 
 STOPPED = "12月19日に、マイナポータルの引越しの申請が停止しました。転出届のオンライン提出と、転入・転居の来庁予定の連絡は利用できません。復旧の時期は未定です。"

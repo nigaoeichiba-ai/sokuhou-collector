@@ -184,6 +184,14 @@ class DayCounts(unittest.TestCase):
         self.assertIn("12月31日(木)のふるさと納税・医療費の締めと、1月10日(日)のワンストップ特例の変更届の期限", got)
         self.assertIn("2026年12月1日", after)
 
+    def test_home_table_intro_stops_saying_until_the_year_end_after_it(self):
+        home = json.loads((SITE / "content" / "home.json").read_text(encoding="utf-8"))
+        intro = next(s for s in home["sections"] if s["h2"] == "今日から近い期限")["paras"][0]
+        self.assertIn("年末までの期限", H.resolve(intro, date(2026, 12, 31)))
+        # negative: without the {until:} marker the words would still be there in January
+        self.assertNotIn("年末まで", H.resolve(intro, date(2027, 1, 1)))
+        self.assertIn("期限を、日付の順にまとめました", H.resolve(intro, date(2027, 1, 1)))
+
     def test_the_browser_script_uses_the_same_rules_as_the_build(self):
         js = (SITE / "assets" / "tools.js").read_text(encoding="utf-8")
         for needle in ("Asia/Tokyo", '"日後"', '"今日"', "過ぎた", "Math.floor(n / 7)", "data-print"):

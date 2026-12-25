@@ -58,7 +58,7 @@ def home() -> dict:
         f"{TODAY_YMD}時点で次に来る日程は、{md(NENGA_START)}の年賀状の引受開始と、{md(YEAR_END)}のふるさと納税・医療費の締めです。",
         [
             {"h2": "今日から近い期限", "paras": [
-                "年末までの期限を、日付の順にまとめました。日付と曜日は、年ごとに計算して出しています。"],
+                "{until:2026-12-31|年末までの}期限を、日付の順にまとめました。日付と曜日は、年ごとに計算して出しています。"],
              "table": {"caption": f"{TODAY_YMD}時点で近い期限", "cols": ["日付", f"{TODAY_MD}から", "内容", "詳しい記事"], "num_cols": [1], "rows": rows,
                        "note": f"確定申告の期間は{jp(KAKUTEI_START)}から{md(KAKUTEI_END)}までです({checks.label(checks.TOKUSHU_SEEN)}確認)。"}},
             {"h2": "月から探す", "html": para_html(
