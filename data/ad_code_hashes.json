@@ -797,6 +797,30 @@
    ],
    "programme": "a8",
    "added": "2026-12-15"
+  },
+  {
+   "id": "a8-onsuku-shiken",
+   "advertiser": "onsuku",
+   "len": 208,
+   "lead": 17,
+   "sha256": "2fee1a9305266a32df9d4387806ed9f37aed53ebeead7db5b01aabb8953d7df8",
+   "sites": [
+    "shiken"
+   ],
+   "programme": "a8",
+   "added": "2026-12-19"
+  },
+  {
+   "id": "a8-ludus-shiken",
+   "advertiser": "ludus",
+   "len": 216,
+   "lead": 17,
+   "sha256": "022f00159b6ff5e4454313991e971d4b8979e88d426d7a4d2d9fc59a39c2b34a",
+   "sites": [
+    "shiken"
+   ],
+   "programme": "a8",
+   "added": "2026-12-19"
   }
  ]
 }
