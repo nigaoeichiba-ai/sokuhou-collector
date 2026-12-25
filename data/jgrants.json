@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-24T21:17:55.284869+00:00",
+ "fetched_at": "2026-12-25T21:18:55.662732+00:00",
  "source": "https://api.jgrants-portal.go.jp/exp/v1/public/subsidies",
  "subsidies": [
   {
@@ -483,30 +483,6 @@
    "title": "【経済産業省】ものづくり・商業・サービス生産性向上促進補助金（21次締切）"
   },
   {
-   "acceptance_end_datetime": "2026-12-25T08:15:00.000Z",
-   "acceptance_start_datetime": "2026-04-01T00:00:00.000Z",
-   "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDddWMAT",
-   "id": "a0WJ200000CDddWMAT",
-   "institution_name": "山形県再生可能エネルギー(小水力発電)事業可能性調査事業費補助金",
-   "name": "S-00009546",
-   "subsidy_max_limit": 750000,
-   "target_area_search": "山形県",
-   "target_number_of_employees": "従業員数の制約なし",
-   "title": "【山形県】令和8年度山形県再生可能エネルギー(小水力発電)事業可能性調査事業費補助金"
-  },
-  {
-   "acceptance_end_datetime": "2026-12-25T08:15:00.000Z",
-   "acceptance_start_datetime": "2026-04-01T00:00:00.000Z",
-   "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDddXMAT",
-   "id": "a0WJ200000CDddXMAT",
-   "institution_name": "地域主導型再生可能エネルギー導入支援事業費補助金",
-   "name": "S-00009547",
-   "subsidy_max_limit": 240000,
-   "target_area_search": "山形県",
-   "target_number_of_employees": "従業員数の制約なし",
-   "title": "【山形県】令和8年度地域主導型再生可能エネルギー導入支援事業費補助金"
-  },
-  {
    "acceptance_end_datetime": "2027-03-31T09:00:00.000Z",
    "acceptance_start_datetime": "2026-05-19T03:00:00.000Z",
    "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDYuIMAX",
@@ -627,18 +603,6 @@
    "title": "休廃止鉱山鉱害防止等工事費補助金（令和８年度当初）【関東監督部】"
   },
   {
-   "acceptance_end_datetime": "2026-12-25T14:59:00.000Z",
-   "acceptance_start_datetime": "2026-04-16T15:00:00.000Z",
-   "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDXjyMAH",
-   "id": "a0WJ200000CDXjyMAH",
-   "institution_name": "【福井県】電気自動車用充電インフラ整備促進事業補助金",
-   "name": "S-00008170",
-   "subsidy_max_limit": 1500000,
-   "target_area_search": "福井県",
-   "target_number_of_employees": "従業員数の制約なし",
-   "title": "【福井県】電気自動車用充電インフラ整備促進事業補助金"
-  },
-  {
    "acceptance_end_datetime": "2027-03-31T14:59:00.000Z",
    "acceptance_start_datetime": "2026-04-16T15:00:00.000Z",
    "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDXjzMAH",
@@ -673,18 +637,6 @@
    "target_area_search": "福岡県",
    "target_number_of_employees": "従業員数の制約なし",
    "title": "【飯塚市】令和8年度外国人材受入環境整備事業費補助金"
-  },
-  {
-   "acceptance_end_datetime": "2026-12-25T14:59:00.000Z",
-   "acceptance_start_datetime": "2026-08-01T01:00:00.000Z",
-   "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDderMAD",
-   "id": "a0WJ200000CDderMAD",
-   "institution_name": "SDS電子化補助金事業",
-   "name": "S-00009553",
-   "subsidy_max_limit": 1000000,
-   "target_area_search": "全国",
-   "target_number_of_employees": "従業員数の制約なし",
-   "title": "令和8年度SDS電子化補助金"
   },
   {
    "acceptance_end_datetime": "2027-03-31T09:00:00.000Z",
@@ -760,18 +712,6 @@
   },
   {
    "acceptance_end_datetime": "2027-03-31T08:00:00.000Z",
-   "acceptance_start_datetime": "2026-04-27T00:00:00.000Z",
-   "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDYUXMA5",
-   "id": "a0WJ200000CDYUXMA5",
-   "institution_name": "埼玉県民間事業者CO2排出削減設備導入補助金",
-   "name": "S-00008731",
-   "subsidy_max_limit": 5000000,
-   "target_area_search": "埼玉県",
-   "target_number_of_employees": "300名以下",
-   "title": "【埼玉県】埼玉県民間事業者CO₂排出削減設備導入補助金（緊急対策枠）"
-  },
-  {
-   "acceptance_end_datetime": "2027-03-31T08:00:00.000Z",
    "acceptance_start_datetime": "2026-04-01T00:00:00.000Z",
    "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDYvRMAX",
    "id": "a0WJ200000CDYvRMAX",
@@ -805,18 +745,6 @@
    "target_area_search": "全国 / 北海道 / 青森県 / 岩手県 / 宮城県 / 秋田県 / 山形県 / 福島県 / 茨城県 / 栃木県 / 群馬県 / 埼玉県 / 千葉県 / 東京都 / 神奈川県 / 新潟県 / 山梨県 / 長野県 / 富山県 / 石川県 / 福井県 / 岐阜県 / 静岡県 / 愛知県 / 三重県 / 滋賀県 / 京都府 / 大阪府 / 兵庫県 / 奈良県 / 和歌山県 / 鳥取県 / 島根県 / 岡山県 / 広島県 / 山口県 / 徳島県 / 香川県 / 愛媛県 / 高知県 / 福岡県 / 佐賀県 / 長崎県 / 熊本県 / 大分県 / 宮崎県 / 鹿児島県 / 沖縄県",
    "target_number_of_employees": "従業員数の制約なし",
    "title": "令和７年度（補正）　商用車等の電動化促進事業（建設機械）"
-  },
-  {
-   "acceptance_end_datetime": "2026-12-25T14:59:00.000Z",
-   "acceptance_start_datetime": "2026-04-16T15:00:00.000Z",
-   "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDXjxMAH",
-   "id": "a0WJ200000CDXjxMAH",
-   "institution_name": "【福井県】Ｖ２Ｈ充放電設備設置支援事業補助金",
-   "name": "S-00008169",
-   "subsidy_max_limit": 100000,
-   "target_area_search": "福井県",
-   "target_number_of_employees": "従業員数の制約なし",
-   "title": "【福井県】令和８年度 Ｖ２Ｈ充放電設備設置支援事業補助金"
   },
   {
    "acceptance_end_datetime": "2027-02-28T14:59:00.000Z",
@@ -1227,42 +1155,6 @@
    "title": "【さいたま市】令和８年度さいたま市重点対策加速化事業補助金"
   },
   {
-   "acceptance_end_datetime": "2026-12-25T02:00:00.000Z",
-   "acceptance_start_datetime": "2026-06-01T00:00:00.000Z",
-   "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDddZMAT",
-   "id": "a0WJ200000CDddZMAT",
-   "institution_name": "食のまち宗像推進補助金",
-   "name": "S-00009549",
-   "subsidy_max_limit": 0,
-   "target_area_search": "福岡県",
-   "target_number_of_employees": "従業員数の制約なし",
-   "title": "【福岡県宗像市】令和8年度 食のまち宗像推進補助金"
-  },
-  {
-   "acceptance_end_datetime": "2026-12-25T02:00:00.000Z",
-   "acceptance_start_datetime": "2026-06-01T00:00:00.000Z",
-   "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDddaMAD",
-   "id": "a0WJ200000CDddaMAD",
-   "institution_name": "宗像市創業応援補助金（“宗業”者応援補助金）",
-   "name": "S-00009550",
-   "subsidy_max_limit": 0,
-   "target_area_search": "福岡県",
-   "target_number_of_employees": "従業員数の制約なし",
-   "title": "【福岡県宗像市】令和8年度 宗像市創業応援補助金（“宗業”者応援補助金）"
-  },
-  {
-   "acceptance_end_datetime": "2026-12-25T02:00:00.000Z",
-   "acceptance_start_datetime": "2026-06-01T00:00:00.000Z",
-   "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDddbMAD",
-   "id": "a0WJ200000CDddbMAD",
-   "institution_name": "宗像市がんばる中小企業者応援補助金",
-   "name": "S-00009551",
-   "subsidy_max_limit": 0,
-   "target_area_search": "福岡県",
-   "target_number_of_employees": "300名以下",
-   "title": "【福岡県宗像市】令和8年度 宗像市がんばる中小企業者応援補助金"
-  },
-  {
    "acceptance_end_datetime": "2027-01-28T08:00:00.000Z",
    "acceptance_start_datetime": "2026-05-15T00:00:00.000Z",
    "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDYq2MAH",
@@ -1551,5 +1443,5 @@
    "title": "【農産園芸課向け】都城市農業資材等価格高騰緊急支援事業費補助金（令和８年度）"
   }
  ],
- "total": 129
+ "total": 120
 }
