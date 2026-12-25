@@ -22,7 +22,7 @@ concurrency:
 jobs:
   items:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 240   # was 150: the fetch now takes about 2.5 hours; runs #102 and #103 (2026-12-25) were cut at 150 and left the data stale
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
