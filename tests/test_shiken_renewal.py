@@ -448,6 +448,24 @@ class Renewal(unittest.TestCase):
         old = "<title>千葉県 公立高校入試｜2027年度の日程・受験準備｜資格・試験への道</title>"
         self.assertTrue(lacks("old", old))
 
+    def test_the_prefecture_title_day_is_the_general_selections_own_day(self):
+        # 2026-12-25: the titles carry the general selection's day; a day of another selection (recommendation, make-up) must not get in
+        general = {}
+        for e in REGISTRY["rows"]:
+            if e["type"] == "exam" and "一般" in e["label"]:
+                general.setdefault(e["exam"], set()).add(f"{int(e['date'][5:7])}月{int(e['date'][8:10])}日")
+
+        def wrong(ex: str, title: str) -> list[str]:
+            m = re.search(r"一般選抜は(\d+月\d+日)", title)
+            return [] if not m or m.group(1) in general.get(ex, set()) else [f"{ex}: {title}"]
+
+        for rel, h in self.pages.items():
+            if rel.startswith("exams/koko-"):
+                title = re.search(r"<title>(.*?)</title>", h, re.S).group(1)
+                self.assertEqual(wrong(rel.split("/")[1], title), [])
+        # negative case: a day that is not a general-selection day is caught
+        self.assertTrue(wrong("koko-ishikawa", "一般選抜は2月8日"))
+
     def test_the_toeic_page_moves_to_the_next_open_round_when_its_own_has_closed(self):
         # 2026-11-27: the 1/10 round closed on 11/26 and the page still showed it, with no deadline to apply by
         def toeic(day):

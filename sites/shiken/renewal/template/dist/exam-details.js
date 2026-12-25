@@ -76,7 +76,11 @@ export function mountExam(id,params,c){
  if(selectedEvent)$('.ed-date-tools').open=true;
  const word=e=>e.edition.replace('実施回','');
  // the prefecture pages (2026-11-27): people search '◯◯県公立高校入試日程 2027', so the title says those words and names only the kinds of dates the page has
- const kokoTitle=()=>{if(!id.startsWith('koko-'))return '';const kinds=[['deadline','出願締切'],['exam','試験日'],['result','合格発表']].filter(([t])=>ownEvents.some(e=>e.type===t)).map(([,w])=>w);return exam.name.replace(/\s+/g,'')+'日程 '+exam.edition+(kinds.length?'｜'+kinds.join('・'):'')+'｜資格・試験への道';};
+ const kokoTitle=()=>{if(!id.startsWith('koko-'))return '';
+  // 2026-12-25: the general selection's day goes into the title (searchers ask for the day), only when its own label says 一般 and it is still ahead
+  const main=kokoMain(ownEvents.filter(e=>e.type==='exam').sort((x,y)=>x.date.localeCompare(y.date)));
+  if(main&&main.date>=todayJ&&main.label.includes('一般')&&ownEvents.some(e=>e.type==='deadline')&&ownEvents.some(e=>e.type==='result'))return exam.name.replace(/\s+/g,'')+'日程 '+exam.edition+'｜一般選抜は'+Number(main.date.slice(5,7))+'月'+Number(main.date.slice(8,10))+'日・出願締切と合格発表｜資格・試験への道';
+  const kinds=[['deadline','出願締切'],['exam','試験日'],['result','合格発表']].filter(([t])=>ownEvents.some(e=>e.type===t)).map(([,w])=>w);return exam.name.replace(/\s+/g,'')+'日程 '+exam.edition+(kinds.length?'｜'+kinds.join('・'):'')+'｜資格・試験への道';};
  const md=d=>Number(d.slice(5,7))+'月'+Number(d.slice(8,10))+'日';
  // several days: the month is written once while it stays the same ('2月25日・26日')
  const mdList=es=>es.map((e,i)=>i&&es[i-1].date.slice(0,7)===e.date.slice(0,7)?Number(e.date.slice(8,10))+'日':md(e.date)).join('・');
