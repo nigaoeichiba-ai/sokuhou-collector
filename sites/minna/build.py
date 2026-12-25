@@ -765,6 +765,7 @@ def printables_hub(cfg, preview, year: int, themes: list[dict], items: list[dict
 
 # ------------------------------------------------------------------ affiliate boxes (only when the owner's ids are in config.json; always marked as advertising)
 GUIDE_PR = {
+    "kafun-otayori-bunrei": ("花粉の季節にあると便利なもの", [("花粉対策のマスク", "花粉 マスク"), ("花粉対策のメガネ", "花粉対策 メガネ"), ("花粉に対応した空気清浄機", "空気清浄機 花粉")]),
     "hinamatsuri-kazari-annai": ("ひな祭りの飾りと案内を印刷するときに", [("メッセージカード用のA4用紙", "メッセージカード 用紙 A4"), ("飾り用の厚手の用紙", "A4 用紙 厚手"), ("ラミネートフィルム", "ラミネートフィルム A4")]),
     "christmas-kai-kazari-card": ("クリスマス会の飾りとカードを印刷するときに", [("メッセージカード用のA4用紙", "メッセージカード 用紙 A4"), ("ラミネートフィルム", "ラミネートフィルム A4"), ("カード用の封筒", "封筒 カード用")]),
     "sotsugyo-message-card": ("卒業・卒園のカードを印刷して渡すときに", [("メッセージカード用のA4用紙", "メッセージカード 用紙 A4"), ("はがきサイズの用紙", "はがき 用紙 インクジェット"), ("カード用の封筒", "封筒 カード用")]),
@@ -1151,9 +1152,15 @@ def touch_pages(cfg, preview, items, series) -> dict:
     return out
 
 
+# Sets whose 用途例 would only repeat the last sentence of the lead (reported on the live page, 2026-12-25): their own list instead.
+SERIES_USES = {"ehomaki-scenes-loose": ["園や学校の節分のおたより・掲示の挿絵に", "売り場の案内や恵方巻きの予約の掲示に", "家庭向けのレシピカードや作り方の説明に"]}
+
+
 def uses_html(s: dict, generic: list[str]) -> str:
     """<li>s of the 用途例: what this very set is for (the sentence of its own lead).  The genre's stock list is only a fallback for the sets that have no such sentence
     (the original sets), because a list shared by a whole genre ends up wrong for many of its sets (a nurse is not "引っ越し・住まいの案内に")."""
+    if s.get("slug") in SERIES_USES:
+        return "".join(f"<li>{esc(u)}</li>" for u in SERIES_USES[s["slug"]])
     first = series_use(s)
     if first:
         return f"<li>{esc(first)}</li>"

@@ -95,11 +95,17 @@ def load_guides() -> dict[str, dict]:
 GUIDES: dict[str, dict] = load_guides()
 
 
+def a4_dpi(ws: list[int]) -> str:
+    """What a picture of the set prints at when stretched to the A4 width: a range, because the pictures differ in width."""
+    lo, hi = round(min(ws) / (210 / 25.4)), round(max(ws) / (210 / 25.4))
+    return f"{hi}dpi前後" if lo == hi else f"約{lo}〜{hi}dpi"
+
+
 def guide_stats(its: list[dict], g: dict) -> dict:
     """The numbers a guide's paragraphs may use ({n}, {wmin}, {iw_min}, ...), measured from the set's pictures."""
     ws, hs = [i["w"] for i in its], [i["h"] for i in its]
     stats = {"n": len(its), "wmin": min(ws), "wmax": max(ws), "hmin": min(hs), "hmax": max(hs), "wide": sum(1 for i in its if i["w"] > i["h"] * 1.15), "tall": sum(1 for i in its if i["h"] > i["w"] * 1.15),
-             "dpi30": round(min(ws) / (30 / 25.4)), "dpi_a4": round(max(ws) / (210 / 25.4)), "wmax_mm": mm(max(ws), 300)}
+             "dpi30": round(min(ws) / (30 / 25.4)), "dpi_a4": round(max(ws) / (210 / 25.4)), "dpi_a4_min": round(min(ws) / (210 / 25.4)), "wmax_mm": mm(max(ws), 300)}
     stats.update({"hmin_mm": mm(min(hs), 300), "hmax_mm": mm(max(hs), 300), "dpi60": round(min(hs) / (60 / 25.4))})
     if g["frame"]:
         boxes = [inner_box(Image.open(i["path"])) for i in its]
@@ -137,8 +143,8 @@ def set_guide_html(s: dict) -> str:
     table = f'<div class="tablewrap"><table><thead><tr>{"".join(f"<th>{h}</th>" for h in head)}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
     ws, hs = [i["w"] for i in its], [i["h"] for i in its]
     size_note = (f"どの素材も幅{min(ws)}〜{max(ws)}px、高さ{min(hs)}〜{max(hs)}pxです。300dpiの印刷なら約{mm(min(ws), 300)}〜{mm(max(ws), 300)}mm×{mm(min(hs), 300)}〜{mm(max(hs), 300)}mmで、"
-                 f"はがき(幅100mm)に載せるなら、150dpi(幅約591px)で作る画面にそのまま置けます。A4の幅(210mm)いっぱいまで広げると、{round(max(ws) / 210 * 25.4)}dpi前後になり、"
-                 "線が粗く見えます。小さめに置くか、大きく使うときは、先に1枚だけ試し刷りをして、線の粗さを見てから決めます。")
+                 f"はがき(幅100mm)に載せるなら、150dpi(幅約591px)で作る画面にそのまま置けます。A4の幅(210mm)いっぱいまで広げると、{a4_dpi(ws)}になり、"
+                 "線が粗く見えます。大きく使うときは、先に1枚だけ試し刷りをして、線の粗さを見てから大きさを決めてください。")
     ex_html = []
     for name, caption, uses, size_label in g["examples"]:
         f = EXAMPLES_DIR / f"{name}.webp"

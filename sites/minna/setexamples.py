@@ -235,6 +235,20 @@ def sotsugyo_card() -> None:
     save(im, "sotsugyo-message-card-1")
 
 
+def kafun_otayori() -> None:
+    """The example of the guide /guide/kafun-otayori-bunrei/: a postcard (100x148mm at 150dpi) notice with two pictures made smaller."""
+    s = "winter-health-picturebook"
+    im, d = paper(592, 876)
+    centered(d, "花粉の季節のお願い", 296, 48, font(46, 800), ACCENT)
+    for name, x in (("mask", 164), ("handwash", 428)):
+        p = pic(s, "winter-health-picturebook-" + name)
+        p.thumbnail((250, 290))
+        put(im, p, x, 150)
+    centered(d, "花粉は昼前後と夕方に\n多く飛びます。\n帰ったら花粉を払い、\n手洗い・うがい・洗顔を\nしましょう。", 296, 500, font(32, 500), INK, 14)
+    centered(d, "○月○日　○○より", 296, 806, font(26, 600), SOFT)
+    save(im, "kafun-otayori-bunrei-1")
+
+
 def christmas_party() -> None:
     """The example of the guide /guide/christmas-kai-kazari-card/: a postcard notice with the holly border and the watercolour tree."""
     s = "christmas-watercolor"
@@ -551,6 +565,7 @@ if __name__ == "__main__":
     valentine_card()
     juken_card()
     sotsugyo_card()
+    kafun_otayori()
     christmas_party()
     tropical()
     undokai()
