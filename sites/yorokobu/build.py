@@ -71,7 +71,7 @@ SEASON = {
 THEME_MONTHS = {
     "rainy-season-care": (6, 7), "typhoon-ready": (8, 9, 10), "pollen-season-outing": (2, 3, 4), "summer-carry-light": (7, 8, 9),
     "night-walk-return": (11, 12, 1), "desk-cold-hands": (12, 1, 2), "closet-humidity-care": (6, 7), "dry-room-winter": (12, 1, 2),
-    "cold-drink-dry-desk": (7, 8, 9), "snowy-entry-reset": (12, 1, 2), "rainy-dog-walk": (6, 7),
+    "cold-drink-dry-desk": (7, 8, 9), "snowy-entry-reset": (12, 1, 2), "rainy-dog-walk": (6, 7), "rainy-bicycle-commute": (6, 7),
     "winter-windowsill-plants": (12, 1, 2), "frosty-car-morning": (12, 1, 2), "snow-shoveling-morning": (12, 1, 2),
     "winter-glove-home-base": (12, 1, 2), "gloves-on-winter-errands": (12, 1, 2), "doorway-draft-winter": (12, 1, 2),
     "frozen-water-pipe-prep": (12, 1, 2), "winter-coat-static-care": (12, 1, 2), "cane-umbrella-rainy-day": (6, 7),
