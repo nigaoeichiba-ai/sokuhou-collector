@@ -568,11 +568,9 @@ def brand_block(it: dict, at: datetime) -> str:
     title = f'<a href="{e(it["href"])}">{e(it["title"])}</a>' if it.get("href") else e(it["title"])
     note = f'<p class="sale-note">{e(it["note"])}</p>' if it.get("note") else ""
     more = (link(it["href"], "対象・条件を見る") if it.get("href") else "")
-    # a LOHACO sale sits under Yahoo!ショッピング, but the page names LOHACO, so it links to LOHACO itself
-    links = affiliate.product_links({"slug": "", "crumb": ""}, {"name": "", "aff": [LOHACO_LINK]}) if it["title"].startswith("LOHACO") else affiliate.links_for(it)
     return (f'<article class="sale-block" data-mall="{e(it["mall"])}" data-status="{e(st)}" data-start="{e(it["s"])}" data-end="{e(it["e"])}"><span class="ribbon{soon}">{e(st)}</span>'
             f'<h3 class="sale-name">{title}</h3><p class="sale-date">{e(it["when"])}</p>{note}<span class="tag">{e(name)}</span>' + (f'<span class="tag">確認日 {e(checked)}</span>' if checked else "")
-            + f'<br>{more}{affiliate.lines(links)}</article>')
+            + f'<br>{more}{affiliate.lines(affiliate.links_for(it))}</article>')
 
 
 def genre_sale_items(ctx: "Ctx", gid: str) -> tuple[list[dict], list[dict]]:
@@ -618,7 +616,7 @@ def genre_partners(gid: str) -> str:
     return ('<section class="content-block"><h2>各社のサイトで探す</h2><p>日程と数字は、上の表のとおりです。ここは、各社のサイトへの入り口です。</p>' + affiliate.lines(links) + "</section>")
 
 
-LOHACO_LINK = {"k": "yahoo", "url": "https://lohaco.yahoo.co.jp/", "label": "Yahoo!ショッピングのLOHACOのページを見る"}
+LOHACO_LINK = {"k": "yahoo", "url": affiliate.LOHACO_URL, "label": affiliate.LOHACO_LABEL}
 GENRE_LEAD_LINKS = {      # the shop named in the genre page's lead -> its link (the same form as the rows of its product page)
     "daily": [("LOHACO", LOHACO_LINK)], "food": [("LOHACO", LOHACO_LINK)],
     "fashion": [("DHCファッション", {"k": "vc", "key": "dhc", "url": "https://www.dhc.co.jp/contents/fashion/page_lp_fashion_web_sale.html", "label": "DHCファッションのセールのページを見る"})],

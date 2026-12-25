@@ -255,6 +255,28 @@ class SameDayAndLeadTest(unittest.TestCase):
         self.assertIn("ありません", pages_misc.schedule_lead([], day))
 
 
+def lohaco_row_problems(html: str) -> list[str]:
+    """Every list item, table row or card that names a LOHACO sale carries a link to LOHACO."""
+    bad = []
+    for block in re.findall(r"<(li|tr|article)\b([^>]*)>(.*?)</\1>", re.sub(r"<script\b.*?</script>", "", html, flags=re.S), re.S):
+        name = re.search(r"(?:<h[34][^>]*>|<th[^>]*>)(?:<a[^>]*>)?(LOHACO [^<]*)", block[2])
+        if name and "lohaco.yahoo.co.jp" not in block[2]:
+            bad.append(f"{name.group(1)}: no link to LOHACO")
+    return bad
+
+
+class LohacoRowTest(unittest.TestCase):
+    def test_every_row_that_names_lohaco_links_to_it(self):
+        pages = build({"KAIDOKI_REDESIGN": "1", "KAIDOKI_REDESIGN_DEMO": "0", "KAIDOKI_NOW": "2026-12-25T10:00"}, products=[])
+        seen = 0
+        for path in ("index.html", "calendar/index.html", "calendar/yahoo/index.html", "yahoo/index.html"):
+            self.assertEqual(lohaco_row_problems(pages[path]), [], path)
+            seen += pages[path].count("lohaco.yahoo.co.jp")
+        self.assertTrue(seen)
+        broken = pages["calendar/index.html"].replace("lohaco.yahoo.co.jp", "example.invalid")
+        self.assertTrue(lohaco_row_problems(broken))
+
+
 def with_old_check_day(html: str, count: int = 0) -> str:
     """The page with its own check days (all, or the first `count`) turned into a day older than any the data may show: the fault is made here, whatever days the data has today."""
     out, n = re.subn(r"確認日 \d{4}/\d{2}/\d{2}", "確認日 2026/11/03", html, count=count)

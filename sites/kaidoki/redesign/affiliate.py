@@ -327,6 +327,9 @@ def _link(kind: str, href: str, label: str, key: str = "") -> dict:
     return {"kind": kind, "href": href, "label": label, "key": key}
 
 
+LOHACO_URL, LOHACO_LABEL = "https://lohaco.yahoo.co.jp/", "Yahoo!ショッピングのLOHACOのページを見る"
+
+
 def links_for(it: dict) -> list[dict]:
     """The affiliate links of one calendar entry (a list: a shop with stores in several malls has one link per mall)."""
     mall, iid, page = it["mall"], it["id"].split("@")[0], it.get("href") or ""
@@ -337,6 +340,8 @@ def links_for(it: dict) -> list[dict]:
         return [rakuten_link("https://event.travel.rakuten.co.jp/special/supersale/", "楽天トラベルのセールのページを見る")]
     if mall == "amazon":
         return [_link("amazon", amazon_href(AMAZON_PAGE.get(page, AMAZON_DEFAULT)), "Amazonのページを見る")]
+    if mall == "yahoo" and it.get("title", "").startswith("LOHACO"):      # LOHACO's own sale: every row that names it links to LOHACO, the same link as the /yahoo/ and genre pages
+        return [_link("vc", vc_href(VC_PID["yahoo"], LOHACO_URL), LOHACO_LABEL, "yahoo")]
     if mall == "yahoo":
         return [_link("vc", vc_href(VC_PID["yahoo"], YAHOO_GUIDE), "Yahoo!ショッピングのページを見る", "yahoo")]
     if mall in ASP:
