@@ -227,6 +227,34 @@ def home_problems(html: str, today: date) -> list[str]:
     return bad
 
 
+def unannounced_date_problems(html: str) -> list[str]:
+    """A sale with no announced days is shown twice (slide and tile): both carry the check day of the schedule's entry."""
+    want = {x["title"]: x["checked"].replace("-", "/") for x in S.EXPECTED}
+    bad = []
+    for tile in re.findall(r'<article class="sale-tile"[^>]*data-status="日程未発表".*?</article>', html, re.S):
+        name = re.search(r"<h3><a[^>]*>([^<]*)</a>", tile).group(1)
+        shown = re.search(r"確認日 (\d{4}/\d{2}/\d{2})", tile).group(1)
+        if name in want and shown != want[name]:
+            bad.append(f"{name}: the tile shows {shown}, the schedule has {want[name]}")
+    return bad
+
+
+class SameDayAndLeadTest(unittest.TestCase):
+    def test_tile_and_slide_share_the_check_day(self):
+        h = build({"KAIDOKI_REDESIGN": "1", "KAIDOKI_REDESIGN_DEMO": "0", "KAIDOKI_NOW": "2026-12-25T10:00"}, products=[])["index.html"]
+        self.assertIn('data-status="日程未発表"', h)
+        self.assertEqual(unannounced_date_problems(h), [])
+        old = re.sub(r'(data-status="日程未発表".*?確認日 )\d{4}/\d{2}/\d{2}', r"\g<1>2026/11/12", h, count=1, flags=re.S)
+        self.assertTrue(unannounced_date_problems(old))
+
+    def test_lead_counts_the_running_sales_of_the_schedule(self):
+        from sites.kaidoki.gen import pages_misc
+        items, day = S.all_items(), date(2026, 12, 25)
+        self.assertRegex(pages_misc.schedule_lead(items, day), r"^いま開催中のセールは\d+件です。$")
+        self.assertNotIn("ありません", pages_misc.schedule_lead(items, day))
+        self.assertIn("ありません", pages_misc.schedule_lead([], day))
+
+
 def with_old_check_day(html: str, count: int = 0) -> str:
     """The page with its own check days (all, or the first `count`) turned into a day older than any the data may show: the fault is made here, whatever days the data has today."""
     out, n = re.subn(r"確認日 \d{4}/\d{2}/\d{2}", "確認日 2026/11/03", html, count=count)

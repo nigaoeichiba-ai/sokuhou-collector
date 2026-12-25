@@ -118,11 +118,13 @@ def sales_list() -> list[dict]:
                     "start_t": bool(ev.get("start_t")), "end_t": bool(ev.get("end_t")), "href": GROUP_PAGE[ev["group"]],
                     "summary": ev.get("note") or ("主催者の公式ページで確認した日程です。" if ev.get("read") != "summary" else "公式ページの表示で確認した日程です。"),
                     "tags": [f"確認日 {ev.get('checked', REVERIFIED).replace('-', '/')}"], "categories": ["electronics"]})
+    from sites.kaidoki.redesign.schedule import EXPECTED
+    checked = {x["title"]: x["checked"] for x in EXPECTED}          # one check day for the tile and for the slide of the same sale
     for name, mall, why in facts.UNANNOUNCED:
         mall_id = MALL_ID[mall]
         href = next(p for k, p in UNANNOUNCED_PAGE if name.startswith(k))
         out.append({"id": "un-" + hashlib.sha1(name.encode()).hexdigest()[:6], "mall_id": mall_id, "mall": MALL_TITLE[mall_id], "title": name, "start": None, "end": None,
-                    "start_t": False, "end_t": False, "href": href, "summary": why, "tags": [f"確認日 {REVERIFIED.replace('-', '/')}"], "categories": ["electronics"]})
+                    "start_t": False, "end_t": False, "href": href, "summary": why, "tags": [f"確認日 {checked.get(name, REVERIFIED).replace('-', '/')}"], "categories": ["electronics"]})
     return out
 
 

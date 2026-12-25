@@ -19,10 +19,23 @@ def _sale_name(e) -> str:
     return e["name"] if e["name"].startswith(e["mall"]) else f"{e['mall']}の{e['name']}"
 
 
+def schedule_lead(items: list[dict] | None = None, today=TODAY) -> str:
+    """facts.py has no sale left: the sentence comes from the schedule, counting the same sales as the slides of the top page."""
+    from sites.kaidoki.redesign import schedule
+    slides = [it for it in schedule.hero_slides(schedule.all_items() if items is None else items, today) if it["kind"] == "confirmed" and not schedule.over(it, today)]
+    running = [it for it in slides if schedule.covers(it, today)]
+    if running:
+        return f"いま開催中のセールは{len(running)}件です。"
+    if slides:
+        e = min(slides, key=lambda it: it["s"])
+        return f"最も近いのは、{e['title']}で、{e['when']}です。"
+    return "いま日程が発表されている大型セールはありません。"
+
+
 def top_lead(up: list[dict]) -> str:
     """The first sentence of the top page and the calendar: every running sale (not only the first), or else the nearest one."""
     if not up:
-        return "いま日程が発表されている大型セールはありません。"
+        return schedule_lead()
     now = [e for e in up if phase(e) == "now"]
     if len(now) > 1:
         return f"いま開催中のセールは{len(now)}件です。" + "".join(f"{_sale_name(e)}は、{ev_span(e)}です。" for e in now)
