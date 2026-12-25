@@ -7,9 +7,24 @@ from year_end_article import SOURCE, parse
 CHECKED = "2026-12-09"
 META = (
     {
+        "slug": "case-takehome-130k-living", "file": "takehome-130k-living.md", "theme": "日常の家計", "household": "単身", "tag": "手取り13万円の内訳", "checked": "2026-12-25",
+        "amount": "毎月20,000円の貯金", "condition": "家賃40,000円の一人暮らしと仮定した内訳の場合",
+        "related": (("case-takehome-140k-living.html", "手取り14万円の一人暮らしの内訳を読む"), ("case-takehome-150k-living.html", "手取り15万円の一人暮らしの内訳を読む"), ("case-rent-ratio-takehome.html", "家賃は手取りの何割かの計算を読む"), ("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる")),
+    },
+    {
+        "slug": "case-takehome-230k-living", "file": "takehome-230k-living.md", "theme": "日常の家計", "household": "単身", "tag": "手取り23万円の内訳", "checked": "2026-12-25",
+        "amount": "毎月40,000円の貯金", "condition": "家賃70,000円で車のない一人暮らしと仮定した内訳の場合",
+        "related": (("case-takehome-220k-living.html", "手取り22万円の一人暮らしの内訳を読む"), ("case-takehome-250k-living.html", "手取り25万円の一人暮らしの内訳を読む"), ("case-rent-ratio-takehome.html", "家賃は手取りの何割かの計算を読む"), ("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる")),
+    },
+    {
+        "slug": "case-saving-1500k-one-year", "file": "saving-1500k-one-year.md", "theme": "貯蓄・資産", "household": "会社員・二人暮らし", "tag": "1年で150万円", "checked": "2026-12-25",
+        "amount": "月125,000円", "condition": "賞与を使わず12か月で150万円を貯める場合",
+        "related": (("case-saving-2million-one-year.html", "1年で200万円を貯める毎月の額を読む"), ("case-saving-1million-yearly.html", "1年で100万円を貯金する計算を読む"), ("case-saving-100k-monthly.html", "毎月10万円の貯金で貯まる額を読む"), ("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる")),
+    },
+    {
         "slug": "case-takehome-140k-living", "file": "takehome-140k-living.md", "theme": "日常の家計", "household": "単身", "tag": "手取り14万円の内訳", "checked": "2026-12-24",
         "amount": "毎月18,000円の貯金", "condition": "家賃45,000円で車のない一人暮らしと仮定した内訳の場合",
-        "related": (("case-takehome-150k-living.html", "手取り15万円の一人暮らしの内訳を読む"), ("case-takehome-160k-living.html", "手取り16万円の一人暮らしの内訳を読む"), ("case-rent-ratio-takehome.html", "家賃は手取りの何割かの計算を読む"), ("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる")),
+        "related": (("case-takehome-130k-living.html", "手取り13万円の一人暮らしの内訳を読む"), ("case-takehome-150k-living.html", "手取り15万円の一人暮らしの内訳を読む"), ("case-takehome-160k-living.html", "手取り16万円の一人暮らしの内訳を読む"), ("case-rent-ratio-takehome.html", "家賃は手取りの何割かの計算を読む"), ("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる")),
     },
     {
         "slug": "case-saving-80k-monthly", "file": "saving-80k-monthly.md", "theme": "貯蓄・資産", "household": "会社員", "tag": "毎月8万円の貯金", "checked": "2026-12-24",
@@ -54,7 +69,7 @@ META = (
     {
         "slug": "case-saving-100k-monthly", "file": "saving-100k-monthly.md", "theme": "貯蓄・資産", "household": "一人暮らし・実家暮らし", "tag": "毎月10万円の貯金", "checked": "2026-12-21",
         "amount": "5年で6,000,000円", "condition": "利息を含めず毎月10万円を貯金した場合",
-        "related": (("case-saving-80k-monthly.html", "毎月8万円の貯金で貯まる額を読む"), ("case-saving-50k-monthly.html", "毎月5万円の貯金で貯まる額を読む"), ("case-saving-2million-one-year.html", "1年で200万円を貯める毎月の額を読む"), ("case-saving-1million-yearly.html", "1年で100万円を貯金する計算を読む"), ("case-takehome-170k-living.html", "手取り17万円の一人暮らしの内訳を読む"), ("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる")),
+        "related": (("case-saving-1500k-one-year.html", "1年で150万円を貯める毎月の額を読む"), ("case-saving-80k-monthly.html", "毎月8万円の貯金で貯まる額を読む"), ("case-saving-50k-monthly.html", "毎月5万円の貯金で貯まる額を読む"), ("case-saving-2million-one-year.html", "1年で200万円を貯める毎月の額を読む"), ("case-saving-1million-yearly.html", "1年で100万円を貯金する計算を読む"), ("case-takehome-170k-living.html", "手取り17万円の一人暮らしの内訳を読む"), ("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる")),
     },
     {
         "slug": "case-takehome-170k-living", "file": "takehome-170k-living.md", "theme": "日常の家計", "household": "一人暮らし", "tag": "手取り17万円", "checked": "2026-12-21",
@@ -79,7 +94,7 @@ META = (
     {
         "slug": "case-saving-2million-one-year", "file": "saving-2million-one-year.md", "theme": "貯蓄・資産", "household": "一人暮らし・2人暮らし", "tag": "1年で200万円", "checked": "2026-12-20",
         "amount": "賞与なしで月約166,667円", "condition": "利息を含めず12か月で200万円を貯める場合",
-        "related": (("case-saving-500k-one-year.html", "1年で50万円を貯める毎月の額を読む"), ("case-saving-3million-three-years.html", "社会人3年目で貯金300万円の計算を読む"), ("case-saving-100k-monthly.html", "毎月10万円の貯金で貯まる額を読む"), ("case-saving-50k-monthly.html", "毎月5万円の貯金で貯まる額を読む"), ("case-saving-1million-yearly.html", "1年で100万円を貯金する計算を読む"), ("case-savings-5million-years.html", "貯金500万円で暮らせる期間を読む"), ("case-fixed-cost-review.html", "固定費の確認表と見直し方を読む"), ("case-bonus-saving-ratio.html", "ボーナスの貯金割合の決め方を読む"), ("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる")),
+        "related": (("case-saving-1500k-one-year.html", "1年で150万円を貯める毎月の額を読む"), ("case-saving-500k-one-year.html", "1年で50万円を貯める毎月の額を読む"), ("case-saving-3million-three-years.html", "社会人3年目で貯金300万円の計算を読む"), ("case-saving-100k-monthly.html", "毎月10万円の貯金で貯まる額を読む"), ("case-saving-50k-monthly.html", "毎月5万円の貯金で貯まる額を読む"), ("case-saving-1million-yearly.html", "1年で100万円を貯金する計算を読む"), ("case-savings-5million-years.html", "貯金500万円で暮らせる期間を読む"), ("case-fixed-cost-review.html", "固定費の確認表と見直し方を読む"), ("case-bonus-saving-ratio.html", "ボーナスの貯金割合の決め方を読む"), ("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる")),
     },
     {
         "slug": "case-food-1000yen-per-day", "file": "food-1000yen-per-day.md", "theme": "日常の家計", "household": "一人暮らし・家族", "tag": "食費1日1000円", "checked": "2026-12-19",
@@ -89,7 +104,7 @@ META = (
     {
         "slug": "case-takehome-220k-living", "file": "takehome-220k-living.md", "theme": "日常の家計", "household": "単身", "tag": "手取り22万円の内訳", "checked": "2026-12-19",
         "amount": "毎月25,000円の貯金", "condition": "家賃66,000円の一人暮らしと仮定した内訳の場合",
-        "related": (("case-takehome-190k-living.html", "手取り19万円の一人暮らしの内訳を読む"), ("case-food-1000yen-per-day.html", "食費を1日1000円にする計算を読む"), ("case-takehome-200k-living.html", "手取り20万円の一人暮らしの内訳を読む"), ("case-takehome-250k-living.html", "手取り25万円の一人暮らしの内訳を読む"), ("case-rent-ratio-takehome.html", "家賃は手取りの何割かの計算を読む"), ("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる")),
+        "related": (("case-takehome-230k-living.html", "手取り23万円の一人暮らしの内訳を読む"), ("case-takehome-190k-living.html", "手取り19万円の一人暮らしの内訳を読む"), ("case-food-1000yen-per-day.html", "食費を1日1000円にする計算を読む"), ("case-takehome-200k-living.html", "手取り20万円の一人暮らしの内訳を読む"), ("case-takehome-250k-living.html", "手取り25万円の一人暮らしの内訳を読む"), ("case-rent-ratio-takehome.html", "家賃は手取りの何割かの計算を読む"), ("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる")),
     },
     {
         "slug": "case-savings-5million-years", "file": "savings-5million-years.md", "theme": "貯蓄・資産", "household": "一人暮らし・家族", "tag": "貯金の取り崩し", "checked": "2026-12-19",
@@ -134,7 +149,7 @@ META = (
     {
         "slug": "case-takehome-250k-living", "file": "takehome-250k-living.md", "theme": "日常の家計", "household": "単身", "tag": "手取り25万円の内訳", "checked": "2026-12-16",
         "amount": "毎月35,000円の貯金", "condition": "家賃75,000円で車のない一人暮らしと仮定した内訳の場合",
-        "related": (("case-takehome-220k-living.html", "手取り22万円の一人暮らしの内訳を読む"), ("case-takehome-300k-living.html", "手取り30万円の一人暮らしの内訳を読む"), ("case-takehome-200k-living.html", "手取り20万円の一人暮らしの内訳を読む"), ("case-takehome-150k-living.html", "手取り15万円の一人暮らしの内訳を読む"), ("case-rent-ratio-takehome.html", "家賃は手取りの何割かの計算を読む"), ("case-fixed-cost-review.html", "固定費の確認表と見直し方を読む"), ("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる")),
+        "related": (("case-takehome-230k-living.html", "手取り23万円の一人暮らしの内訳を読む"), ("case-takehome-220k-living.html", "手取り22万円の一人暮らしの内訳を読む"), ("case-takehome-300k-living.html", "手取り30万円の一人暮らしの内訳を読む"), ("case-takehome-200k-living.html", "手取り20万円の一人暮らしの内訳を読む"), ("case-takehome-150k-living.html", "手取り15万円の一人暮らしの内訳を読む"), ("case-rent-ratio-takehome.html", "家賃は手取りの何割かの計算を読む"), ("case-fixed-cost-review.html", "固定費の確認表と見直し方を読む"), ("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる")),
     },
     {
         "slug": "case-two-person-living-cost", "file": "two-person-living-cost.md", "theme": "日常の家計", "household": "2人暮らし", "tag": "二人暮らしの内訳", "checked": "2026-12-16",
@@ -144,7 +159,7 @@ META = (
     {
         "slug": "case-rent-ratio-takehome", "file": "rent-ratio-takehome.md", "theme": "日常の家計", "household": "一人暮らし・2人暮らし", "tag": "家賃の割合", "checked": "2026-12-15",
         "amount": "残したい貯金30,000円なら家賃60,000円", "condition": "手取り20万円で家賃以外の支出が110,000円と仮定した場合",
-        "related": (("case-takehome-140k-living.html", "手取り14万円の一人暮らしの内訳を読む"), ("case-takehome-190k-living.html", "手取り19万円の一人暮らしの内訳を読む"), ("case-takehome-220k-living.html", "手取り22万円の一人暮らしの内訳を読む"), ("case-takehome-180k-living.html", "手取り18万円の一人暮らしの内訳を読む"), ("case-takehome-300k-living.html", "手取り30万円の一人暮らしの内訳を読む"), ("case-takehome-250k-living.html", "手取り25万円の一人暮らしの内訳を読む"), ("case-two-person-living-cost.html", "二人暮らしの生活費の内訳を読む"), ("case-takehome-200k-living.html", "手取り20万円の一人暮らしの内訳を読む"), ("case-takehome-150k-living.html", "手取り15万円の一人暮らしの内訳を読む"), ("case-moving-cost-saving.html", "引っ越し費用を抑える計算手順を読む"), ("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる")),
+        "related": (("case-takehome-230k-living.html", "手取り23万円の一人暮らしの内訳を読む"), ("case-takehome-130k-living.html", "手取り13万円の一人暮らしの内訳を読む"), ("case-takehome-140k-living.html", "手取り14万円の一人暮らしの内訳を読む"), ("case-takehome-190k-living.html", "手取り19万円の一人暮らしの内訳を読む"), ("case-takehome-220k-living.html", "手取り22万円の一人暮らしの内訳を読む"), ("case-takehome-180k-living.html", "手取り18万円の一人暮らしの内訳を読む"), ("case-takehome-300k-living.html", "手取り30万円の一人暮らしの内訳を読む"), ("case-takehome-250k-living.html", "手取り25万円の一人暮らしの内訳を読む"), ("case-two-person-living-cost.html", "二人暮らしの生活費の内訳を読む"), ("case-takehome-200k-living.html", "手取り20万円の一人暮らしの内訳を読む"), ("case-takehome-150k-living.html", "手取り15万円の一人暮らしの内訳を読む"), ("case-moving-cost-saving.html", "引っ越し費用を抑える計算手順を読む"), ("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる")),
     },
     {
         "slug": "case-envelope-budget-how-to", "file": "envelope-budget-how-to.md", "theme": "日常の家計", "household": "一人暮らし・家族", "tag": "袋分け家計簿", "checked": "2026-12-15",
@@ -164,7 +179,7 @@ META = (
     {
         "slug": "case-takehome-150k-living", "file": "takehome-150k-living.md", "theme": "日常の家計", "household": "単身", "tag": "手取り15万円の内訳", "checked": "2026-12-14",
         "amount": "毎月10,000円の貯金", "condition": "家賃50,000円の一人暮らしと仮定した内訳の場合",
-        "related": (("case-takehome-140k-living.html", "手取り14万円の一人暮らしの内訳を読む"), ("case-takehome-160k-living.html", "手取り16万円の一人暮らしの内訳を読む"), ("case-takehome-170k-living.html", "手取り17万円の一人暮らしの内訳を読む"), ("case-takehome-180k-living.html", "手取り18万円の一人暮らしの内訳を読む"), ("case-takehome-250k-living.html", "手取り25万円の一人暮らしの内訳を読む"), ("case-rent-ratio-takehome.html", "家賃は手取りの何割かの計算を読む"), ("case-takehome-200k-living.html", "手取り20万円の一人暮らしの内訳を読む"), ("case-single-living-saving.html", "一人暮らしの手元残高を増やす手順を読む"), ("case-first-living.html", "初めての一人暮らしの初期費用を読む"), ("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる")),
+        "related": (("case-takehome-130k-living.html", "手取り13万円の一人暮らしの内訳を読む"), ("case-takehome-140k-living.html", "手取り14万円の一人暮らしの内訳を読む"), ("case-takehome-160k-living.html", "手取り16万円の一人暮らしの内訳を読む"), ("case-takehome-170k-living.html", "手取り17万円の一人暮らしの内訳を読む"), ("case-takehome-180k-living.html", "手取り18万円の一人暮らしの内訳を読む"), ("case-takehome-250k-living.html", "手取り25万円の一人暮らしの内訳を読む"), ("case-rent-ratio-takehome.html", "家賃は手取りの何割かの計算を読む"), ("case-takehome-200k-living.html", "手取り20万円の一人暮らしの内訳を読む"), ("case-single-living-saving.html", "一人暮らしの手元残高を増やす手順を読む"), ("case-first-living.html", "初めての一人暮らしの初期費用を読む"), ("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる")),
     },
     {
         "slug": "case-coin500-saving", "file": "coin500-saving.md", "theme": "貯蓄・資産", "household": "一人暮らし・家族", "tag": "500円玉貯金", "checked": "2026-12-14",
@@ -224,7 +239,7 @@ META = (
     {
         "slug": "case-saving-1million-yearly", "file": "saving-1million-yearly.md", "theme": "貯蓄・資産", "household": "会社員", "tag": "1年の貯金計画", "checked": "2026-12-10",
         "amount": "月83,334円", "condition": "ボーナスを使わず1年で100万円を貯める場合",
-        "related": (("case-saving-500k-one-year.html", "1年で50万円を貯める毎月の額を読む"), ("case-saving-3million-three-years.html", "社会人3年目で貯金300万円の計算を読む"), ("case-saving-100k-monthly.html", "毎月10万円の貯金で貯まる額を読む"), ("case-saving-50k-monthly.html", "毎月5万円の貯金で貯まる額を読む"), ("case-saving-2million-one-year.html", "1年で200万円を貯める毎月の額を読む"), ("case-savings-10million-years.html", "貯金1000万円までの年数を読む"), ("case-saving-without-bonus.html", "ボーナスなしの貯金の計算を読む"), ("case-advance-saving-how-to.html", "先取り貯金の額と移し方を読む"), ("case-bonus-saving-ratio.html", "ボーナスの貯金割合の決め方を読む"), ("case-monthly-30000-accumulation.html", "毎月3万円の積立の試算を読む"), ("case-fixed-cost-review.html", "固定費の確認表と見直し方を読む"), ("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる")),
+        "related": (("case-saving-1500k-one-year.html", "1年で150万円を貯める毎月の額を読む"), ("case-saving-500k-one-year.html", "1年で50万円を貯める毎月の額を読む"), ("case-saving-3million-three-years.html", "社会人3年目で貯金300万円の計算を読む"), ("case-saving-100k-monthly.html", "毎月10万円の貯金で貯まる額を読む"), ("case-saving-50k-monthly.html", "毎月5万円の貯金で貯まる額を読む"), ("case-saving-2million-one-year.html", "1年で200万円を貯める毎月の額を読む"), ("case-savings-10million-years.html", "貯金1000万円までの年数を読む"), ("case-saving-without-bonus.html", "ボーナスなしの貯金の計算を読む"), ("case-advance-saving-how-to.html", "先取り貯金の額と移し方を読む"), ("case-bonus-saving-ratio.html", "ボーナスの貯金割合の決め方を読む"), ("case-monthly-30000-accumulation.html", "毎月3万円の積立の試算を読む"), ("case-fixed-cost-review.html", "固定費の確認表と見直し方を読む"), ("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる")),
     },
     {
         "slug": "case-moving-cost-saving", "file": "moving-cost-saving.md", "theme": "仕事・転居", "household": "一人暮らし・夫婦", "tag": "引っ越しの費用", "checked": "2026-12-10",
