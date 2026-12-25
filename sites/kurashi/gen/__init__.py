@@ -26,7 +26,7 @@ def all_pages() -> list[dict]:
         if p["path"] in deadlines.BY_PAGE:
             p["deadline_ids"] = deadlines.BY_PAGE[p["path"]]
         if p["path"] == "/method/":
-            p["primary_kw"] = "14日以内 数え方"
+            p["primary_kw"] = "14日以内とは"
     assert not more, f"extras for pages that do not exist: {list(more)}"
     for p in pages:
         if p["path"] in shop_links.A8_SECTIONS:
