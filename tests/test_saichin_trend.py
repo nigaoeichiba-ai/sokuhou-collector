@@ -209,6 +209,17 @@ class PrefectureTrendTest(SiteFixture):
             self.assertIn(f"<h1>{r['name']}の最低賃金の推移(年度別の一覧・グラフ)</h1>", page, r["slug"])
             self.assertIn("昭和52年度から令和8年度まで50年度分、一覧表とグラフで掲載", re.search(r'<meta name="description" content="([^"]*)"', page).group(1), r["slug"])
 
+    def test_the_part_time_answer_on_every_prefecture_page_is_recomputed(self):
+        for r in self.d["rows"]:
+            page = self.read(f"{r['slug']}/index.html")
+            block = page.split("パートの時給も上がる?</th>")[1].split("</table>")[0]
+            old_m = round(r["prev_amount"] * 20 * 52 / 12 / 100) * 100
+            new_m = round(r["amount"] * 20 * 52 / 12 / 100) * 100
+            eff = date.fromisoformat(r["effective_date"])
+            self.assertIn(f"{eff.year}年{eff.month}月{eff.day}日からの下限(アルバイトも同じ)</th><td>{r['amount']:,}円</td>", block, r["slug"])
+            self.assertIn(f"{r['prev_amount']:,}円で週20時間の人が{r['amount']:,}円になると", block, r["slug"])
+            self.assertIn(f"<td>{old_m:,}円から{new_m:,}円(+{new_m - old_m:,}円)</td>", block, r["slug"])
+
     def test_the_page_has_two_charts_with_the_numbers_also_in_the_text_and_the_table(self):
         page = self.read("hyogo/index.html")
         self.assertEqual(page.count('<svg class="chart"'), 2)

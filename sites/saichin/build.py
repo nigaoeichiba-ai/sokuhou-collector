@@ -531,7 +531,7 @@ def pref_page(d: dict, r: dict, cfg: dict, preview: bool) -> str:
 {trend_pages.pref_trend(r, sys.modules[__name__], fixed_note)}
 {pref_story.figures_table(d, r, sys.modules[__name__])}{pref_story.compare_table(d, r, sys.modules[__name__])}{pref_story.story_block(d, r, sys.modules[__name__])}{outlook.section(d, r, sys.modules[__name__])}{analysis_pages.pref_block(d, r, sys.modules[__name__])}{industry_view.section(d, r, sys.modules[__name__]) if d.get("industry") else ""}<h2>{esc(r['name'])}の最低賃金は、月給・年収でいくらか</h2>
 {pref_story.monthly_table(d, r, sys.modules[__name__])}
-{earnings_table(r)}
+{earnings_table(r)}{pref_story.part_time_note(r, sys.modules[__name__])}
 {wage_section(d, r) if d.get("wage") else ""}
 {work_pages.pref_employer(r['name'], yen(r['amount']), jp_date(r['effective_date']))}<h2>関連ページ</h2>
 <nav class="related" aria-label="関連ページ">
@@ -553,8 +553,9 @@ def pref_page(d: dict, r: dict, cfg: dict, preview: bool) -> str:
     ), d)
 
 
-# 2026-12-19: trial on two pages with many impressions and no clicks (the amount first, so that a phone shows it); compare in Search Console before widening
-AMOUNT_FIRST_TITLES = {"saitama", "hyogo"}
+# The amount first, so that a phone shows it. Trial 2026-12-19 on saitama and hyogo; compared 2026-12-26 (12/20-24 against 12/13-17:
+# saitama 0 -> 5 clicks, hyogo 3 -> 4), then widened to the next pages with many impressions and a low click rate.
+AMOUNT_FIRST_TITLES = {"saitama", "hyogo", "osaka", "kyoto", "chiba"}
 
 
 def pref_title(d: dict, r: dict) -> str:

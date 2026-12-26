@@ -261,6 +261,20 @@ def monthly_table(d: dict, r: dict, k) -> str:
             '</tbody></table></div>')
 
 
+def part_time_note(r: dict, k) -> str:
+    """パート・アルバイトの時給が上がるかの答え(2026-12-26。検索結果の関連する質問)。
+
+    文章にすると47ページが似るので、県ごとの数字だけの表にする。
+    """
+    now, before = k.yen(r["amount"]), k.yen(r["prev_amount"])
+    old_m, new_m = k.monthly_for(r["prev_amount"], 20), k.monthly_for(r["amount"], 20)
+    return ('<div class="tablewrap"><table><thead><tr><th colspan="2">パートの時給も上がる?</th></tr></thead><tbody>'
+            f'<tr><th scope="row">{k.jp_date(r["effective_date"])}からの下限(アルバイトも同じ)</th><td>{now}</td></tr>'
+            f'<tr><th scope="row">{before}で週20時間の人が{now}になると(月収)</th>'
+            f'<td>{k.yen(old_m)}から{k.yen(new_m)}(+{k.yen(new_m - old_m)})</td></tr>'
+            '</tbody></table></div>')
+
+
 def band_story(d: dict, r: dict, k) -> list[str]:
     rank = r["rank"]
     if rank == 1:

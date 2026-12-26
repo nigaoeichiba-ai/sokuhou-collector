@@ -17,7 +17,7 @@ from sites.saichin import content
 
 # 型を最後に直した日(git の記録から)。
 CHANGED = {
-    "pref": "2026-12-22",      # 男女の賃金差の1行
+    "pref": "2026-12-26",      # パート・アルバイトの時給の節
     "pref_before_gap_line": "2026-12-14",   # 隣県の表
     "area": "2026-12-09",      # 1,500円に届く年度の表
     "year": "2026-12-07",      # /history/<年度>/
@@ -25,8 +25,8 @@ CHANGED = {
     "/guide/below/": "2026-12-07",
     "/guide/wall/": "2026-12-21",   # 出典の団体名を本文から外した
     "/guide/raise/": "2026-12-21",
-    "/saitama/": "2026-12-19",   # 題を金額先頭にした試行
-    "/hyogo/": "2026-12-19",     # テスト: test_saichin_lastmod
+    "/saitama/": "2026-12-26",   # パート・アルバイトの時給の節
+    "/hyogo/": "2026-12-26",     # テスト: test_saichin_lastmod
 }
 DATA_FY = 2026   # CHANGED の日付を決めたときの、最新の年度
 
