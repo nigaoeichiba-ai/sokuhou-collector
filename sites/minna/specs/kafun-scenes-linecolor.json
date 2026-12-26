@@ -1,0 +1,39 @@
+{
+ "slug": "kafun-scenes-linecolor",
+ "title": "花粉症の季節の場面イラスト",
+ "subject": "",
+ "genre": "life",
+ "touch": "linecolor",
+ "title_fmt": "{ja}",
+ "subject_en": "Everyday scenes of the Japanese hay fever (pollen) season: people wearing masks, using eye drops, blowing their nose, brushing pollen off coats, washing their face, and the related small objects. Calm, family-safe, not medical diagrams. Outlines are closed and darker than the fill; light parts (masks, tissues, towels, white clothes) are warm cream (#FFF6E0) or pale tint, never pure white. No letters, no text, no numbers, no logos.",
+ "lead": "マスクをつける人、目薬をさす人、鼻をかむ人、上着の花粉を払う人など、花粉の季節の暮らしを描いた12点です。園や学校、職場のおたよりや掲示に使えます。",
+ "tags": [
+  "花粉症",
+  "花粉",
+  "マスク",
+  "目薬",
+  "くしゃみ",
+  "春",
+  "手描き"
+ ],
+ "season": {
+  "from": "01-10",
+  "to": "05-10"
+ },
+ "priority": 1,
+ "items": [
+  ["mask-woman", "マスクをつける女性", "an adult woman putting on a face mask with both hands, holding the ear loops"],
+  ["mask-boy", "マスクをした男の子", "a little boy wearing a face mask and a school backpack, waving"],
+  ["eyedrops", "目薬をさす", "an adult man tilting his head back and putting eye drops into one eye"],
+  ["nose-blow", "鼻をかむ", "an adult man blowing his nose into a tissue held with both hands"],
+  ["sneeze", "くしゃみをする女の子", "a little girl sneezing into the crook of her elbow, eyes closed"],
+  ["itchy-eyes", "目がかゆい子ども", "a child rubbing both eyes with a troubled face"],
+  ["office", "メガネとマスクで通勤", "an office worker wearing glasses and a face mask, holding a bag, walking"],
+  ["brush-coat", "上着の花粉を払う", "a person standing at an entrance door brushing pollen off the coat sleeve with one hand, small yellow pollen dots falling"],
+  ["wash-face", "帰宅して顔を洗う", "a person splashing water on their face at a washbasin, towel beside"],
+  ["air-purifier", "空気清浄機のある部屋", "a woman sitting relaxed on a sofa with a cup next to an air purifier, window closed behind"],
+  ["goods", "マスクと目薬とティッシュ", "still life of a folded face mask, a small eye drop bottle, a tissue box and a pair of glasses grouped together"],
+  ["cedar", "花粉が舞う杉の木", "two tall Japanese cedar trees with small clusters of yellow pollen drifting off them"]
+ ],
+ "exclude": []
+}

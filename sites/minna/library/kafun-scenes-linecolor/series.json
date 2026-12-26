@@ -1,0 +1,242 @@
+{
+ "added": "2026-12-26",
+ "slug": "kafun-scenes-linecolor",
+ "title": "花粉症の季節の場面イラスト",
+ "genre": "life",
+ "touch": "linecolor",
+ "lead": "マスクをつける人、目薬をさす人、鼻をかむ人、上着の花粉を払う人など、花粉の季節の暮らしを描いた12点です。園や学校、職場のおたよりや掲示に使えます。",
+ "tags": [
+  "花粉症",
+  "花粉",
+  "マスク",
+  "目薬",
+  "くしゃみ",
+  "春",
+  "手描き"
+ ],
+ "subject": "",
+ "season": {
+  "from": "01-10",
+  "to": "05-10"
+ },
+ "planned": 12,
+ "items": [
+  {
+   "id": "kafun-scenes-linecolor-mask-woman",
+   "file": "kafun-scenes-linecolor-mask-woman.webp",
+   "title": "マスクをつける女性",
+   "desc": "マスクをつける女性の線画カラーイラストです。",
+   "tags": [
+    "花粉症",
+    "花粉",
+    "マスク",
+    "目薬",
+    "花粉症の季節の場面イラスト",
+    "マスクをつける女性",
+    "線画カラー",
+    "暮らし・物"
+   ],
+   "w": 261,
+   "h": 513
+  },
+  {
+   "id": "kafun-scenes-linecolor-mask-boy",
+   "file": "kafun-scenes-linecolor-mask-boy.webp",
+   "title": "マスクをした男の子",
+   "desc": "マスクをした男の子の線画カラーイラストです。",
+   "tags": [
+    "花粉症",
+    "花粉",
+    "マスク",
+    "目薬",
+    "花粉症の季節の場面イラスト",
+    "マスクをした男の子",
+    "線画カラー",
+    "暮らし・物"
+   ],
+   "w": 261,
+   "h": 461
+  },
+  {
+   "id": "kafun-scenes-linecolor-eyedrops",
+   "file": "kafun-scenes-linecolor-eyedrops.webp",
+   "title": "目薬をさす",
+   "desc": "目薬をさすの線画カラーイラストです。",
+   "tags": [
+    "花粉症",
+    "花粉",
+    "マスク",
+    "目薬",
+    "花粉症の季節の場面イラスト",
+    "目薬をさす",
+    "線画カラー",
+    "暮らし・物"
+   ],
+   "w": 278,
+   "h": 509
+  },
+  {
+   "id": "kafun-scenes-linecolor-nose-blow",
+   "file": "kafun-scenes-linecolor-nose-blow.webp",
+   "title": "鼻をかむ",
+   "desc": "鼻をかむの線画カラーイラストです。",
+   "tags": [
+    "花粉症",
+    "花粉",
+    "マスク",
+    "目薬",
+    "花粉症の季節の場面イラスト",
+    "鼻をかむ",
+    "線画カラー",
+    "暮らし・物"
+   ],
+   "w": 203,
+   "h": 510
+  },
+  {
+   "id": "kafun-scenes-linecolor-sneeze",
+   "file": "kafun-scenes-linecolor-sneeze.webp",
+   "title": "くしゃみをする女の子",
+   "desc": "くしゃみをする女の子の線画カラーイラストです。",
+   "tags": [
+    "花粉症",
+    "花粉",
+    "マスク",
+    "目薬",
+    "くしゃみ",
+    "花粉症の季節の場面イラスト",
+    "くしゃみをする女の子",
+    "線画カラー",
+    "暮らし・物"
+   ],
+   "w": 237,
+   "h": 481
+  },
+  {
+   "id": "kafun-scenes-linecolor-itchy-eyes",
+   "file": "kafun-scenes-linecolor-itchy-eyes.webp",
+   "title": "目がかゆい子ども",
+   "desc": "目がかゆい子どもの線画カラーイラストです。",
+   "tags": [
+    "花粉症",
+    "花粉",
+    "マスク",
+    "目薬",
+    "花粉症の季節の場面イラスト",
+    "目がかゆい子ども",
+    "線画カラー",
+    "暮らし・物"
+   ],
+   "w": 240,
+   "h": 481
+  },
+  {
+   "id": "kafun-scenes-linecolor-office",
+   "file": "kafun-scenes-linecolor-office.webp",
+   "title": "メガネとマスクで通勤",
+   "desc": "メガネとマスクで通勤の線画カラーイラストです。",
+   "tags": [
+    "花粉症",
+    "花粉",
+    "マスク",
+    "目薬",
+    "花粉症の季節の場面イラスト",
+    "メガネとマスクで通勤",
+    "線画カラー",
+    "暮らし・物"
+   ],
+   "w": 322,
+   "h": 498
+  },
+  {
+   "id": "kafun-scenes-linecolor-brush-coat",
+   "file": "kafun-scenes-linecolor-brush-coat.webp",
+   "title": "上着の花粉を払う",
+   "desc": "上着の花粉を払うの線画カラーイラストです。",
+   "tags": [
+    "花粉症",
+    "花粉",
+    "マスク",
+    "目薬",
+    "花粉症の季節の場面イラスト",
+    "上着の花粉を払う",
+    "線画カラー",
+    "暮らし・物"
+   ],
+   "w": 393,
+   "h": 487
+  },
+  {
+   "id": "kafun-scenes-linecolor-wash-face",
+   "file": "kafun-scenes-linecolor-wash-face.webp",
+   "title": "帰宅して顔を洗う",
+   "desc": "帰宅して顔を洗うの線画カラーイラストです。",
+   "tags": [
+    "花粉症",
+    "花粉",
+    "マスク",
+    "目薬",
+    "花粉症の季節の場面イラスト",
+    "帰宅して顔を洗う",
+    "線画カラー",
+    "暮らし・物"
+   ],
+   "w": 454,
+   "h": 454
+  },
+  {
+   "id": "kafun-scenes-linecolor-air-purifier",
+   "file": "kafun-scenes-linecolor-air-purifier.webp",
+   "title": "空気清浄機のある部屋",
+   "desc": "空気清浄機のある部屋の線画カラーイラストです。",
+   "tags": [
+    "花粉症",
+    "花粉",
+    "マスク",
+    "目薬",
+    "花粉症の季節の場面イラスト",
+    "空気清浄機のある部屋",
+    "線画カラー",
+    "暮らし・物"
+   ],
+   "w": 471,
+   "h": 468
+  },
+  {
+   "id": "kafun-scenes-linecolor-goods",
+   "file": "kafun-scenes-linecolor-goods.webp",
+   "title": "マスクと目薬とティッシュ",
+   "desc": "マスクと目薬とティッシュの線画カラーイラストです。",
+   "tags": [
+    "花粉症",
+    "花粉",
+    "マスク",
+    "目薬",
+    "花粉症の季節の場面イラスト",
+    "マスクと目薬とティッシュ",
+    "線画カラー",
+    "暮らし・物"
+   ],
+   "w": 465,
+   "h": 368
+  },
+  {
+   "id": "kafun-scenes-linecolor-cedar",
+   "file": "kafun-scenes-linecolor-cedar.webp",
+   "title": "花粉が舞う杉の木",
+   "desc": "花粉が舞う杉の木の線画カラーイラストです。",
+   "tags": [
+    "花粉症",
+    "花粉",
+    "マスク",
+    "目薬",
+    "花粉症の季節の場面イラスト",
+    "花粉が舞う杉の木",
+    "線画カラー",
+    "暮らし・物"
+   ],
+   "w": 453,
+   "h": 459
+  }
+ ]
+}
