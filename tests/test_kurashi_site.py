@@ -171,6 +171,26 @@ class Build(unittest.TestCase):
         self.assertEqual(warnings, [])
 
 
+
+class MynaportalStop(unittest.TestCase):
+    """While the notice is on, every page that sends a reader to Mynaportal also carries what it was written for (added 2026-12-26)."""
+
+    WORDS = {"home.json": "8時30分", "moving.json": "8時30分", "moving-tenshutsu.json": "8時30分", "nenmatsu-nenshi.json": "8時30分",
+             "life-taishoku.json": "窓口か郵送で手続き", "kakutei-shinkoku-junbi.json": "マイナポータル連携で取り込めない"}
+
+    @staticmethod
+    def missing(texts):
+        return sorted(name for name, word in MynaportalStop.WORDS.items() if word not in texts.get(name, ""))
+
+    def test_notice_pages(self):
+        from sites.kurashi.gen import outage
+        if not outage.SEEN:
+            self.skipTest("the notice was removed")
+        self.assertEqual(self.missing({n: (SITE / "content" / n).read_text(encoding="utf-8") for n in self.WORDS}), [])
+
+    def test_negative_a_page_without_the_words_is_caught(self):
+        self.assertEqual(self.missing({}), sorted(self.WORDS))
+
 if __name__ == "__main__":
     unittest.main()
 
