@@ -23,3 +23,5 @@ if __name__ == "__main__":
     sitemap = out / "sitemap.xml"
     base = json.loads((site_dir / "config.json").read_text(encoding="utf-8"))["site_url"]
     sitemap.write_bytes(lastmod.apply(sitemap.read_text(encoding="utf-8"), out, base, TODAY).encode("utf-8"))
+    # 更新日の表示と dateModified も、同じ確認日にそろえる
+    lastmod.apply_pages(out, TODAY)
