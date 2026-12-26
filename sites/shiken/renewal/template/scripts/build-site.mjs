@@ -20,6 +20,7 @@ import {fillTsuikensa} from './tsuikensa.mjs';
 import {apacheConfig} from './apache-config.mjs';
 import {loadShikaku,shikakuMain,hubMain,homeSection,HUB} from './shikaku-pages.mjs';
 import {loadChugaku,chugakuMain,hubMain as chugakuHub,homeSection as chugakuHome,HUB as CHUB} from './chugaku-pages.mjs';
+import {fillSchoolDates} from './school-dates.mjs';
 import {loadKoukou,koukouMain,hubMain as koukouHub,homeSection as koukouHome,HUB as KHUB} from './koukou-pages.mjs';
 import {listedEdition} from '../dist/current-round.js';
 
@@ -29,7 +30,7 @@ export const origin='https://shiken-nittei.com';
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function listFiles(dir,prefix=''){const files=[];for(const entry of await readdir(dir,{withFileTypes:true})){const rel=prefix+entry.name;if(entry.isDirectory())files.push(...await listFiles(path.join(dir,entry.name),rel+'/'));else files.push(rel);}return files.sort();}
-async function sourceRevision(){const files={};for(const f of await listFiles(path.join(rootDir,'dist')))files['dist/'+f]=sha(await readFile(path.join(rootDir,'dist',f)));for(const f of await listFiles(path.join(rootDir,'legacy')))files['legacy/'+f]=sha(await readFile(path.join(rootDir,'legacy',f)));for(const f of await listFiles(path.join(rootDir,'shikaku')).catch(()=>[]))files['shikaku/'+f]=sha(await readFile(path.join(rootDir,'shikaku',f)));for(const f of await listFiles(path.join(rootDir,'chugaku')).catch(()=>[]))files['chugaku/'+f]=sha(await readFile(path.join(rootDir,'chugaku',f)));for(const f of await listFiles(path.join(rootDir,'koukou')).catch(()=>[]))files['koukou/'+f]=sha(await readFile(path.join(rootDir,'koukou',f)));for(const f of ['scripts/shikaku-pages.mjs','scripts/chugaku-pages.mjs','scripts/koukou-pages.mjs','scripts/build-site.mjs','scripts/render-pages.mjs','scripts/legacy-pages.mjs','scripts/tsuikensa.mjs','scripts/apache-config.mjs','package-lock.json'])files[f]=sha(await readFile(path.join(rootDir,f)));return digest(files);}
+async function sourceRevision(){const files={};for(const f of await listFiles(path.join(rootDir,'dist')))files['dist/'+f]=sha(await readFile(path.join(rootDir,'dist',f)));for(const f of await listFiles(path.join(rootDir,'legacy')))files['legacy/'+f]=sha(await readFile(path.join(rootDir,'legacy',f)));for(const f of await listFiles(path.join(rootDir,'shikaku')).catch(()=>[]))files['shikaku/'+f]=sha(await readFile(path.join(rootDir,'shikaku',f)));for(const f of await listFiles(path.join(rootDir,'chugaku')).catch(()=>[]))files['chugaku/'+f]=sha(await readFile(path.join(rootDir,'chugaku',f)));for(const f of await listFiles(path.join(rootDir,'koukou')).catch(()=>[]))files['koukou/'+f]=sha(await readFile(path.join(rootDir,'koukou',f)));for(const f of ['scripts/shikaku-pages.mjs','scripts/chugaku-pages.mjs','scripts/koukou-pages.mjs','scripts/build-site.mjs','scripts/render-pages.mjs','scripts/legacy-pages.mjs','scripts/tsuikensa.mjs','scripts/school-dates.mjs','scripts/apache-config.mjs','package-lock.json'])files[f]=sha(await readFile(path.join(rootDir,f)));return digest(files);}
 
 // exam id -> the newest 4 indexable articles whose "ids:" related list names it
 export function articlesByExam(legacy,pageConfig){
@@ -51,7 +52,8 @@ export async function buildSite(out){
  await writeFile(path.join(source,'package.json'),'{"type":"module"}');
  const g=generated(registry);await writeFile(path.join(source,'schedule-records.js'),g.records);await writeFile(path.join(source,'expanded-catalog.js'),g.catalog);
  for(const name of await listFiles(source)){if(!/\.(js|html|css)$/.test(name))continue;const f=path.join(source,name);let text=await readFile(f,'utf8');text=text.replaceAll('/assets/',prefix+'/assets/');if(name==='index.html')text=text.replace(/(href|src)="\/(?!assets|_versions)([^"/]+\.(?:css|js))"/g,`$1="${prefix}/$2"`);await writeFile(f,text);}
- const legacy=fillTsuikensa(await loadLegacy(root),registry);
+ const chugaku=await loadChugaku(root),koukou=await loadKoukou(root);
+ const legacy=fillSchoolDates(fillTsuikensa(await loadLegacy(root),registry),{chugaku,koukou});
  await writeFile(path.join(source,'related-articles.js'),`export const relatedArticles=${JSON.stringify(articlesByExam(legacy,config))};`);
  const result=await run(process.execPath,[path.join(rootDir,'scripts/render-pages.mjs'),source],{cwd:rootDir,maxBuffer:200*1024*1024,env:process.env});
  const pages=JSON.parse(result.stdout);
@@ -80,13 +82,11 @@ export async function buildSite(out){
   for(const d of Object.values(shikaku))wrap(shikakuMain({d,all:shikaku,registry,legacy,prefix}),{pathname:`/shikaku/${d.slug}/`,title:d.title,description:d.description,kind:'article',h1:d.h1,published:d.published,modified:d.checked});
  }
  // one page per junior high school exam (chugaku/<slug>.json) and their list
- const chugaku=await loadChugaku(root);
  if(Object.keys(chugaku).length){
   wrap(chugakuHub({all:chugaku,prefix}),{pathname:'/chugaku/',title:CHUB.title,description:CHUB.description,h1:CHUB.h1});
   for(const d of Object.values(chugaku))wrap(chugakuMain({d,all:chugaku,prefix}),{pathname:`/chugaku/${d.slug}/`,title:d.title,description:d.description,kind:'article',h1:d.h1,published:d.published,modified:d.checked});
  }
  // one page per high school exam (koukou/<slug>.json) and their list
- const koukou=await loadKoukou(root);
  if(Object.keys(koukou).length){
   wrap(koukouHub({all:koukou,prefix}),{pathname:'/koukou/',title:KHUB.title,description:KHUB.description,h1:KHUB.h1});
   for(const d of Object.values(koukou))wrap(koukouMain({d,all:koukou,prefix}),{pathname:`/koukou/${d.slug}/`,title:d.title,description:d.description,kind:'article',h1:d.h1,published:d.published,modified:d.checked});

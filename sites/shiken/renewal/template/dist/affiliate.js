@@ -7,6 +7,8 @@ import {RAKUTEN_LINKS,RAKUTEN_TRAVEL} from './rakuten-codes.js';
 // 2026-12-01(オーナー指示「発行のままに戻す」): A8 の広告は、広告リンク作成画面(試験日程カレンダーの掲載サイト)で取り直したコードを、そのまま出す。
 // 足さない・引かない(rel・target・文言も)。変えるときは画面で取り直して data/ad_code_hashes.json にも登録する(sokuhou/adcodes.py)。
 export const A8={
+ // オンスク.JP(2026-12-25 窓口依頼)。コードは data/ad_code_texts.json の登録分をビルドの最後に差し込む
+ 'onsuku':`{{ad:a8-onsuku-shiken}}`,
  'sq-takken':`<a href="https://px.a8.net/svt/ejp?a8mat=4BGJFS+FXCMIA+373C+7CX1E" rel="nofollow">宅建士試験の合格を目指すなら資格スクエアのオンライン講座</a>
 <img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BGJFS+FXCMIA+373C+7CX1E" alt="">`,
  'sq-gyosei':`<a href="https://px.a8.net/svt/ejp?a8mat=4BGJFS+FXCMIA+373C+7CPBM" rel="nofollow">行政書士講座　| 資格スクエア</a>
@@ -94,23 +96,23 @@ export const amazonUrl=word=>{const a=AMAZON_LINKS[word];if(!a)throw new Error('
 const REL='rel="nofollow sponsored noopener" target="_blank"';
 // group -> {name (in the heading), word (the search words), course / agaroot / ito (the key in A8 of that partner's ad; only for the exams it has an ad for)}
 export const GROUPS={
- takken:{name:'宅建',word:'宅建 参考書',course:'sq-takken',agaroot:'ag-takken'},
- gyosei:{name:'行政書士',word:'行政書士 参考書',course:'sq-gyosei',agaroot:'ag-gyosei',ito:'ito-gyosei'},
+ takken:{name:'宅建',word:'宅建 参考書',course:'sq-takken',agaroot:'ag-takken',onsuku:true},
+ gyosei:{name:'行政書士',word:'行政書士 参考書',course:'sq-gyosei',agaroot:'ag-gyosei',ito:'ito-gyosei',onsuku:true},
  sharoshi:{name:'社会保険労務士',word:'社会保険労務士 テキスト',agaroot:'ag-sharoshi',ito:'ito-sogo'},
  shindanshi:{name:'中小企業診断士',word:'中小企業診断士 テキスト',agaroot:'ag-sogo',ito:'ito-sogo'},
  shihoshoshi:{name:'司法書士',word:'司法書士 テキスト',agaroot:'ag-sogo',ito:'ito-sogo'},
  kaigo:{name:'介護福祉士',word:'介護福祉士 参考書',agaroot:'ag-sogo'},
  nurse:{name:'看護師国家試験',word:'看護師国家試験 参考書'},
- kanri:{name:'管理業務主任者',word:'管理業務主任者 テキスト',agaroot:'ag-sogo'},
- boki:{name:'日商簿記',word:'日商簿記 テキスト'},
- bokinet:{name:'簿記のネット試験',word:'簿記 ネット試験 問題集'},
- fp:{name:'FP技能検定',word:'FP技能検定 テキスト',agaroot:'ag-sogo'},
+ kanri:{name:'管理業務主任者',word:'管理業務主任者 テキスト',agaroot:'ag-sogo',onsuku:true},
+ boki:{name:'日商簿記',word:'日商簿記 テキスト',onsuku:true},
+ bokinet:{name:'簿記のネット試験',word:'簿記 ネット試験 問題集',onsuku:true},
+ fp:{name:'FP技能検定',word:'FP技能検定 テキスト',agaroot:'ag-sogo',onsuku:true},
  eiken:{name:'英検',word:'英検 過去問'},
  toeic:{name:'TOEIC',word:'TOEIC 公式問題集',agaroot:'ag-sogo'},
  kanken:{name:'漢検',word:'漢検 問題集'},
  komuin:{name:'公務員試験',word:'公務員試験 参考書',agaroot:'ag-sogo',ito:'ito-komuin'},
  kyotsu:{name:'共通テスト',word:'共通テスト 過去問'},
- itpassport:{name:'ITパスポート',word:'ITパスポート 参考書',agaroot:'ag-sogo'},
+ itpassport:{name:'ITパスポート',word:'ITパスポート 参考書',agaroot:'ag-sogo',onsuku:true},
  ouyou:{name:'応用情報技術者試験',word:'応用情報技術者 参考書'},
  suken:{name:'数学検定',word:'数学検定 問題集'},
  fe:{name:'基本情報技術者',word:'基本情報技術者 参考書'},
@@ -126,9 +128,9 @@ export const GROUPS={
  denko:{name:'第二種電気工事士',word:'第二種電気工事士 テキスト',also:'第二種電気工事士 技能試験 工具セット',agaroot:'ag-sogo'},
  hoikushi:{name:'保育士試験',word:'保育士試験 テキスト',agaroot:'ag-sogo'},
  // no code of the Rakuten screen for these words yet: Rakuten shows the general study-book search, Amazon (`amazon`) searches the exam itself
- hisho:{name:'秘書検定',word:'資格試験 テキスト',amazon:'秘書検定 テキスト'},
- eisei:{name:'衛生管理者',word:'資格試験 テキスト',amazon:'衛生管理者 テキスト',agaroot:'ag-sogo'},
- kikenbutsu:{name:'危険物乙4',word:'資格試験 テキスト',amazon:'危険物取扱者 乙4 テキスト'},
+ hisho:{name:'秘書検定',word:'資格試験 テキスト',amazon:'秘書検定 テキスト',onsuku:true},
+ eisei:{name:'衛生管理者',word:'資格試験 テキスト',amazon:'衛生管理者 テキスト',agaroot:'ag-sogo',onsuku:true},
+ kikenbutsu:{name:'危険物乙4',word:'資格試験 テキスト',amazon:'危険物取扱者 乙4 テキスト',onsuku:true},
  mental:{name:'メンタルヘルス・マネジメント検定',word:'資格試験 テキスト',amazon:'メンタルヘルス・マネジメント検定 公式テキスト'},
  chizai:{name:'知的財産管理技能検定',word:'資格試験 テキスト',amazon:'知的財産管理技能検定 過去問'},
  // the qualification pages (/shikaku/, 2026-12-09)
@@ -191,7 +193,8 @@ export function affiliateSection(group,idPrefix='pr'){
  const course=g.course?`<p>${g.name}の講座をオンラインで探している方は、資格スクエアの講座ページを見てみてください。講座の内容や料金は、申し込む前に運営会社のページで確かめておきましょう。</p><p>${A8[g.course]}</p>`:'';
  const agaroot=g.agaroot?`<p>講座を比べたい方は、${AGAROOT_TEXT[g.agaroot]}もあります。動画の講義とオリジナルのテキストで進める通信講座で、質問できるサービスも使えます。内容や料金は、申し込む前に運営会社のページで確かめておきましょう。</p><p>${A8[g.agaroot]}</p>`:'';
  const ito=g.ito?`<p>講座を比べたい方は、${ITO_TEXT[g.ito]}も選べます。法律資格と公務員試験を中心にしたスクールです。内容や料金は、申し込む前に運営会社のページで確かめておきましょう。</p><p>${A8[g.ito]}</p>`:'';
- const courses=course+agaroot+ito;
+ const onsuku=g.onsuku?`<p>月額制のオンライン講座、オンスク.JPという選び方もあります。扱う講座と料金は、申し込む前に運営会社のページで確かめておきましょう。</p><p>${A8.onsuku}</p>`:'';
+ const courses=course+agaroot+ito+onsuku;
  return `<section class="ed-pr" aria-labelledby="${idPrefix}-title"><div class="ed-section-title"><div><span class="ed-kicker">PR・広告</span><h2 id="${idPrefix}-title">【PR】${g.goods?g.goods:esc(g.name)+'の'+(courses?'勉強を始めるなら':'参考書・問題集を探すなら')}</h2></div></div><p class="small-note">この項目には、広告（PR）が含まれます。リンク先の販売ページで購入されると、当サイトに紹介料が入ることがあります。</p><p class="small-note amazon-notice">Amazonのアソシエイトとして、資格・試験への道は適格販売により収入を得ています。</p>${g.goods?'':courses}${courses&&!g.goods?'<h3>参考書・問題集を探すなら</h3>':''}${g.note?`<p>${g.note}</p>`:''}<p>楽天市場でも探せます。${rakutenLink(g.word)}</p><p>Amazonでも、<a href="${amazonUrl(g.amazon||g.word)}" ${REL}>「${esc(g.amazon||g.word)}」を探す</a>ことができます。</p>${g.also?`<p>楽天市場では、あわせて必要な物も探せます。${rakutenLink(g.also)}</p><p>Amazonでも、<a href="${amazonUrl(g.also)}" ${REL}>「${esc(g.also)}」を探す</a>こともできます。</p>`:''}${g.goods&&courses?'<h3>講座で学び直すなら</h3>'+courses:''}</section>`;
 }
 // the qualification pages: a lodging search for exams held in few cities, and a job search for people who look at their way of working.

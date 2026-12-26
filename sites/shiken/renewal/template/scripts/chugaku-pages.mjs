@@ -76,13 +76,13 @@ export function chugakuMain({d,all,prefix}){
  const body=SECTIONS.map(([k,h])=>`<section class="ed-section legacy-section" id="${k}"><h2>${esc(h)}</h2>${d.sections[k].html}</section>${k==='action'?affiliateSection('nyushigoods','pr-'+d.slug):''}`).join('');
  const faq=`<section class="ed-section" id="faq"><h2>よくある質問</h2><div class="faq-static">${d.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>`;
  const others=othersOf(d,all);
- const nav=`${others.length?`<section class="ed-section"><h2>ほかの学校の日程</h2>${cards(others)}</section>`:''}<section class="ed-section"><h2>あわせて読みたい</h2><p><a href="/chugaku/">中学入試の学校の一覧</a>　<a href="/schedule/">掲載している試験の一覧</a>　<a href="/deadlines/">申込の締切が近い試験</a>　<a href="/results/">合格発表の日</a></p></section>`;
+ const nav=`${others.length?`<section class="ed-section"><h2>ほかの学校の日程</h2>${cards(others)}</section>`:''}<section class="ed-section"><h2>あわせて読みたい</h2><p><a href="/chugaku-juken-nittei-2027/">中学受験の入試日を日付順に見る</a>　${JSON.stringify(d).includes('消印有効')?'<a href="/postmark/">消印有効と必着の違い</a>　':''}<a href="/chugaku/">中学入試の学校の一覧</a>　<a href="/schedule/">掲載している試験の一覧</a>　<a href="/deadlines/">申込の締切が近い試験</a>　<a href="/results/">合格発表の日</a></p></section>`;
  return {html:shell(crumbs,`${d.pref}の${d.kind}中学校`,d.h1,esc(d.answer),facts+toc+body+faq+nav,prefix,'decided'),crumbs};
 }
 export function hubMain({all,prefix}){
  const crumbs=[{name:'トップ',url:'/'},{name:'中学入試の日程',url:'/chugaku/'}];
  const body=REGIONS.map(r=>{const l=list(all).filter(d=>d.region===r);return l.length?`<section class="ed-section"><h2>${esc(r)}</h2>${cards(l)}</section>`:'';}).join('')
   +affiliateSection('nyushigoods','pr-chugaku')
-  +`<section class="ed-section"><h2>日程から探す</h2><p><a href="/schedule/">掲載している試験の一覧</a>　<a href="/deadlines/">申込の締切が近い試験</a>　<a href="/results/">合格発表の日</a></p></section>`;
+  +`<section class="ed-section"><h2>日程から探す</h2><p><a href="/chugaku-juken-nittei-2027/">中学受験の入試日を日付順に見る</a>　<a href="/schedule/">掲載している試験の一覧</a>　<a href="/deadlines/">申込の締切が近い試験</a>　<a href="/results/">合格発表の日</a></p></section>`;
  return {html:shell(crumbs,'中学入試を調べる',HUB.h1,'学校が出した案内で確認できた日程だけを載せています。学校を開くと、出願期間から合格発表まで順に読めます。',body,prefix,'discover'),crumbs};
 }
