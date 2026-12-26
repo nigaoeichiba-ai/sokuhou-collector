@@ -330,6 +330,10 @@ h2::before { background:linear-gradient(var(--accent),#10b981); width:8px; borde
 /* the four-column neighbour table fits a phone without scrolling: the date is the point of it */
 table.neighbour { min-width:0; }
 @media (max-width:480px) { table.neighbour th, table.neighbour td { padding-left:6px; padding-right:6px; font-size:.82rem; white-space:normal; } table.neighbour td:first-child, table.neighbour td:nth-child(2), table.neighbour td:nth-child(3) { white-space:nowrap; } }
+/* 項目と値の2列の表。狭い画面では上下に積んで、値が画面の外に出ないようにする */
+table.kv { min-width:0; }
+table.kv th, table.kv td { white-space:normal; }
+@media (max-width:600px) { table.kv thead th:nth-child(2) { display:none; } table.kv th, table.kv td { display:block; text-align:left; } table.kv tbody th { border-bottom:0; padding-bottom:0; } }
 .tablewrap tr.on td { background:var(--brand-l); font-weight:700; }
 .related h3 { font-size:1rem; margin:14px 0 6px; }
 .table-note { font-size:.85rem; color:var(--muted); margin:6px 0 14px; }

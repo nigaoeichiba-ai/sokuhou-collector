@@ -228,6 +228,12 @@ class PrefectureTrendTest(SiteFixture):
             self.assertIn(f"{r['prev_amount']:,}円で週20時間の人が{r['amount']:,}円になると", block, r["slug"])
             self.assertIn(f"<td>{old_m:,}円から{new_m:,}円(+{new_m - old_m:,}円)</td>", block, r["slug"])
 
+    def test_the_two_column_tables_stack_on_a_phone(self):
+        page = self.read("osaka/index.html")
+        self.assertEqual(page.count('<table class="kv">'), 2)
+        css = (build.HERE if hasattr(build, "HERE") else __import__("pathlib").Path(build.__file__).parent).joinpath("assets", "style.css").read_text(encoding="utf-8")
+        self.assertRegex(css, r"table\.kv th, table\.kv td \{ display:block")
+
     def test_the_page_has_two_charts_with_the_numbers_also_in_the_text_and_the_table(self):
         page = self.read("hyogo/index.html")
         self.assertEqual(page.count('<svg class="chart"'), 2)

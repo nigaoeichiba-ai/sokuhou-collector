@@ -255,7 +255,7 @@ def monthly_table(d: dict, r: dict, k) -> str:
     a20 = r["amount"] * 20 * 52
     frame = (f"週20時間でも年収が130万円を超えます({a20 / 10000:.1f}万円)" if a20 > 1_300_000
              else f"週{hours130:.1f}時間(週20時間では{a20 / 10000:.1f}万円)")
-    return ('<div class="tablewrap"><table><thead><tr><th>項目</th><th>目安</th></tr></thead><tbody>'
+    return ('<div class="tablewrap"><table class="kv"><thead><tr><th>項目</th><th>目安</th></tr></thead><tbody>'
             f'<tr><th scope="row">月給の下限(1日8時間・年250日。手当を除く)</th><td>{low:,}円</td></tr>'
             f'<tr><th scope="row">最低賃金で働いて、年収が130万円になる週の労働時間</th><td>{frame}</td></tr>'
             '</tbody></table></div>')
@@ -268,7 +268,7 @@ def part_time_note(r: dict, k) -> str:
     """
     now, before = k.yen(r["amount"]), k.yen(r["prev_amount"])
     old_m, new_m = k.monthly_for(r["prev_amount"], 20), k.monthly_for(r["amount"], 20)
-    return ('<div class="tablewrap"><table><thead><tr><th colspan="2">パートの時給も上がる?</th></tr></thead><tbody>'
+    return ('<div class="tablewrap"><table class="kv"><thead><tr><th colspan="2">パートの時給も上がる?</th></tr></thead><tbody>'
             f'<tr><th scope="row">{k.jp_date(r["effective_date"])}からの下限(アルバイトも同じ)</th><td>{now}</td></tr>'
             f'<tr><th scope="row">{before}で週20時間の人が{now}になると(月収)</th>'
             f'<td>{k.yen(old_m)}から{k.yen(new_m)}(+{k.yen(new_m - old_m)})</td></tr>'
