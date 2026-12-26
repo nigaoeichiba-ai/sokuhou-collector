@@ -771,6 +771,12 @@
    "id": "d6f2ca92ac",
    "items": [
     {
+     "date": "2026-12-26",
+     "link": "http://www.city.tsuruoka.lg.jp/kenko/kokoronokenko/R8nennmatu-wakamono.html",
+     "summary": "",
+     "title": "年末年始におけるこころの相談窓口について"
+    },
+    {
      "date": "2026-12-25",
      "link": "http://www.city.tsuruoka.lg.jp/shisei/shicho/sityou-ugoki.html",
      "summary": "",
@@ -853,12 +859,6 @@
      "link": "http://www.city.tsuruoka.lg.jp/anzen/kotsuanzen/koutuusidouin.html",
      "summary": "",
      "title": "鶴岡市交通指導員を募集します"
-    },
-    {
-     "date": "2026-12-24",
-     "link": "http://www.city.tsuruoka.lg.jp/shisei/shiyakusyo/jinji/hoikunopa-toboshuu.html",
-     "summary": "",
-     "title": "令和9年度 公立保育園 保育士・保育補助・看護師等の会計年度任用職員 募集"
     }
    ],
    "name": "鶴岡市",
@@ -1003,6 +1003,12 @@
    "id": "0909f1c174",
    "items": [
     {
+     "date": "2026-12-26",
+     "link": "https://www.pref.ehime.jp/site/genshiryokubousai/167857.html",
+     "summary": "",
+     "title": "伊方発電所における協力会社従業員の救急搬送"
+    },
+    {
      "date": "2026-12-25",
      "link": "https://www.pref.ehime.jp/page/154680.html",
      "summary": "",
@@ -1085,12 +1091,6 @@
      "link": "https://www.pref.ehime.jp/page/130865.html",
      "summary": "",
      "title": "第54回えひめこども美術展"
-    },
-    {
-     "date": "2026-12-24",
-     "link": "https://www.pref.ehime.jp/page/166824.html",
-     "summary": "愛顔のえひめ知事表彰式(愛顔のえひめ文化・スポーツ賞)を12月24日に開催しました。",
-     "title": "愛顔のえひめ文化・スポーツ賞表彰式開催のお知らせ(12月24日開催)"
     }
    ],
    "name": "愛媛県庁",
@@ -1102,6 +1102,12 @@
    "feed": "https://www.pref.ehime.jp/rss/20/list5.xml",
    "id": "a45b4a76e5",
    "items": [
+    {
+     "date": "2026-12-26",
+     "link": "https://www.pref.ehime.jp/site/genshiryokubousai/167857.html",
+     "summary": "",
+     "title": "伊方発電所における協力会社従業員の救急搬送"
+    },
     {
      "date": "2026-12-25",
      "link": "https://www.pref.ehime.jp/page/154680.html",
@@ -1185,12 +1191,6 @@
      "link": "https://www.pref.ehime.jp/page/166655.html",
      "summary": "",
      "title": "今治道路「今治朝倉IC~今治湯ノ浦IC」間の開通に係る知事コメントについて"
-    },
-    {
-     "date": "2026-12-16",
-     "link": "https://www.pref.ehime.jp/page/166111.html",
-     "summary": "",
-     "title": "大規模小売店舗立地法第8条第4項の規定による県の意見について(新居浜ファッションモールほか3件)"
     }
    ],
    "name": "愛媛県庁",
@@ -3396,6 +3396,12 @@
    "id": "0330a26da3",
    "items": [
     {
+     "date": "2026-12-27",
+     "link": "https://www.pref.tochigi.lg.jp/a01/pref/chiji/page/260427.html",
+     "summary": "",
+     "title": "週間行事予定"
+    },
+    {
      "date": "2026-12-26",
      "link": "https://www.pref.tochigi.lg.jp/l01/documents/261225.html",
      "summary": "",
@@ -3478,12 +3484,6 @@
      "link": "https://www.pref.tochigi.lg.jp/c04/pref/toukei/toukei/1240449123454.html",
      "summary": "",
      "title": "毎月勤労統計調査地方調査結果(令和8(2026)年10月分)を公表しました"
-    },
-    {
-     "date": "2026-12-25",
-     "link": "https://www.pref.tochigi.lg.jp/b02/r8gizyutsuinsaiyou5.html",
-     "summary": "",
-     "title": "令和8(2026)年度栃木県技術員〔農業労務・畜産労務・公仕〕採用選考考査の実施結果について(人事課)"
     }
    ],
    "name": "栃木県庁",
@@ -4255,5 +4255,5 @@
    "title": ""
   }
  ],
- "fetched_at": "2026-12-26T06:24:44.110200+09:00"
+ "fetched_at": "2026-12-27T06:24:37.059925+09:00"
 }
