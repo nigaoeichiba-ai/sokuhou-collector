@@ -125,6 +125,14 @@ class ChartTest(unittest.TestCase):
         svg = charts.compare(["a", "b", "c", "d", "e"], [{"name": "x", "values": [1, 2, None, 4, 5], "cls": ""}], title="t", desc="d", label_every=1)
         self.assertEqual(svg.count("<polyline"), 2)
 
+    def test_the_two_names_at_the_right_end_never_overlap(self):
+        for own, nat in ((1231, 1177), (1177, 1231), (1177, 1177), (1500, 900)):
+            svg = charts.compare(["a", "b"], [{"name": "x", "values": [300, own], "cls": ""}, {"name": "y", "values": [300, nat], "cls": "s2"}], title="t", desc="d")
+            ys = [float(v) for v in re.findall(r'<text class="val [^"]*" x="[0-9.]+" y="([0-9.]+)"', svg)]
+            self.assertEqual(len(ys), 2, (own, nat))
+            self.assertGreaterEqual(abs(ys[0] - ys[1]), charts.END_LABEL_GAP - 0.11, (own, nat))
+            self.assertGreater(min(ys), 14, (own, nat))
+
     def test_every_chart_has_a_title_and_a_description(self):
         for svg in (charts.compare(["a", "b"], [{"name": "x", "values": [1, 2], "cls": ""}], title="T1", desc="D1"),
                     charts.bars([("a", 3), ("b", 5)], title="T2", desc="D2")):

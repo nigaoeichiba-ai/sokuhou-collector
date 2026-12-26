@@ -55,6 +55,9 @@ def _ticks(lo: float, hi: float) -> list[int]:
     return [round(lo), round(hi)]
 
 
+END_LABEL_GAP = 20   # 右端の名前どうしの、上下の間の最小(viewBox の単位)
+
+
 def compare(xs: list[str], series: list[dict], *, title: str, desc: str, unit: str = "円", label_every: int = 5) -> str:
     """Lines over the same x labels.  series: [{"name", "values" (None breaks the line), "cls" ("" or "s2")}].  The axis does not start at 0 (the page says so)."""
     n = len(xs)
@@ -78,7 +81,8 @@ def compare(xs: list[str], series: list[dict], *, title: str, desc: str, unit: s
     for t in _ticks(lo, hi):
         parts.append(f'<line class="grid" x1="{pl}" y1="{y(t):.1f}" x2="{w - pr}" y2="{y(t):.1f}"/><text class="yl" x="{pl - 6}" y="{y(t) + 4:.1f}" text-anchor="end">{t:,}</text>')
     parts.append(f'<line class="axis" x1="{pl}" y1="{h - pb}" x2="{w - pr}" y2="{h - pb}"/>')
-    for k, s in enumerate(series):
+    ends: list[tuple[float, float, str, str]] = []
+    for s in series:
         run: list[tuple[float, float]] = []
         runs = []
         for i, v in enumerate(s["values"]):
@@ -95,8 +99,14 @@ def compare(xs: list[str], series: list[dict], *, title: str, desc: str, unit: s
                 parts.append(f'<polyline class="stroke {s.get("cls", "")}" points="{" ".join(f"{a:.1f},{b:.1f}" for a, b in r)}"/>')
         last = max((i for i, v in enumerate(s["values"]) if v is not None), default=None)
         if last is not None:
-            parts.append(f'<circle class="dot last {s.get("cls", "")}" cx="{x(last):.1f}" cy="{y(s["values"][last]):.1f}" r="4.5"/>'
-                         f'<text class="val {s.get("cls", "")}" x="{x(last) - 8:.1f}" y="{y(s["values"][last]) - 9 - 14 * k:.1f}" text-anchor="end">{html.escape(s["name"])} {s["values"][last]:,.0f}{html.escape(unit)}</text>')
+            parts.append(f'<circle class="dot last {s.get("cls", "")}" cx="{x(last):.1f}" cy="{y(s["values"][last]):.1f}" r="4.5"/>')
+            ends.append((y(s["values"][last]), x(last), s.get("cls", ""), f'{html.escape(s["name"])} {s["values"][last]:,.0f}{html.escape(unit)}'))
+    # 右端の名前は、下の点のものから置き、近いときは上の名前を一段上げる(重ねない)
+    below = None
+    for cy, cx, cls, text in sorted(ends, reverse=True):
+        base = cy - 9 if below is None else min(cy - 9, below - END_LABEL_GAP)
+        parts.append(f'<text class="val {cls}" x="{cx - 8:.1f}" y="{base:.1f}" text-anchor="end">{text}</text>')
+        below = base
     for i, label in enumerate(xs):
         if (i % label_every == 0 and n - 1 - i >= max(2, label_every // 2)) or i == n - 1:
             anchor = "end" if i == n - 1 else ("start" if i == 0 else "middle")
