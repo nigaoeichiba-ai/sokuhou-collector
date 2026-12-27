@@ -49,7 +49,8 @@ ENT = {"rakuten": ("楽天市場", "楽", "mall"), "amazon": ("Amazon", "A", "ma
        "mitsuioutlet": ("三井アウトレットパーク", "井", "store"), "lalaport": ("ららぽーと", "ら", "store"), "premiumoutlets": ("プレミアム・アウトレット", "プ", "store"), "muumuu": ("ムームードメイン", "ム", "web"),
        "dospara": ("ドスパラ", "ス", "ec"), "mouse": ("マウスコンピューター", "マ", "brand"), "hp": ("日本HP", "H", "brand"), "anker": ("Anker", "ア", "brand"), "ksdenki": ("ケーズデンキオンラインショップ", "ケ", "ec"),
        "au": ("au", "a", "ec"), "newyorker": ("NEWYORKER", "N", "brand"), "squareenix": ("スクウェア・エニックス", "ス", "brand"), "capcom": ("カプコン", "カ", "brand"), "sega": ("セガ・アトラス", "セ", "brand"), "bandainamco": ("バンダイナムコエンターテインメント", "バ", "brand"), "lowya": ("LOWYA", "ロ", "brand"), "atcosme": ("@cosme", "コ", "ec"), "dji": ("DJI", "D", "brand"), "kayanoya": ("茅乃舎", "茅", "brand"), "balmuda": ("バルミューダ", "バ", "brand"), "apita": ("アピタ・ピアゴ", "ア", "store"), "seven": ("セブン-イレブン", "7", "store"), "famima": ("ファミリーマート", "フ", "store"), "dennys": ("デニーズ", "デ", "store"), "abcmart": ("ABC-MART", "A", "brand"), "microsoft": ("Microsoft Store", "M", "brand"), "samsung": ("Samsung", "サ", "brand"), "fmv": ("FMV Store", "F", "brand"), "nintendo": ("Nintendo Store", "任", "brand"), "yoshinoya": ("吉野家", "吉", "store"), "gindako": ("築地銀だこ", "銀", "store"), "decencia": ("ディセンシア", "デ", "brand"), "iittala": ("イッタラ・アラビア公式オンライン", "イ", "brand"), "levis": ("リーバイス", "L", "brand"), "jbl": ("JBL", "J", "brand"), "minisforum": ("MINISFORUM", "M", "brand"), "tfal": ("ティファール", "テ", "brand"), "wacoal": ("ワコールウェブストア", "ワ", "brand"), "xprice": ("XPRICE", "X", "ec"), "global": ("GLOBAL(吉田金属工業)", "包", "brand"), "kinokuniya": ("紀伊國屋書店", "紀", "ec"), "ark": ("アーク", "ア", "ec"), "yamaha": ("ヤマハ", "ヤ", "brand"), "rmobile": ("楽天モバイル", "モ", "ec"), "geo": ("ゲオ", "ゲ", "store"), "aladdin": ("アラジン", "ラ", "brand"), "motorola": ("モトローラ公式ストア", "モ", "brand"), "msi": ("MSI", "M", "brand"), "frontier": ("FRONTIER", "F", "ec"), "nell": ("NELL", "N", "brand"), "mtg": ("MTG ONLINESHOP", "M", "brand"), "xppen": ("XPPen", "X", "brand"), "steam": ("Steam", "S", "ec"), "odakyu": ("小田急百貨店", "小", "ec"), "mos": ("モスバーガー", "モ", "store"), "dynabook": ("Dynabook Direct", "ダ", "brand"), "maarket": ("MAARKET", "M", "ec"), "mitsui": ("三井アウトレットパーク", "三", "store"), "prince": ("軽井沢・プリンスショッピングプラザ", "プ", "store"), "suneast": ("SUNEAST", "S", "brand"), "musin": ("MUSIN", "M", "brand"), "tedukuri": ("手づくりタウン", "手", "ec"), "yudetaro": ("ゆで太郎", "ゆ", "store"), "dreame": ("Dreame", "D", "brand"), "shokz": ("Shokz", "S", "brand"), "komeri": ("コメリ", "コ", "ec"), "doutor": ("ドトール", "ド", "store"), "sekikagu": ("関家具", "関", "ec"), "otsuka": ("大塚家具", "大", "store"), "cosmekitchen": ("コスメキッチン", "キ", "ec"), "hamazushi": ("はま寿司", "は", "store"), "sharkninja": ("SharkNinja", "S", "brand"), "yaman": ("ヤーマン", "ヤ", "brand"), "sbonline": ("ソフトバンクオンラインショップ", "ソ", "ec"), "iijmio": ("IIJmio", "I", "web"), "zagzag": ("ザグザグ", "ザ", "store"), "newt": ("NEWT", "N", "web"), "denon": ("デノン", "デ", "brand"), "marantz": ("マランツ", "マ", "brand"), "impress": ("インプレス", "イ", "brand"), "ginzasix": ("GINZA SIX", "G", "store"), "parco": ("パルコ", "パ", "store"), "roppongihills": ("六本木ヒルズ", "六", "store"), "manabe": ("マナベインテリアハーツ", "マ", "ec"), "crastina": ("クラスティーナ", "ク", "ec"), "ninben": ("にんべん", "に", "store"), "hayakawa": ("早川書房", "早", "ec"), "kastking": ("KastKing", "K", "brand"), "takaq": ("タカキュー", "タ", "brand"), "kuvings": ("Kuvings", "K", "brand"), "broccoli": ("ブロッコリー", "ブ", "brand"), "pikii": ("Pikii", "P", "brand"), "lion": ("ライオン", "ラ", "brand"), "tsukumo": ("ツクモ", "ツ", "ec"), "tiger": ("タイガー魔法瓶", "タ", "brand"), "beelicious": ("Beelicious", "B", "brand")}
-ENT.update({"docomo": ("ドコモオンラインショップ", "ド", "ec"), "switchbot": ("SwitchBot", "S", "brand"), "muji": ("無印良品", "無", "brand"), "ecoflow": ("EcoFlow", "E", "brand"), "bluetti": ("BLUETTI", "B", "brand"), "hamster": ("ハムスター", "ハ", "brand"),
+ENT.update({"apple": ("Apple", "A", "brand"), "bookoff": ("ブックオフ", "ブ", "store"), "snowpeak": ("スノーピーク", "ス", "brand"), "midtown": ("東京ミッドタウン", "東", "store"), "olympic": ("Olympic", "O", "store"),
+            "docomo": ("ドコモオンラインショップ", "ド", "ec"), "switchbot": ("SwitchBot", "S", "brand"), "muji": ("無印良品", "無", "brand"), "ecoflow": ("EcoFlow", "E", "brand"), "bluetti": ("BLUETTI", "B", "brand"), "hamster": ("ハムスター", "ハ", "brand"),
             "hattendo": ("八天堂", "八", "ec"), "ohsho": ("大阪王将", "王", "ec"), "attenir": ("アテニア", "ア", "brand"), "gundambase": ("ガンダムベース", "ガ", "store"), "scramble": ("渋谷スクランブルスクエア", "渋", "store"), "laforet": ("ラフォーレ原宿", "ラ", "store"), "plst": ("PLST", "P", "brand"), "jackery": ("Jackery", "J", "brand"), "ymobile": ("ワイモバイル", "Y", "ec"), "aeonmall": ("イオンモール", "イ", "store")})
 AFF.ENT_NAME.update({k: v[0] for k, v in ENT.items()})
 MALL_OF = {"楽天": "rakuten", "Amazon": "amazon", "Yahoo!ショッピング": "yahoo"}
@@ -895,6 +896,32 @@ EXTRA_CONFIRMED += [
 ]
 
 
+# 2026-12-27: 日曜の巡回で見つけた分(公式ページ、または2件の報道)
+EXTRA_CONFIRMED += [
+    C("c-apple-hatsuuri-2027", "apple", "Appleの初売り2027", "2027-01-02", "2027-01-05", _span("2027-01-02", "2027-01-05"), "", src=SRC_PAGE, checked="2026-12-27"),
+    C("c-rakuten-shinshun-pointup-2027", "rakuten", "楽天市場 新春ポイントアップ祭 2027", "2027-01-01", "2027-01-03", _span("2027-01-01", "2027-01-03", "00:00", "23:59"), "", src=SRC_PAGE, checked="2026-12-27"),
+    C("c-rfashion-thesale-2027", "rakuten", "Rakuten Fashion THE SALE(開始日)", "2027-01-01", "2027-01-01", f"{jpd('2027-01-01', True)}0時から(終了日は確認していません)", "", src=SRC_PAGE, checked="2026-12-27"),
+    C("y-zozo-matsuri-0124", "zozo", "本気のZOZO祭(Yahoo!ショッピングのZOZOTOWN店・1月24日)", "2027-01-24", "2027-01-24", jpd("2027-01-24", True), "", src=_YG, checked="2026-12-27"),
+    C("y-zozo-matsuri-0129", "zozo", "本気のZOZO祭(Yahoo!ショッピングのZOZOTOWN店・1月29日から)", "2027-01-29", "2027-01-31", _span("2027-01-29", "2027-01-31", "00:00", "23:59"), "", src=_YG, checked="2026-12-27"),
+    C("c-his-hatsuyume-2027", "his", "HIS 初夢フェア", "2026-12-18", "2027-02-08", _span("2026-12-18", "2027-02-08"), "", src=SRC_OFFICIAL, checked="2026-12-27"),
+    C("c-newt-hatsuuri-2027", "newt", "NEWT メガ初売りセール", "2026-12-26", "2027-02-06", _span("2026-12-26", "2027-02-06", "12:00", "11:59"), "", src=SRC_OFFICIAL, checked="2026-12-27"),
+    C("c-hands-nenmatsu-2026", "hands", "ハンズ 年末大感謝祭", "2026-12-21", "2026-12-31", _span("2026-12-21", "2026-12-31"), "", src=SRC_OFFICIAL, checked="2026-12-27"),
+    C("c-hands-hatsuuri-2027", "hands", "ハンズ 新春初売祭", "2027-01-01", "2027-01-11", _span("2027-01-01", "2027-01-11"), "", src=SRC_OFFICIAL, checked="2026-12-27"),
+    C("c-anker-happybox-2027", "anker", "Anker Happy Box 2027 の発売(開始日)", "2027-01-01", "2027-01-01", f"{jpd('2027-01-01', True)}11時から(終了日は確認していません)", "", src=SRC_OFFICIAL, checked="2026-12-27"),
+    C("c-kaldi-coffeefuku-2027", "kaldi", "カルディ コーヒー福袋のオンライン販売(開始日)", "2027-01-01", "2027-01-01", f"{jpd('2027-01-01', True)}10時から(終了日は確認していません)", "", src=SRC_OFFICIAL, checked="2026-12-27"),
+    C("c-muji-fukukan-2027", "muji", "無印良品 2027年の福缶 店頭の抽選券", "2026-12-28", "2026-12-31", "2026年12月28日(月)から各店の年内最後の営業日まで", "", src=PRESS2, checked="2026-12-27"),
+    C("c-bookoff-ultra-2027", "bookoff", "ブックオフ ウルトラセール", "2027-01-02", "2027-01-05", _span("2027-01-02", "2027-01-05"), "", src=SRC_OFFICIAL, checked="2026-12-27"),
+    C("c-snowpeak-hatsuuri-2027", "snowpeak", "スノーピーク 初売り2027", "2027-01-01", "2027-01-05", _span("2027-01-01", "2027-01-05"), "", src=SRC_OFFICIAL, checked="2026-12-27"),
+    C("c-yamada-hatsuuri-2027", "yamada", "ヤマダデンキの初売り(開始日・一部の店舗を除く)", "2027-01-02", "2027-01-02", f"{jpd('2027-01-02', True)}から(終了日は確認していません)", "", src=SRC_OFFICIAL, checked="2026-12-27"),
+    C("c-mouse-hatsuuri-2027", "mouse", "マウスコンピューター 初売り(直販の店舗)", "2027-01-02", "2027-01-21", _span("2027-01-02", "2027-01-21"), "", src=PRESS2, checked="2026-12-27"),
+    C("c-midtown-sale-2027", "midtown", "東京ミッドタウン 冬のセール", "2027-01-02", "2027-01-11", _span("2027-01-02", "2027-01-11"), "", src=PRESS2, checked="2026-12-27"),
+    C("c-apita-hatsuuri-2027", "apita", "アピタ・ピアゴ 初売り2027", "2027-01-01", "2027-01-05", _span("2027-01-01", "2027-01-05"), "", src=PRESS2, checked="2026-12-27"),
+    C("c-olympic-hatsuuri-2027", "olympic", "Olympic 初売り2027", "2027-01-01", "2027-01-03", _span("2027-01-01", "2027-01-03"), "", src=PRESS2, checked="2026-12-27"),
+    C("c-toysrus-hatsuuri-2027", "toysrus", "トイザらス 初売り2027", "2027-01-01", "2027-01-11", _span("2027-01-01", "2027-01-11"), "", src=PRESS2, checked="2026-12-27"),
+    C("x-rhat-2027", "rakuten", "Rakuten初売り 2027", "2027-01-01", "2027-01-15", _span("2027-01-01", "2027-01-15", "00:00", "09:59"), "/rakuten/hatsuuri/", src=SRC_PAGE, checked="2026-12-27"),
+]
+
+
 EXPECTED = [
     X("x-rsup-2027-03", "rakuten", "楽天スーパーSALE 2027年3月", "3月4日(木)20時ごろから3月11日(木)1時59分ごろまで", "/rakuten/super-sale/",
       ["2024年から2026年まで、3月は4日20時から11日1時59分"], s="2027-03-04"),
@@ -906,8 +933,6 @@ EXPECTED = [
       ["2024年と2025年の12月は、4日から11日"], s="2027-12-04"),
     X("x-rbf-2027", "rakuten", "楽天ブラックフライデー 2027", "11月ごろ", "/rakuten/black-friday/", ["2024年と2025年は、どちらも11月下旬の20時に始まりました"],
       src="楽天の公式ニュース(過去2年の実績)", month="2027-11"),
-    X("x-rhat-2027", "rakuten", "Rakuten初売り 2027", "1月1日(金)0時から(開始は楽天の特集ページの表示)、1月15日(金)9時59分ごろまで(終了は例年の予想)", "/rakuten/hatsuuri/",
-      ["2024年と2025年は、1月1日0時から1月15日9時59分", "2026年は、1月1日0時から1月15日9時59分(楽天の公式ページで確認)"], s="2027-01-01"),
     X("x-abf-2027", "amazon", "Amazon ブラックフライデー 2027", "11月ごろ", "/amazon/black-friday/", ["2024年と2025年は、どちらも11月下旬に始まりました"], src=SRC_OFFICIAL + "(過去2年の実績)", month="2027-11"),
     X("x-ahat-2027", "amazon", "Amazon 初売り 2027", "1月3日(日)9時ごろから、およそ5日間", "/amazon/sale-calendar/",
       ["2025年は、1月3日(金)9時から7日(火)23時59分", "2026年は、1月3日(土)9時から7日(水)23時59分"], s="2027-01-03"),
@@ -925,7 +950,7 @@ EXPECTED = [
 ]
 
 for _x in EXPECTED:                                                          # 2027 の予想は 2026-12-24 に、新しい発表がないか見直した(Yahoo! お得ガイド・About Amazon・検索)
-    _x["checked"] = {"x-rhat-2027": "2026-12-26", "x-ahat-2027": "2026-12-26"}.get(_x["id"], "2026-12-24")      # 初売りの2件は 12/25 に、発表がまだないことを見直した
+    _x["checked"] = {"x-ahat-2027": "2026-12-26"}.get(_x["id"], "2026-12-24")      # 初売りの2件は 12/25 に、発表がまだないことを見直した
 
 NOTICES = [
     N("n-ybf-2026", "yahoo", "ブラックフライデー 2026 の条件・上限などを事前公開", "2026-11-16", "11月16日(月)12時", "/yahoo/", "報道(スマートウォッチライフ)",

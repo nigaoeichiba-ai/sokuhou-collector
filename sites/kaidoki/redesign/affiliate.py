@@ -103,6 +103,11 @@ PAUSED: dict[str, str] = {"daimaru": "広告主の掲載停止依頼(2026-12-18 
 
 # Shops with no link, and why (reported to the owner; the test pins that every shop of the calendar is here or has a link).
 NO_LINK = {
+    "apple": "2026-12-27にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索とモール公式店の確認は未実施",
+    "bookoff": "2026-12-27にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索とモール公式店の確認は未実施",
+    "snowpeak": "2026-12-27にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索とモール公式店の確認は未実施",
+    "midtown": "2026-12-27にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索とモール公式店の確認は未実施",
+    "olympic": "2026-12-27にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索とモール公式店の確認は未実施",
     "hattendo": "2026-12-26にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索とモール公式店の確認は未実施",
     "ohsho": "2026-12-26にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索とモール公式店の確認は未実施",
     "attenir": "2026-12-26にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索とモール公式店の確認は未実施",
