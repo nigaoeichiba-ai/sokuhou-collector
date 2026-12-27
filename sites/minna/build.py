@@ -1212,7 +1212,7 @@ def picks_box(s: dict, items: list[dict], series: list[dict]) -> str:
 
 
 # The visible heading of sets whose own name does not say "イラスト": the words people search (the <title> already has them).
-SET_HEADINGS = {"sheep-profile-wa": "羊の横顔イラストと和風の飾り枠", "sheep-watercolor": "水彩の羊イラストと年賀状モチーフ", REIJO_SET: "お歳暮のお礼状イラスト(和風12点)",
+SET_HEADINGS = {"sheep-profile-wa": "羊の横顔イラストと和風の飾り枠", "icon-animals-round-flat": "丸型アイコン用の動物イラスト(LINE・SNS向け)", "sheep-watercolor": "水彩の羊イラストと年賀状モチーフ", REIJO_SET: "お歳暮のお礼状イラスト(和風12点)",
                 "birth-flowers-linecolor": "12か月の誕生花イラスト(1月〜12月の花)",
                 "christmas-watercolor": "クリスマスの水彩イラスト(サンタ・ツリー・リース)"}
 
