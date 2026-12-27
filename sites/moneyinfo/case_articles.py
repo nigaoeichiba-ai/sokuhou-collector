@@ -957,6 +957,29 @@ AT_ADS["case-saving-3million-one-year"] = (
 )
 
 
+# 2026-12-27: take-home 210k, 300k yen in a year.
+LINK_ADS.update({
+    "case-takehome-210k-living": (
+        ("毎月の支出を見直す順番",
+         "費目ごとの支出を1か月書き出すには、紙の家計簿も使えます。費目を自分で足せる欄があるかを見て選んでください。",
+         (_KAKEIBO,)),
+    ),
+    "case-saving-300k-one-year": (
+        ("先に分けて残す手順",
+         "取り分けた額と生活費を書き分けるには、紙の家計簿も使えます。貯め方の基本は、お金の入門書でも調べられます。",
+         (_KAKEIBO, _BOOK)),
+    ),
+})
+AT_ADS["case-takehome-210k-living"] = (
+    ("毎月の支出を見直す順番", "0100q7ix00p3as", _LINE),
+    ("きつくならない家賃を残る額で決める", "0100q8vc00p3as",
+     "引っ越しの費用は、荷物の量と時期で変わります。部屋の候補が決まったら、手配の方法と料金を確認してください。"),
+)
+AT_ADS["case-saving-300k-one-year"] = (
+    ("月25,000円を作る削り方の例", "0100q7ix00p3as", _LINE),
+)
+
+
 def link_box(lead, links):
     items = "".join(f"<li>{link}</li>" for link in links)
     return f'<aside class="ad-box" aria-label="広告"><p class="ad-label">PR（広告）</p><p>{escape(lead)}</p><ul>{items}</ul></aside>'
