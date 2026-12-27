@@ -15,7 +15,7 @@ class SeasonAnswerTest(unittest.TestCase):
     def test_hatsuuri_answers_2027_first(self):
         p = self.pages["/rakuten/hatsuuri/"]
         self.assertIn("2027", p["title"])
-        self.assertTrue(p["answer"].startswith("2027年の楽天の初売りは、日程がまだ発表されていません。"), p["answer"])
+        self.assertTrue(p["answer"].startswith("2027年の楽天の初売りは、1月1日(金)0時から"), p["answer"])
         self.assertNotIn("楽天初売りいつ?2026年は", p["title"])
 
     def test_randoseru_answers_with_months(self):
