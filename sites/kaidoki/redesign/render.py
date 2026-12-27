@@ -201,7 +201,7 @@ def paragraphs(items) -> str:
 
 
 def notice(text: str) -> str:
-    return '<div class="notice">' + e(text) + "</div>"
+    return '<div class="notice">' + e(text) + "</div>" if text else ""
 
 
 def checks(items) -> str:
