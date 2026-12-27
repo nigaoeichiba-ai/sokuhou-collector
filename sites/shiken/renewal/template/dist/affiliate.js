@@ -116,7 +116,7 @@ export const GROUPS={
  ouyou:{name:'応用情報技術者試験',word:'応用情報技術者 参考書'},
  suken:{name:'数学検定',word:'数学検定 問題集'},
  fe:{name:'基本情報技術者',word:'基本情報技術者 参考書'},
- touroku:{name:'登録販売者',word:'登録販売者 テキスト'},
+ touroku:{name:'登録販売者',word:'登録販売者 テキスト',onsuku:true},
  koko:{name:'公立高校入試',word:'高校入試 過去問'},
  kokoshiritsu:{name:'高校入試',word:'高校入試 過去問'},
  todai:{name:'東京大学の入試',word:'東京大学 過去問'},
