@@ -1,5 +1,5 @@
 {
- "_note": "Only events whose dates were read on the shop's own page (source, verified). Add an event when the shop announces it; a date guessed from earlier years is never put here. `after` is an optional sentence added to the banner.",
+ "_note": "Only events whose dates were read on the shop's own page, or, when that page cannot be opened, in agreeing news reports of the shop's announcement (source, verified). Add an event when the shop announces it; a date guessed from earlier years is never put here. `after` is an optional sentence added to the banner.",
  "events": [
   {
    "id": "amazon-prime-appreciation-presale-2026-10",
@@ -86,6 +86,32 @@
    "after": "ポイントアップにはエントリーが必要です。",
    "source": "https://event.rakuten.co.jp/campaign/supersale/",
    "verified": "2026-11-28"
+  },
+  {
+   "id": "rakuten-newyear-pointup-2027",
+   "store": "rakuten",
+   "name": "新春ポイントアップ祭",
+   "entry_start": "2026-12-26T10:00:00+09:00",
+   "start": "2027-01-01T00:00:00+09:00",
+   "end": "2027-01-03T23:59:59+09:00",
+   "url": "https://event.rakuten.co.jp/newyear/",
+   "note": "ポイントアップはエントリーが必要です(エントリーは2026年12月26日10時から2027年1月3日23時59分まで)。初売りと福袋の特集は1月15日(金)9時59分まで続きます。",
+   "after": "ポイントアップにはエントリーが必要です。",
+   "source": "https://event.rakuten.co.jp/newyear/campaign/pointup/",
+   "verified": "2026-12-27"
+  },
+  {
+   "id": "amazon-hatsuuri-2027",
+   "store": "amazon",
+   "name": "初売り",
+   "entry_start": "2026-12-29T00:00:00+09:00",
+   "start": "2027-01-03T09:00:00+09:00",
+   "end": "2027-01-07T23:59:59+09:00",
+   "url": "https://www.amazon.co.jp/hatsuuri",
+   "note": "ポイントアップキャンペーンはエントリーが必要です(エントリーは2026年12月29日0時から2027年1月7日23時59分まで)。",
+   "after": "ポイントアップにはエントリーが必要です。",
+   "source": "https://news.yahoo.co.jp/articles/814b486d2d49bf310d69d4bce3a772d99bf17926",
+   "verified": "2026-12-27"
   }
  ]
 }

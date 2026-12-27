@@ -240,7 +240,7 @@ def sale_page(d: dict, cfg: dict, preview: bool, events: list[dict], href: dict[
         cards += (f'<article class="sale-card sale-{ph}" data-id="{esc(e["id"])}"><header><span class="sale-tag">{esc(tag)}</span><h3>{esc(STORE[e["store"]])} {esc(e["name"])}</h3></header>'
                   f'<dl class="sale-dl"><dt>期間</dt><dd>{esc(_range(e))}</dd>{entry}</dl><p>{esc(e["note"])}</p>'
                   f'<p class="more"><span class="btn">{_anchor(e, href[e["id"]])}</span></p>'
-                  f'<p class="sale-src">日程は、{esc(STORE[e["store"]])}の発表で確かめました(確認日 {esc(e["verified"])})。</p></article>')
+                  f'<p class="sale-src">確認日 {esc(e["verified"])}</p></article>')
     none = "いま発表されているセールはありません。決まりしだい、ここに載せます。"
     listing = f'<p class="notice">{none}</p>'
     if cards:                                                # the cards are redrawn for the minute of the visit (assets/sale.js): an event that ended after the build goes away
