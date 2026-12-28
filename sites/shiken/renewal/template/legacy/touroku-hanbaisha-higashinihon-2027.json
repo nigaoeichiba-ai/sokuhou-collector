@@ -25,6 +25,10 @@
    "html": "<p>全国の6つの試験日は<a href=\"/touroku-hanbaisha-nittei/\">登録販売者試験の日程と47都道府県の一覧</a>、違う日の回を組み合わせる考え方は<a href=\"/touroku-hanbaisha-heigan-2027/\">併願のページ</a>で確認できます。</p><p>ほかの地域は、<a href=\"/touroku-hanbaisha-kansai-2027/\">関西と徳島の日程(8月30日)</a>、<a href=\"/touroku-hanbaisha-hokuriku-tokai-2027/\">北陸・東海の日程(9月2日)</a>、<a href=\"/touroku-hanbaisha-shutoken-2027/\">首都圏の日程(9月6日)</a>、<a href=\"/touroku-hanbaisha-chugoku-shikoku-2027/\">中国・四国の日程(10月8日)</a>、<a href=\"/touroku-hanbaisha-kyushu-fukui-2027/\">九州・沖縄・福井の日程(12月20日)</a>です。</p>"
   },
   {
+   "h2": "登録販売者の準備で読むページ",
+   "html": "<ul><li><a href=\"/touroku-hanbaisha-nittei/\">試験日と試験日程</a></li><li><a href=\"/touroku-hanbaisha-moshikomi-2027/\">申し込みの方法と受付期間</a></li><li><a href=\"/touroku-hanbaisha-heigan-2027/\">複数の県での併願</a></li><li><a href=\"/touroku-hanbaisha-benkyou-itsukara/\">勉強法と始める時期</a></li><li><a href=\"/touroku-hanbaisha-mochimono-2027/\">試験当日の持ち物</a></li><li><a href=\"/touroku-hanbaisha-goukakugo-tetsuzuki/\">合格したあとの販売従事登録</a></li><li><a href=\"/touroku-hanbaisha-shigoto-naiyou/\">仕事の内容と働き方</a></li></ul>"
+  },
+  {
    "h2": "よくある質問",
    "html": "<div class=\"faq-static\"><details><summary>同じ8月26日(水)の試験なら、合格発表も全道県で同じ日ですか？</summary><p>いいえ、令和8年度は2つに分かれました。北海道・東北の7道県が9月29日(火)、北関東・甲信越の6県が10月2日(金)の発表でした。</p></details><details><summary>電子申請と郵送で申込の締切は同じになりますか？</summary><p>同じとは限りません。令和8年度の長野は、電子申請の締切が5月29日で郵送よりも早くなっていました。申し込む方法ごとの期日をそれぞれ確かめておくと安心です。</p></details><details><summary>北海道・東北や北関東・甲信越の試験に合格すると、ほかの地域でも使えますか？</summary><p>はい、合格は全国で有効です。住んでいる都道府県の外で受験することもでき、合格後に働く際は都道府県への販売従事登録が必要です。</p></details></div>"
   }

@@ -25,6 +25,10 @@
    "html": "<p>全国の6つの試験日は<a href=\"/touroku-hanbaisha-nittei/\">登録販売者試験の日程と47都道府県の一覧</a>、違う日の回を組み合わせる考え方は<a href=\"/touroku-hanbaisha-heigan-2027/\">併願のページ</a>で確認できます。</p><p>ほかの地域は、<a href=\"/touroku-hanbaisha-higashinihon-2027/\">北海道・東北・北関東・甲信越の日程(8月26日)</a>、<a href=\"/touroku-hanbaisha-kansai-2027/\">関西と徳島の日程(8月30日)</a>、<a href=\"/touroku-hanbaisha-hokuriku-tokai-2027/\">北陸・東海の日程(9月2日)</a>、<a href=\"/touroku-hanbaisha-chugoku-shikoku-2027/\">中国・四国の日程(10月8日)</a>、<a href=\"/touroku-hanbaisha-kyushu-fukui-2027/\">九州・沖縄・福井の日程(12月20日)</a>です。</p>"
   },
   {
+   "h2": "登録販売者の準備で読むページ",
+   "html": "<ul><li><a href=\"/touroku-hanbaisha-nittei/\">試験日と試験日程</a></li><li><a href=\"/touroku-hanbaisha-moshikomi-2027/\">申し込みの方法と受付期間</a></li><li><a href=\"/touroku-hanbaisha-heigan-2027/\">複数の県での併願</a></li><li><a href=\"/touroku-hanbaisha-benkyou-itsukara/\">勉強法と始める時期</a></li><li><a href=\"/touroku-hanbaisha-mochimono-2027/\">試験当日の持ち物</a></li><li><a href=\"/touroku-hanbaisha-goukakugo-tetsuzuki/\">合格したあとの販売従事登録</a></li><li><a href=\"/touroku-hanbaisha-shigoto-naiyou/\">仕事の内容と働き方</a></li></ul>"
+  },
+  {
    "h2": "よくある質問",
    "html": "<div class=\"faq-static\"><details><summary>首都圏の4都県で、申込の締切が最も遅かったのはどこですか？</summary><p>令和8年度の実績では千葉が6月5日で最も遅く、埼玉・東京・神奈川はいずれも5月29日に締め切られました。千葉とほかの3都県で日取りが違った点は押さえておきたいところです。</p></details><details><summary>東京とほかの3県では、手数料にどれくらいの差がありますか？</summary><p>令和8年度は東京が13,600円で最も安く、千葉が14,000円、神奈川が14,300円、埼玉が15,000円でした。出願先を決める前に見比べると役立ちます。</p></details><details><summary>首都圏の受付に間に合わなかった場合、ほかで受ける道はありましたか？</summary><p>はい、首都圏の締切が過ぎたあとでも、別の日程で開かれる地域に間に合う場合がありました。試験日が違う地域は併願もでき、合格すれば全国で使えます。</p></details></div>"
   }

@@ -150,6 +150,7 @@ export const config={
  'kanri-eiyoshi-kokushi-2027':{parent:'/yomimono/',art:'decided',related:[FEATURED],pr:'kanrieiyoshi',prAfter:'2月28日までの勉強の進め方'},
  'mie-koko-nyushi-2027':{parent:'/nyushi/',art:'family',related:['ids:koko-mie'],live:{scope:'ids:koko-mie',types:['deadline','exam','result'],limit:12,heading:'三重県のこれからの日程'},pr:'koko',prAfter:'1月の出願までにやること'},
  'kisho-yohoshi-nittei-2027':{parent:'/yomimono/',art:'decided',related:[FEATURED],pr:'kishou',prAfter:'1月31日の試験までにやること'},
+ 'touroku-hanbaisha-mochimono-2027':{parent:'/yomimono/',art:'prepared',related:['ids:touroku-tokyo-2027,touroku-tokyo-2026'],pr:'touroku',prAfter:'次の行動'},
  'touroku-hanbaisha-moshikomi-2027':{parent:'/yomimono/',art:'decided',related:['ids:touroku-tokyo-2027,touroku-tokyo-2026'],pr:'touroku',prAfter:'受付が始まる前にやること'},
  'gkentei-nittei-2027':{parent:'/yomimono/',art:'decided',related:['ids:itpassport-cbt,fe-cbt'],pr:'gkentei',prAfter:'申し込みの前に決めること'},
  'rikujo-tokushu-musen-2027-2gatsu':{parent:'/yomimono/',art:'decided',related:[FEATURED],pr:'rikutoku',prAfter:'12月20日の締切までにやること'},

@@ -25,6 +25,10 @@
    "html": "<p>全国の6つの試験日は<a href=\"/touroku-hanbaisha-nittei/\">登録販売者試験の日程と47都道府県の一覧</a>、違う日の回を組み合わせる考え方は<a href=\"/touroku-hanbaisha-heigan-2027/\">併願のページ</a>で確認できます。</p><p>ほかの地域は、<a href=\"/touroku-hanbaisha-higashinihon-2027/\">北海道・東北・北関東・甲信越の日程(8月26日)</a>、<a href=\"/touroku-hanbaisha-kansai-2027/\">関西と徳島の日程(8月30日)</a>、<a href=\"/touroku-hanbaisha-hokuriku-tokai-2027/\">北陸・東海の日程(9月2日)</a>、<a href=\"/touroku-hanbaisha-shutoken-2027/\">首都圏の日程(9月6日)</a>、<a href=\"/touroku-hanbaisha-kyushu-fukui-2027/\">九州・沖縄・福井の日程(12月20日)</a>です。</p>"
   },
   {
+   "h2": "登録販売者の準備で読むページ",
+   "html": "<ul><li><a href=\"/touroku-hanbaisha-nittei/\">試験日と試験日程</a></li><li><a href=\"/touroku-hanbaisha-moshikomi-2027/\">申し込みの方法と受付期間</a></li><li><a href=\"/touroku-hanbaisha-heigan-2027/\">複数の県での併願</a></li><li><a href=\"/touroku-hanbaisha-benkyou-itsukara/\">勉強法と始める時期</a></li><li><a href=\"/touroku-hanbaisha-mochimono-2027/\">試験当日の持ち物</a></li><li><a href=\"/touroku-hanbaisha-goukakugo-tetsuzuki/\">合格したあとの販売従事登録</a></li><li><a href=\"/touroku-hanbaisha-shigoto-naiyou/\">仕事の内容と働き方</a></li></ul>"
+  },
+  {
    "h2": "よくある質問",
    "html": "<div class=\"faq-static\"><details><summary>中国・四国の申込締切は、8県すべて同じ日でしたか？</summary><p>はい、令和8年度は8県そろって7月10日(金)が締切でした。ただし開始日は分かれており、島根が6月26日、残る7県が6月29日からのスタートでした。</p></details><details><summary>首都圏や関西の受付が終わったあとでも、中国・四国なら間に合いましたか？</summary><p>令和8年度は間に合いました。首都圏や関西の締切が過ぎたあとも、中国・四国は7月10日(金)まで申し込めました。試験日が重ならない回なので、併願という選び方も可能でした。</p></details><details><summary>中国・四国で受験するときの手数料は県ごとに違いますか？</summary><p>違いがありました。令和8年度の最安は島根の14,000円で、最高は岡山の16,400円でした。受ける県によって金額が変わるため、2027年度も発表後の確認が欠かせません。</p></details></div>"
   }
