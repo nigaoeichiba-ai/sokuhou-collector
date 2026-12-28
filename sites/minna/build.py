@@ -800,6 +800,7 @@ GUIDE_PR = {
 }
 # Sets that readers print (cards, wall displays): the box sits on the set page and on each of its picture pages, right after how to use them.
 SERIES_PR = {
+    "hinamatsuri-animals-wa": ("ひな祭りの案内の印刷と飾りの準備に", [("はがきサイズの用紙", "はがき 用紙 インクジェット"), ("飾り用の厚手の用紙", "A4 用紙 厚手"), ("案内を飾るはがきサイズの額", "フォトフレーム はがきサイズ")]),
     "kafun-scenes-linecolor": ("花粉の季節のおたよりと備品の準備に", [("A4の印刷用紙", "A4 コピー用紙 白"), ("ラミネートフィルム", "ラミネートフィルム A4"), ("花粉対策のマスク", "花粉 マスク")]),
     "ehomaki-scenes-loose": ("節分の準備と案内の印刷に", [("豆まき用の豆", "節分 豆 福豆"), ("A4の印刷用紙", "A4 コピー用紙 白"), ("ラミネートフィルム", "ラミネートフィルム A4")]),
     "valentine-card-frames-watercolor": ("バレンタインのメッセージカードを印刷するときに", [("メッセージカード用のA4用紙", "メッセージカード 用紙 A4"), ("はがきサイズの用紙", "はがき 用紙 インクジェット"), ("カード用の封筒", "封筒 カード用")]),
@@ -1155,7 +1156,8 @@ def touch_pages(cfg, preview, items, series) -> dict:
 
 
 # Sets whose 用途例 would only repeat the last sentence of the lead (reported on the live page, 2026-12-25): their own list instead.
-SERIES_USES = {"kafun-scenes-linecolor": ["園や学校の花粉の季節のおたよりの挿絵に", "職場や施設の掲示で手洗いや花粉を払うお願いを伝えるときに", "薬局や店の売り場の案内の挿絵に"],
+SERIES_USES = {"hinamatsuri-animals-wa": ["大人向けのひな祭りの案内状やお便りの挿絵に", "和菓子店や雑貨店のひな祭りの掲示に", "高齢者施設の季節の飾りや予定表に"],
+               "kafun-scenes-linecolor": ["園や学校の花粉の季節のおたよりの挿絵に", "職場や施設の掲示で手洗いや花粉を払うお願いを伝えるときに", "薬局や店の売り場の案内の挿絵に"],
                "ehomaki-scenes-loose": ["園や学校の節分のおたより・掲示の挿絵に", "売り場の案内や恵方巻きの予約の掲示に", "家庭向けのレシピカードや作り方の説明に"]}
 
 

@@ -1,0 +1,42 @@
+{
+ "slug": "hinamatsuri-animals-wa",
+ "title": "動物のひな祭りイラスト(和風)",
+ "subject": "",
+ "genre": "season",
+ "touch": "wa",
+ "title_fmt": "{ja}",
+ "subject_en": "Hinamatsuri (Japanese Girls' Festival, March 3rd) with animals dressed as hina dolls, in a calm, elegant traditional Japanese illustration style for adults: fine dark brown outlines, muted deep colours (vermilion, indigo, moss green, plum, gold ochre), subtle washi paper texture inside the shapes, natural animal proportions, not babyish, no big anime eyes. Each drawing is a separate object. Outlines are closed and darker than the fill; light parts (white fur, faces, rice, sake) are warm cream (#FFF6E0) or pale tint, never pure white. No letters, no text, no numbers, no logos.",
+ "lead": "うさぎや猫がおひなさまの装いをした和風の絵と、桃の花やひし餅を合わせた12点です。大人向けのおたより、案内状、店の掲示に使えます。",
+ "tags": [
+  "ひな祭り",
+  "ひなまつり",
+  "動物",
+  "和風",
+  "大人向け",
+  "桃の節句",
+  "うさぎ",
+  "猫",
+  "3月"
+ ],
+ "season": {
+  "from": "01-15",
+  "to": "03-03"
+ },
+ "priority": 1,
+ "holes": false,
+ "items": [
+  ["usagi-pair", "うさぎのお内裏さまとおひなさま", "a rabbit emperor in indigo court robes and a rabbit empress in layered vermilion and plum robes, sitting side by side on a low red felt stand"],
+  ["neko-ohina", "猫のおひなさま", "a cat dressed as the empress doll in layered kimono, holding a folded court fan, sitting"],
+  ["shiba-odairi", "柴犬のお内裏さま", "a shiba dog dressed as the emperor doll with a tall black court hat, holding a thin wooden tablet, sitting"],
+  ["kanjo-usagi", "うさぎの三人官女", "three rabbits dressed as court ladies in red and cream, standing in a row with small sake utensils"],
+  ["tanuki-gonin", "たぬきの五人囃子", "five small tanuki musicians in court costume with drums and a flute, in a row"],
+  ["kitsune-bonbori", "狐とぼんぼり", "a fox in a moss green kimono sitting beside a tall paper lantern stand"],
+  ["mejiro-momo", "桃の枝とめじろ", "a branch of peach blossoms with two Japanese white-eye birds perched on it"],
+  ["neko-arare", "ひなあられと猫", "a sitting cat looking at a lacquer bowl of pink, cream and green rice crackers"],
+  ["hishimochi-usagi", "菱餅とうさぎ", "a rabbit beside a three-layer diamond rice cake on a wooden offering stand"],
+  ["nagashibina", "流し雛の小舟", "two small paper dolls on a round straw boat floating on gentle water with peach petals"],
+  ["hamaguri", "はまぐりと桃の花", "an open painted clam shell pair with a small sprig of peach blossoms"],
+  ["chirashi", "ちらし寿司の重箱", "a lacquer box of chirashi sushi with egg strips, shrimp and lotus root, with chopsticks"]
+ ],
+ "exclude": []
+}

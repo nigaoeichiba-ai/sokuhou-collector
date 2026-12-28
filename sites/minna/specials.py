@@ -74,7 +74,7 @@ SPECIALS = [
         "slug": "setsubun-hinamatsuri", "name": "節分・ひな祭り・春", "title": "節分・ひな祭り・桜のイラスト 無料・商用OK",
         "description": "鬼、豆まき、恵方巻き、おひなさま、桜など、2月・3月の行事に使えるイラストです。保育園・学校のおたよりや店舗のお知らせに使えます。",
         "season": {"from": "01-05", "to": "04-10"},
-        "match_series": ["setsubun-*"],
+        "match_series": ["setsubun-*", "hinamatsuri-*"],
         "guides": ["setsubun-2027-annai", "hoiku-otayori"],
         "intro": ["2月の節分から3月のひな祭り、桜の季節まで、行事のおたよりや店舗掲示に使えるイラストです。"],
         "steps": [("イラストを選ぶ", "鬼・豆・恵方巻き・おひなさま・桜などがあります。"), ("PNGをダウンロード", "背景が透明です。"), ("おたよりや画像に配置する", "点数の制限はありません。")],
