@@ -99,7 +99,7 @@ def _newyear(site_dir: Path):
 
 def prepare(cfg, spec, pages, site_dir):
     today = today_jst()
-    pages = _newyear(site_dir).apply(pages, today)      # /nenmatsu-nenshi/ from 12/29 to 1/4
+    pages = _newyear(site_dir).apply(pages, today)      # /nenmatsu-nenshi/ from 12/29 on
     cat = spec.get("deadlines", [])
     for p in pages:         # a page may carry what it says from a later day on (a month that has ended)
         stages = p.pop("later", None) or []
@@ -231,6 +231,7 @@ def post(pages, content, cfg, spec, site_dir):
     STALE.clear()
     files, per_page = calendar_files(content, spec, today)
     guides, tsite = shell.load_guides()
+    _newyear(site_dir).apply_guide(guides, today)
     ctx = Ctx()
     ctx.content, ctx.by_path, ctx.per_page = content, {p["path"]: p for p in content}, per_page
     ctx.page_guide, ctx.guides, ctx.tsite, ctx.table_html = shell.guide_of_page(guides), guides, tsite, table_html

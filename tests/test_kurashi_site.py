@@ -134,9 +134,11 @@ class Build(unittest.TestCase):
 
     def test_sitemap_lastmod_is_the_pages_own_day(self):
         updated = {p["path"]: p["updated"] for p in gen.all_pages()}
-        if newyear.active(hooks_today()):          # the holidays page says another thing from 12/29 to 1/4, and its day is that of the switch
-            updated[newyear.PATH] = newyear.START.isoformat()
-            updated["/"] = max(updated["/"], newyear.START.isoformat())
+        today = hooks_today()                      # the holidays page says another thing from 12/29 on, and its day is that of the switch
+        switched = newyear.NEXT_FROM if today >= newyear.NEXT_FROM else newyear.START if newyear.active(today) else None
+        if switched:
+            updated[newyear.PATH] = switched.isoformat()
+            updated["/"] = max(updated["/"], switched.isoformat())
         self.assertEqual(lastmod_problems((self.out / "sitemap.xml").read_text(encoding="utf-8"), updated), [])
         self.assertEqual(updated["/"], max(updated.values()))
         self.assertGreaterEqual(min(updated.values()), "2026-11-17")      # every page changed on 11/17 (style sheet, title)

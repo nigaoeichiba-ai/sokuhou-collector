@@ -1,6 +1,6 @@
 """/nenmatsu-nenshi/ answers "when do the offices open again" from 2026-12-29 to 2027-01-04, and is the closing-days page before and after (sites/kurashi/newyear.py).
 
-The page is built at the three days that matter: the last day before the switch, the first day of it, and the first day after it.
+The page is built at the days that matter: the last day before the switch, the first day of it, and the days of the 2027 version after it.
 """
 from __future__ import annotations
 
@@ -61,10 +61,22 @@ class Built(unittest.TestCase):
         self.assertIn("hb.afl.rakuten.co.jp", html)
         self.assertRegex(sitemap, r"nenmatsu-nenshi/</loc>\s*<lastmod>2026-12-29")
 
-    def test_1_5_is_back(self):
-        html, _ = build("2027-01-05")
-        self.assertNotIn("年明けいつから", title(html))
-        self.assertNotIn(newyear.SECTION["h2"], html)
+    def test_1_5_is_the_page_for_the_end_of_2027(self):
+        for day in ("2027-01-05", "2027-11-30"):
+            html, sitemap = build(day)
+            self.assertTrue(title(html).startswith(newyear.NEXT_TITLE), day)
+            self.assertNotIn(newyear.SECTION["h2"], html)
+            for gone in ("2026年末", "年内は12月28日(月)まで、年明けは1月4日(月)", "12月28日までに済ませること", "マイナポータル(電子申請)", "px.a8.net", "2026年12月29日"):
+                self.assertNotIn(gone, html.split("<main", 1)[1].split('class="article-sidebar"')[0], (day, gone))
+            for there in ("年末の窓口とサービスの一覧(2027年末)", "年明けは1月4日(火)からです", "12月29日(水)", "1月3日(月)", "hb.afl.rakuten.co.jp"):
+                self.assertIn(there, html, (day, there))
+            self.assertNotIn("2026年は、年内の窓口", html)          # the FAQ and its structured data
+            self.assertIn("2027年は、年内の窓口が12月28日(火)まで", html)
+            self.assertRegex(sitemap, r"nenmatsu-nenshi/</loc>\s*<lastmod>2027-01-05")
+
+    def test_the_computed_days(self):
+        self.assertEqual(newyear.md(newyear.NEXT_OPEN), "1月4日(火)")
+        self.assertEqual(sum(not newyear._closed(x, 29) for x in newyear._days(date(2027, 12, 1), newyear.NEXT_LAST)), 20)
 
 
 if __name__ == "__main__":
