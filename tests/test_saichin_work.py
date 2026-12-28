@@ -167,7 +167,7 @@ class AffiliateBlockTest(SiteFixture):
 WORKSTAFF = '<a href="https://px.a8.net/svt/ejp?a8mat=4BEL1J+AFOLT6+5WA8+5YRHE" rel="nofollow">【ワークスタッフナビ】</a>\n<img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BEL1J+AFOLT6+5WA8+5YRHE" alt="">'
 # every approved A8 programme of media 004 and the pages that must carry its link (2026-11-13: a link left off an approved programme fails here)
 A8_APPROVED_PLACES = {
-    "mamaworks": ("guide/wall", "guide/raise", "guide/monthly"),
+    "mamaworks": ("guide/wall", "guide/raise", "guide/monthly", "guide/terms"),
     "coconala": ("guide/wall", "guide/raise"),
     "workstaff": ("guide/wall", "guide/raise", "guide/monthly"),
 }

@@ -166,6 +166,7 @@ def terms_body(d: dict, k) -> str:
 <li>産業別の最低賃金が当てはまりそうなときは、<a href="/guide/what-is/">最低賃金とは?</a>と、厚生労働省の「特定最低賃金について」で確認します。</li>
 </ol>
 <p>算出の方法や、決まる流れの詳しい説明は、<a href="/guide/how-decided/">最低賃金はどう決まる?</a>にあります。</p>
+{work_pages.guide_parttime()}
 """
 
 
