@@ -21,6 +21,29 @@ def entry(r: dict, fy: int) -> dict:
     return next(h for h in r["history"] if h["fy"] == fy)
 
 
+def rank_move(r: dict, fy: int) -> int | None:
+    """Places gained since the year before (3 = three places up, -2 = two down); None when there is no earlier year."""
+    prev = next((h for h in r["history"] if h["fy"] == fy - 1), None)
+    return None if prev is None else prev["rank"] - entry(r, fy)["rank"]
+
+
+def move_label(m: int) -> str:
+    return "変わらず" if m == 0 else f"{abs(m)}つ{'上' if m > 0 else '下'}"
+
+
+def move_sentence(s: dict, fy: int, k) -> str:
+    """Who climbed and who fell the most; empty when there is no earlier year or nobody moved."""
+    moves = [(rank_move(r, fy), r["name"]) for _, r in s["rows"]]
+    if any(m is None for m, _ in moves):
+        return ""
+    names = lambda ns: k.esc("・".join(ns[:3]) + ("ほか" if len(ns) > 3 else ""))  # noqa: E731
+    parts = []
+    for best, word in ((max(m for m, _ in moves), "上げた"), (min(m for m, _ in moves), "下げた")):
+        if (best > 0 and word == "上げた") or (best < 0 and word == "下げた"):
+            parts.append(f"順位を最も{word}のは{names([n for m, n in moves if m == best])}({abs(best)}つ)")
+    return f"<p>前の年度と比べると、{'、'.join(parts)}です。</p>" if parts else ""
+
+
 def summary(d: dict, fy: int, k) -> dict:
     rows = sorted(((entry(r, fy), r) for r in d["rows"]), key=lambda t: (t[0]["rank"], t[1]["name"]))
     amounts = [e["amount"] for e, _ in rows]
@@ -50,12 +73,14 @@ def sentences(d: dict, fy: int, s: dict, k) -> str:
     return "".join(out)
 
 
-def table(s: dict, k) -> str:
+def table(s: dict, fy: int, k) -> str:
     body = []
     for e, r in s["rows"]:
         rise = "-" if e["raise"] is None else f"+{yen_text(e['raise'])}" if e["raise"] > 0 else yen_text(e["raise"])
         eff = k.jp_date(e["effective_date"]) if e["effective_date"] else "-"
-        body.append(f'<tr><td>{e["rank"]}</td><td><a href="/{r["slug"]}/">{k.esc(r["name"])}</a></td><td>{yen_text(e["amount"])}</td><td>{rise}</td><td>{eff}</td></tr>')
+        m = rank_move(r, fy)
+        move = "" if m is None else f'<br><small>{move_label(m)}</small>'
+        body.append(f'<tr><td>{e["rank"]}{move}</td><td><a href="/{r["slug"]}/">{k.esc(r["name"])}</a></td><td>{yen_text(e["amount"])}</td><td>{rise}</td><td>{eff}</td></tr>')
     return ('<div class="tablewrap"><table><thead><tr><th>順位</th><th>都道府県</th><th>最低賃金</th><th>前の年度から</th><th>発効日</th></tr></thead>'
             f'<tbody>{"".join(body)}</tbody></table></div>')
 
@@ -77,10 +102,11 @@ def page(d: dict, fy: int, cfg: dict, preview: bool, k) -> str:
 <h1>{k.esc(s['label'])}の最低賃金 47都道府県の一覧({fy}年度)</h1>
 <p class="lead">{sentences(d, fy, s, k)}</p>
 <h2>{k.esc(s['label'])}の都道府県別の最低賃金</h2>
-{table(s, k)}
+{move_sentence(s, fy, k)}
+{table(s, fy, k)}
 <h2>ほかの年度を見る</h2>
 <ul class="link-list">{"".join(nav)}</ul>
-<p class="notice">年度は4月から翌年3月です。順位は同額の都道府県が同じ順位になります。データの取得日: {k.jp_date(d['fetched_date'])}。</p>"""
+<p class="notice">年度は4月から翌年3月です。順位は同額の都道府県が同じ順位になります。順位の下の「上・下」は、前の年度の順位からの変化です。データの取得日: {k.jp_date(d['fetched_date'])}。</p>"""
     return k.finish(k.layout(cfg, preview, path=path(fy), title=f"{title} | {cfg['site_name']}", description=desc, body=body), d)
 
 

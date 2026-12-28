@@ -1125,6 +1125,22 @@ def msg_link(c: dict, occasion: str) -> str:
             f'<p><a class="btn btn-sub" href="/message/{occasion}/">{esc(c["occ"][occasion]["name"])}のメッセージ例文を見る</a></p></section>')
 
 
+def handover_section(c: dict, slug: str, today: date) -> str:
+    """成人の日 only: the day itself and the days counted back from it (the date is giftcal's; days already past are left out)."""
+    day = next_fixed(slug, today) if slug == "coming-of-age" else None
+    if not day:
+        return ""
+    md = lambda x: f'{x.month}月{x.day}日({"月火水木金土日"[x.weekday()]})'  # noqa: E731
+    steps = [(day - timedelta(days=giftcal.LEAD_DAYS), "贈る品を選びはじめる"), (day - timedelta(days=7), "通販で頼むなら、このころまでに注文する"),
+             (day - timedelta(days=1), "前の日に式がある地域では、この日に渡す"), (day, "成人の日")]
+    rows = "".join(f"<tr><td>{md(x)}</td><td>{esc(what)}</td></tr>" for x, what in steps if x >= today)
+    links = "".join(f'<li><a href="/gift/{ct.pair_key(p)}/">{esc(c["rec"][p["recipient"]]["name"])}への成人祝い</a></li>' for p in c["pairs"] if p["occasion"] == slug)
+    return (f'<section style="margin-top:40px" id="handover"><h2><span class="scribble">成人の日から逆算した渡す日</span></h2>'
+            f'<p>{day.year}年の成人の日は{md(day)}です。{countdown(day, today)}。式の日は市区町村で違うので、案内を見てから渡す日を決めます。</p>'
+            f'<div class="tablewrap"><table><thead><tr><th>日にち</th><th>すること</th></tr></thead><tbody>{rows}</tbody></table></div>'
+            + (f'<ul class="link-list">{links}</ul>' if links else "") + "</section>")
+
+
 def occasion_page(d: dict, cfg: dict, preview: bool, o: dict) -> str:
     set_keep(o["name"])
     c = d["c"]
@@ -1138,6 +1154,7 @@ def occasion_page(d: dict, cfg: dict, preview: bool, o: dict) -> str:
 <div class="crumbs-wrap">{crumbs([("トップ", "/"), ("イベント", "/occasion/"), (o["name"], None)])}</div>
 {pr_quiet(cfg)}
 {quick_section(c, o["slug"])}
+{handover_section(c, o["slug"], d.get("today") or date.today())}
 {dataroom.occasion_teaser(d, o["slug"])}
 <section style="margin-top:40px" class="cols">{"" if c.get("etiquette", {}).get(o["slug"]) else f'<div><h2><span class="scribble">贈る時期の目安</span></h2><p>{esc(o["timing"])}</p></div>'}
 <div><h2><span class="scribble">選ぶポイント</span></h2><ol class="panel-grid" style="grid-template-columns:1fr">{"".join(f"<li>{esc(x)}</li>" for x in o["tips"])}</ol></div></section>

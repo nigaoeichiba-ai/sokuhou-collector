@@ -18,7 +18,7 @@ class YearPagesTest(SiteFixture):
         raw = _raw()
         for y in (2002, 2015, 2026):
             page = self.read(f"history/{y}/index.html")
-            rows = re.findall(r"<tr><td>(\d+)</td><td><a href=\"/[^/]+/\">([^<]+)</a></td><td>([\d,.]+)円</td>", page)
+            rows = re.findall(r"<tr><td>(\d+)(?:<br><small>[^<]*</small>)?</td><td><a href=\"/[^/]+/\">([^<]+)</a></td><td>([\d,.]+)円</td>", page)
             self.assertEqual(len(rows), 47)
             by = {p["name"] + {"北海道": "", "東京": "都", "大阪": "府", "京都": "府"}.get(p["name"], "県"): p["history"][str(y)]["amount"] for p in raw["prefectures"]}
             for rank, name, amt in rows:
@@ -35,6 +35,22 @@ class YearPagesTest(SiteFixture):
             self.assertIn(f"{hi:,.0f}円" if hi == int(hi) else f"{hi:,}円", page)
             self.assertIn("/history/", page)
         self.assertEqual(len(titles), len(year_pages.years(self.d)))
+
+    def test_rank_moves_match_the_previous_year(self):
+        for y in (2015, 2026):
+            page = self.read(f"history/{y}/index.html")
+            cells = re.findall(r"<tr><td>\d+<br><small>([^<]+)</small></td><td><a href=\"/[^/]+/\">([^<]+)</a>", page)
+            self.assertEqual(len(cells), 47)
+            by = {r["name"]: r for r in self.d["rows"]}
+            for label, name in cells:
+                m = year_pages.entry(by[name], y - 1)["rank"] - year_pages.entry(by[name], y)["rank"]
+                self.assertEqual(label, year_pages.move_label(m), name)
+
+    def test_no_move_is_claimed_without_an_earlier_year(self):
+        r = {"name": "x", "history": [{"fy": 2002, "rank": 3}]}
+        self.assertIsNone(year_pages.rank_move(r, 2002))
+        self.assertEqual(year_pages.move_label(0), "変わらず")
+        self.assertEqual(year_pages.move_label(-2), "2つ下")
 
     def test_neighbouring_years_link_each_other(self):
         self.assertNotIn('href="/history/2001/"', self.read("history/2002/index.html"))
