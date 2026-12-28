@@ -36,14 +36,16 @@
    "october-towns",
    "half-by-date",
    "winter-months",
-   "spring-autumn"
+   "spring-autumn",
+   "chome-address"
   ],
   "/trend/": [
    "weekly-peak",
    "week-direction",
    "weekly-comovement",
    "spread-vs-volume",
-   "spring-autumn"
+   "spring-autumn",
+   "chome-address"
   ],
   "/live/": [
    "hour-of-day",
@@ -56,7 +58,8 @@
    "busy-days",
    "new-towns",
    "same-place-same-day",
-   "quiet-then-again"
+   "quiet-then-again",
+   "chome-address"
   ],
   "/map/": [
    "latitude-by-month",
