@@ -20,7 +20,7 @@ def notes(d: dict, kind: str, k) -> str:
         common = max(dist, key=lambda v: (dist[v], v))
         lead = (f"<p>{label}の引上げ額が最も大きい5都道府県は、{_list(top, raise_txt, k)}です。最も小さい5都道府県は、{_list(bottom, raise_txt, k)}です。"
                 f"引上げ額は+{min(dist)}円から+{max(dist)}円まで{len(dist)}通りあり、最も多いのは+{common}円の{dist[common]}都道府県です。最大と最小の差は{max(dist) - min(dist)}円です。</p>")
-        use = ("<li>引上げ額の順位は、その年度に何円上がったかの順位です。最低賃金そのものが高いかどうかは、<a href=\"/ranking/high/\">金額のランキング</a>で見ます。</li>"
+        use = ("<li>引上げ額の順位は、その年度に何円上がったかの順位です。最低賃金そのものが高いかどうかは、<a href=\"/ranking/high/\">金額のランキング</a>が参考になります。</li>"
                "<li>引上げ額が大きくても、もともとの額が低ければ、金額の順位は低いままです。</li>"
                "<li>国の目安と比べた表は、<a href=\"/guide/r8/\">令和8年度の最低賃金は目安より何円上がったか</a>にあります。</li>")
     else:
@@ -32,7 +32,7 @@ def notes(d: dict, kind: str, k) -> str:
                 f"最高額と最低額の差は{max(amounts) - min(amounts)}円で、1日8時間・年250日働くと、この時給の差は年に{(max(amounts) - min(amounts)) * 2000:,}円になります。"
                 f"同じ額の都道府県があるのは、{len(set(amounts))}通りの額のうち{ties}通りで、同額は同じ順位にしています。</p>")
         use = ("<li>順位は、47都道府県の額を比べたものです。自分の県の順位が低くても、守る下限は、勤務先の県の額です。</li>"
-               "<li>順位が1つ違っても、額は1円しか違わないことがあります。順位より、額の差を見てください。</li>"
+               "<li>順位が1つ違っても、額は1円しか違わないことがあります。順位より、額の差に注目してください。</li>"
                "<li>年度ごとの順位の動きは、<a href=\"/analysis/ranks/\">順位が上がった県・下がった県</a>にあります。</li>")
     return f"""<h2>ランキングの読み方</h2>
 {lead}

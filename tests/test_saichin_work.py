@@ -156,7 +156,7 @@ class AffiliateBlockTest(SiteFixture):
 
     def test_the_cautions_come_before_the_side_job_link(self):
         page = self.read("guide/wall/index.html")
-        self.assertLess(page.index("扶養内で働くときは、先に、勤め先、健康保険組合、年金事務所で、収入の数え方を確かめてください"), page.index("a8mat=4BEL1J+AJ97FU"))
+        self.assertLess(page.index("扶養内で働くときは、先に、勤め先、健康保険組合、年金事務所で、収入の数え方を確認してください"), page.index("a8mat=4BEL1J+AJ97FU"))
 
     def test_the_privacy_policy_names_the_affiliate_service(self):
         page = self.read("privacy/index.html")

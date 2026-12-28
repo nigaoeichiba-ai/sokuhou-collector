@@ -84,7 +84,7 @@ def gap_page(d: dict, k) -> dict:
 <h2>差の推移</h2>
 {chart}
 <p>差は{k.esc(first['label'])}から{k.esc(widest['label'])}までに{widest['gap'] - first['gap']}円広がり、{k.esc(widest['label'])}から{k.esc(last['label'])}までに{widest['gap'] - last['gap']}円縮まりました。{f"最高額の都道府県は、どの年度も{k.esc(names(g[0]['hi_rows']))}を含みます。" if tokyo_always else ""}</p>
-<h2>比率で見ると</h2>
+<h2>比率の場合</h2>
 <p>最低額を最高額で割った比率は、{k.esc(first['label'])}が{first['ratio']:.1f}%、最も低かった{k.esc(narrowest['label'])}が{narrowest['ratio']:.1f}%、{k.esc(last['label'])}が{last['ratio']:.1f}%です。{k.esc(ratio_sentence)}</p>
 <p>{k.esc(compare)}</p>
 <h2>上位5都道府県と下位5都道府県</h2>
@@ -221,7 +221,7 @@ def ranks_page(d: dict, k) -> dict:
 {_table(["都道府県", k.esc(first_lab), k.esc(last_lab), "変化"], [change_row(x) for x in fallers])}
 <h2>1位は変わったのか</h2>
 <p>{first_text}</p>
-<h2>いちばん低い額に並んだ都道府県</h2>
+<h2>最も低い額に並んだ都道府県</h2>
 <p>最も低い額(同額を含む)になった都道府県は、{n_years}年度で延べ{sum(count_low.values())}回、{len(count_low)}都道府県に上ります。回数が多いのは次の都道府県です。</p>
 {_table(["都道府県", f"最も低い額になった年度の数(全{n_years}年度)"], [[_link(by_name[n]), f"{c}年度"] for n, c in top_low])}
 <p>{k.esc(last_lab)}は、最も低い額の{lo:,}円から{lo + 15:,}円までの間に、{within}都道府県が入っています。額の差が数円でも、順位は数位変わります。</p>
@@ -322,7 +322,7 @@ def dates_page(d: dict, k) -> dict:
 <h2>発効日の内訳</h2>
 <p>{k.esc(last['label'])}は、発効日が10月1日までの都道府県が{last['by_oct1']}、10月2日から31日までが{last['in_oct']}、11月と12月が{last['in_nov_dec']}{later}です。都道府県ごとの日付は、<a href="/calendar/">発効日カレンダー</a>にあります。</p>
 <h2>年度別の一覧</h2>
-<p>その年度に額を引き上げた都道府県だけを数えています。据え置いた都道府県は含みません。</p>
+<p>その年度に額を引き上げた都道府県だけが対象です。据え置いた都道府県は含みません。</p>
 {_table(["年度", "引き上げた都道府県数", "最初に発効", "最後に発効", "最初から最後まで", "発効日が10月1日まで", "10月2〜31日", "11〜12月", "翌年"], rows)}
 <h2>数え方</h2>
 <ul>
@@ -402,7 +402,7 @@ def pref_block(d: dict, r: dict, k) -> str:
     zero = f"引上げ額が0円の年度は{f['raises_zero']}回ありました。" if f["raises_zero"] else "毎年、前の年度より額が上がっています。"
     ms_rows = [[f"{x['t']:,}円", (f"{k.esc(x['labels'][0])}(南部)・{k.esc(x['labels'][1])}(北部)" if x["labels"] else k.esc(x["label"])),
                 f"{x['order']}番目(届いた{x['of']}都道府県のうち)"] for x in f["reached"]]
-    return f"""<h2>{name}の{k.esc(h0['label'])}から{k.esc(h1['label'])}までを数字で見る</h2>
+    return f"""<h2>{name}の{k.esc(h0['label'])}から{k.esc(h1['label'])}までの数字</h2>
 {_table(["項目", k.esc(h0["label"]), k.esc(h1["label"])], rows)}
 {_table(["節目", "届いた年度", "届いた順(同じ年度は同順)"], ms_rows)}
 """
@@ -422,7 +422,7 @@ def region_block(d: dict, rname: str, members: list[dict], k) -> str:
         ["全国加重平均", "-" if a0 is None else yen_text(round(a0)), yen_text(round(avg[f["fy1"]]))],
     ]
     up_rows = [[_link(m), yen_text(m["long"][0]["amount"]), yen_text(m["long"][-1]["amount"]), f"+{yen_text(u)}"] for u, m in ups]
-    return f"""<h2>{k.esc(rname)}の{k.esc(f['label0'])}から{k.esc(f['label1'])}までを数字で見る</h2>
+    return f"""<h2>{k.esc(rname)}の{k.esc(f['label0'])}から{k.esc(f['label1'])}までの数字</h2>
 <p>{k.esc(f['label0'])}から{k.esc(f['label1'])}までに、{k.esc(rname)}で最も上がったのは{k.esc(ups[0][1]['name'])}の+{yen_text(ups[0][0])}、最も上がり方が小さかったのは{k.esc(ups[-1][1]['name'])}の+{yen_text(ups[-1][0])}です。
 地方内の最高額と最低額の差は、{yen_text(hi0 - lo0)}から{yen_text(hi1 - lo1)}になりました。</p>
 {_table(["項目", k.esc(f["label0"]), k.esc(f["label1"])], rows)}

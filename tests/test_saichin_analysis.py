@@ -220,8 +220,8 @@ class NumbersBlockTest(SiteFixture):
         for short, amts in every.items():
             r = next(x for x in self.d["rows"] if x["short"] == short)
             page = self.read(f"{r['slug']}/index.html")
-            self.assertIn(f"{r['name']}の昭和52年度から令和8年度までを数字で見る</h2>", page, short)
-            rows = {x[0]: x for x in rows_of(page, "を数字で見る</h2>")[1:]}
+            self.assertIn(f"{r['name']}の昭和52年度から令和8年度までの数字</h2>", page, short)
+            rows = {x[0]: x for x in rows_of(page, "の数字</h2>")[1:]}
             self.assertEqual(rows["最低賃金"][1:], [money(amts[1977]), money(amts[2026])], short)
             self.assertEqual(rows["最高額の都道府県との差"][1:], ["最高額" if amts[1977] == hi0 else f"{money(hi0 - amts[1977])}低い",
                                                        "最高額" if amts[2026] == hi1 else f"{money(hi1 - amts[2026])}低い"], short)
@@ -241,8 +241,8 @@ class NumbersBlockTest(SiteFixture):
         old = history_old.load()
         for slug, rname, shorts in build.REGIONS:
             page = self.read(f"area/{slug}/index.html")
-            self.assertIn(f"{rname}の昭和52年度から令和8年度までを数字で見る</h2>", page, slug)
-            rows = {x[0]: x for x in rows_of(page, "を数字で見る</h2>")[1:]}
+            self.assertIn(f"{rname}の昭和52年度から令和8年度までの数字</h2>", page, slug)
+            rows = {x[0]: x for x in rows_of(page, "の数字</h2>")[1:]}
             first, last = [series_1977(raw, old, s)[1977] for s in shorts], [series_1977(raw, old, s)[2026] for s in shorts]
             self.assertEqual(rows["最も低い額"][1:], [money(min(first)), money(min(last))], slug)
             self.assertEqual(rows["最も高い額"][1:], [money(max(first)), money(max(last))], slug)

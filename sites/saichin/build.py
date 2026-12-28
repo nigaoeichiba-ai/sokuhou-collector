@@ -61,6 +61,7 @@ HTACCESS = (
     "RewriteEngine on\n"
     "RewriteCond %{HTTPS} !on\n"
     "RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]\n"
+    "ErrorDocument 404 /404.html\n"   # an unknown URL answers with the site's own page (links home), not the server's
 )
 
 
@@ -485,7 +486,7 @@ def index_page(d: dict, cfg: dict, preview: bool) -> str:
 </section>
 
 <section>
-<h2>表で見る・並べ替える</h2>
+<h2>表の表示と並べ替え</h2>
 <div class="controls js-only" hidden>
 <input id="q" type="search" placeholder="都道府県で絞り込み" aria-label="都道府県で絞り込み">
 <select id="status" aria-label="状態"><option value="">すべて</option><option value="done">発効済み</option><option value="soon">これから発効</option></select>
@@ -812,7 +813,7 @@ def check_page(d: dict, cfg: dict, preview: bool) -> str:
     )
     body = f"""{crumbs([("全国", "/"), ("差額チェッカー", None)])}
 <h1>最低賃金の差額チェッカー</h1>
-{work_pages.PR_TOP}<p class="lead">時給・日給・月給から、最低賃金を下回っていないかを確かめます。下回っているときは、1か月・1年でいくら足りないかを計算します。手当の除外も、新しい額への改定(発効日)も反映します。</p>
+{work_pages.PR_TOP}<p class="lead">時給・日給・月給から、最低賃金を下回っていないかを確認します。下回っているときは、1か月・1年でいくら足りないかを計算します。手当の除外も、新しい額への改定(発効日)も反映します。</p>
 <form id="chk-form" class="box js-only" hidden onsubmit="return false">
 <div class="form-grid"><label>勤務地の都道府県<select id="chk-pref" aria-label="勤務地の都道府県"></select></label></div>
 <fieldset><legend>賃金の形</legend>
@@ -840,7 +841,7 @@ def check_page(d: dict, cfg: dict, preview: bool) -> str:
 <li>勤務地の都道府県と、賃金の形(時給・日給・月給)を選びます。</li>
 <li>給与明細の金額、1日の所定労働時間、年間の所定労働日数を入れます。</li>
 <li>月給・日給の場合は、<a href="/guide/excluded/">最低賃金の対象にならない手当</a>(通勤手当、残業代など)があれば、それぞれの欄に入れます。対象にならない分は、計算から除かれます。</li>
-<li>結果の表で、最低賃金との差と、足りない場合の月額・年額を確かめます。改定前の額と改定後の額(発効日以降)が並んで表示されます。</li>
+<li>結果の表で、最低賃金との差と、足りない場合の月額・年額を確認します。改定前の額と改定後の額(発効日以降)が並んで表示されます。</li>
 </ol>
 
 <h2>計算の考え方</h2>
@@ -950,7 +951,7 @@ def cite_page(d: dict, cfg: dict, preview: bool) -> str:
     example_short = f"出典:{cfg['site_name']}({base}/)。厚生労働省の公表資料を加工して作成。"
     body = f"""{crumbs([("全国", "/"), ("引用のしかた", None)])}
 <h1>このサイトの数字の出どころと、引用のしかた</h1>
-<p class="lead">{name}の数字は、すべて厚生労働省の公表資料にもとづいています。出どころ、このサイトで計算している数字、記事やブログなどで使うときの書き方は、下に書きました。</p>
+<p class="lead">{name}の数字は、すべて厚生労働省の公表資料にもとづいています。出どころ、このサイトで計算している数字、記事やブログなどで使うときの書き方は、下のとおりです。</p>
 <h2>数字の出どころ</h2>
 <ul>
 <li>各都道府県の最低賃金と発効日、全国加重平均: 厚生労働省「地域別最低賃金の全国一覧」の、「平成14年度から令和8年度までの地域別最低賃金改定状況」(Excel)。</li>
