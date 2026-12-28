@@ -52,6 +52,8 @@ ENT = {"rakuten": ("楽天市場", "楽", "mall"), "amazon": ("Amazon", "A", "ma
 ENT.update({"apple": ("Apple", "A", "brand"), "bookoff": ("ブックオフ", "ブ", "store"), "snowpeak": ("スノーピーク", "ス", "brand"), "midtown": ("東京ミッドタウン", "東", "store"), "olympic": ("Olympic", "O", "store"),
             "docomo": ("ドコモオンラインショップ", "ド", "ec"), "switchbot": ("SwitchBot", "S", "brand"), "muji": ("無印良品", "無", "brand"), "ecoflow": ("EcoFlow", "E", "brand"), "bluetti": ("BLUETTI", "B", "brand"), "hamster": ("ハムスター", "ハ", "brand"),
             "hattendo": ("八天堂", "八", "ec"), "ohsho": ("大阪王将", "王", "ec"), "attenir": ("アテニア", "ア", "brand"), "gundambase": ("ガンダムベース", "ガ", "store"), "scramble": ("渋谷スクランブルスクエア", "渋", "store"), "laforet": ("ラフォーレ原宿", "ラ", "store"), "plst": ("PLST", "P", "brand"), "jackery": ("Jackery", "J", "brand"), "ymobile": ("ワイモバイル", "Y", "ec"), "aeonmall": ("イオンモール", "イ", "store")})
+ENT.update({"sukiya": ("すき家", "す", "store"), "zojirushi": ("象印ダイレクト", "象", "brand"), "vaio": ("VAIOストア", "V", "brand"), "pcseven": ("パソコンショップSEVEN", "S", "brand"), "nishikawa": ("西川ストア", "西", "brand"),
+            "wego": ("WEGO", "W", "brand"), "airtrip": ("エアトリ", "ア", "web"), "knt": ("近畿日本ツーリスト", "近", "web"), "ikyu": ("一休.com", "一", "web")})
 AFF.ENT_NAME.update({k: v[0] for k, v in ENT.items()})
 MALL_OF = {"楽天": "rakuten", "Amazon": "amazon", "Yahoo!ショッピング": "yahoo"}
 MALL_PAGE = {"rakuten": "/rakuten/", "amazon": "/amazon/sale-calendar/", "yahoo": "/yahoo/"}
@@ -900,7 +902,7 @@ EXTRA_CONFIRMED += [
 EXTRA_CONFIRMED += [
     C("c-apple-hatsuuri-2027", "apple", "Appleの初売り2027", "2027-01-02", "2027-01-05", _span("2027-01-02", "2027-01-05"), "", src=SRC_PAGE, checked="2026-12-27"),
     C("c-rakuten-shinshun-pointup-2027", "rakuten", "楽天市場 新春ポイントアップ祭 2027", "2027-01-01", "2027-01-03", _span("2027-01-01", "2027-01-03", "00:00", "23:59"), "", src=SRC_PAGE, checked="2026-12-27"),
-    C("c-rfashion-thesale-2027", "rakuten", "Rakuten Fashion THE SALE(開始日)", "2027-01-01", "2027-01-01", f"{jpd('2027-01-01', True)}0時から(終了日は確認していません)", "", src=SRC_PAGE, checked="2026-12-27"),
+    C("c-rfashion-thesale-2027", "rakuten", "Rakuten Fashion THE SALE", "2027-01-01", "2027-01-29", _span("2027-01-01", "2027-01-29", "00:00", "01:59"), "", src=SRC_PAGE, checked="2026-12-28"),
     C("y-zozo-matsuri-0124", "zozo", "本気のZOZO祭(Yahoo!ショッピングのZOZOTOWN店・1月24日)", "2027-01-24", "2027-01-24", jpd("2027-01-24", True), "", src=_YG, checked="2026-12-27"),
     C("y-zozo-matsuri-0129", "zozo", "本気のZOZO祭(Yahoo!ショッピングのZOZOTOWN店・1月29日から)", "2027-01-29", "2027-01-31", _span("2027-01-29", "2027-01-31", "00:00", "23:59"), "", src=_YG, checked="2026-12-27"),
     C("c-his-hatsuyume-2027", "his", "HIS 初夢フェア", "2026-12-18", "2027-02-08", _span("2026-12-18", "2027-02-08"), "", src=SRC_OFFICIAL, checked="2026-12-27"),
@@ -926,6 +928,23 @@ EXTRA_CONFIRMED += [
     C("c-dospara-memory-0108", "dospara", "ドスパラ メモリ32GBへのアップグレード半額(終了日)", "2027-01-08", "2027-01-08", f"{jpd('2027-01-08', True)}の10時59分まで(開始日は確認していません)", "", src=SRC_PAGE, checked="2026-12-27"),
     C("c-yoshinoya-otoshidama-2027", "yoshinoya", "吉野家 お年玉クーポン(公式アプリ)", "2026-12-28", "2027-01-08", _span("2026-12-28", "2027-01-08", "15:00", "24:00"), "", src=SRC_PAGE, checked="2026-12-27"),
     C("x-rhat-2027", "rakuten", "Rakuten初売り 2027", "2027-01-01", "2027-01-15", _span("2027-01-01", "2027-01-15", "00:00", "09:59"), "/rakuten/hatsuuri/", src=SRC_PAGE, checked="2026-12-27"),
+]
+
+# 2026-12-28: 年末年始と初売りの追加(公式ページ、または2件の報道)
+EXTRA_CONFIRMED += [
+    C("c-sukiya-smilebox-2027", "sukiya", "すき家の福袋 SMILE BOX 2027(開始日)", "2026-12-28", "2026-12-28", f"{jpd('2026-12-28', True)}11時から(なくなり次第終了)", "", src=SRC_PAGE, checked="2026-12-28", note="すき家の福袋「SMILE BOX 2027」は12月28日11時から一部を除く店舗で販売され、公式通販でも取り扱いがあり、数量限定で1人2個まで購入できます。"),
+    C("c-zojirushi-hatsuuri-2027", "zojirushi", "象印ダイレクト 新春初売りセール", "2026-12-25", "2027-01-05", _span("2026-12-25", "2027-01-05", "10:00", "13:59"), "", src=SRC_PAGE, checked="2026-12-28", note="象印ダイレクトの新春初売りセールでは、会員向け価格で購入するにはログインが必要で、一部商品は対象外です。"),
+    C("c-owndays-fukubukuro-2027", "owndays", "OWNDAYS 福袋2027", "2026-11-02", "2027-01-05", _span("2026-11-02", "2027-01-05"), "", src=SRC_PAGE, checked="2026-12-28", note="OWNDAYSの福袋2027は通販では11月2日から、店舗では12月28日から1月5日までの販売で、数量限定で1人2点まで購入でき、付属の券は1月6日から3月31日まで使えます。"),
+    C("c-abcmart-newyear-2027", "abcmart", "ABC-MART 通販の年末年始クーポン", "2026-12-26", "2027-01-05", _span("2026-12-26", "2027-01-05", "10:00", "09:59"), "", src=SRC_PAGE, checked="2026-12-28", note="ABC-MARTの通販の年末年始セールでは、12月26日10時から1月5日9時59分まで通販限定クーポンを利用できます。"),
+    C("c-tsukumo-nenmatsu-2612", "tsukumo", "ツクモネットショップ 年末年始大感謝セール", "2026-12-25", "2027-01-04", _span("2026-12-25", "2027-01-04", "18:00", "16:00"), "", src=SRC_PAGE, checked="2026-12-28", note="ツクモの通販の年末年始大感謝セールでは、数量限定商品や日替わり商品があり、セール内容が変わることがあります。"),
+    C("c-vaio-nenmatsu-2612", "vaio", "VAIOストア 年末年始キャンペーン", "2026-12-01", "2027-01-28", _span("2026-12-01", "2027-01-28", "10:00", "09:59"), "", src=SRC_PAGE, checked="2026-12-28", note="VAIOの直販サイトの年末年始キャンペーンでは、対象機種が値引きされ、同じ期間に長期保証の企画も実施されます。"),
+    C("c-pcseven-nenmatsu-2612", "pcseven", "パソコンショップSEVEN 年末年始セール", "2026-12-26", "2027-01-12", _span("2026-12-26", "2027-01-12", "00:00", "23:59"), "", src=PRESS2, checked="2026-12-28", note="パソコンショップSEVENの年末年始セールでは、BTOパソコンなどが対象です。"),
+    C("c-nishikawa-25off-0106", "nishikawa", "西川ストア公式本店 値引き企画(終了日)", "2027-01-06", "2027-01-06", f"{jpd('2027-01-06', True)}の11時59分まで(開始日は確認していません)", "", src=SRC_PAGE, checked="2026-12-28", note="西川ストア公式本店のセールでは、ネット限定と表示された商品が最大25％割引になります。"),
+    C("c-wego-newyear-2027", "wego", "WEGO NEW YEAR SALE", "2027-01-01", "2027-01-11", _span("2027-01-01", "2027-01-11"), "", src=SRC_PAGE, checked="2026-12-28", note="WEGOの新春セールは店舗と通販で開催され、実施期間や対象店舗は企画によって異なります。"),
+    C("c-airtrip-shinshun-2027", "airtrip", "エアトリ 超新春セール2027", "2026-12-21", "2027-02-04", _span("2026-12-21", "2027-02-04", "12:00", "14:59"), "", src=SRC_PAGE, checked="2026-12-28", note="エアトリの超新春セール2027では、クーポンの内容は時期によって異なり、配布数に上限があり、国内旅行の第1弾は1月6日14時59分までです。"),
+    C("c-jalan-specialweek-2701", "jalan", "じゃらんスペシャルウィーク(予約期間)", "2027-01-04", "2027-01-17", _span("2027-01-04", "2027-01-17", "10:00", "23:59"), "", src=SRC_PAGE, checked="2026-12-28", note="じゃらんのスペシャルウィークでは、12月25日から1月3日までにエントリーし、1月4日から1月17日までに対象プランを予約すると、1月5日以降の宿泊で2月28日チェックアウト分までが対象となり、抽選などのポイント企画も実施されます。"),
+    C("c-knt-otoshidama-2027", "knt", "近畿日本ツーリスト 新春お年玉キャンペーン2027", "2026-12-11", "2027-01-31", _span("2026-12-11", "2027-01-31"), "", src=SRC_PAGE, checked="2026-12-28", note="近畿日本ツーリストの新春お年玉キャンペーン2027では、公式サイトで国内旅行を予約する際にクーポンを利用できます。"),
+    C("c-ikyu-day-2612", "ikyu", "一休.com 一休の日セール", "2026-12-01", "2027-01-01", _span("2026-12-01", "2027-01-01", "12:00", "12:00"), "", src=SRC_PAGE, checked="2026-12-28", note="一休の日セールでは、時期によって対象の宿が変わります。"),
 ]
 
 
