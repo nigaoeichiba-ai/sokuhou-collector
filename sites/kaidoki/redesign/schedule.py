@@ -54,6 +54,8 @@ ENT.update({"apple": ("Apple", "A", "brand"), "bookoff": ("ブックオフ", "�
             "hattendo": ("八天堂", "八", "ec"), "ohsho": ("大阪王将", "王", "ec"), "attenir": ("アテニア", "ア", "brand"), "gundambase": ("ガンダムベース", "ガ", "store"), "scramble": ("渋谷スクランブルスクエア", "渋", "store"), "laforet": ("ラフォーレ原宿", "ラ", "store"), "plst": ("PLST", "P", "brand"), "jackery": ("Jackery", "J", "brand"), "ymobile": ("ワイモバイル", "Y", "ec"), "aeonmall": ("イオンモール", "イ", "store")})
 ENT.update({"sukiya": ("すき家", "す", "store"), "zojirushi": ("象印ダイレクト", "象", "brand"), "vaio": ("VAIOストア", "V", "brand"), "pcseven": ("パソコンショップSEVEN", "S", "brand"), "nishikawa": ("西川ストア", "西", "brand"),
             "wego": ("WEGO", "W", "brand"), "airtrip": ("エアトリ", "ア", "web"), "knt": ("近畿日本ツーリスト", "近", "web"), "ikyu": ("一休.com", "一", "web")})
+ENT.update({"daimaru": ("大丸・松坂屋", "丸", "store"), "sogo": ("そごう・西武", "西", "store"), "hankyu": ("阪急・阪神百貨店", "阪", "store"), "marui": ("マルイ・モディ", "丸", "store"), "lazona": ("ラゾーナ川崎プラザ", "ラ", "store"),
+            "cocoon": ("コクーンシティ", "コ", "store"), "odaiba": ("お台場の商業施設", "台", "store"), "terracemall": ("テラスモール湘南", "テ", "store"), "lumine": ("ルミネ・ニュウマン", "ル", "store"), "kfc": ("ケンタッキーフライドチキン", "ケ", "store"), "thirtyone": ("サーティワン", "サ", "store")})
 AFF.ENT_NAME.update({k: v[0] for k, v in ENT.items()})
 MALL_OF = {"楽天": "rakuten", "Amazon": "amazon", "Yahoo!ショッピング": "yahoo"}
 MALL_PAGE = {"rakuten": "/rakuten/", "amazon": "/amazon/sale-calendar/", "yahoo": "/yahoo/"}
@@ -945,6 +947,28 @@ EXTRA_CONFIRMED += [
     C("c-jalan-specialweek-2701", "jalan", "じゃらんスペシャルウィーク(予約期間)", "2027-01-04", "2027-01-17", _span("2027-01-04", "2027-01-17", "10:00", "23:59"), "", src=SRC_PAGE, checked="2026-12-28", note="じゃらんのスペシャルウィークでは、12月25日から1月3日までにエントリーし、1月4日から1月17日までに対象プランを予約すると、1月5日以降の宿泊で2月28日チェックアウト分までが対象となります。抽選などのポイント企画も実施されます。"),
     C("c-knt-otoshidama-2027", "knt", "近畿日本ツーリスト 新春お年玉キャンペーン2027", "2026-12-11", "2027-01-31", _span("2026-12-11", "2027-01-31"), "", src=SRC_PAGE, checked="2026-12-28", note="近畿日本ツーリストの新春お年玉キャンペーン2027では、公式サイトで国内旅行を予約する際にクーポンを利用できます。"),
     C("c-ikyu-day-2612", "ikyu", "一休.com 一休の日セール", "2026-12-01", "2027-01-01", _span("2026-12-01", "2027-01-01", "12:00", "12:00"), "", src=SRC_PAGE, checked="2026-12-28", note="一休の日セールでは、時期によって対象の宿が変わります。"),
+]
+
+# 2026-12-29: 初売りと年末年始の追加(2件の独立した情報が一致したもの、または公式ページ)
+EXTRA_CONFIRMED += [
+    C("c-rakuten-newyear-tokushu-2027", "rakuten", "楽天市場 初売り・福袋特集2027", "2026-12-26", "2027-01-15", _span("2026-12-26", "2027-01-15", "10:00", "09:59"), "/rakuten/hatsuuri/", src=SRC_PAGE, checked="2026-12-29"),
+    C("c-yamada-apple-nenmatsu-2612", "yamada", "ヤマダウェブコム Apple 年末年始セール(終了日)", "2027-01-05", "2027-01-05", f"{jpd('2027-01-05', True)}まで(開始日は確認していません)", "", src=SRC_PAGE, checked="2026-12-29"),
+    C("c-yodobashi-hatsuuri-2027", "yodobashi", "ヨドバシカメラの初売り(開始日・店舗)", "2027-01-01", "2027-01-01", f"{jpd('2027-01-01', True)}8時から(一部の店舗は時刻が違います)", "", src=PRESS2, checked="2026-12-29"),
+    C("c-ksdenki-hatsuuri-2027", "ksdenki", "ケーズデンキの初売り(開始日・店舗)", "2027-01-02", "2027-01-02", f"{jpd('2027-01-02', True)}から(一部の店舗は違います)", "", src=PRESS2, checked="2026-12-29"),
+    C("c-mistore-hatsuuri-2027", "mistore", "日本橋三越本店・伊勢丹新宿店の初売り(開始日)", "2027-01-02", "2027-01-02", f"{jpd('2027-01-02', True)}10時から", "", src=PRESS2, checked="2026-12-29"),
+    C("c-takashimaya-hatsuuri-2027", "takashimaya", "新宿高島屋の初売り(開始日)", "2027-01-03", "2027-01-03", f"{jpd('2027-01-03', True)}9時30分から", "", src=PRESS2, checked="2026-12-29"),
+    C("c-daimaru-hatsuuri-2027", "daimaru", "大丸・松坂屋の初売り(開始日)", "2027-01-03", "2027-01-03", f"{jpd('2027-01-03', True)}から", "", src=PRESS2, checked="2026-12-29"),
+    C("c-sogo-seibu-hatsuuri-2027", "sogo", "そごう・西武の初売り(開始日)", "2027-01-02", "2027-01-02", f"{jpd('2027-01-02', True)}から", "", src=PRESS2, checked="2026-12-29"),
+    C("c-hankyu-hatsuuri-2027", "hankyu", "阪急うめだ本店・阪神梅田本店の初売り(開始日)", "2027-01-03", "2027-01-03", f"{jpd('2027-01-03', True)}から", "", src=PRESS2, checked="2026-12-29"),
+    C("c-hakatahankyu-clearance-2027", "hankyu", "博多阪急 冬のクリアランス", "2027-01-02", "2027-01-12", _span("2027-01-02", "2027-01-12"), "", src=PRESS2, checked="2026-12-29"),
+    C("c-marui-hatsuuri-2027", "marui", "マルイ・モディの初売り(開始日・多くの店舗)", "2027-01-04", "2027-01-04", f"{jpd('2027-01-04', True)}から(一部の店舗は先に始まります)", "", src=PRESS2, checked="2026-12-29"),
+    C("c-lazona-bargain-2027", "lazona", "ラゾーナ川崎プラザ 冬のバーゲン", "2026-12-26", "2027-01-31", _span("2026-12-26", "2027-01-31"), "", src=PRESS2, checked="2026-12-29"),
+    C("c-cocooncity-bargain-2027", "cocoon", "コクーンシティ 冬のバーゲン", "2026-12-26", "2027-01-11", _span("2026-12-26", "2027-01-11"), "", src=PRESS2, checked="2026-12-29"),
+    C("c-odaiba-bargain-2027", "odaiba", "お台場の冬の合同バーゲン(お台場ーゲン)", "2026-12-26", "2027-01-11", _span("2026-12-26", "2027-01-11"), "", src=PRESS2, checked="2026-12-29"),
+    C("c-terracemall-wintersale-2027", "terracemall", "テラスモール湘南 WINTERセール2027", "2027-01-01", "2027-01-31", _span("2027-01-01", "2027-01-31"), "", src=PRESS2, checked="2026-12-29"),
+    C("c-lumine-sale-2027", "lumine", "ルミネ・ニュウマンのセール(開始日)", "2027-01-02", "2027-01-02", f"{jpd('2027-01-02', True)}から", "", src=PRESS2, checked="2026-12-29"),
+    C("c-kfc-fukubukuro-2027", "kfc", "ケンタッキーの福袋の一般販売(開始日)", "2027-01-01", "2027-01-01", f"{jpd('2027-01-01', True)}から(数量限定)", "", src=PRESS2, checked="2026-12-29"),
+    C("c-thirtyone-fukubukuro-2027", "thirtyone", "サーティワンの福袋の店舗販売(開始日)", "2027-01-01", "2027-01-01", f"{jpd('2027-01-01', True)}から", "", src=PRESS2, checked="2026-12-29"),
 ]
 
 

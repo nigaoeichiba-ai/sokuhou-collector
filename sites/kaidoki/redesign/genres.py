@@ -8,9 +8,9 @@ from __future__ import annotations
 # genre id -> (page path, the shops of schedule.ENT that sell in it, the word of the Amazon search link on the page, the page's own title and description)
 GENRES: dict[str, dict] = {
     "electronics": {"path": "/kaden/", "brands": ("xiaomi", "yamada", "sonystore", "google", "asus", "lg", "sharp", "panasonic", "nec", "lenovo", "dyson", "kojima", "canon", "nikon", "fujifilm", "omsystem", "dospara", "mouse", "hp", "anker", "ksdenki", "au", "microsoft", "samsung", "fmv", "tfal", "dji", "balmuda", "jbl", "minisforum", "xprice", "kuvings"), "amazon": "家電", "crumb": "家電・デジタル"},
-    "food": {"path": "/food/", "brands": ("kaldi", "greenbeans", "seven", "famima", "dennys", "kayanoya", "yoshinoya", "gindako"), "amazon": "食品", "crumb": "食品・飲料"},
+    "food": {"path": "/food/", "brands": ("kaldi", "greenbeans", "seven", "famima", "dennys", "kayanoya", "yoshinoya", "gindako", "kfc", "thirtyone"), "amazon": "食品", "crumb": "食品・飲料"},
     "daily": {"path": "/daily/", "brands": ("loft", "anamall", "kao", "welcia", "tsuruha", "akachan", "apita", "lion"), "amazon": "日用品", "crumb": "日用品"},
-    "fashion": {"path": "/fashion/", "brands": ("puma", "buyma", "uniqlo", "zozo", "gap", "zoff", "jins", "owndays", "mistore", "takashimaya", "mitsuioutlet", "lalaport", "premiumoutlets", "abcmart", "newyorker", "levis", "wacoal", "takaq"), "amazon": "ファッション", "crumb": "ファッション"},
+    "fashion": {"path": "/fashion/", "brands": ("puma", "buyma", "uniqlo", "zozo", "gap", "zoff", "jins", "owndays", "mistore", "takashimaya", "mitsuioutlet", "lalaport", "premiumoutlets", "abcmart", "newyorker", "levis", "wacoal", "takaq", "daimaru", "sogo", "hankyu", "marui", "lazona", "cocoon", "odaiba", "terracemall", "lumine"), "amazon": "ファッション", "crumb": "ファッション"},
     "beauty": {"path": "/beauty/", "brands": ("refa", "depaco", "qoo10", "dhc", "orbis", "shiseido", "atcosme", "decencia"), "amazon": "美容", "crumb": "美容・健康"},
     "home": {"path": "/home/", "brands": ("nitori", "yogibo", "lowya", "iittala", "global"), "amazon": "インテリア", "crumb": "家具・暮らし"},
     "hobby": {"path": "/hobby/", "brands": ("pokecen", "playstation", "toysrus", "squareenix", "capcom", "sega", "bandainamco", "nintendo", "kinokuniya", "broccoli", "pikii"), "amazon": "スポーツ アウトドア", "crumb": "趣味・レジャー"},
