@@ -23,6 +23,7 @@ import {loadChugaku,chugakuMain,hubMain as chugakuHub,homeSection as chugakuHome
 import {fillSchoolDates} from './school-dates.mjs';
 import {loadKoukou,koukouMain,hubMain as koukouHub,homeSection as koukouHome,HUB as KHUB} from './koukou-pages.mjs';
 import {listedEdition} from '../dist/current-round.js';
+import {gitDates,pageDates} from './content-dates.mjs';
 
 const run=promisify(execFile);
 const root=new URL('../',import.meta.url),rootDir=fileURLToPath(root);
@@ -30,7 +31,7 @@ export const origin='https://shiken-nittei.com';
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function listFiles(dir,prefix=''){const files=[];for(const entry of await readdir(dir,{withFileTypes:true})){const rel=prefix+entry.name;if(entry.isDirectory())files.push(...await listFiles(path.join(dir,entry.name),rel+'/'));else files.push(rel);}return files.sort();}
-async function sourceRevision(){const files={};for(const f of await listFiles(path.join(rootDir,'dist')))files['dist/'+f]=sha(await readFile(path.join(rootDir,'dist',f)));for(const f of await listFiles(path.join(rootDir,'legacy')))files['legacy/'+f]=sha(await readFile(path.join(rootDir,'legacy',f)));for(const f of await listFiles(path.join(rootDir,'shikaku')).catch(()=>[]))files['shikaku/'+f]=sha(await readFile(path.join(rootDir,'shikaku',f)));for(const f of await listFiles(path.join(rootDir,'chugaku')).catch(()=>[]))files['chugaku/'+f]=sha(await readFile(path.join(rootDir,'chugaku',f)));for(const f of await listFiles(path.join(rootDir,'koukou')).catch(()=>[]))files['koukou/'+f]=sha(await readFile(path.join(rootDir,'koukou',f)));for(const f of ['scripts/shikaku-pages.mjs','scripts/chugaku-pages.mjs','scripts/koukou-pages.mjs','scripts/build-site.mjs','scripts/render-pages.mjs','scripts/legacy-pages.mjs','scripts/tsuikensa.mjs','scripts/school-dates.mjs','scripts/apache-config.mjs','package-lock.json'])files[f]=sha(await readFile(path.join(rootDir,f)));return digest(files);}
+async function sourceRevision(){const files={};for(const f of await listFiles(path.join(rootDir,'dist')))files['dist/'+f]=sha(await readFile(path.join(rootDir,'dist',f)));for(const f of await listFiles(path.join(rootDir,'legacy')))files['legacy/'+f]=sha(await readFile(path.join(rootDir,'legacy',f)));for(const f of await listFiles(path.join(rootDir,'shikaku')).catch(()=>[]))files['shikaku/'+f]=sha(await readFile(path.join(rootDir,'shikaku',f)));for(const f of await listFiles(path.join(rootDir,'chugaku')).catch(()=>[]))files['chugaku/'+f]=sha(await readFile(path.join(rootDir,'chugaku',f)));for(const f of await listFiles(path.join(rootDir,'koukou')).catch(()=>[]))files['koukou/'+f]=sha(await readFile(path.join(rootDir,'koukou',f)));for(const f of ['scripts/shikaku-pages.mjs','scripts/chugaku-pages.mjs','scripts/koukou-pages.mjs','scripts/build-site.mjs','scripts/render-pages.mjs','scripts/legacy-pages.mjs','scripts/tsuikensa.mjs','scripts/school-dates.mjs','scripts/apache-config.mjs','scripts/content-dates.mjs','package-lock.json'])files[f]=sha(await readFile(path.join(rootDir,f)));return digest(files);}
 
 // exam id -> the newest 4 indexable articles whose "ids:" related list names it
 export function articlesByExam(legacy,pageConfig){
@@ -95,6 +96,7 @@ export async function buildSite(out){
  // ---- every page: title, description, robots, canonical, social tags, structured data ----------------------------------------
  const sitemap=[];const checked=Object.fromEntries(registry.exams.map(e=>[e.id,registry.meta[e.id].checkedAt]));
  const titles=new Set();
+ const dates=pageDates({legacy,chugaku,koukou,shikaku},await gitDates(rootDir),today);
  for(const p of pages){
   const {document}=parseHTML(p.html);
   const title=p.title.includes(SITE_NAME)?p.title:p.title+'｜'+SITE_NAME;
@@ -106,7 +108,7 @@ export async function buildSite(out){
   const crumbs=crumbsOf[p.pathname]||autoCrumbs(p.pathname,registry,document);
   const ld=[{'@context':'https://schema.org','@type':'WebPage',url:canonical,name:title,description:p.description,inLanguage:'ja',isPartOf:{'@type':'WebSite',name:SITE_NAME,url:origin+'/'}}];
   if(crumbs&&crumbs.length>1)ld.push({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:crumbs.map((c,i)=>({'@type':'ListItem',position:i+1,name:c.name,item:origin+c.url}))});
-  if((p.kind==='article'||p.kind==='analysis')&&p.h1)ld.push({'@context':'https://schema.org','@type':'Article',headline:p.h1,description:p.description,mainEntityOfPage:canonical,inLanguage:'ja',...(p.published?{datePublished:p.published}:{}),dateModified:p.modified||today,author:{'@type':'Organization',name:SITE_NAME},publisher:{'@type':'Organization',name:SITE_NAME}});
+  if((p.kind==='article'||p.kind==='analysis')&&p.h1)ld.push({'@context':'https://schema.org','@type':'Article',headline:p.h1,description:p.description,mainEntityOfPage:canonical,inLanguage:'ja',...(p.published?{datePublished:p.published}:{}),dateModified:dates[p.pathname]||p.modified||p.published||today,author:{'@type':'Organization',name:SITE_NAME},publisher:{'@type':'Organization',name:SITE_NAME}});
   const qa=[...document.querySelectorAll('.faq-static details, .ed-faq details')].map(d=>[d.querySelector('summary')?.textContent.trim(),d.querySelector('p')?.textContent.trim()]).filter(([q,a])=>q&&a);
   if(qa.length>=2)ld.push({'@context':'https://schema.org','@type':'FAQPage',mainEntity:qa.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))});
   document.head.insertAdjacentHTML('beforeend',`<link rel="canonical" href="${canonical}"><meta property="og:type" content="website"><meta property="og:site_name" content="${SITE_NAME}"><meta property="og:locale" content="ja_JP"><meta property="og:url" content="${canonical}"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(p.description)}"><meta property="og:image" content="${origin+prefix}/assets/hero-wide-v2.webp"><meta name="twitter:card" content="summary_large_image">${ld.map(x=>`<script type="application/ld+json">${JSON.stringify(x).replaceAll('<','\\u003c')}</script>`).join('')}`);
@@ -124,7 +126,7 @@ export async function buildSite(out){
   if(Object.keys(shells).length){const script=document.createElement('script');script.type='application/json';script.id='page-shells';script.textContent=JSON.stringify(shells).replaceAll('<','\\u003c');document.body.appendChild(script);}
   const file=path.join(out,p.pathname.endsWith('.html')?p.pathname.slice(1):path.join(p.pathname.slice(1),'index.html'));
   await mkdir(path.dirname(file),{recursive:true});await writeFile(file,document.toString());
-  if(!p.noindex){const exam=p.pathname.startsWith('/exams/')?p.pathname.split('/')[2]:null;sitemap.push([canonical,exam&&checked[exam]?checked[exam]:today]);}
+  if(!p.noindex){const exam=p.pathname.startsWith('/exams/')?p.pathname.split('/')[2]:null;sitemap.push([canonical,exam&&checked[exam]?checked[exam]:dates[p.pathname]||'']);}
   titles.add(title);
  }
  // ---- assets: one folder per version of the browser files (cached for a year) -------------------------------------------------
@@ -135,7 +137,7 @@ export async function buildSite(out){
  await writeFile(path.join(out,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
  await writeFile(path.join(out,'.htaccess'),apacheConfig());
  sitemap.sort((a,b)=>(a[0]==origin+'/'?-1:b[0]==origin+'/'?1:a[0].localeCompare(b[0])));
- await writeFile(path.join(out,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map(([loc,mod])=>`<url><loc>${loc}</loc><lastmod>${mod}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+ await writeFile(path.join(out,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map(([loc,mod])=>`<url><loc>${loc}</loc>${mod?`<lastmod>${mod}</lastmod>`:''}</url>`).join('\n')}\n</urlset>\n`);
  const nf=parseHTML(shell.toString()).document;
  nf.querySelector('main').innerHTML=`<article class="exam-detail legacy-page" data-theme="cream"><header class="ed-hero"><div><h1 id="legacy-title">お探しのページが見つかりませんでした</h1><p class="ed-intro">アドレスが変わったか、入力に誤りがあるようです。試験の名前から、もう一度探してみてください。</p><p><a class="text-link" href="/">トップページへ ›</a>　<a class="text-link" href="/schedule/">掲載している試験の一覧へ ›</a></p></div></header></article>`;
  nf.querySelector('script[src]').setAttribute('src',prefix+'/legacy.js');nf.querySelector('.skip-link').setAttribute('href','#legacy-title');nf.querySelector('.skip-link').textContent='本文へ進む';
