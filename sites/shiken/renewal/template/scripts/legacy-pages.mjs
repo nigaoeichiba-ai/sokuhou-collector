@@ -2,7 +2,7 @@
 // Bodies of the old articles are in legacy/<slug>.json (converted once from the old generator's content; evergreen text only).  Everything that depends on the day
 // (the lists of coming dates) is made here from schedule/registry.json at build time, so it is right on the day the site is built (the site is built again every day).
 import {readFile} from 'node:fs/promises';
-import {affiliateSection} from '../dist/affiliate.js';
+import {affiliateSection,travelSection} from '../dist/affiliate.js';
 import {listedEdition} from '../dist/current-round.js';
 
 // Equivalent single-exam pages go to the detail page of the same exam (HTTP 301).
@@ -134,6 +134,9 @@ export const config={
  'kosen-nyushi-nittei-2027':{parent:'/nyushi/',art:'family',related:[],pr:'nyushigoods',prAfter:'次の行動',series:'kosen'},
  'chugaku-juken-mochimono-2027':{parent:'/nyushi/',art:'prepared',related:[],pr:'nyushigoods',prAfter:'次の行動'},
  'kaigo-shakai-mochimono-2027':{parent:'/yomimono/',art:'decided',related:['ids:kaigo'],live:{scope:'ids:kaigo',types:['exam','result'],limit:6,heading:'第39回介護福祉士のこれからの日程'},pr:'shakaigoods',prAfter:'次の行動'},
+ 'gansho-shashin-2027':{parent:'/nyushi/',art:'prepared',related:[],pr:'postmark',prAfter:'次の行動'},
+ 'juken-shukuhaku-yoyaku-2027':{parent:'/nyushi/',art:'decided',related:['ids:kyotsu,national-zenki-2027,nurse'],travel:{lead:'試験の前の日に泊まる宿は、取消の期限を見てから選びます。'},prAfter:'次の行動'},
+ 'juken-hyou-wasure-chikoku-2027':{parent:'/yomimono/',art:'prepared',related:['ids:kyotsu,nurse,eiken,toeic'],pr:'kyotsugoods',prAfter:'次の行動'},
  'kyotsu-jikosaiten-shutsugan-2027':{parent:'/nyushi/',art:'decided',related:['ids:kyotsu,national-zenki-2027'],live:{scope:'ids:kyotsu',types:['exam','result'],limit:6,heading:'共通テストのこれからの日程'},pr:'kyotsugoods',prAfter:'次の行動'},
  'mankan-touroku-2027':{parent:'/yomimono/',art:'decided',related:['ids:kanri,takken'],pr:'kanri',prAfter:'次の行動'},
  'touroku-hanbaisha-benkyou-itsukara':{parent:'/yomimono/',art:'decided',related:['ids:touroku-tokyo-2027,touroku-tokyo-2026'],pr:'touroku',prAfter:'次の行動'},
@@ -317,7 +320,7 @@ export function legacyMain({slug,data,registry,today,prefix,legacy}){
  const crumbs=[['トップ','/']];if(parentTitle)crumbs.push([parentTitle,c.parent]);
  const bc=crumbs.map(([t,h])=>`<a href="${h}">${esc(t)}</a>`).join('<span aria-hidden="true">›</span>')+`<span aria-hidden="true">›</span><span aria-current="page">${esc(data.h1)}</span>`;
  const tok=h=>h.replace(/\{\{LEFT:(\d{4}-\d{2}-\d{2})\}\}/g,(m,d)=>{const n=Math.round((Date.parse(d+'T00:00:00Z')-Date.parse(today+'T00:00:00Z'))/86400000);return n>0?`締切まで、残り${n}日`:n===0?'締切は、きょうです':'締切は、過ぎています';}).replace(/\{\{TODAY\}\}/g,jpDate(today)).replace(/\{\{EXAM:(\d{4}-\d{2}-\d{2})\}\}/g,(m,d)=>{const n=Math.round((Date.parse(d+'T00:00:00Z')-Date.parse(today+'T00:00:00Z'))/86400000);return n>0?`試験の日まで残り${n}日です`:n===0?'今日が試験の日です':'今回の試験の日は過ぎています';});
- const pr=c.pr?affiliateSection(c.pr,'pr-'+slug):'';
+ const pr=(c.travel?travelSection(c.travel,'travel-'+slug):'')+(c.pr?affiliateSection(c.pr,'pr-'+slug):'');
  const at=c.prAfter?data.sections.findIndex(s=>(s.h2||'').startsWith(c.prAfter)):-1;
  if(c.prAfter&&at<0)throw new Error(`${slug}: no section starts with "${c.prAfter}" (prAfter)`);
  const sections=data.sections.map((s,i)=>`<section class="ed-section legacy-section">${s.h2?`<h2>${esc(s.h2)}</h2>`:''}${tok(s.html)}</section>${i===at?pr:''}`).join('');
