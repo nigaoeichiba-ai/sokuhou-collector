@@ -3466,6 +3466,15 @@
     "first": "2026-11-23",
     "last": "2026-11-23"
    },
+   "yamaguchi": {
+    "cities": {
+     "下関市": 1,
+     "周南市": 1
+    },
+    "count": 2,
+    "first": "2026-11-23",
+    "last": "2026-11-25"
+   },
    "yamanashi": {
     "cities": {
      "上野原市": 3,
@@ -3516,6 +3525,12 @@
     "first": "2026-11-30",
     "last": "2026-12-02"
    },
+   "yamaguchi": {
+    "cities": {},
+    "count": 0,
+    "first": null,
+    "last": null
+   },
    "yamanashi": {
     "cities": {
      "南アルプス市": 1,
@@ -3552,6 +3567,12 @@
     "first": "2026-12-08",
     "last": "2026-12-10"
    },
+   "yamaguchi": {
+    "cities": {},
+    "count": 0,
+    "first": null,
+    "last": null
+   },
    "yamanashi": {
     "cities": {},
     "count": 0,
@@ -3580,6 +3601,12 @@
     "first": "2026-12-18",
     "last": "2026-12-20"
    },
+   "yamaguchi": {
+    "cities": {},
+    "count": 0,
+    "first": null,
+    "last": null
+   },
    "yamanashi": {
     "cities": {
      "都留市": 1
@@ -3587,6 +3614,19 @@
     "count": 1,
     "first": "2026-12-16",
     "last": "2026-12-16"
+   }
+  },
+  "2026-W52": {
+   "miyagi": {
+    "cities": {
+     "仙台市泉区": 1,
+     "栗原市": 1,
+     "気仙沼市": 1,
+     "石巻市": 1
+    },
+    "count": 4,
+    "first": "2026-12-21",
+    "last": "2026-12-26"
    }
   }
  }

@@ -1,16 +1,16 @@
 {
- "as_of": "2026-12-25",
+ "as_of": "2026-12-28",
  "credit": "出典:宮城県「令和8年度クマ目撃等情報」を加工して作成",
  "dates_after_as_of": 0,
  "dates_after_as_of_by_month": {},
- "fetched_at": "2026-12-26T06:19:27.280552+09:00",
+ "fetched_at": "2026-12-30T06:19:13.049654+09:00",
  "fy_current": "R08",
  "monthly": {
   "R08": {
    "1": 0,
    "10": 108,
    "11": 61,
-   "12": 26,
+   "12": 28,
    "2": 0,
    "3": 0,
    "4": 141,
@@ -23,6 +23,22 @@
  },
  "monthly_note": "月別計は公表表の全行で検算し、as_of後の日付も含みます",
  "sightings": [
+  {
+   "city": "仙台市泉区",
+   "count": 1,
+   "kind": "目撃",
+   "observed_at": "2026-12-26T00:20:00+09:00",
+   "place": "松森字台",
+   "species": "クマ"
+  },
+  {
+   "city": "栗原市",
+   "count": 1,
+   "kind": "目撃",
+   "observed_at": "2026-12-25T13:30:00+09:00",
+   "place": "築館木戸　地内",
+   "species": "クマ"
+  },
   {
    "city": "石巻市",
    "count": 1,
@@ -11993,7 +12009,7 @@
   }
  ],
  "source": "miyagi",
- "source_file": "https://www.pref.miyagi.jp/documents/64667/koukaiyou_20261225.xlsx",
+ "source_file": "https://www.pref.miyagi.jp/documents/64667/koukaiyou_20261228.xlsx",
  "source_page": "https://www.pref.miyagi.jp/soshiki/sizenhogo/r8kumamokugeki.html",
  "update_note": "宮城県が、市町村からの報告を取りまとめて、更新します(ほぼ毎日)"
 }
