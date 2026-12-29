@@ -80,6 +80,12 @@ class GuidesTest(unittest.TestCase):
         self.assertEqual([g["slug"] for g in build.guides_for("season", "flat", guides, series="z")], ["christmas-card", "hoiku-otayori"])  # no guide shows it: by genre
         self.assertNotIn("narrow", [g["slug"] for g in build.guides_for("season", "flat", guides)])
 
+    def test_a_set_with_a_narrower_guide_still_links_back_to_its_second_guide(self):
+        guides = build.load_guides()
+        for series, slug in build.GUIDE_ALSO.items():
+            self.assertIn(slug, [g["slug"] for g in build.guides_for("food", "", guides, series=series)])
+            self.assertTrue(any(series in g.get("related_series", []) for g in guides if g["slug"] == slug))
+
     def test_the_top_page_picks_up_the_newest_guides(self):
         newest = sorted(self.guides, key=lambda g: (g.get("date", ""), g["slug"]), reverse=True)
         box = build.new_guides_box(self.guides)

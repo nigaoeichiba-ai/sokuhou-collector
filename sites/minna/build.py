@@ -84,6 +84,9 @@ def load_guides() -> list[dict]:
     return out
 
 
+GUIDE_ALSO = {"izakaya-retro-menu": "menu-hyo-illust"}
+
+
 def guides_for(genre: str, touch: str, guides: list[dict], n: int = 2, series: str = "") -> list[dict]:
     """The guides of a series or picture page.  A guide that shows this series (related_series) comes first, so that the link goes both ways; of several, the one
     that shows the fewest series is the most specific one."""
@@ -92,6 +95,8 @@ def guides_for(genre: str, touch: str, guides: list[dict], n: int = 2, series: s
     own = sorted((g for g in guides if series and series in g.get("related_series", [])), key=lambda g: len(g["related_series"]))
     if own:
         want = [own[0]["slug"]] + want
+    if series in GUIDE_ALSO:  # a set that already has a more specific guide: the second link, so that it goes both ways
+        want = want[:1] + [GUIDE_ALSO[series]] + want[1:]
     out = []
     for slug in want:
         if slug in by and by[slug] not in out:
