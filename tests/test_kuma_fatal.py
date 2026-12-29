@@ -65,5 +65,15 @@ class FatalSummaryTest(unittest.TestCase):
         self.assertIn("鳥取県の熊(クマ)による死亡事故は、環境省の一覧(令和7年度・令和8年度)には載っていません", t)
         self.assertNotIn("ありません", t)
 
+    def test_unlisted_prefecture_gives_the_newest_death_year_from_the_statistics(self):
+        t = build.fatal_summary(D, pref("鳥取県", {"H22": 2, "R05": 1}))
+        self.assertIn("平成20年度以降で死亡者が出た直近の年度は、令和5年度(1人)です", t)
+        self.assertNotIn("平成22年度", t)
+
+    def test_prefecture_without_any_death_year_gets_no_year(self):
+        t = build.fatal_summary(D, pref("鳥取県", {}))
+        self.assertIn("死亡者の記録は載っていません", t)
+        self.assertNotIn("直近の年度", t)
+
 if __name__ == "__main__":
     unittest.main()

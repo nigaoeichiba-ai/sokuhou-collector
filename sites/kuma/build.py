@@ -593,7 +593,11 @@ def fatal_summary(d: dict, r: dict) -> str:
     count = sum(1 for y in (cur, done) for i in d["fatal"][y]["incidents"] if i["prefecture"] == name)
     if count:
         return f"{name}の熊(クマ)による死亡事故は、環境省の一覧に{n(count)}件載っています(日付つき)。"
-    return f"{name}の熊(クマ)による死亡事故は、環境省の一覧({fy_label(done)}・{fy_label(cur)})には載っていません。"
+    years = d["inj"]["years"]
+    last = next((y for y in reversed(years) if r["inj"][y][2] > 0), None)
+    history = (f"{fy_or_h(years[0])}以降で死亡者が出た直近の年度は、{fy_or_h(last)}({n(r['inj'][last][2])}人)です。" if last
+               else f"{fy_or_h(years[0])}以降の人身被害の統計にも、死亡者の記録は載っていません。")
+    return f"{name}の熊(クマ)による死亡事故は、環境省の一覧({fy_label(done)}・{fy_label(cur)})には載っていません。{history}"
 
 
 def fatal_answer(d: dict, r: dict) -> str:
