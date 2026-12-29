@@ -1021,6 +1021,47 @@ AT_ADS["case-saving-5million-three-years"] = (
 )
 
 
+# 2026-12-29: takehome-260k-living.
+LINK_ADS.update({
+    "case-takehome-260k-living": (
+        ("1年の貯金を賞与の有無で計算する",
+         "費目ごとの支出を1か月書き出すには、紙の家計簿も使えます。費目を自分で足せる欄があるかを見て選んでください。",
+         (_KAKEIBO,)),
+    ),
+})
+AT_ADS["case-takehome-260k-living"] = (
+    ("1年の貯金を賞与の有無で計算する", "0100q7ix00p3as", _LINE),
+    ("家賃を変えると残る額はどう動くか", "0100q8vc00p3as", "引っ越しの費用は、荷物の量と時期で変わります。部屋の候補が決まったら、手配の方法と料金を確認してください。"),
+)
+
+
+# 2026-12-29: saving-60k-monthly.
+LINK_ADS.update({
+    "case-saving-60k-monthly": (
+        ("続けるための先取りと記録",
+         "先に分けた額と生活費を書き分けるには、紙の家計簿も使えます。お金の管理の基本は、入門書でも調べられます。",
+         (_KAKEIBO, _BOOK)),
+    ),
+})
+AT_ADS["case-saving-60k-monthly"] = (
+    ("通信費と娯楽費を下げると余裕はどれだけ出るか", "0100q7ix00p3as", _LINE),
+)
+
+
+# 2026-12-29: saving-2million-two-years.
+LINK_ADS.update({
+    "case-saving-2million-two-years": (
+        ("届かないときは期間か分担を変える",
+         "毎月の残りを書き出して計画を決めるには、紙の家計簿も使えます。貯め方の基本は、お金の入門書でも調べられます。",
+         (_KAKEIBO, _BOOK)),
+    ),
+})
+AT_ADS["case-saving-2million-two-years"] = (
+    ("固定費を下げると不足はどれだけ縮むか", "0100q7ix00p3as", _LINE),
+    ("固定費を下げると不足はどれだけ縮むか", "0100q8vc00p3as", "引っ越しの費用は、荷物の量と時期で変わります。部屋の候補が決まったら、手配の方法と料金を確認してください。"),
+)
+
+
 def link_box(lead, links):
     items = "".join(f"<li>{link}</li>" for link in links)
     return f'<aside class="ad-box" aria-label="広告"><p class="ad-label">PR（広告）</p><p>{escape(lead)}</p><ul>{items}</ul></aside>'
