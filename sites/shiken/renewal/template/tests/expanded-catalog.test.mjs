@@ -26,6 +26,6 @@ test('高校の本人期限と学校受付期限を混同せず、追加確認�
 });
 test('未発表・月幅・予約制の期間を、架空の単日イベントにしない',()=>{
  assert.equal(catalogState('touroku-tokyo-2027'),'unannounced');assert.ok(!events.some(e=>e.exam==='touroku-tokyo-2027'));
- for(const id of ['itpassport-cbt','fe-cbt']){assert.equal(catalogState(id),'rolling');assert.equal(scheduleMeta[id].availability.suspensions[0].end,null);assert.ok(!events.some(e=>e.exam===id&&e.type==='exam'));}
+ for(const id of ['itpassport-cbt','fe-cbt']){assert.equal(catalogState(id),'rolling');assert.equal(scheduleMeta[id].availability.suspensions[0].end,'2027-01-18');assert.ok(!events.some(e=>e.exam===id&&e.type==='exam'));}
  for(const p of catalogProfiles){for(const row of p.rows){const e=events.find(e=>e.id===row.id);assert.ok(e);assert.equal(e.date,row.date);assert.equal(e.time,row.time||'');if(row.sourceUrl)assert.equal(scheduleSources[e.sourceId].url,row.sourceUrl);}}
 });

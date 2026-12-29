@@ -10,6 +10,7 @@ import os
 import re
 import tempfile
 import unittest
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -53,7 +54,8 @@ class GateTest(unittest.TestCase):
 
     def test_the_text_stays_clean_on_other_days_too(self):
         # 毎日のデプロイで日付が替わると、文章が変わる(残り日数・状態の表示・これから先の日程の一覧)。その日も0件であること。
-        for day in ("2026-12-20", "2027-02-20"):
+        # 過ぎた日で作ると、その日より後の確認日(registry の checkedAt)がある行でビルドが止まるので、今日より先の日を使う。
+        for day in ((date.today() + timedelta(days=n)).isoformat() for n in (3, 60)):
             _files, hard = self.scan_built(day)
             self.assertEqual(hard, [], f"{day}: " + "; ".join(f"{r}[{l}]" for r, l, _ in hard[:10]))
 
