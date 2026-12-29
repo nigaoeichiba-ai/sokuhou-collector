@@ -8,7 +8,7 @@ from __future__ import annotations
 from . import checks
 from .common import a, para_html
 
-SEEN = "2026-12-28"  # the day the notice page was last read (stopped, no date for the restart)
+SEEN = "2026-12-29"  # the day the notice page was last read (stopped, no date for the restart)
 PAGES = ("/", "/moving/", "/moving/tenshutsu/", "/nenmatsu-nenshi/", "/life/taishoku/", "/kakutei-shinkoku/junbi/")
 
 # the day aimed at for the restart and the possible leak were announced on 2026-12-25 (read 2026-12-27)
@@ -21,6 +21,7 @@ BY_MAIL = "急ぐ場合は、市区町村の窓口で手続きしてください
 PLANNED = "{until:2027-01-04|マイナポータルは、12月29日(火)0時から1月4日(月)8時30分まで、システムメンテナンスで全般が利用できない予定です。メンテナンスの終了後も、一部の機能の停止が続く可能性があります。}"
 NENKIN = "一部機能の停止中は、国民年金の加入(種別変更)の届出や保険料の免除申請などで、マイナポータルの電子申請が利用できません。窓口か郵送で手続きできます。"
 TAX = "一部機能の停止の影響で、確定申告書等作成コーナーでは、日本年金機構が発行する「公的年金等の源泉徴収票」と「社会保険料(国民年金保険料)控除証明書」をマイナポータル連携で取り込めない状態です。該当する書類がある人は、手元に用意しておくと安心です。"
+PENSION_SLIP = "{until:2027-01-23|令和8年分の公的年金等の源泉徴収票(はがき)は、2027年1月7日(木)から15日(金)にかけて順に発送されます。郵便事情を踏まえ、発送からお手元に届くまでの目安は8日程度です。マイナポータルがメンテナンスで停止し、源泉徴収票の電子データを送付できないため、電子送付を登録している方にも紙の源泉徴収票を郵送する予定です。}"
 ROW_NAME = "マイナポータル(電子申請)"
 ROW = [ROW_NAME,
        "{until:2027-01-04|12月29日(火)0時から1月4日(月)8時30分まではメンテナンスで全般が使えない予定。}12月19日から一部の機能が停止中。引越しの申請、手続き・電子申請、公金受取口座の登録・変更、パスポートや年金の申請などが、マイナポータルでは使えない。復旧は2027年1月のできるだけ早い時期が目標で、日付は未定",
@@ -51,7 +52,7 @@ def add(page: dict) -> None:
     elif path == "/life/taishoku/":
         next(s for s in page["sections"] if s.get("h2") == "国民年金の手続き")["paras"].extend([NENKIN, RISHOKU])
     elif path == "/kakutei-shinkoku/junbi/":
-        next(s for s in page["sections"] if s.get("h2") == "マイナポータル連携で入力を減らす")["paras"].append(TAX)
+        next(s for s in page["sections"] if s.get("h2") == "マイナポータル連携で入力を減らす")["paras"].extend([TAX, PENSION_SLIP])
     else:
         rows = [r for s in page["sections"] for r in (s.get("table") or {}).get("rows", [])]
         next(r for r in rows if r[0] == ROW_NAME)[:] = ROW
