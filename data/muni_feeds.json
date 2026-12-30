@@ -133,18 +133,6 @@
      "link": "https://www.city.chichibu.lg.jp/item/27176.html#itemid27176",
      "summary": "",
      "title": "秩父市職員採用情報"
-    },
-    {
-     "date": "2026-12-09",
-     "link": "https://www.city.chichibu.lg.jp/item/27228.html#itemid27228",
-     "summary": "",
-     "title": "令和8年12月の市税等の納期"
-    },
-    {
-     "date": "2026-12-09",
-     "link": "https://www.city.chichibu.lg.jp/item/29370.html#itemid29370",
-     "summary": "",
-     "title": "消費生活センターからの注意喚起"
     }
    ],
    "name": "秩父市",
@@ -406,6 +394,12 @@
    "id": "d2f7a64002",
    "items": [
     {
+     "date": "2026-12-30",
+     "link": "https://www.city.joetsu.niigata.jp/soshiki/bunka/kyu-imai-event.html",
+     "summary": "旧今井染物屋で行われる職人・手仕事作家の活動情報です。",
+     "title": "旧今井染物屋 職人・作家情報(1月)"
+    },
+    {
      "date": "2026-12-25",
      "link": "https://www.city.joetsu.niigata.jp/soshiki/jichi-chiiki/katsudou-kouza2.html",
      "summary": "多様な主体との協力関係を築くヒントを学ぶ講座を実施します。",
@@ -434,12 +428,6 @@
      "link": "https://www.city.joetsu.niigata.jp/site/koho-joetsu/kurumi-eventyu-nihonsyu.html",
      "summary": "くるみ家族園「イベント湯」のお知らせ",
      "title": "くるみ家族園 イベント湯「日本酒の湯」"
-    },
-    {
-     "date": "2026-12-23",
-     "link": "https://www.city.joetsu.niigata.jp/soshiki/bunka/kyu-imai-event.html",
-     "summary": "旧今井染物屋で行われる職人・手仕事作家の活動情報です。",
-     "title": "旧今井染物屋 職人・作家情報(12月、1月)"
     },
     {
      "date": "2026-12-23",
@@ -991,6 +979,18 @@
    "id": "0909f1c174",
    "items": [
     {
+     "date": "2026-12-31",
+     "link": "https://www.pref.ehime.jp/page/135692.html",
+     "summary": "工事及び委託業務の成績評定通知書を公表します。",
+     "title": "(お知らせ)成績評定通知書の公表について"
+    },
+    {
+     "date": "2026-12-30",
+     "link": "https://www.pref.ehime.jp/site/genshiryokubousai/167982.html",
+     "summary": "",
+     "title": "伊方発電所における協力会社従業員の救急搬送"
+    },
+    {
      "date": "2026-12-28",
      "link": "https://www.pref.ehime.jp/page/147011.html",
      "summary": "愛媛県では、県内中小企業の事業承継に対する前向きな意識醸成や早期の事業承継の促進を図るため、家業の変革や新市場への参入などに意欲のあるアトツギを対象に、家業のイノベーションを集中的に支援する伴走支援プログラム「WAVE」を実施しています。",
@@ -1067,18 +1067,6 @@
      "link": "https://www.pref.ehime.jp/page/3340.html",
      "summary": "",
      "title": "愛媛県推計人口"
-    },
-    {
-     "date": "2026-12-25",
-     "link": "https://www.pref.ehime.jp/page/156655.html",
-     "summary": "",
-     "title": "はじめてママ産前・産後応援プランについて"
-    },
-    {
-     "date": "2026-12-25",
-     "link": "https://www.pref.ehime.jp/page/167158.html",
-     "summary": "",
-     "title": "「文書集配チーム」で勤務するチーム職員(会計年度任用職員)募集のお知らせ〔障がい者対象〕"
     }
    ],
    "name": "愛媛県庁",
@@ -1090,6 +1078,12 @@
    "feed": "https://www.pref.ehime.jp/rss/20/list5.xml",
    "id": "a45b4a76e5",
    "items": [
+    {
+     "date": "2026-12-30",
+     "link": "https://www.pref.ehime.jp/site/genshiryokubousai/167982.html",
+     "summary": "",
+     "title": "伊方発電所における協力会社従業員の救急搬送"
+    },
     {
      "date": "2026-12-28",
      "link": "https://www.pref.ehime.jp/page/147011.html",
@@ -1173,12 +1167,6 @@
      "link": "https://www.pref.ehime.jp/site/employment/167124.html",
      "summary": "",
      "title": "​令和9年度愛媛県警察官採用候補者試験の変更点について"
-    },
-    {
-     "date": "2026-12-18",
-     "link": "https://www.pref.ehime.jp/page/166369.html",
-     "summary": "",
-     "title": "大規模小売店舗の変更の概要について(6-2)(フジ宇和島店)"
     }
    ],
    "name": "愛媛県庁",
@@ -1603,6 +1591,12 @@
    "id": "1046e7741a",
    "items": [
     {
+     "date": "2026-12-30",
+     "link": "https://www.pref.hokkaido.lg.jp/sm/ktk/bsb/254577.html",
+     "summary": "",
+     "title": "令和8年度(2026年度)北海道雪害・融雪災害対策連絡部について"
+    },
+    {
      "date": "2026-12-28",
      "link": "https://www.pref.hokkaido.lg.jp/sr/rrm/02_riyousuisin/278560.html",
      "summary": "",
@@ -1685,12 +1679,6 @@
      "link": "https://www.pref.hokkaido.lg.jp/sm/ktk/bsb/241224.html",
      "summary": "",
      "title": "冬期間のお役立ちリンク集"
-    },
-    {
-     "date": "2026-12-25",
-     "link": "https://www.pref.hokkaido.lg.jp/sm/ktk/bsb/254577.html",
-     "summary": "",
-     "title": "令和8年度(2026年度)北海道雪害・融雪災害対策連絡部について"
     }
    ],
    "name": "北海道庁",
@@ -1702,6 +1690,12 @@
    "feed": "https://www.pref.hokkaido.lg.jp/news/oshirase/rss.xml",
    "id": "913b65eba1",
    "items": [
+    {
+     "date": "2026-12-30",
+     "link": "https://www.pref.hokkaido.lg.jp/sm/ktk/bsb/254577.html",
+     "summary": "",
+     "title": "令和8年度(2026年度)北海道雪害・融雪災害対策連絡部について"
+    },
     {
      "date": "2026-12-28",
      "link": "https://www.pref.hokkaido.lg.jp/sr/rrm/02_riyousuisin/278560.html",
@@ -1767,12 +1761,6 @@
      "link": "https://www.pref.hokkaido.lg.jp/sm/ktk/bsb/241224.html",
      "summary": "",
      "title": "冬期間のお役立ちリンク集"
-    },
-    {
-     "date": "2026-12-25",
-     "link": "https://www.pref.hokkaido.lg.jp/sm/ktk/bsb/254577.html",
-     "summary": "",
-     "title": "令和8年度(2026年度)北海道雪害・融雪災害対策連絡部について"
     },
     {
      "date": "2026-12-25",
@@ -1919,12 +1907,6 @@
      "link": "https://www.pref.hokkaido.lg.jp/sm/sks/kotaku/277069.html",
      "summary": "",
      "title": "職員用住宅賃貸借契約(倶知安町、厚岸町)に係る総合評価一般競争入札の実施について"
-    },
-    {
-     "date": "2026-12-09",
-     "link": "https://www.pref.hokkaido.lg.jp/sm/zsk/264927.html",
-     "summary": "",
-     "title": "【募集終了】公募型プロポーザル方式の実施について(北海道本庁舎セキュリティ設備の賃貸借)"
     }
    ],
    "name": "北海道庁",
@@ -2032,12 +2014,6 @@
      "link": "https://www.pref.mie.lg.jp/TOPICS/m0360400033.htm",
      "summary": "",
      "title": "令和8年度循環関連産業における人材育成研修・事業継続計画(BCP)策定講座を開催します"
-    },
-    {
-     "date": "2026-12-28",
-     "link": "https://www.pref.mie.lg.jp/TOPICS/m0026100318.htm",
-     "summary": "",
-     "title": "伊勢農林水産事務所管内において三重県ツキノワグマ出没注意報等(クマアラート)を発表します"
     }
    ],
    "name": "三重県庁",
@@ -2066,12 +2042,6 @@
      "link": "https://www.pref.mie.lg.jp/TOPICS/m0360400033.htm",
      "summary": "",
      "title": "令和8年度循環関連産業における人材育成研修・事業継続計画(BCP)策定講座を開催します"
-    },
-    {
-     "date": "2026-12-28",
-     "link": "https://www.pref.mie.lg.jp/TOPICS/m0026100318.htm",
-     "summary": "",
-     "title": "伊勢農林水産事務所管内において三重県ツキノワグマ出没注意報等(クマアラート)を発表します"
     }
    ],
    "name": "三重県庁",
@@ -2619,6 +2589,12 @@
    "id": "96f2ab737b",
    "items": [
     {
+     "date": "2026-12-30",
+     "link": "https://www.pref.niigata.lg.jp/site/itoigawa-seibi/uta20261228.html",
+     "summary": "糸魚川市歌地区で発生した地すべりへの対応について",
+     "title": "【糸魚川】【応急対策完了】糸魚川市歌地区で発生した地すべりへの対応について(第3報)"
+    },
+    {
      "date": "2026-12-28",
      "link": "https://www.pref.niigata.lg.jp/sec/jutaku/1356875666987.html",
      "summary": "毎年、屋根の雪下ろしや除雪中の事故が多発しております。屋根雪下ろし作業中の転落防止に有効な命綱を固定するための金具、いわゆる「命綱固定アンカー」の設置事例を紹介します",
@@ -2701,12 +2677,6 @@
      "link": "https://www.pref.niigata.lg.jp/sec/kenko/preconceptioncareplanresults.html",
      "summary": "「新潟県プレコンセプションケア推進計画(案)」に対するご意見の募集結果をお知らせします",
      "title": "「新潟県プレコンセプションケア推進計画(案)」に対するご意見の募集結果をお知らせします"
-    },
-    {
-     "date": "2026-12-28",
-     "link": "https://www.pref.niigata.lg.jp/sec/kourei/1196007394322.html",
-     "summary": "",
-     "title": "介護保険事業者 国電子申請システムメンテナンス中における申請・届出の提出先ご案内"
     }
    ],
    "name": "新潟県庁",
@@ -2718,6 +2688,12 @@
    "feed": "https://www.pref.niigata.lg.jp/rss/10/list2.xml",
    "id": "3e98598ed8",
    "items": [
+    {
+     "date": "2026-12-30",
+     "link": "https://www.pref.niigata.lg.jp/site/itoigawa-seibi/uta20261228.html",
+     "summary": "糸魚川市歌地区で発生した地すべりへの対応について",
+     "title": "【糸魚川】【応急対策完了】糸魚川市歌地区で発生した地すべりへの対応について(第3報)"
+    },
     {
      "date": "2026-12-28",
      "link": "https://www.pref.niigata.lg.jp/site/kankyo/choujuupabukome.html",
@@ -2801,12 +2777,6 @@
      "link": "https://www.pref.niigata.lg.jp/sec/bunka/20261204kagakukan-cafe-shop.html",
      "summary": "新潟県立自然科学館におけるミュージアムカフェ及びミュージアムショップ募集のお知らせです",
      "title": "新潟県立自然科学館における「ミュージアムカフェ」及び「ミュージアムショップ」の出店者を募集します"
-    },
-    {
-     "date": "2026-12-25",
-     "link": "https://www.pref.niigata.lg.jp/sec/genshiryoku/baisyo-siharai80.html",
-     "summary": "東京電力ホールディングス(株)から福島原発事故に伴う損害賠償額の一部支払いを受けました",
-     "title": "東京電力から福島原発事故に伴う損害賠償額の一部支払いを受けました"
     }
    ],
    "name": "新潟県庁",
@@ -3146,6 +3116,12 @@
    "id": "bc8c604790",
    "items": [
     {
+     "date": "2026-12-30",
+     "link": "https://www.pref.shizuoka.jp/machizukuri/doro/1049303/1052314.html",
+     "summary": "「伊豆中央道・修善寺道路、静浦バイパスに関するお知らせ」に、「ETC導入スケジュール」「江間IC交差点の信号機の青時間延長」の掲載",
+     "title": "伊豆地域の有料道路"
+    },
+    {
      "date": "2026-12-28",
      "link": "https://www.pref.shizuoka.jp/kurashikankyo/kenchiku/taishinka/1041569/index.html",
      "summary": "",
@@ -3216,12 +3192,6 @@
      "link": "https://www.pref.shizuoka.jp/kodomokyoiku/kyoiku/1078185/1087276.html",
      "summary": "静岡県版SEL(高校生版)を公開しました。",
      "title": "静岡県版SEL(高校生版)"
-    },
-    {
-     "date": "2026-12-25",
-     "link": "https://www.pref.shizuoka.jp/machizukuri/doro/1049303/1052314.html",
-     "summary": "「伊豆中央道・修善寺道路、静浦バイパスに関するお知らせ」に、「ETC導入スケジュール」「江間IC交差点の信号機の青時間延長」の掲載",
-     "title": "伊豆地域の有料道路"
     },
     {
      "date": "2026-12-25",
@@ -3525,6 +3495,12 @@
    "id": "fc650911fc",
    "items": [
     {
+     "date": "2026-12-30",
+     "link": "https://www.pref.toyama.jp/1902/bousaianzen/bousaishi/ooyuki261225.html",
+     "summary": "",
+     "title": "大雪等に関する注意喚起情報"
+    },
+    {
      "date": "2026-12-28",
      "link": "https://www.pref.toyama.jp/1117/kensei/kouhou/houdou/maikin/20261228maikin.html",
      "summary": "",
@@ -3577,12 +3553,6 @@
      "link": "https://www.pref.toyama.jp/1711/kenminkyodo/houdou/20261225.html",
      "summary": "",
      "title": "特定非営利活動法人の設立の認証について(案内)"
-    },
-    {
-     "date": "2026-12-25",
-     "link": "https://www.pref.toyama.jp/1300/kensei/kouhou/houdou/2026/12gatu/20261225_nariwaikoufukettei14.html",
-     "summary": "",
-     "title": "「富山県なりわい再建支援補助金」の交付決定(第14回・第15回公募分)について"
     }
    ],
    "name": "富山県庁",
@@ -3815,12 +3785,6 @@
      "link": "https://www.pref.yamaguchi.lg.jp/press/373542.html",
      "summary": "",
      "title": "「にせ防災担当職員」からの電話にご注意ください"
-    },
-    {
-     "date": "2026-12-09",
-     "link": "https://www.pref.yamaguchi.lg.jp/press/373103.html",
-     "summary": "",
-     "title": "インフルエンザの流行発生警報を発令しました"
     }
    ],
    "name": "山口県庁",
@@ -4105,5 +4069,5 @@
    "title": ""
   }
  ],
- "fetched_at": "2026-12-30T06:24:44.533710+09:00"
+ "fetched_at": "2026-12-31T06:23:39.897240+09:00"
 }
