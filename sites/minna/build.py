@@ -806,6 +806,7 @@ GUIDE_PR = {
 }
 # Sets that readers print (cards, wall displays): the box sits on the set page and on each of its picture pages, right after how to use them.
 SERIES_PR = {
+    "sotsugyo-animals-crayon": ("卒業祝いのカードや掲示を印刷するときに", [("メッセージカード用のA4用紙", "メッセージカード 用紙 A4"), ("色紙や掲示に貼る厚手の用紙", "A4 用紙 厚手"), ("カード用の封筒", "封筒 カード用")]),
     "hinamatsuri-animals-wa": ("ひな祭りの案内の印刷と飾りの準備に", [("はがきサイズの用紙", "はがき 用紙 インクジェット"), ("飾り用の厚手の用紙", "A4 用紙 厚手"), ("案内を飾るはがきサイズの額", "フォトフレーム はがきサイズ")]),
     "kafun-scenes-linecolor": ("花粉の季節のおたよりと備品の準備に", [("A4の印刷用紙", "A4 コピー用紙 白"), ("ラミネートフィルム", "ラミネートフィルム A4"), ("花粉対策のマスク", "花粉 マスク")]),
     "ehomaki-scenes-loose": ("節分の準備と案内の印刷に", [("豆まき用の豆", "節分 豆 福豆"), ("A4の印刷用紙", "A4 コピー用紙 白"), ("ラミネートフィルム", "ラミネートフィルム A4")]),
