@@ -1167,7 +1167,8 @@ def touch_pages(cfg, preview, items, series) -> dict:
 
 
 # Sets whose 用途例 would only repeat the last sentence of the lead (reported on the live page, 2026-12-25): their own list instead.
-SERIES_USES = {"hinamatsuri-animals-wa": ["大人向けのひな祭りの案内状やお便りの挿絵に", "和菓子店や雑貨店のひな祭りの掲示に", "高齢者施設の季節の飾りや予定表に"],
+SERIES_USES = {"sotsugyo-animals-crayon": ["卒業・卒園のお祝いカードや色紙に", "教室や廊下の卒業を祝う掲示に", "式のしおりや卒業文集の挿絵に"],
+               "hinamatsuri-animals-wa": ["大人向けのひな祭りの案内状やお便りの挿絵に", "和菓子店や雑貨店のひな祭りの掲示に", "高齢者施設の季節の飾りや予定表に"],
                "kafun-scenes-linecolor": ["園や学校の花粉の季節のおたよりの挿絵に", "職場や施設の掲示で手洗いや花粉を払うお願いを伝えるときに", "薬局や店の売り場の案内の挿絵に"],
                "ehomaki-scenes-loose": ["園や学校の節分のおたより・掲示の挿絵に", "売り場の案内や恵方巻きの予約の掲示に", "家庭向けのレシピカードや作り方の説明に"]}
 
@@ -1226,8 +1227,8 @@ def picks_box(s: dict, items: list[dict], series: list[dict]) -> str:
 
 # The visible heading of sets whose own name does not say "イラスト": the words people search (the <title> already has them).
 # <title> of a set whose own name lacks a searched word and whose series.json has no search_title (2026-12-31: 「居酒屋 メニュー イラスト」 in the suggestions).
-SET_SEARCH_TITLES = {"izakaya-retro-menu": "居酒屋メニューの料理イラスト 無料・商用OKの12点"}
-SET_HEADINGS = {"izakaya-retro-menu": "居酒屋メニューの料理イラスト(定番12点)", "sheep-profile-wa": "羊の横顔イラストと和風の飾り枠", "icon-animals-round-flat": "丸型アイコン用の動物イラスト(LINE・SNS向け)", "sheep-watercolor": "水彩の羊イラストと年賀状モチーフ", REIJO_SET: "お歳暮のお礼状イラスト(和風12点)",
+SET_SEARCH_TITLES = {"sotsugyo-animals-crayon": "卒業おめでとうのイラスト 手書き風の動物とカード枠12点・無料", "izakaya-retro-menu": "居酒屋メニューの料理イラスト 無料・商用OKの12点"}
+SET_HEADINGS = {"sotsugyo-animals-crayon": "卒業おめでとうの手書き風イラスト(動物とカード枠)", "izakaya-retro-menu": "居酒屋メニューの料理イラスト(定番12点)", "sheep-profile-wa": "羊の横顔イラストと和風の飾り枠", "icon-animals-round-flat": "丸型アイコン用の動物イラスト(LINE・SNS向け)", "sheep-watercolor": "水彩の羊イラストと年賀状モチーフ", REIJO_SET: "お歳暮のお礼状イラスト(和風12点)",
                 "birth-flowers-linecolor": "12か月の誕生花イラスト(1月〜12月の花)",
                 "christmas-watercolor": "クリスマスの水彩イラスト(サンタ・ツリー・リース)"}
 

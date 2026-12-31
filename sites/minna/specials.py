@@ -94,7 +94,7 @@ SPECIALS = [
         "description": "保育園・幼稚園・学校のおたよりに使える、園や学校の場面のイラスト、行事のフレーム、飾り罫。印刷して配れる、無料・商用OK・登録不要の透明PNG。",
         "season": None,
         "guides": ["hoiku-otayori", "tomei-png"],
-        "match_series": ["childcare-nursery-scenes", "kids-events-crayon", "school-life-crayon", "frames-school-days-flat", "nyugaku-spring-kawaii", "event-frames-flat", "event-lines-flat", "dividers-lines-kawaii"],
+        "match_series": ["childcare-nursery-scenes", "sotsugyo-animals-crayon", "kids-events-crayon", "school-life-crayon", "frames-school-days-flat", "nyugaku-spring-kawaii", "event-frames-flat", "event-lines-flat", "dividers-lines-kawaii"],
         "intro": [
             "園だより、学級通信、クラスだより、ほけんだより、給食だよりなど、毎月の配布物に添える素材です。園や学校の場面のイラストと、見出しやお知らせを飾る枠・区切り線を集めました。",
             "背景が透明なPNGなので、Word、Googleドキュメント、Canvaなどのおたより用書類に貼り付けられます。見出し横には小さな場面の絵、行事のお知らせには枠、段落の間には区切り線を置くと読みやすくなります。",

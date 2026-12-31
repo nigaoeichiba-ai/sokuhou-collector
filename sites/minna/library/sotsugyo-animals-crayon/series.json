@@ -1,0 +1,245 @@
+{
+ "added": "2026-12-31",
+ "slug": "sotsugyo-animals-crayon",
+ "title": "卒業おめでとうの動物とカード枠(手描き)",
+ "genre": "season",
+ "touch": "crayon",
+ "lead": "卒業を祝う動物と、文字を書き込めるカード枠を手描き風にした12点です。卒業・卒園のメッセージカードや掲示、おたよりに使えます。",
+ "tags": [
+  "卒業",
+  "卒園",
+  "動物",
+  "手描き",
+  "メッセージカード",
+  "おめでとう",
+  "桜",
+  "クレヨン",
+  "3月"
+ ],
+ "subject": "",
+ "season": {
+  "from": "02-01",
+  "to": "03-31"
+ },
+ "planned": 12,
+ "items": [
+  {
+   "id": "sotsugyo-animals-crayon-usagi-shousho",
+   "file": "sotsugyo-animals-crayon-usagi-shousho.webp",
+   "title": "卒業証書の筒を持つうさぎ",
+   "desc": "卒業証書の筒を持つうさぎのクレヨン・手描きイラストです。",
+   "tags": [
+    "卒業",
+    "卒園",
+    "動物",
+    "手描き",
+    "卒業おめでとうの動物とカード枠(手描き)",
+    "卒業証書の筒を持つうさぎ",
+    "クレヨン・手描き",
+    "季節・行事"
+   ],
+   "w": 231,
+   "h": 407
+  },
+  {
+   "id": "sotsugyo-animals-crayon-kuma-hanataba",
+   "file": "sotsugyo-animals-crayon-kuma-hanataba.webp",
+   "title": "花束を抱えたくま",
+   "desc": "花束を抱えたくまのクレヨン・手描きイラストです。",
+   "tags": [
+    "卒業",
+    "卒園",
+    "動物",
+    "手描き",
+    "卒業おめでとうの動物とカード枠(手描き)",
+    "花束を抱えたくま",
+    "クレヨン・手描き",
+    "季節・行事"
+   ],
+   "w": 311,
+   "h": 392
+  },
+  {
+   "id": "sotsugyo-animals-crayon-inu-boushi",
+   "file": "sotsugyo-animals-crayon-inu-boushi.webp",
+   "title": "角帽をかぶった子犬",
+   "desc": "角帽をかぶった子犬のクレヨン・手描きイラストです。",
+   "tags": [
+    "卒業",
+    "卒園",
+    "動物",
+    "手描き",
+    "卒業おめでとうの動物とカード枠(手描き)",
+    "角帽をかぶった子犬",
+    "クレヨン・手描き",
+    "季節・行事"
+   ],
+   "w": 312,
+   "h": 394
+  },
+  {
+   "id": "sotsugyo-animals-crayon-neko-ojigi",
+   "file": "sotsugyo-animals-crayon-neko-ojigi.webp",
+   "title": "お辞儀をする猫",
+   "desc": "お辞儀をする猫のクレヨン・手描きイラストです。",
+   "tags": [
+    "卒業",
+    "卒園",
+    "動物",
+    "手描き",
+    "卒業おめでとうの動物とカード枠(手描き)",
+    "お辞儀をする猫",
+    "クレヨン・手描き",
+    "季節・行事"
+   ],
+   "w": 348,
+   "h": 341
+  },
+  {
+   "id": "sotsugyo-animals-crayon-panda-te",
+   "file": "sotsugyo-animals-crayon-panda-te.webp",
+   "title": "手を振るパンダ",
+   "desc": "手を振るパンダのクレヨン・手描きイラストです。",
+   "tags": [
+    "卒業",
+    "卒園",
+    "動物",
+    "手描き",
+    "卒業おめでとうの動物とカード枠(手描き)",
+    "手を振るパンダ",
+    "クレヨン・手描き",
+    "季節・行事"
+   ],
+   "w": 301,
+   "h": 379
+  },
+  {
+   "id": "sotsugyo-animals-crayon-hiyoko-sakura",
+   "file": "sotsugyo-animals-crayon-hiyoko-sakura.webp",
+   "title": "桜の枝とひよこ",
+   "desc": "桜の枝とひよこのクレヨン・手描きイラストです。",
+   "tags": [
+    "卒業",
+    "卒園",
+    "動物",
+    "手描き",
+    "桜",
+    "卒業おめでとうの動物とカード枠(手描き)",
+    "桜の枝とひよこ",
+    "クレヨン・手描き",
+    "季節・行事"
+   ],
+   "w": 335,
+   "h": 230
+  },
+  {
+   "id": "sotsugyo-animals-crayon-card-usagi",
+   "file": "sotsugyo-animals-crayon-card-usagi.webp",
+   "title": "うさぎと桜のカード枠",
+   "desc": "うさぎと桜のカード枠のクレヨン・手描きイラストです。",
+   "tags": [
+    "卒業",
+    "卒園",
+    "動物",
+    "手描き",
+    "桜",
+    "卒業おめでとうの動物とカード枠(手描き)",
+    "うさぎと桜のカード枠",
+    "クレヨン・手描き",
+    "季節・行事"
+   ],
+   "w": 470,
+   "h": 472
+  },
+  {
+   "id": "sotsugyo-animals-crayon-card-kuma-maku",
+   "file": "sotsugyo-animals-crayon-card-kuma-maku.webp",
+   "title": "くま2匹が持つ横断幕",
+   "desc": "くま2匹が持つ横断幕のクレヨン・手描きイラストです。",
+   "tags": [
+    "卒業",
+    "卒園",
+    "動物",
+    "手描き",
+    "卒業おめでとうの動物とカード枠(手描き)",
+    "くま2匹が持つ横断幕",
+    "クレヨン・手描き",
+    "季節・行事"
+   ],
+   "w": 503,
+   "h": 331
+  },
+  {
+   "id": "sotsugyo-animals-crayon-card-kotori",
+   "file": "sotsugyo-animals-crayon-card-kotori.webp",
+   "title": "小鳥とリボンのカード枠",
+   "desc": "小鳥とリボンのカード枠のクレヨン・手描きイラストです。",
+   "tags": [
+    "卒業",
+    "卒園",
+    "動物",
+    "手描き",
+    "卒業おめでとうの動物とカード枠(手描き)",
+    "小鳥とリボンのカード枠",
+    "クレヨン・手描き",
+    "季節・行事"
+   ],
+   "w": 469,
+   "h": 445
+  },
+  {
+   "id": "sotsugyo-animals-crayon-card-hana-wakka",
+   "file": "sotsugyo-animals-crayon-card-hana-wakka.webp",
+   "title": "花の輪の丸い枠",
+   "desc": "花の輪の丸い枠のクレヨン・手描きイラストです。",
+   "tags": [
+    "卒業",
+    "卒園",
+    "動物",
+    "手描き",
+    "卒業おめでとうの動物とカード枠(手描き)",
+    "花の輪の丸い枠",
+    "クレヨン・手描き",
+    "季節・行事"
+   ],
+   "w": 457,
+   "h": 459
+  },
+  {
+   "id": "sotsugyo-animals-crayon-risu-hanafubuki",
+   "file": "sotsugyo-animals-crayon-risu-hanafubuki.webp",
+   "title": "跳びはねるりす",
+   "desc": "跳びはねるりすのクレヨン・手描きイラストです。",
+   "tags": [
+    "卒業",
+    "卒園",
+    "動物",
+    "手描き",
+    "卒業おめでとうの動物とカード枠(手描き)",
+    "跳びはねるりす",
+    "クレヨン・手描き",
+    "季節・行事"
+   ],
+   "w": 434,
+   "h": 438
+  },
+  {
+   "id": "sotsugyo-animals-crayon-penguin-hana",
+   "file": "sotsugyo-animals-crayon-penguin-hana.webp",
+   "title": "胸に花をつけたペンギン",
+   "desc": "胸に花をつけたペンギンのクレヨン・手描きイラストです。",
+   "tags": [
+    "卒業",
+    "卒園",
+    "動物",
+    "手描き",
+    "卒業おめでとうの動物とカード枠(手描き)",
+    "胸に花をつけたペンギン",
+    "クレヨン・手描き",
+    "季節・行事"
+   ],
+   "w": 325,
+   "h": 448
+  }
+ ]
+}

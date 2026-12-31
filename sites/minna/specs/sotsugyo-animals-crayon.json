@@ -1,0 +1,29 @@
+{
+ "slug": "sotsugyo-animals-crayon",
+ "title": "卒業おめでとうの動物とカード枠(手描き)",
+ "subject": "",
+ "genre": "season",
+ "touch": "crayon",
+ "title_fmt": "{ja}",
+ "subject_en": "A graduation celebration set with friendly animals, hand-drawn like a handmade congratulation card (spring graduation in Japan: cherry blossoms, diploma tubes, small bouquets, corsages). Warm brown closed outlines around every object. White or light parts (paper, fur, card faces) are warm cream (#FFF6E0), never pure white. Animals are full-body and each drawing is separate. Card and banner areas are left completely blank with no writing. No letters, no text, no numbers, no logos.",
+ "lead": "卒業を祝う動物と、文字を書き込めるカード枠を手描き風にした12点です。卒業・卒園のメッセージカードや掲示、おたよりに使えます。",
+ "tags": ["卒業", "卒園", "動物", "手描き", "メッセージカード", "おめでとう", "桜", "クレヨン", "3月"],
+ "season": {"from": "02-01", "to": "03-31"},
+ "priority": 1,
+ "holes": false,
+ "items": [
+  ["usagi-shousho", "卒業証書の筒を持つうさぎ", "a rabbit standing and holding a diploma tube with both paws, a small pink corsage on its chest"],
+  ["kuma-hanataba", "花束を抱えたくま", "a bear cub hugging a small bouquet of spring flowers, smiling with eyes closed"],
+  ["inu-boushi", "角帽をかぶった子犬", "a puppy wearing a black square graduation cap with a tassel, sitting"],
+  ["neko-ojigi", "お辞儀をする猫", "a cat bowing politely, wearing a red ribbon tie, seen from the side"],
+  ["panda-te", "手を振るパンダ", "a panda cub waving one paw, carrying a diploma tube under the other arm"],
+  ["hiyoko-sakura", "桜の枝とひよこ", "two little chicks sitting on a short cherry blossom branch"],
+  ["card-usagi", "うさぎと桜のカード枠", "a horizontal blank cream message card with rounded corners, cherry blossoms in two corners and a small rabbit peeking over the top edge"],
+  ["card-kuma-maku", "くま2匹が持つ横断幕", "two bear cubs holding up a long blank cream banner between them"],
+  ["card-kotori", "小鳥とリボンのカード枠", "a horizontal blank cream card with a double hand-drawn border, two small birds on top and a red ribbon bow at the bottom"],
+  ["card-hana-wakka", "花の輪の丸い枠", "a round wreath of cherry blossoms and spring flowers around a blank cream circle"],
+  ["risu-hanafubuki", "跳びはねるりす", "a squirrel jumping with joy, both arms up, holding a single cherry blossom"],
+  ["penguin-hana", "胸に花をつけたペンギン", "a penguin standing proudly with a corsage on its chest, one flipper on its heart"]
+ ],
+ "exclude": []
+}
