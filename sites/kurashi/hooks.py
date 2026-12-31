@@ -97,9 +97,42 @@ def _newyear(site_dir: Path):
     return m
 
 
+# ---------------------------------------------------------------- /life/birth/: the table of birth days follows the build day
+BIRTH_PATH = "/life/birth/"
+BIRTH_DAYS = (1, 5, 10, 15, 20, 25)
+BIRTH_EXAMPLE = re.compile(r"\d+月\d+日生まれなら\d+月\d+日\([月火水木金土日]\)")
+
+
+def birth_rows(today: date, count: int = 6) -> list[list[str]]:
+    """birth days whose 14th day (the birth day is day 1) has not passed yet, the nearest first"""
+    rows: list[list[str]] = []
+    y, m = (today.year, today.month - 1) if today.month > 1 else (today.year - 1, 12)
+    while len(rows) < count:
+        for d in BIRTH_DAYS:
+            born = date(y, m, d)
+            last = born + timedelta(days=13)
+            if last >= today and len(rows) < count:
+                rows.append([jp(born), jp(last), f"{WD[last.weekday()]}曜日"])
+        y, m = (y, m + 1) if m < 12 else (y + 1, 1)
+    return rows
+
+
+def birth_table(pages: list[dict], today: date) -> None:
+    for p in pages:
+        if p["path"] != BIRTH_PATH:
+            continue
+        first = date(today.year, today.month, 1)
+        p["answer"] = BIRTH_EXAMPLE.sub(f"{first.month}月1日生まれなら{md(first + timedelta(days=13))}", p["answer"])
+        for s in p["sections"]:
+            t = s.get("table")
+            if t and t.get("cols", [""])[0] == "出生日":
+                t["rows"] = birth_rows(today)
+
+
 def prepare(cfg, spec, pages, site_dir):
     today = today_jst()
     pages = _newyear(site_dir).apply(pages, today)      # /nenmatsu-nenshi/ from 12/29 on
+    birth_table(pages, today)
     cat = spec.get("deadlines", [])
     for p in pages:         # a page may carry what it says from a later day on (a month that has ended)
         stages = p.pop("later", None) or []
