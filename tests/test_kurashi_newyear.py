@@ -52,6 +52,8 @@ class Built(unittest.TestCase):
     def test_12_29_answers_when_they_open(self):
         html, sitemap = build("2026-12-29")
         self.assertTrue(title(html).startswith(newyear.TITLE))
+        # people kept searching "市役所 年末年始" after the switch (Search Console 12/22-28), so the title keeps those words
+        self.assertIn("年末年始休み", title(html))
         self.assertIn(newyear.SECTION["h2"], html)
         self.assertIn(newyear.ANSWER, html)
         for gone in newyear.ENDED:
