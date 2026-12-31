@@ -8,7 +8,7 @@ from __future__ import annotations
 from . import checks
 from .common import a, para_html
 
-SEEN = "2026-12-31"  # the day the notice page was last read (stopped, no date for the restart)
+SEEN = "2027-01-01"  # the day the notice page was last read (stopped, no date for the restart)
 PAGES = ("/", "/moving/", "/moving/tenshutsu/", "/nenmatsu-nenshi/", "/life/taishoku/", "/kakutei-shinkoku/junbi/")
 
 # the day aimed at for the restart and the possible leak were announced on 2026-12-25 (read 2026-12-27)
