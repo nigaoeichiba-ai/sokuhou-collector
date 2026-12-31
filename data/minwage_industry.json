@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-27T06:19:02+09:00",
+ "fetched_at": "2027-01-01T06:18:15+09:00",
  "rows": [
   {
    "daily": null,
@@ -819,11 +819,11 @@
   },
   {
    "daily": null,
-   "effective_date": "2025-12-16",
-   "hourly": 1175,
+   "effective_date": "2027-01-01",
+   "hourly": 1230,
    "industry": "製鉄業、製鋼・製鋼圧延業、鋼材製造業",
    "pref": "愛知",
-   "regional_applies": true
+   "regional_applies": false
   },
   {
    "daily": null,
