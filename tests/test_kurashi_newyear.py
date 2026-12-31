@@ -76,6 +76,13 @@ class Built(unittest.TestCase):
             self.assertIn("2027年は、年内の窓口が12月28日(火)まで", html)
             self.assertRegex(sitemap, r"nenmatsu-nenshi/</loc>\s*<lastmod>2027-01-05")
 
+    def test_the_top_page_links_to_it_after_its_dated_rows_are_gone(self):
+        # found by postcheck 2026-12-31: the only link of the top page was the 12/29 row of the nearest-deadlines table
+        for day in ("2026-12-31", "2027-01-05"):
+            with mock.patch.dict(os.environ, {"KURASHI_TODAY": day}):
+                pages, _ = newsite.build_pages(SITE, release=True, strict_seo=True)
+            self.assertIn('href="/nenmatsu-nenshi/"', pages["index.html"], day)
+
     def test_the_computed_days(self):
         self.assertEqual(newyear.md(newyear.NEXT_OPEN), "1月4日(火)")
         self.assertEqual(sum(not newyear._closed(x, 29) for x in newyear._days(date(2027, 12, 1), newyear.NEXT_LAST)), 20)
