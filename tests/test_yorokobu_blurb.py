@@ -44,6 +44,17 @@ class LineTest(unittest.TestCase):
         self.assertEqual(blurb.occurrences("スタイリング剤", "リング"), [])
         self.assertTrue(blurb.occurrences("テスト商品 シルバー リング 指輪", "リング"))
 
+    def test_drip_is_not_a_lip_balm(self):
+        self.assertEqual(blurb.occurrences("テスト商品 ドリップケトル 0.6L", "リップ"), [])
+        self.assertNotIn("リップ", blurb.blurb("テスト商品 電気ケトル ドリップ 温度調節"))
+        self.assertTrue(blurb.occurrences("テスト商品 保湿 リップ 2本", "リップ"))
+
+    def test_what_comes_with_the_product_is_not_the_product(self):
+        self.assertEqual(blurb.occurrences("テスト商品 甚平 メッセージカード付き", "メッセージカード"), [])
+        self.assertEqual(blurb.occurrences("テスト商品 甚平 メッセージカード 付", "メッセージカード"), [])
+        self.assertTrue(blurb.occurrences("テスト商品 メッセージカード 10枚", "メッセージカード"))
+        self.assertTrue(blurb.occurrences("テスト商品 フタ付きマグカップ", "マグカップ"))
+
     def test_pairing_of_earphones_is_not_a_pair(self):
         self.assertNotIn("ペア", line("Bluetooth 6.0 イヤホン ノイズキャンセリング 自動ペアリング", "earphones"))
 

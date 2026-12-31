@@ -13,6 +13,14 @@ from tests import yorokobu_d26 as d26
 from tests.test_yorokobu_compare import CFG, FIX
 from tests.yorokobu_data import with_musts
 
+
+def check_line(rel: str) -> str:
+    """The 「確認日」 a sheet shows: the day ITS store pages were read (a sheet read again carries its own date)."""
+    path = "/" + rel.replace("index.html", "")
+    day = next((p["checked"] for p in seasonal.load()["pages"] if p["path"] == path), "2026-10-15")
+    y, mo, d = day.split("-")
+    return f"確認日 {int(y)}年{int(mo)}月{int(d)}日"
+
 PATHS = ["oseibo/index.html", "oseibo/work/index.html", "oseibo/thanks/index.html", "nenga/index.html"]
 OIWAI = ["oiwai/index.html", "oiwai/seijin/index.html", "oiwai/gakko/index.html", "oiwai/taishoku/index.html", "oiwai/shinchiku/index.html", "oiwai/choju/index.html", "oiwai/kekkon/index.html", "oiwai/shussan/index.html"]
 
@@ -234,7 +242,7 @@ class OiwaiPagesTest(unittest.TestCase):
             html = self.read(rel)
             self.assertNotRegex(html, STORE_NAMES, rel)
             self.assertIn("data-print hidden", html, rel)
-            self.assertIn("確認日 2026年10月15日", html, rel)
+            self.assertIn(check_line(rel), html, rel)
             self.assertEqual(d26.problems(html), [], rel)
         self.assertNotIn("data-print", self.read("oiwai/index.html"))
 
@@ -350,7 +358,7 @@ class PagesTest(unittest.TestCase):
     def test_every_page_names_its_store_pages_with_the_date_they_were_read(self):
         for rel in PATHS:
             html = self.read(rel)
-            self.assertIn("確認日 2026年10月15日", html)
+            self.assertIn(check_line(rel), html)
             self.assertEqual(d26.problems(html), [])
             self.assertIn("しきたりには諸説があり", html)
 

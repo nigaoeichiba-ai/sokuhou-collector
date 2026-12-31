@@ -1141,6 +1141,21 @@ def handover_section(c: dict, slug: str, today: date) -> str:
             + (f'<ul class="link-list">{links}</ul>' if links else "") + "</section>")
 
 
+TABOO_OCCASIONS = {"longevity": ("長寿祝い", "長寿祝いでタブーとされやすい品と言葉"), "housewarming": ("新築祝い", "新築祝いで気をつけたい品")}
+
+
+def taboo_section(c: dict, slug: str) -> str:
+    """The checker's entries (content/taboo.json) that name this occasion, listed on the occasion's page: what the item is, why, and what to do instead."""
+    if slug not in TABOO_OCCASIONS:
+        return ""
+    name, heading = TABOO_OCCASIONS[slug]
+    rows = "".join(f'<li><b>{esc(e["title"])}</b><br>{esc(e["why"])}{esc(e["tip"])}</li>' for e in c.get("taboo", []) if name in e.get("avoid_for", []))
+    if not rows:
+        return ""
+    return (f'<section style="margin-top:44px" id="taboo"><h2><span class="scribble">{esc(heading)}</span></h2><ul class="seas-list">{rows}</ul>'
+            f'<p><a href="/tool/taboo/">贈る品の名前を入れて縁起とマナーを調べる</a></p></section>')
+
+
 def occasion_page(d: dict, cfg: dict, preview: bool, o: dict) -> str:
     set_keep(o["name"])
     c = d["c"]
@@ -1161,6 +1176,7 @@ def occasion_page(d: dict, cfg: dict, preview: bool, o: dict) -> str:
 <section style="margin-top:50px"><h2><span class="scribble">相手を選んでおすすめを見る</span></h2><ul class="tiles">{cards}</ul></section>
 {shown}
 {msg_link(c, o["slug"])}{travel_back_link(TRAVEL_OCCASIONS, o["slug"])}{seasonal.hook(o["slug"])}{shogatsu.hook(o["slug"])}<section class="avoid" style="margin-top:48px"><h2><span class="scribble">避けたほうがよいこと</span></h2>{ul(o["avoid"], "warn")}</section>
+{taboo_section(c, o["slug"])}
 {guide_link(c, o["slug"])}
 {amazon_picks_section(cfg, c, o["slug"])}
 {amazon_more(cfg, o["name"] + " プレゼント", o["name"] + "のプレゼントをAmazonで探す")}"""

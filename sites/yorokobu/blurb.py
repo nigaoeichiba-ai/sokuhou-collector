@@ -115,7 +115,8 @@ def _norm(s: str) -> str:
 KATAKANA = re.compile(r"[ァ-ヶー]")
 KATAKANA_WORD = re.compile(r"[ァ-ヶー]+")
 TAILS = ("セット", "ギフト", "ペア")                                   # what may follow a kind word that is written in katakana without making it another word
-INSIDE = {"リップ": ("クリップ",), "コップ": ("スコップ",), "グラス": ("サングラス",), "リング": ("スタイリング",)}      # a word that stands inside a longer, different one ("マネークリップ" is not "リップ", "スタイリング" is not "リング")
+INSIDE = {"リップ": ("クリップ", "ドリップ"), "コップ": ("スコップ",), "グラス": ("サングラス",), "リング": ("スタイリング",)}      # a word that stands inside a longer, different one ("マネークリップ" is not "リップ", "ドリップ" is not "リップ", "スタイリング" is not "リング")
+ACCESSORY = re.compile(r"\s?(?:付|つき)")                               # "メッセージカード付き": what only comes with the product is not the product
 
 
 def occurrences(t: str, w: str) -> list[int]:
@@ -127,6 +128,8 @@ def occurrences(t: str, w: str) -> list[int]:
     out, i = [], t.find(wn)
     while i >= 0:
         end, ok = i + len(wn), True
+        if ACCESSORY.match(t, end):
+            ok = False
         if KATAKANA_WORD.fullmatch(wn):
             if end < len(t) and KATAKANA.match(t[end]) and not any(t.startswith(a, end) for a in TAILS):
                 ok = False
