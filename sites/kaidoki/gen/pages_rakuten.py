@@ -32,6 +32,13 @@ def next_sentence(g: str, name: str, unannounced: str) -> str:
     return unannounced
 
 
+def new_year_sentence(today) -> str:
+    """The /rakuten/ lead says when the New Year sale starts, until it ends (found 2026-12-28: four days before, the lead only said the next rounds were unannounced)."""
+    if today > d("2027-01-15"):
+        return ""
+    return "Rakuten初売りは、2027年1月1日(金)0時から15日(金)9時59分まで開催されます。"
+
+
 def pages() -> list[dict]:
     sup = grp("rsup")
     sup_rows = [[e["name"].replace("楽天スーパーSALE ", ""), ev_span(e), dur(e), state(e)] for e in sup]
@@ -51,6 +58,7 @@ def pages() -> list[dict]:
     if t_next:
         both_unannounced = not upcoming("rmar") and not upcoming("rsup")
         lead = t_next + ("お買い物マラソンとスーパーSALEの次の回は未発表です。" if both_unannounced else m_next + s_next)
+    lead = new_year_sentence(TODAY) + lead
     thanks_secs = [S("楽天大感謝祭2026はいつからいつまで", t_next,
                      "エントリーが必要です。受付は12月17日(木)10時からです。ショップ買いまわりは1ショップ税込1,000円以上の買い物が対象で、買いまわり特典の上限は7,000ポイント(期間限定)です。期間中にエントリーすれば、エントリー前の買い物も買いまわりの対象になります。")] if t_next else []
 
@@ -161,10 +169,10 @@ def pages() -> list[dict]:
 
     h, ha = BY_ID["rhat-2026"], BY_ID["ahat-2026"]
     hat = page(
-        "/rakuten/hatsuuri/", "article", "/rakuten/", "楽天 初売り", "楽天初売り2027はいつ?2026年は1月1日から15日・Amazonとの違い",
-        "楽天初売り2027はいつ?発表の状況と2026年の日程",
-        "楽天の初売りについて、2026年の開催実績と2027年の日程を紹介します。新春ポイントアップ祭の期間やエントリー開始日時など、初売り前に知っておきたい情報もまとめています。",
-        "2027年の楽天の初売りは、1月1日(金)0時から1月15日(金)9時59分まで開催されます。",
+        "/rakuten/hatsuuri/", "article", "/rakuten/", "楽天 初売り", "楽天初売り2027はいつから?1月1日から15日まで・新春ポイントアップ祭",
+        "楽天初売り2027はいつから?新春ポイントアップ祭と2026年の日程",
+        "Rakuten初売りは2027年1月1日(金)0時から15日(金)9時59分まで。新春ポイントアップ祭は1月3日(日)23時59分までで、事前エントリーは12月26日(土)10時から受け付けています。2026年の開催日も紹介します。",
+        "2027年の楽天の初売りは、1月1日(金)0時から1月15日(金)9時59分までです。新春ポイントアップ祭は3日(日)23時59分までで、エントリーが必要です。",
         [
             S("2026年の実績", f"楽天の「Rakuten初売り」は、{jp(h['start'])}の0時に始まり、{md(h['end'])}の9時59分に終わりました。ポイントアップ祭は、そのうち1月1日から3日までの別枠でした。Amazonの初売りは、{jp(ha['start'])}9時に始まり、{md(ha['end'])}の23時59分まで。12月27日(土)12時から、一部の商品が先に見られました。",
               f"楽天が元日の0時、Amazonは{(d(ha['start'])-d(h['start'])).days}日遅れて1月3日の朝9時です。同じ日に両方を見たい人は、1月3日以降が重なります。",

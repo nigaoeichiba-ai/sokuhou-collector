@@ -17,6 +17,16 @@ class SeasonAnswerTest(unittest.TestCase):
         self.assertIn("2027", p["title"])
         self.assertTrue(p["answer"].startswith("2027年の楽天の初売りは、1月1日(金)0時から"), p["answer"])
         self.assertNotIn("楽天初売りいつ?2026年は", p["title"])
+        self.assertIn("1月1日から15日", p["title"])
+        self.assertNotIn("2026年は", p["title"])
+
+    def test_rakuten_lead_names_new_year_sale_until_it_ends(self):
+        from sites.kaidoki.gen.common import TODAY, d
+        from sites.kaidoki.gen.pages_rakuten import new_year_sentence
+        self.assertIn("1月1日", new_year_sentence(d("2027-01-15")))
+        self.assertEqual(new_year_sentence(d("2027-01-16")), "")
+        if TODAY <= d("2027-01-15"):
+            self.assertTrue(self.pages["/rakuten/"]["answer"].startswith("Rakuten初売りは"))
 
     def test_randoseru_answers_with_months(self):
         p = self.pages["/randoseru/"]
