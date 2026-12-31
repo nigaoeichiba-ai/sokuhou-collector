@@ -56,6 +56,7 @@ ENT.update({"sukiya": ("すき家", "す", "store"), "zojirushi": ("象印ダイ
             "wego": ("WEGO", "W", "brand"), "airtrip": ("エアトリ", "ア", "web"), "knt": ("近畿日本ツーリスト", "近", "web"), "ikyu": ("一休.com", "一", "web")})
 ENT.update({"daimaru": ("大丸・松坂屋", "丸", "store"), "sogo": ("そごう・西武", "西", "store"), "hankyu": ("阪急・阪神百貨店", "阪", "store"), "marui": ("マルイ・モディ", "丸", "store"), "lazona": ("ラゾーナ川崎プラザ", "ラ", "store"),
             "cocoon": ("コクーンシティ", "コ", "store"), "odaiba": ("お台場の商業施設", "台", "store"), "terracemall": ("テラスモール湘南", "テ", "store"), "lumine": ("ルミネ・ニュウマン", "ル", "store"), "kfc": ("ケンタッキーフライドチキン", "ケ", "store"), "thirtyone": ("サーティワン", "サ", "store")})
+ENT.update({"aupaymarket": ("au PAY マーケット", "a", "ec"), "sourcenext": ("ソースネクスト", "ソ", "ec"), "ariake": ("有明ガーデン", "有", "store"), "shimamura": ("しまむら", "し", "store"), "nothing": ("Nothing", "N", "brand")})
 AFF.ENT_NAME.update({k: v[0] for k, v in ENT.items()})
 MALL_OF = {"楽天": "rakuten", "Amazon": "amazon", "Yahoo!ショッピング": "yahoo"}
 MALL_PAGE = {"rakuten": "/rakuten/", "amazon": "/amazon/sale-calendar/", "yahoo": "/yahoo/"}
@@ -969,6 +970,21 @@ EXTRA_CONFIRMED += [
     C("c-lumine-sale-2027", "lumine", "ルミネ・ニュウマンのセール(開始日)", "2027-01-02", "2027-01-02", f"{jpd('2027-01-02', True)}から", "", src=PRESS2, checked="2026-12-29"),
     C("c-kfc-fukubukuro-2027", "kfc", "ケンタッキーの福袋の一般販売(開始日)", "2027-01-01", "2027-01-01", f"{jpd('2027-01-01', True)}から(数量限定)", "", src=PRESS2, checked="2026-12-29"),
     C("c-thirtyone-fukubukuro-2027", "thirtyone", "サーティワンの福袋の店舗販売(開始日)", "2027-01-01", "2027-01-01", f"{jpd('2027-01-01', True)}から", "", src=PRESS2, checked="2026-12-29"),
+]
+
+# Read on 2026-12-31: New Year sales that were not listed yet (official pages opened that day; PRESS2 = two agreeing reports).
+EXTRA_CONFIRMED += [
+    C("c-aupaymarket-rally-202701", "aupaymarket", "au PAY マーケット 新春BIGお買い物ラリー", "2027-01-03", "2027-01-11", _span("2027-01-03", "2027-01-11", "00:00", "09:59"), "", src=SRC_OFFICIAL, checked="2026-12-31"),
+    C("c-kojima-hatsuuri-2027", "kojima", "コジマの初売り(開始日・店舗)", "2027-01-01", "2027-01-01", f"{jpd('2027-01-01', True)}10時から(店舗によって開始の日時が違います)", "", src=SRC_PAGE, checked="2026-12-31"),
+    C("c-edion-hatsuuri-chirashi-2027", "edion", "エディオンネットショップ 初売りチラシのお買得品", "2027-01-01", "2027-01-11", _span("2027-01-01", "2027-01-11", "11:00", "23:59"), "", src=PRESS2, checked="2026-12-31"),
+    C("c-ikea-newyear-2027", "ikea", "IKEA 新年キャンペーン", "2027-01-01", "2027-01-03", _span("2027-01-01", "2027-01-03"), "", src=SRC_PAGE, checked="2026-12-31"),
+    C("c-loft-yellowbazaar-2612", "loft", "ロフトイエローバザー", "2026-12-26", "2027-01-11", _span("2026-12-26", "2027-01-11"), "", src=SRC_PAGE, checked="2026-12-31"),
+    C("c-shimamura-hatsuuri-2027", "shimamura", "しまむらの初売り(開始日・店舗)", "2027-01-01", "2027-01-01", f"{jpd('2027-01-01', True)}から順次(終了日は確認していません)", "", src=SRC_OFFICIAL, checked="2026-12-31"),
+    C("c-sourcenext-fukubukuro-2027", "sourcenext", "ソースネクスト 福袋2027", "2026-12-28", "2027-01-06", _span("2026-12-28", "2027-01-06"), "", src=SRC_PAGE, checked="2026-12-31"),
+    C("c-ariake-winter-2027", "ariake", "有明ガーデン 冬のバーゲン", "2026-12-11", "2027-01-11", _span("2026-12-11", "2027-01-11"), "", src=SRC_PAGE, checked="2026-12-31"),
+    C("c-nothing-fukubukuro-2027", "nothing", "Nothing 福袋と初売り", "2027-01-02", "2027-01-06", _span("2027-01-02", "2027-01-06", "10:00", "23:59"), "", src=PRESS2, checked="2026-12-31"),
+    C("c-dhc-fukubukuro-2027", "dhc", "DHC 2027新春福袋(終了日)", "2027-01-26", "2027-01-26", f"{jpd('2027-01-26', True)}まで(開始日は確認していません)", "", src=SRC_PAGE, checked="2026-12-31"),
+    C("c-xserver-drive-shokihi-2027", "xserver", "XServerドライブ 初期費用無料キャンペーン", "2026-10-14", "2027-01-14", _span("2026-10-14", "2027-01-14", "17:00", "17:00"), "", src=SRC_PAGE, checked="2026-12-31"),
 ]
 
 
