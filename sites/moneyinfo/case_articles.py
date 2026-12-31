@@ -1062,6 +1062,46 @@ AT_ADS["case-saving-2million-two-years"] = (
 )
 
 
+# 2026-12-31: takehome-120k-living.
+LINK_ADS.update({
+    "case-takehome-120k-living": (
+        ("残る額を増やす順番",
+         "費目ごとの支出を1か月書き出すには、紙の家計簿も使えます。費目を自分で足せる欄があるかを見て選んでください。",
+         (_KAKEIBO,)),
+    ),
+})
+AT_ADS["case-takehome-120k-living"] = (
+    ("残る額を増やす順番", "0100q7ix00p3as", _LINE),
+    ("家賃はいくらまでにするか", "0100q8vc00p3as", "引っ越しの費用は、荷物の量と時期で変わります。部屋の候補が決まったら、手配の方法と料金を確認してください。"),
+)
+
+
+# 2026-12-31: saving-1million-three-years.
+LINK_ADS.update({
+    "case-saving-1million-three-years": (
+        ("36か月を続ける決め方",
+         "毎月の貯蓄と生活費を書き分けるには、紙の家計簿も使えます。お金の管理の基本は、入門書でも調べられます。",
+         (_KAKEIBO, _BOOK)),
+    ),
+})
+AT_ADS["case-saving-1million-three-years"] = (
+    ("固定費の見直しで毎月の分を作る", "0100q7ix00p3as", _LINE),
+)
+
+
+# 2026-12-31: saving-500k-half-year.
+LINK_ADS.update({
+    "case-saving-500k-half-year": (
+        ("届かないときの決め直し方",
+         "毎月残った額を書き出すには、紙の家計簿も使えます。目標と実際の額を並べて書ける欄があるかを見て選んでください。",
+         (_KAKEIBO,)),
+    ),
+})
+AT_ADS["case-saving-500k-half-year"] = (
+    ("毎月の支出から作れる分", "0100q7ix00p3as", _LINE),
+)
+
+
 def link_box(lead, links):
     items = "".join(f"<li>{link}</li>" for link in links)
     return f'<aside class="ad-box" aria-label="広告"><p class="ad-label">PR（広告）</p><p>{escape(lead)}</p><ul>{items}</ul></aside>'
