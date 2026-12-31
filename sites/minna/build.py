@@ -1147,6 +1147,10 @@ def tag_hub(cfg, preview, items, tags: list[str]) -> str:
                 description=f"イラストのキーワード{len(tags)}語を五十音の行ごとにまとめた一覧です。点数つきで、無料・商用OK・登録不要の透明PNGが見つかります。", body=body)
 
 
+# Heading, <title> start and description of the touch pages whose own name is not what people type (Search Console 2026-12-31: 「フリー線画」 shown 54 times at 8.7, no click).
+TOUCH_SEARCH = {"lineart": ("フリー線画・ぬりえのイラスト", "フリーで使える線画を集めました。黒い線だけで描いてあるので、ぬりえや色の塗り分けに使えます。無料・商用OK・登録不要の透明PNGです。")}
+
+
 def touch_pages(cfg, preview, items, series) -> dict:
     out = {}
     for slug, name, desc, _ in TOUCHES:
@@ -1154,10 +1158,11 @@ def touch_pages(cfg, preview, items, series) -> dict:
         if not its:
             continue
         sers = [s for s in series if s["touch"] == slug]
-        head = f'<h1>{esc(name)}のイラスト</h1><p class="lead">{esc(desc)}全{len(its)}点。無料・商用OK・クレジット不要。</p>{licence_box()}{hub_facts_box("touch", its, series)}'
+        heading, summary = TOUCH_SEARCH.get(slug, (f"{name}のイラスト", f"{desc}無料・商用OK・登録不要の透明PNG。"))
+        head = f'<h1>{esc(heading)}</h1><p class="lead">{esc(desc)}全{len(its)}点。無料・商用OK・クレジット不要。</p>{licence_box()}{hub_facts_box("touch", its, series)}'
         top = f'<section><h2><span class="scribble">セットで探す</span></h2>{set_grid(sers)}</section><h2 style="margin-top:36px"><span class="scribble">すべてのイラスト</span></h2>'
-        out.update(paged(cfg, preview, f"/touch/{slug}/", sorted(its, key=lambda i: (i["added"], i["id"]), reverse=True), head, f"{name}のイラスト 無料・商用OK | {cfg['site_name']}",
-                         f"{desc}無料・商用OK・登録不要の透明PNG。", [("トップ", "/"), (name, None)], extra_top=top))
+        out.update(paged(cfg, preview, f"/touch/{slug}/", sorted(its, key=lambda i: (i["added"], i["id"]), reverse=True), head, f"{heading} 無料・商用OK | {cfg['site_name']}",
+                         summary, [("トップ", "/"), (name, None)], extra_top=top))
     return out
 
 
@@ -1184,7 +1189,7 @@ def pose_note(s: dict) -> str:
 
 def series_head_title(s: dict) -> str:
     """The <title> of a set page.  series.json may give "search_title" (the words people actually search, from Search Console); the heading on the page stays the set's name."""
-    return s.get("search_title") or f"{s['title']} 無料・商用OKのイラスト{len(s['items'])}点"
+    return SET_SEARCH_TITLES.get(s.get("slug")) or s.get("search_title") or f"{s['title']} 無料・商用OKのイラスト{len(s['items'])}点"
 
 
 # Sets a visitor uses together, whatever their genre: (heading, slugs or prefix*).  A set of a family links to the others of it (Search Console 2026-11-26: the year-end greeting sets did not
@@ -1220,7 +1225,9 @@ def picks_box(s: dict, items: list[dict], series: list[dict]) -> str:
 
 
 # The visible heading of sets whose own name does not say "イラスト": the words people search (the <title> already has them).
-SET_HEADINGS = {"sheep-profile-wa": "羊の横顔イラストと和風の飾り枠", "icon-animals-round-flat": "丸型アイコン用の動物イラスト(LINE・SNS向け)", "sheep-watercolor": "水彩の羊イラストと年賀状モチーフ", REIJO_SET: "お歳暮のお礼状イラスト(和風12点)",
+# <title> of a set whose own name lacks a searched word and whose series.json has no search_title (2026-12-31: 「居酒屋 メニュー イラスト」 in the suggestions).
+SET_SEARCH_TITLES = {"izakaya-retro-menu": "居酒屋メニューの料理イラスト 無料・商用OKの12点"}
+SET_HEADINGS = {"izakaya-retro-menu": "居酒屋メニューの料理イラスト(定番12点)", "sheep-profile-wa": "羊の横顔イラストと和風の飾り枠", "icon-animals-round-flat": "丸型アイコン用の動物イラスト(LINE・SNS向け)", "sheep-watercolor": "水彩の羊イラストと年賀状モチーフ", REIJO_SET: "お歳暮のお礼状イラスト(和風12点)",
                 "birth-flowers-linecolor": "12か月の誕生花イラスト(1月〜12月の花)",
                 "christmas-watercolor": "クリスマスの水彩イラスト(サンタ・ツリー・リース)"}
 
@@ -1325,6 +1332,10 @@ def shichigosan_line(it: dict) -> str:
 ITEM_TITLES = {"cool-sheep-pop-head": "羊の横顔イラスト(右向き・ポップ)"}
 
 
+# A line from one picture to the text that goes with it (Search Console 2026-12-31: 「成人式 フレーム 無料」 shows this frame at 3.4; the card guide did not link to it either).
+ITEM_NOTES = {"frames-newyear-school-wa-seijin": '<p class="meta">成人式のカードに書く言葉は<a href="/guide/seijin-iwai-message-card/">成人式のメッセージカード例文</a>にまとめています。</p>\n'}
+
+
 def illust_page(cfg, preview, it: dict, items, series, guides=()) -> str:
     base = cfg["site_url"].rstrip("/")
     s = series_of(it, series)
@@ -1350,7 +1361,7 @@ def illust_page(cfg, preview, it: dict, items, series, guides=()) -> str:
 <div class="bgsw" aria-label="背景色を確認する"><button type="button" data-bg="" class="on">透明</button><button type="button" data-bg="#ffffff">白</button><button type="button" data-bg="#ffc93c">黄</button><button type="button" data-bg="#ffd6e0">桃</button><button type="button" data-bg="#d9f1ff">空</button><button type="button" data-bg="#2b1b14">黒</button></div></div>
 <div class="info"><h1>{esc(it['title'])}</h1><p class="lead">{esc(it['desc'])}</p>
 <p class="meta">「<a href="{s['url']}">{esc(s['title'])}</a>」{len(s['items'])}点のうちの1点です。{esc(use_line)}</p>
-{shichigosan_line(it)}<p class="dl"><a class="btn big" href="/files/{it['id']}.png" download="{it['id']}.png">PNG(透明)をダウンロード</a>
+{shichigosan_line(it)}{ITEM_NOTES.get(it['id'], '')}<p class="dl"><a class="btn big" href="/files/{it['id']}.png" download="{it['id']}.png">PNG(透明)をダウンロード</a>
 <a class="btn btn-sub" href="/files/{it['id']}.webp" download="{it['id']}.webp">WebP</a>
 {''.join(f'<a class="btn btn-sub" href="/files/{it["id"]}-{k}.pdf" download="{it["id"]}-{k}.pdf">{PDF_LABELS[k]}</a>' for k in pdf_kinds(it))}
 {f'<a class="btn btn-sub" href="/tool/nurie/?id={it["id"]}">オンラインで塗る</a>' if it["touch"] == "lineart" else ""}

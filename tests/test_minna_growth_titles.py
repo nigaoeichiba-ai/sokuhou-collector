@@ -31,6 +31,22 @@ class GrowthTitles(unittest.TestCase):
         for path in ("/special/nenga-2027/", "/guide/kantyu-mimai/"):
             self.assertIn(f'href="{path}"', html)
 
+    def test_lineart_page_holds_the_searched_words(self):
+        html = self.read("touch", "lineart")
+        self.assertIn("<title>フリー線画・ぬりえのイラスト 無料・商用OK | ", html)
+        self.assertIn("<h1>フリー線画・ぬりえのイラスト</h1>", html)
+        self.assertIn("<h1>和風・和柄のイラスト</h1>", self.read("touch", "wa"))
+
+    def test_izakaya_set_holds_the_word_menu(self):
+        html = self.read("series", "izakaya-retro-menu")
+        self.assertIn("<title>居酒屋メニューの料理イラスト 無料・商用OKの12点", html)
+        self.assertIn("<h1>居酒屋メニューの料理イラスト(定番12点)</h1>", html)
+
+    def test_coming_of_age_frame_and_card_guide_link_each_other(self):
+        self.assertIn('href="/guide/seijin-iwai-message-card/"', self.read("illust", "frames-newyear-school-wa-seijin"))
+        self.assertIn('href="/illust/frames-newyear-school-wa-seijin/"', self.read("guide", "seijin-iwai-message-card"))
+        self.assertNotIn("成人式のメッセージカード例文</a>にまとめて", self.read("illust", "frames-newyear-school-wa-shogatsu"))
+
 
 if __name__ == "__main__":
     unittest.main()
