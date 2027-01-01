@@ -127,12 +127,6 @@
      "link": "https://www.city.chichibu.lg.jp/item/29388.html#itemid29388",
      "summary": "",
      "title": "マイナポータルの障害・メンテナンス情報"
-    },
-    {
-     "date": "2026-12-11",
-     "link": "https://www.city.chichibu.lg.jp/item/27176.html#itemid27176",
-     "summary": "",
-     "title": "秩父市職員採用情報"
     }
    ],
    "name": "秩父市",
@@ -144,6 +138,12 @@
    "feed": "https://www.city.fukushima.fukushima.jp/cgi-bin/feed.php?siteNew=1&displayRange=90",
    "id": "040ca84a2c",
    "items": [
+    {
+     "date": "2027-01-01",
+     "link": "https://www.city.fukushima.fukushima.jp/soshiki/2/1001/1/3/9/21120.html",
+     "summary": "",
+     "title": "広報紙 地区だより 令和9年1月1日発行"
+    },
     {
      "date": "2026-12-25",
      "link": "https://www.city.fukushima.fukushima.jp/soshiki/2/1005/1/20705.html",
@@ -227,12 +227,6 @@
      "link": "https://www.city.fukushima.fukushima.jp/soshiki/20/1094/3/3380.html",
      "summary": "",
      "title": "令和9年福島市消防出初式を開催します"
-    },
-    {
-     "date": "2026-12-21",
-     "link": "https://www.city.fukushima.fukushima.jp/soshiki/2/1001/20704.html",
-     "summary": "",
-     "title": "【12月17日木曜日】PHPの脆弱性への対応に伴うホームページ一部機能の停止について"
     }
    ],
    "name": "福島市",
@@ -911,12 +905,6 @@
      "link": "https://www.kankyo.metro.tokyo.lg.jp/information/press/2026/12/2026121601",
      "summary": "「「第27期東京都自然環境保全審議会鳥獣部会」開催のお知らせ」のページです。",
      "title": "「第27期東京都自然環境保全審議会鳥獣部会」開催のお知らせ"
-    },
-    {
-     "date": "2026-12-11",
-     "link": "https://www.kankyo.metro.tokyo.lg.jp/information/press/2026/12/2026121101",
-     "summary": "「2026年「CDPシティAリスト」に東京都が選出されました!」のページです。",
-     "title": "2026年「CDPシティAリスト」に東京都が選出されました!"
     }
    ],
    "name": "東京都環境局",
@@ -953,6 +941,18 @@
    "feed": "https://www.pref.ehime.jp/rss/20/list1.xml",
    "id": "0909f1c174",
    "items": [
+    {
+     "date": "2027-01-01",
+     "link": "https://www.pref.ehime.jp/site/nyusatsu/105319.html",
+     "summary": "令和7・8年度における建設工事及び建設工事関連業務に係る入札参加有資格者名簿を以下に掲載しています。",
+     "title": "令和7・8年度建設工事等入札参加有資格者名簿"
+    },
+    {
+     "date": "2027-01-01",
+     "link": "https://www.pref.ehime.jp/site/nyusatsu/1014.html",
+     "summary": "",
+     "title": "発注情報(南予地方局農村整備課)"
+    },
     {
      "date": "2027-01-01",
      "link": "https://www.pref.ehime.jp/site/nyusatsu/2291.html",
@@ -1030,18 +1030,6 @@
      "link": "https://www.pref.ehime.jp/page/154680.html",
      "summary": "",
      "title": "令和8年熊本地震愛媛県民義援金の募集について"
-    },
-    {
-     "date": "2026-12-25",
-     "link": "https://www.pref.ehime.jp/page/11893.html",
-     "summary": "",
-     "title": "行政に関するその他の情報"
-    },
-    {
-     "date": "2026-12-25",
-     "link": "https://www.pref.ehime.jp/page/166485.html",
-     "summary": "",
-     "title": "第18回愛媛県障がい者スポーツ大会(精神障がい者バレーボール)の開催について"
     }
    ],
    "name": "愛媛県庁",
@@ -1230,12 +1218,6 @@
      "link": "https://www.pref.ehime.jp/page/127969.html",
      "summary": "",
      "title": "令和8年度愛媛県防災士フォローアップ講座"
-    },
-    {
-     "date": "2026-12-11",
-     "link": "https://www.pref.ehime.jp/page/166577.html",
-     "summary": "",
-     "title": "若年性認知症支援コーディネーター事業セミナー(令和9年1月30日)の開催について"
     }
    ],
    "name": "愛媛県庁",
@@ -1246,7 +1228,14 @@
   {
    "feed": "https://www.pref.fukushima.lg.jp/rss/10/list6.xml",
    "id": "bac993d813",
-   "items": [],
+   "items": [
+    {
+     "date": "2027-01-02",
+     "link": "https://www.pref.fukushima.lg.jp/sec/41035c/20270102.html",
+     "summary": "",
+     "title": "大雪による県管理道路の大型車通行止めについて"
+    }
+   ],
    "name": "福島県庁",
    "ok": true,
    "site": "https://www.pref.fukushima.lg.jp/",
@@ -1256,6 +1245,12 @@
    "feed": "https://www.pref.fukushima.lg.jp/rss/10/list1.xml",
    "id": "d02ea5db63",
    "items": [
+    {
+     "date": "2027-01-02",
+     "link": "https://www.pref.fukushima.lg.jp/sec/41035c/20270102.html",
+     "summary": "",
+     "title": "大雪による県管理道路の大型車通行止めについて"
+    },
     {
      "date": "2027-01-01",
      "link": "https://www.pref.fukushima.lg.jp/sec/65015a/roudoucolum.html",
@@ -1339,12 +1334,6 @@
      "link": "https://www.pref.fukushima.lg.jp/sec/41065b/kosodatesetaisien.html",
      "summary": "子育て 子そだて 支援 補助 助成 福島 ふくしま 新築 建売 中古 マンション 購入 建築 リフォーム 改修",
      "title": "福島県子育て世帯住宅取得支援事業"
-    },
-    {
-     "date": "2026-12-28",
-     "link": "https://www.pref.fukushima.lg.jp/sec/21055a/kodomoseibouryoku-daitaihousaku.html",
-     "summary": "児童対象性暴力 防止 措置 法律 こども性暴力防止法 日本版Dbs こども 性暴力",
-     "title": "こども性暴力防止法関連システムを当面使用しないことに伴う代替方策"
     }
    ],
    "name": "福島県庁",
@@ -1864,18 +1853,6 @@
      "link": "https://www.pref.hokkaido.lg.jp/sm/kmc/277582.html",
      "summary": "",
      "title": "令和8年度トド忌避対策実証事業委託業務(R8.12.15開札_一般競争入札)"
-    },
-    {
-     "date": "2026-12-11",
-     "link": "https://www.pref.hokkaido.lg.jp/sm/jsk/274217.html",
-     "summary": "",
-     "title": "一般競争入札の実施 (パーソナルコンピュータの賃貸借)"
-    },
-    {
-     "date": "2026-12-11",
-     "link": "https://www.pref.hokkaido.lg.jp/db/bkk/personalcomputer.html",
-     "summary": "",
-     "title": "一般競争入札の実施(パーソナルコンピュータの賃貸借)"
     }
    ],
    "name": "北海道庁",
@@ -1967,7 +1944,7 @@
    "id": "69c49f27b9",
    "items": [
     {
-     "date": "2027-01-01",
+     "date": "2027-01-02",
      "link": "https://www.pref.mie.lg.jp/common/07/ci400012307.htm",
      "summary": "",
      "title": "過去3日間の更新はありません。詳しくは三重県新着・更新情報をご覧ください。"
@@ -1983,7 +1960,7 @@
    "id": "b46d6a0d93",
    "items": [
     {
-     "date": "2027-01-01",
+     "date": "2027-01-02",
      "link": "https://www.pref.mie.lg.jp/app/hodo/index/",
      "summary": "",
      "title": "過去3日間の更新はありません。詳しくは三重県報道発表資料をご覧ください。"
@@ -2110,6 +2087,12 @@
    "items": [
     {
      "date": "2027-01-01",
+     "link": "https://www.pref.miyagi.jp/soshiki/kohou/kenseidayori202701.html",
+     "summary": "",
+     "title": "みやぎ県政だより令和9年1・2月号"
+    },
+    {
+     "date": "2027-01-01",
      "link": "https://www.pref.miyagi.jp/site/suisannbutu/r8-miyagi-suisannnohi.html",
      "summary": "令和8年度「みやぎ水産の日」テーマ食材について紹介します",
      "title": "令和8年度「みやぎ水産の日」テーマ食材"
@@ -2161,12 +2144,6 @@
      "link": "https://www.pref.miyagi.jp/soshiki/keiyaku/02kaigi.html",
      "summary": "",
      "title": "第2回宮城県官公需価格転嫁推進本部会議"
-    },
-    {
-     "date": "2026-12-28",
-     "link": "https://www.pref.miyagi.jp/soshiki/kokusaisei/gaikokujinzai/consultant_report2027.html",
-     "summary": "",
-     "title": "外国人材の採用・定着に関するコンサルティング支援にかかる成果報告会を開催します!"
     }
    ],
    "name": "宮城県庁",
@@ -2516,6 +2493,12 @@
    "id": "96f2ab737b",
    "items": [
     {
+     "date": "2027-01-01",
+     "link": "https://www.pref.niigata.lg.jp/site/suisan/inlandwater-yuugyokisoku.html",
+     "summary": "新潟県における遊漁規則一覧",
+     "title": "内水面漁業権の更新に伴い、新たな遊漁規則を認可しました。"
+    },
+    {
      "date": "2026-12-30",
      "link": "https://www.pref.niigata.lg.jp/site/itoigawa-seibi/uta20261228.html",
      "summary": "糸魚川市歌地区で発生した地すべりへの対応について",
@@ -2598,12 +2581,6 @@
      "link": "https://www.pref.niigata.lg.jp/site/sangyoseisaku/kensanhinpr2026-kekka.html",
      "summary": "",
      "title": "審査結果「県産品魅力発掘展示会等実施事業業務委託プロポーザル」(審査日12月25日)産業政策課"
-    },
-    {
-     "date": "2026-12-28",
-     "link": "https://www.pref.niigata.lg.jp/sec/kenko/preconceptioncareplanresults.html",
-     "summary": "「新潟県プレコンセプションケア推進計画(案)」に対するご意見の募集結果をお知らせします",
-     "title": "「新潟県プレコンセプションケア推進計画(案)」に対するご意見の募集結果をお知らせします"
     }
    ],
    "name": "新潟県庁",
@@ -3509,6 +3486,12 @@
    "items": [
     {
      "date": "2027-01-01",
+     "link": "https://www.pref.yamagata.jp/020026/kensei/joho/koho/ayumi/ayumi.html",
+     "summary": "",
+     "title": "「県民のあゆみ」令和9年1月号を発行しました!"
+    },
+    {
+     "date": "2027-01-01",
      "link": "https://www.pref.yamagata.jp/480001/koukinshunodx0924.html",
      "summary": "山形県公金(税外)の納付方法についての説明です。",
      "title": "山形県公金(税外)の納付方法について"
@@ -3590,12 +3573,6 @@
      "link": "https://www.pref.yamagata.jp/020052/kensei/shoukai/toukeijouhou/keikm.html",
      "summary": "山形県の経済の動向を、主要項目分野の経済指標の数値変動を基に、マクロ的視点から簡潔に表現したものです。",
      "title": "経済動向月例報告"
-    },
-    {
-     "date": "2026-12-24",
-     "link": "https://www.pref.yamagata.jp/010002/20220610funin.html",
-     "summary": "",
-     "title": "令和8年度山形県不妊治療(生殖補助医療)費助成事業"
     }
    ],
    "name": "山形県庁",
@@ -3706,14 +3683,7 @@
   {
    "feed": "https://www.pref.yamaguchi.lg.jp/rss/10/list5.xml",
    "id": "b8b67aaaa4",
-   "items": [
-    {
-     "date": "2026-12-11",
-     "link": "https://www.pref.yamaguchi.lg.jp/press/373542.html",
-     "summary": "",
-     "title": "「にせ防災担当職員」からの電話にご注意ください"
-    }
-   ],
+   "items": [],
    "name": "山口県庁",
    "ok": true,
    "site": "https://www.pref.yamaguchi.lg.jp/",
@@ -3996,5 +3966,5 @@
    "title": ""
   }
  ],
- "fetched_at": "2027-01-01T06:24:37.221779+09:00"
+ "fetched_at": "2027-01-02T06:24:17.926718+09:00"
 }
