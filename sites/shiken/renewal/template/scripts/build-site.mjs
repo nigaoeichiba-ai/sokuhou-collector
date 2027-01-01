@@ -19,7 +19,7 @@ import {redirects,loadLegacy,legacyMain,siteWideMain,siteWide,config,SITE_NAME} 
 import {fillTsuikensa} from './tsuikensa.mjs';
 import {apacheConfig} from './apache-config.mjs';
 import {loadShikaku,shikakuMain,hubMain,homeSection,HUB} from './shikaku-pages.mjs';
-import {loadChugaku,chugakuMain,hubMain as chugakuHub,homeSection as chugakuHome,HUB as CHUB} from './chugaku-pages.mjs';
+import {loadChugaku,searchTitle,chugakuMain,hubMain as chugakuHub,homeSection as chugakuHome,HUB as CHUB} from './chugaku-pages.mjs';
 import {fillSchoolDates} from './school-dates.mjs';
 import {loadKoukou,koukouMain,hubMain as koukouHub,homeSection as koukouHome,HUB as KHUB} from './koukou-pages.mjs';
 import {listedEdition} from '../dist/current-round.js';
@@ -85,12 +85,12 @@ export async function buildSite(out){
  // one page per junior high school exam (chugaku/<slug>.json) and their list
  if(Object.keys(chugaku).length){
   wrap(chugakuHub({all:chugaku,prefix}),{pathname:'/chugaku/',title:CHUB.title,description:CHUB.description,h1:CHUB.h1});
-  for(const d of Object.values(chugaku))wrap(chugakuMain({d,all:chugaku,prefix}),{pathname:`/chugaku/${d.slug}/`,title:d.title,description:d.description,kind:'article',h1:d.h1,published:d.published,modified:d.checked});
+  for(const d of Object.values(chugaku))wrap(chugakuMain({d,all:chugaku,prefix}),{pathname:`/chugaku/${d.slug}/`,title:searchTitle(d),description:d.description,kind:'article',h1:d.h1,published:d.published,modified:d.checked});
  }
  // one page per high school exam (koukou/<slug>.json) and their list
  if(Object.keys(koukou).length){
   wrap(koukouHub({all:koukou,prefix}),{pathname:'/koukou/',title:KHUB.title,description:KHUB.description,h1:KHUB.h1});
-  for(const d of Object.values(koukou))wrap(koukouMain({d,all:koukou,prefix}),{pathname:`/koukou/${d.slug}/`,title:d.title,description:d.description,kind:'article',h1:d.h1,published:d.published,modified:d.checked});
+  for(const d of Object.values(koukou))wrap(koukouMain({d,all:koukou,prefix}),{pathname:`/koukou/${d.slug}/`,title:searchTitle(d),description:d.description,kind:'article',h1:d.h1,published:d.published,modified:d.checked});
  }
  for(const key of ['about','contact','privacy','thanks']){const p=siteWide[key];wrap(siteWideMain(key,prefix),{pathname:key==='thanks'?'/contact/thanks.html':`/${key}/`,title:p.title,description:p.description,noindex:p.noindex});}
  // ---- every page: title, description, robots, canonical, social tags, structured data ----------------------------------------

@@ -69,6 +69,21 @@ console.log(JSON.stringify([[...html.matchAll(/href="\/chugaku\/([a-z]+)\/"/g)].
         self.assertIsNone(closed)
         self.assertEqual(last_day, "2026-12-19")   # still open on its last day
 
+    def test_a_title_without_a_year_gets_2027_only_for_a_2027_page(self):
+        js = r"""
+import {pathToFileURL} from 'node:url';
+const m=await import(pathToFileURL(process.argv[1]));
+const t='A中学校の入試日程｜出願期間・試験日・受験料';
+console.log(JSON.stringify([m.searchTitle({title:t,answer:'試験日は2027年1月19日です'}),
+ m.searchTitle({title:'A中学校の入試日程2027｜出願期間',answer:'2027年1月'}),m.searchTitle({title:t,answer:'試験日は2026年12月5日です'})]));
+"""
+        r = subprocess.run(["node", "--input-type=module", "-e", js, str(TEMPLATE / "scripts" / "chugaku-pages.mjs")], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr[-800:])
+        added, kept, other_year = json.loads(r.stdout)
+        self.assertEqual(added, "A中学校の入試日程2027｜出願期間・試験日・受験料")
+        self.assertEqual(kept, "A中学校の入試日程2027｜出願期間")
+        self.assertNotIn("2027", other_year)   # the negative case: a page about another year keeps its title
+
     def test_the_built_site_has_pages_list_home_link_and_back_links(self):
         with tempfile.TemporaryDirectory() as tmp:
             r = subprocess.run(["python", str(ROOT / "sites" / "shiken" / "build.py"), "--release", "--out", tmp], capture_output=True, text=True, encoding="utf-8")

@@ -18,6 +18,11 @@ export function problemsOf(slug,d){
  if((d.faq||[]).length<3)out.push(`${slug}: fewer than 3 questions`);
  return out;
 }
+// A school page is searched with the year (「○○ 入試 2027」).  A title written without one gets 2027, when the page's answer is about 2027.
+export function searchTitle(d){
+ if(/20\d\d|令和/.test(d.title)||!String(d.answer||'').includes('2027年'))return d.title;
+ return d.title.replace('の入試日程','の入試日程2027');
+}
 export async function loadChugaku(root){
  const dir=new URL('chugaku/',root);
  let names=[];try{names=await readdir(dir);}catch(e){if(e.code!=='ENOENT')throw e;}
