@@ -234,6 +234,7 @@ export const config={
  'iryo-kokushi-nittei-2027':{parent:'/yomimono/',art:'decided',related:['ids:nurse,rigaku,sagyo,judo'],pr:'shakaigoods',prAfter:'次の行動',series:'iryo'},
  'gansho-yuso-houhou-2027':{parent:'/nyushi/',art:'prepared',related:['ids:rigaku,sagyo'],pr:'postmark',prAfter:'次の行動'},
  '1gatsu-shikaku-shiken-2027':{parent:'/yomimono/',art:'prepared',related:['ids:toeic-20270124,kaigo,eiken,fp'],pr:'shikaku',prAfter:'次の行動'},
+ '2gatsu-shikaku-shiken-2027':{parent:'/yomimono/',art:'prepared',related:['ids:toeic-20270214,denken3-r8-2,nurse,boki-175'],pr:'shikaku',prAfter:'次の行動'},
  'komuin':{parent:'/schedule/',art:'decided',related:['fam:komuin'],live:{scope:'fam:komuin',types:['deadline','exam','result'],limit:10},pr:'komuin'},
  'method':{parent:'/yomimono/',art:'decided',related:[FEATURED]},
  'minkan':{parent:'/schedule/',art:'decided',related:['fam:toeic','fam:kanken','ids:itpassport-cbt,fe-cbt'],live:{scope:['ids:toeic,toeic-20261206,toeic-20261219,toeic-20270124,toeic-20270214,toeic-20270306,toeic-20270314','fam:kanken'],types:['deadline','exam'],limit:16},pr:'toeic'},
