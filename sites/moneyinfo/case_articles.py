@@ -1102,6 +1102,49 @@ AT_ADS["case-saving-500k-half-year"] = (
 )
 
 
+# 2027-01-01: takehome-270k-living.
+LINK_ADS.update({
+    "case-takehome-270k-living": (
+        ("残る額を増やす順番",
+         "費目ごとの支出を1か月書き出すには、紙の家計簿も使えます。費目を自分で足せる欄があるかを見て選んでください。",
+         (_KAKEIBO,)),
+    ),
+})
+AT_ADS["case-takehome-270k-living"] = (
+    ("残る額を増やす順番", "0100q7ix00p3as", _LINE),
+    ("家賃はいくらまでにするか", "0100q8vc00p3as", "引っ越しの費用は、荷物の量と時期で変わります。部屋の候補が決まったら、手配の方法と料金を確認してください。"),
+)
+
+
+# 2027-01-01: saving-800k-one-year.
+LINK_ADS.update({
+    "case-saving-800k-one-year": (
+        ("1年続けるための記録",
+         "毎月の積立額と残高を書き分けるには、紙の家計簿も使えます。お金の管理の基本は、入門書でも調べられます。",
+         (_KAKEIBO, _BOOK)),
+    ),
+})
+AT_ADS["case-saving-800k-one-year"] = (
+    ("月の支出を下げて差を埋める", "0100q7ix00p3as", _LINE),
+)
+
+
+# 2027-01-01: saving-70k-monthly.
+LINK_ADS.update({
+    "case-saving-70k-monthly": (
+        ("年に何度かの支出を分けておく",
+         "年に何度かの支出を書き出すには、紙の家計簿も使えます。月をまたいで書ける欄があるかを見て選んでください。",
+         (_KAKEIBO,)),
+        ("月7万円を続ける順番",
+         "先に分ける仕組みの作り方は、お金の入門書でも調べられます。",
+         (_BOOK,)),
+    ),
+})
+AT_ADS["case-saving-70k-monthly"] = (
+    ("月7万円を続ける順番", "0100q7ix00p3as", _LINE),
+)
+
+
 def link_box(lead, links):
     items = "".join(f"<li>{link}</li>" for link in links)
     return f'<aside class="ad-box" aria-label="広告"><p class="ad-label">PR（広告）</p><p>{escape(lead)}</p><ul>{items}</ul></aside>'
