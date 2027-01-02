@@ -359,6 +359,55 @@ def pdf_bytes(webp: Path, kind: str) -> bytes:
     return _cached(webp, f"{kind}.pdf", make)
 
 
+# The round-icon set also gets finished round pictures: cropping the plain PNG to a circle cuts the ears of some animals
+# (the set guide states how much), so each animal is placed whole inside a coloured circle (2027-01-02 competitor check).
+ROUND_SET = "icon-animals-round-flat"
+ROUND_SIZE = 1080
+ROUND_BG = (255, 241, 214, 255)
+
+
+def round_icon_bytes(webp: Path, size: int = ROUND_SIZE, fmt: str = "PNG") -> bytes:
+    """A coloured circle on a transparent square with the whole picture inside it (nothing is cut off)."""
+    from PIL import Image, ImageDraw
+
+    def make():
+        art = Image.open(webp).convert("RGBA")
+        mask = art.split()[3].point(lambda v: 255 if v > 40 else 0)
+        art = art.crop(mask.getbbox())
+        mask = art.split()[3].point(lambda v: 255 if v > 40 else 0)
+        # farthest painted point from the centre of the crop, measured row by row
+        cx, cy, far = art.width / 2, art.height / 2, 1.0
+        for y in range(art.height):
+            row = mask.crop((0, y, art.width, y + 1)).getbbox()
+            if row:
+                dx = max(abs(row[0] - cx), abs(row[2] - cx))
+                far = max(far, (dx * dx + max(abs(y - cy), abs(y + 1 - cy)) ** 2) ** 0.5)
+        scale = size * 0.46 / far
+        art = art.resize((max(1, int(art.width * scale)), max(1, int(art.height * scale))), Image.LANCZOS)
+        big = Image.new("L", (size * 4, size * 4), 0)
+        ImageDraw.Draw(big).ellipse((0, 0, size * 4 - 1, size * 4 - 1), fill=255)
+        out = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+        out.paste(Image.new("RGBA", (size, size), ROUND_BG), (0, 0), big.resize((size, size), Image.LANCZOS))
+        out.alpha_composite(art, ((size - art.width) // 2, (size - art.height) // 2))
+        buf = io.BytesIO()
+        out.save(buf, format=fmt)
+        return buf.getvalue()
+    return _cached(webp, f"maru{size}.{fmt.lower()}", make)
+
+
+def round_box(s: dict) -> str:
+    if s["slug"] != ROUND_SET:
+        return ""
+    cells = "".join(
+        f'<li style="width:148px;text-align:center;font-size:14px"><a href="/files/{i["id"]}-maru.png" download="{i["id"]}-maru.png">'
+        f'<img src="/files/{i["id"]}-maru.webp" alt="{esc(i["title"])}の丸いアイコン画像" width="120" height="120" loading="lazy"><br>'
+        f'{esc(i["title"])}の丸アイコン</a></li>' for i in s["items"])
+    return ('<section id="maru" style="margin-top:44px"><h2><span class="scribble">丸く仕上げたアイコン画像(PNG)</span></h2>'
+            f'<p>耳やしっぽが切れないように、絵の全体をうすい黄色の丸の中に収めた画像です。大きさは{ROUND_SIZE}×{ROUND_SIZE}px、丸の外は透明です。'
+            'ダウンロードして、LINEやSNSのプロフィール画像に設定できます。</p>'
+            f'<ul style="display:flex;flex-wrap:wrap;gap:12px;list-style:none;padding:0">{cells}</ul></section>')
+
+
 def og_bytes(items: list[dict], bg: tuple[int, int, int]) -> bytes:
     """1200x630 share image: up to four illustrations on a colour."""
     from PIL import Image
@@ -1263,13 +1312,14 @@ def series_page(cfg, preview, s: dict, items, series, og: bool, guides=()) -> st
 <p class="meta">{len(s['items'])}点 ・ タッチ: <a href="/touch/{s['touch']}/">{esc(t)}</a> ・ ジャンル: <a href="/genre/{s['genre']}/">{esc(g)}</a></p>{partners.top_notice(s['slug'])}
 <p class="dl"><button type="button" class="btn big" data-zip data-name="{s['slug']}" data-files='{esc(files)}'>セットをまとめて保存(ZIP)</button> <span class="memo-note">ブラウザの中でまとめます。ログインは不要です。</span></p>
 {licence_box()}{grid(s['items'])}
-{reijo_box(s)}{picks_box(s, items, series)}{set_guide_html(s)}<section style="margin-top:44px"><h2><span class="scribble">用途例</span></h2><ul class="check">{uses_html(s, USES[s['genre']])}</ul></section>
+{reijo_box(s)}{round_box(s)}{picks_box(s, items, series)}{set_guide_html(s)}<section style="margin-top:44px"><h2><span class="scribble">用途例</span></h2><ul class="check">{uses_html(s, USES[s['genre']])}</ul></section>
 {series_facts_box(s, series)}
 {pose_note(s)}{series_pr_box(cfg, s['slug'])}{partners.box(s['slug'])}{share(cfg, s['url'], s['title'] + '(無料・商用OKのイラスト)')}
 {family_box(s, series)}{('<section style="margin-top:44px"><h2><span class="scribble">他の' + esc(g) + 'のセット</span></h2>' + set_grid(same_genre) + '</section>') if same_genre else ''}
 {guide_box(guides_for(s['genre'], s['touch'], list(guides), series=s['slug']))}
 <script type="application/ld+json">{ld}</script>"""
-    return page(cfg, preview, path=s["url"], title=f"{series_head_title(s)} | {cfg['site_name']}", description=(s["lead"][:90] + "無料・商用OK・登録不要。")[:140],
+    extra = "丸く仕上げた画像も保存できます。" if s["slug"] == ROUND_SET else ""
+    return page(cfg, preview, path=s["url"], title=f"{series_head_title(s)} | {cfg['site_name']}", description=(s["lead"][:90] + extra + "無料・商用OK・登録不要。")[:140],
                 body=body, og_image=f"/og/{s['slug']}.webp" if og else None)
 
 
@@ -1367,6 +1417,7 @@ def illust_page(cfg, preview, it: dict, items, series, guides=()) -> str:
 {shichigosan_line(it)}{ITEM_NOTES.get(it['id'], '')}<p class="dl"><a class="btn big" href="/files/{it['id']}.png" download="{it['id']}.png">PNG(透明)をダウンロード</a>
 <a class="btn btn-sub" href="/files/{it['id']}.webp" download="{it['id']}.webp">WebP</a>
 {''.join(f'<a class="btn btn-sub" href="/files/{it["id"]}-{k}.pdf" download="{it["id"]}-{k}.pdf">{PDF_LABELS[k]}</a>' for k in pdf_kinds(it))}
+{f'<a class="btn btn-sub" href="/files/{it["id"]}-maru.png" download="{it["id"]}-maru.png">丸いアイコン画像を保存</a>' if it["series"] == ROUND_SET else ""}
 {f'<a class="btn btn-sub" href="/tool/nurie/?id={it["id"]}">オンラインで塗る</a>' if it["touch"] == "lineart" else ""}
 {f'<a class="btn btn-sub" href="/tool/nenga/?id={it["id"]}">この絵で年賀状をつくる</a>' if it["genre"] == "eto" and it["touch"] != "lineart" else ""}
 <button class="btn btn-sub fav-big" type="button" data-fav="{it['id']}" aria-pressed="false">♡ お気に入り</button></p>
@@ -2124,6 +2175,9 @@ def render_site(cfg: dict, out: Path, release: bool = False, today: date | None 
         pages[f"files/{it['id']}.webp"] = it["path"].read_bytes()
         for k in pdf_kinds(it):
             pages[f"files/{it['id']}-{k}.pdf"] = pdf_bytes(it["path"], k)
+        if it["id"].startswith(ROUND_SET + "-"):
+            pages[f"files/{it['id']}-maru.png"] = round_icon_bytes(it["path"])
+            pages[f"files/{it['id']}-maru.webp"] = round_icon_bytes(it["path"], 240, "WEBP")
         pages[f"thumbs/{it['id']}.webp"] = thumb_bytes(it["path"])
     pages["data/items.json"] = search_index(items, series)
     pages["data/synonyms.json"] = json.dumps({"v": 1, "groups": synonym_groups()}, ensure_ascii=False, separators=(",", ":"))
